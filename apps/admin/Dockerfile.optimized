@@ -30,8 +30,8 @@ ENV NEXT_PUBLIC_CULTURAL_VALIDATION=strict
 ENV NEXT_PUBLIC_FORBIDDEN_TERMS_CHECK=true
 ENV NEXT_PUBLIC_CUSTOMER_TERM=お客様
 
-# Build Next.js with standalone output for optimized Docker deployment
-RUN pnpm build
+# CLAUDE.md: Build with error handling and verification
+RUN pnpm run type-check && pnpm build || (echo "Build failed - checking logs" && cat .next/build.log && exit 1)
 
 # Production stage - CLAUDE.md security and performance compliant
 FROM node:20-alpine AS runner

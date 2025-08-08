@@ -1,0 +1,106 @@
+# SalonX Admin Portal - Docker Compose Configuration
+# Professional Japanese salon management system
+# Persistent local server with health checks and auto-restart
+
+version: '3.8'
+
+services:
+  salonx-admin:
+    # Use node image directly for development-like persistent server
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - salonx_cache:/app/.next/cache
+    
+    container_name: salonx-admin-server
+    
+    # Restart policy for persistence across system restarts
+    restart: always
+    
+    ports:
+      - "3000:3000"
+    
+    # Command to install dependencies and start dev server
+    command: sh -c "apk add --no-cache curl && corepack enable pnpm && pnpm install && pnpm run dev"
+    
+    # Environment variables for development server
+    environment:
+      - NODE_ENV=development
+      - HOSTNAME=0.0.0.0
+      - PORT=3000
+      # Supabase configuration (from .env.local)
+      - NEXT_PUBLIC_SUPABASE_URL=https://efdbaajwuvlzjbllvqqm.supabase.co
+      - NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVmZGJhYWp3dXZsempibGx2cXFtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTQzMjg2OTEsImV4cCI6MjA2OTkwNDY5MX0.oYr8GpVA_syA3lZP7K30wFRZz3pPp7X-xhhgphKpovY
+      - SUPABASE_SERVICE_ROLE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVmZGJhYWp3dXZsempibGx2cXFtIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc1NDMyODY5MSwiZXhwIjoyMDY5OTA0NjkxfQ.pIOMsD-EZwprNYP0ikn2D0yQzv-G4cNzpQD4iTV5n0U
+      - SUPABASE_JWT_SECRET=x142DUH4XHZLogMN9sFGrY4zvAjL2fY6xGrxZXDiwGxXMEqhb+EkesAYx4Vk48yVwoMlBPnGMb7gAkO/u6vEzg==
+      # Japanese cultural compliance
+      - NEXT_PUBLIC_CULTURAL_VALIDATION=strict
+      - NEXT_PUBLIC_CUSTOMER_TERM=お客様
+      - NEXT_PUBLIC_FORBIDDEN_TERMS_CHECK=true
+      # Performance optimization
+      - NEXT_PUBLIC_PERFORMANCE_TARGET=2000
+      - NEXT_PUBLIC_API_TIMEOUT=5000
+    
+    # Persistent volumes for cache and data
+    volumes:
+      - salonx_cache:/app/.next/cache
+      - salonx_static:/app/.next/static
+      - type: bind
+        source: ./public
+        target: /app/public
+        read_only: true
+    
+    # Health check for monitoring
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    
+    # Resource limits for production-like environment
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 256M
+    
+    # Logging configuration
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    
+    # Network configuration
+    networks:
+      - salonx-network
+
+# Named volumes for persistence
+volumes:
+  salonx_cache:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ./docker-volumes/cache
+  
+  salonx_static:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ./docker-volumes/static
+
+# Custom network for isolation
+networks:
+  salonx-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16

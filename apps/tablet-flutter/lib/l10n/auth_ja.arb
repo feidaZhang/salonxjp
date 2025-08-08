@@ -1,0 +1,146 @@
+{
+  "@@locale": "ja",
+  
+  "@authTitle": {
+    "description": "Authentication screen titles"
+  },
+  "authLoginTitle": "BeautyHubへログイン",
+  "authLoginSubtitle": "プロ仕様のサロン管理システムで効率的な運営を実現",
+  "authPasswordRecoveryTitle": "パスワードリセット",
+  "authPasswordRecoverySubtitle": "登録されたメールアドレスにリセットリンクを送信します",
+  
+  "@authLabels": {
+    "description": "Form field labels"
+  },
+  "authEmailLabel": "メールアドレス",
+  "authPasswordLabel": "パスワード",
+  "authConfirmPasswordLabel": "パスワード（確認）",
+  "authPinLabel": "PINコード",
+  "authStaffIdLabel": "スタッフID",
+  "authSalonIdLabel": "サロンID",
+  
+  "@authPlaceholders": {
+    "description": "Form field placeholders"
+  },
+  "authEmailPlaceholder": "your@email.com",
+  "authPasswordPlaceholder": "パスワードを入力",
+  "authPinPlaceholder": "4桁のPINコード",
+  
+  "@authButtons": {
+    "description": "Button labels"
+  },
+  "authLoginButton": "ログイン",
+  "authLogoutButton": "ログアウト",
+  "authResetPasswordButton": "パスワードをリセット",
+  "authBackToLoginButton": "ログイン画面に戻る",
+  "authSwitchStaffButton": "スタッフ切り替え",
+  "authUnlockButton": "ロック解除",
+  "authExtendSessionButton": "セッション延長",
+  
+  "@authLinks": {
+    "description": "Link text"
+  },
+  "authForgotPasswordLink": "パスワードをお忘れですか？",
+  "authCreateAccountLink": "新規アカウント登録",
+  "authResendEmailLink": "確認メールを再送信",
+  
+  "@authMessages": {
+    "description": "Status and info messages"
+  },
+  "authLoggingIn": "ログイン中...",
+  "authLoginSuccess": "ログインに成功しました",
+  "authLogoutSuccess": "ログアウトしました",
+  "authPasswordResetEmailSent": "パスワードリセットメールを送信しました",
+  "authSessionExpired": "セッションの有効期限が切れました。再度ログインしてください",
+  "authSessionExtended": "セッションを延長しました",
+  "authStaffSwitched": "スタッフを切り替えました",
+  "authOfflineMode": "オフラインモード",
+  "authOnlineMode": "オンライン",
+  "authSyncPending": "未同期のデータがあります",
+  "authDemoAccount": "デモアカウント",
+  
+  "@authErrors": {
+    "description": "Error messages with business keigo"
+  },
+  "authGenericError": "申し訳ございません、エラーが発生しました",
+  "authLoginError": "申し訳ございません、ログインに失敗しました",
+  "authInvalidCredentials": "メールアドレスまたはパスワードが正しくありません",
+  "authEmailRequired": "メールアドレスを入力してください",
+  "authPasswordRequired": "パスワードを入力してください",
+  "authInvalidEmail": "有効なメールアドレスを入力してください",
+  "authPasswordTooShort": "パスワードは6文字以上で入力してください",
+  "authPasswordMismatch": "パスワードが一致しません",
+  "authPinRequired": "PINコードを入力してください",
+  "authInvalidPin": "PINコードが正しくありません",
+  "authNetworkError": "ネットワーク接続を確認してください",
+  "authSessionLocked": "セッションがロックされています",
+  "authNoPermission": "この操作を実行する権限がありません",
+  "authSalonAccessDenied": "このサロンへのアクセス権限がありません",
+  "authOfflineAuthFailed": "オフライン認証に失敗しました",
+  "authTokenRefreshFailed": "トークンの更新に失敗しました",
+  
+  "@authWarnings": {
+    "description": "Warning messages"
+  },
+  "authIdleWarning": "操作がないため、{minutes}分後に自動的にロックされます",
+  "@authIdleWarning": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "authSyncWarning": "{count}件の未同期データがあります。ログアウトするとデータが失われる可能性があります",
+  "@authSyncWarning": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "authOfflineWarning": "オフラインモードで動作しています。一部の機能が制限される場合があります",
+  
+  "@authRoles": {
+    "description": "User role names"
+  },
+  "authRoleOwner": "オーナー",
+  "authRoleManager": "マネージャー",
+  "authRoleStaff": "スタッフ",
+  "authRoleTrainee": "研修生",
+  
+  "@authFeatures": {
+    "description": "Feature descriptions for branding"
+  },
+  "authFeature1": "インテリジェント予約管理システム",
+  "authFeature2": "リアルタイム売上分析ダッシュボード",
+  "authFeature3": "デジタル顧客カルテ & CRM",
+  "authFeatureSecurity": "安全な暗号化通信",
+  
+  "@authBranding": {
+    "description": "Branding text"
+  },
+  "authBrandName": "BeautyHub",
+  "authBrandTagline": "サロン運営を革新するクラウドプラットフォーム",
+  
+  "@authValidation": {
+    "description": "Validation messages"
+  },
+  "authValidatingCredentials": "認証情報を確認しています...",
+  "authCheckingSession": "セッションを確認しています...",
+  "authRestoringSession": "セッションを復元しています...",
+  
+  "@authNotifications": {
+    "description": "Notification messages"
+  },
+  "authWelcomeBack": "おかえりなさい、{name}様",
+  "@authWelcomeBack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "authGoodMorning": "おはようございます",
+  "authGoodAfternoon": "こんにちは",
+  "authGoodEvening": "こんばんは"
+}

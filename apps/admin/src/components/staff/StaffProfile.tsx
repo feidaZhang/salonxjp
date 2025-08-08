@@ -170,13 +170,33 @@ export default function StaffProfile({ staffId }: StaffProfileProps) {
                   >
                     {isExporting ? (
                       <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    ) , _label:  '概要', _icon:  UserCheck }, { id:  'performance', _label:  'パフォーマンス', _icon:  BarChart3 }, { id:  'commissions', _label:  '歩合履歴', _icon:  History }, { id:  'schedule', _label:  'スケジュール', _icon:  Calendar }, { id:  'settings', _label:  '設定', _icon:  Settings }, _].map((tab) => {
+                    ) : (
+                      <Download className="mr-2 h-4 w-4" />
+                    )}
+                    エクスポート
+                  </Button>
+                )}
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Navigation Tabs */}
+        <nav className="flex space-x-6 border-b">
+          {[
+            { id: 'overview', label: '概要', icon: UserCheck },
+            { id: 'performance', label: 'パフォーマンス', icon: BarChart3 },
+            { id: 'commissions', label: '歩合履歴', icon: History },
+            { id: 'schedule', label: 'スケジュール', icon: Calendar },
+            { id: 'settings', label: '設定', icon: Settings }
+          ].map((tab) => {
             const Icon = tab.icon
             const isActive = state.activeTab === tab.id
             
-            return (_<button
-                key = {tab.id}
-                onClick) => updateState({ activeTab: tab.id as unknown })}
+            return (
+              <button
+                key={tab.id}
+                onClick={() => updateState({ activeTab: tab.id })}
                 className={cn(
                   "flex items-center gap-2 py-2 border-b-2 text-sm font-medium transition-colors",
                   isActive 

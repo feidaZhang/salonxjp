@@ -48,19 +48,41 @@ export interface SessionConfig {
   maxInactivity: number // 2 hours (7200000ms)
 }
 
+const DEFAULT_SESSION_CONFIG: SessionConfig = {
+  timeout: 30 * 60 * 1000, // 30 minutes
+  warningTime: 5 * 60 * 1000, // 5 minutes
+  maxInactivity: 2 * 60 * 60 * 1000 // 2 hours
+}
+
 export interface SessionTimeoutState {
   lastActivity: Date
   isTimedOut: boolean
   warningShown: boolean
+}
 
-  constructor(config:  SessionConfig = DEFAULT_SESSION_CONFIG, _callbacks?:  {
-      onWarning?) => void
+/**
+ * Session timeout manager class
+ * Handles session timeout warnings and automatic logout
+ */
+export class SessionTimeoutManager {
+  private config: SessionConfig
+  private state: SessionTimeoutState
+  private onWarning?: () => void
+  private onTimeout?: () => void
+  private timerId?: NodeJS.Timeout
+
+  constructor(
+    config: SessionConfig = DEFAULT_SESSION_CONFIG,
+    callbacks?: {
+      onWarning?: () => void
       onTimeout?: () => void
     }
   ) {
     this.config = config
     this.state = {
-      lastActivity: new Date(), _sessionStart:  new Date(), _warningShown:  false, _isActive:  true
+      lastActivity: new Date(),
+      isTimedOut: false,
+      warningShown: false
     }
     this.onWarning = callbacks?.onWarning
     this.onTimeout = callbacks?.onTimeout
@@ -71,40 +93,89 @@ export interface SessionTimeoutState {
   /**
    * Reset activity timer (called on user interaction)
    */
-  updateActivity(), _userId:  'current-user', _// Will be replaced with actual user ID
-      salonId:  'current-salon', _// Will be replaced with actual salon ID
-      timestamp:  new Date(), details:  { activityUpdate) => {
-      this.showWarning()
-    }, _warningTime)
+  updateActivity(): void {
+    this.state.lastActivity = new Date()
+    this.state.warningShown = false
+    this.state.isTimedOut = false
     
-    // Set timeout timer
-    this.timeoutId =  setTimeout(() => {
-      this.handleTimeout()
-    }, _this.config.timeout)
+    // Log activity update
+    logSecurityEvent({
+      type: 'session_activity',
+      userId: 'current-user', // Will be replaced with actual user ID
+      salonId: 'current-salon', // Will be replaced with actual salon ID
+      timestamp: new Date(),
+      details: { activityUpdate: true },
+      severity: 'low'
+    })
+    
+    this.restartSessionTimer()
+  }
+  
+  /**
+   * Start or restart the session timer
+   */
+  private startSessionTimer(): void {
+    this.restartSessionTimer()
+  }
+  
+  /**
+   * Restart the session timer
+   */
+  private restartSessionTimer(): void {
+    // Clear existing timers
+    if (this.timerId) {
+      clearTimeout(this.timerId)
+    }
+    
+    // Set warning timer
+    const warningTime = this.config.timeout - this.config.warningTime
+    this.timerId = setTimeout(() => {
+      this.showWarning()
+      
+      // Set final timeout timer
+      this.timerId = setTimeout(() => {
+        this.handleTimeout()
+      }, this.config.warningTime)
+    }, warningTime)
   }
 
   /**
    * Show warning before session timeout
    */
-  private showWarning():  void {
-    if (this.state.warningShown || !this.state.isActive) return
+  private showWarning(): void {
+    if (this.state.warningShown || this.state.isTimedOut) return
     
     this.state.warningShown = true
     const timeRemaining = this.config.warningTime / 1000 / 60 // minutes
     
     logSecurityEvent({
-      type, _userId:  'current-user', _salonId:  'current-salon', _timestamp:  new Date(), details:  { timeRemaining, _warningType:  'session_timeout' }
+      type: 'session_warning',
+      userId: 'current-user',
+      salonId: 'current-salon',
+      timestamp: new Date(),
+      details: { timeRemaining, warningType: 'session_timeout' },
+      severity: 'medium'
     })
     
-    this.onWarning?.(timeRemaining)
+    this.onWarning?.()
   }
 
   /**
    * Handle session timeout
    */
-  private handleTimeout(), _userId:  'current-user', _salonId:  'current-salon', _timestamp:  new Date(), details:  { 
-        reason, _sessionDuration:  Date.now() - this.state.sessionStart.getTime(), _lastActivity:  this.state.lastActivity.toISOString()
-      }
+  private handleTimeout(): void {
+    this.state.isTimedOut = true
+    
+    logSecurityEvent({
+      type: 'session_timeout',
+      userId: 'current-user',
+      salonId: 'current-salon',
+      timestamp: new Date(),
+      details: { 
+        reason: 'session_timeout',
+        lastActivity: this.state.lastActivity.toISOString()
+      },
+      severity: 'high'
     })
     
     this.onTimeout?.()
@@ -113,20 +184,26 @@ export interface SessionTimeoutState {
   /**
    * Clear all timers
    */
-  private clearTimers(), _this.config.timeout - (now - lastActivityTime))
-    const sessionDuration =  now - this.state.sessionStart.getTime()
-    
-    return {
-      ...this.state, _timeRemaining, _sessionDuration
+  private clearTimers(): void {
+    if (this.timerId) {
+      clearTimeout(this.timerId)
+      this.timerId = undefined
     }
+  }
+  
+  /**
+   * Get current session state
+   */
+  getState(): SessionTimeoutState {
+    return { ...this.state }
   }
 
   /**
    * Destroy session manager
    */
-  destroy():  void {
-    this.state.isActive = false
+  destroy(): void {
     this.clearTimers()
+    this.state.isTimedOut = true
   }
 }
 
@@ -135,10 +212,10 @@ export interface SessionTimeoutState {
 // =============================================================================
 
 export const ROLE_HIERARCHY = {
-  owner, _// オーナー - full access
-  manager:  3, _// マネージャー - manage staff/clients  
-  stylist:  2, _// スタイリスト - limited access
-  assistant:  1   // アシスタント - basic operations
+  owner: 4,       // オーナー - full access
+  manager: 3,     // マネージャー - manage staff/clients  
+  stylist: 2,     // スタイリスト - limited access
+  assistant: 1    // アシスタント - basic operations
 } as const
 
 export type UserRole = keyof typeof ROLE_HIERARCHY
