@@ -266,14 +266,16 @@ pnpm dev:tablet            # Flutter tablet (requires Flutter SDK)
 ### Development Commands
 
 ```bash
-# Core Development
-pnpm dev:admin              # Start Next.js admin portal
-pnpm dev:tablet            # Start Flutter development
+# Core Development (Rebuild Environment)
+pnpm dev:admin              # Start Next.js admin portal (rebuild version)
+pnpm dev:staff              # Start Staff PWA application (new)
+pnpm dev:tablet            # Start Flutter development (rebuild version)
 pnpm build:admin           # Build admin for production
+pnpm build:staff           # Build staff app for production
 
-# Quality Assurance
+# Quality Assurance (Enhanced Framework)
 pnpm test:cultural         # Japanese compliance validation
-pnpm test:bsm              # BSM scenario testing
+pnpm test:bsm              # BSM scenario testing (updated framework)
 pnpm type-check            # TypeScript strict validation
 pnpm lint                  # Code quality + cultural compliance
 

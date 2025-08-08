@@ -1,15 +1,16 @@
 // SalonX POS Color Palette
 // Orange/White theme optimized for Japanese beauty salon aesthetics
+// Updated to match unified SalonX Design System
 
 import 'package:flutter/material.dart';
 
 class AppColors {
   AppColors._();
 
-  // Primary Brand Colors (Orange Gradient)
-  static const Color primary = Color(0xFFFF7F50); // Coral orange - warm and inviting
-  static const Color primaryLight = Color(0xFFFFAD85);
-  static const Color primaryDark = Color(0xFFE86A3D);
+  // Primary Brand Colors (SalonX Orange from Design System)
+  static const Color primary = Color(0xFFFA8C16); // SalonX brand orange
+  static const Color primaryLight = Color(0xFFFFA940);
+  static const Color primaryDark = Color(0xFFD46B08);
   
   // Secondary Colors (Warm Neutrals)
   static const Color secondary = Color(0xFFF5F5F5); // Warm white

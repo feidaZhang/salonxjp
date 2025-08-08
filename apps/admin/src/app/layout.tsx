@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
-import { Noto_Sans_JP_Sans_JP, JetBrains_Mono } from "next/font/google";
+import { Noto_Sans_JP, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import { AuthProvider } from "@/lib/supabase/auth";
-import { QueryProvider } from "@/lib/providers/QueryProvider";
-import EnvironmentValidator from "@/components/EnvironmentValidator";
 
 // Japanese-optimized fonts
 const notoSansJP = Noto_Sans_JP({
@@ -62,17 +59,11 @@ export default function RootLayout({
         className={`${notoSansJP.variable} ${jetBrainsMono.variable} font-sans antialiased min-h-screen bg-background text-foreground`}
         suppressHydrationWarning
       >
-        <EnvironmentValidator>
-          <AuthProvider>
-            <QueryProvider>
-              <div id="root">
-                {children}
-              </div>
-              <div id="modal-root" />
-              <div id="toast-root" />
-            </QueryProvider>
-          </AuthProvider>
-        </EnvironmentValidator>
+        <div id="root">
+          {children}
+        </div>
+        <div id="modal-root" />
+        <div id="toast-root" />
       </body>
     </html>
   );

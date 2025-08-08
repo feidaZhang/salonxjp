@@ -1,0 +1,996 @@
+openapi: 3.0.0
+info:
+  title: SalonX Staff App API
+  description: API specification for SalonX Staff PWA - Japanese-only interface
+  version: 1.0.0
+  contact:
+    name: SalonX Support
+    email: support@salonx.jp
+
+servers:
+  - url: https://staff.salonx.jp/api/v1
+    description: Production
+  - url: https://staging-staff.salonx.jp/api/v1
+    description: Staging
+  - url: http://localhost:3000/api/v1
+    description: Development
+
+security:
+  - bearerAuth: []
+
+tags:
+  - name: Auth
+    description: Authentication and authorization
+  - name: Dashboard
+    description: Performance metrics and stats
+  - name: Commission
+    description: Commission tracking and calculations
+  - name: Reviews
+    description: Client review management
+  - name: Profile
+    description: Staff profile management
+  - name: Training
+    description: Training hour logging
+  - name: Notifications
+    description: Real-time notifications
+
+paths:
+  # ===== AUTHENTICATION =====
+  /staff/auth/verify-invitation:
+    post:
+      tags: [Auth]
+      summary: Verify staff invitation token
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token]
+              properties:
+                token:
+                  type: string
+                  description: Invitation token from email
+      responses:
+        200:
+          description: Valid invitation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  valid: 
+                    type: boolean
+                  staff:
+                    $ref: '#/components/schemas/StaffBasicInfo'
+                  salon:
+                    $ref: '#/components/schemas/SalonBasicInfo'
+
+  /staff/auth/register:
+    post:
+      tags: [Auth]
+      summary: Complete staff registration
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token, password, agreement_accepted, digital_signature]
+              properties:
+                token:
+                  type: string
+                password:
+                  type: string
+                  minLength: 8
+                agreement_accepted:
+                  type: boolean
+                digital_signature:
+                  type: string
+                  description: Base64 encoded signature image
+      responses:
+        201:
+          description: Registration successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user:
+                    $ref: '#/components/schemas/Staff'
+                  access_token:
+                    type: string
+                  refresh_token:
+                    type: string
+
+  /staff/auth/login:
+    post:
+      tags: [Auth]
+      summary: Staff login
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+                device_id:
+                  type: string
+                device_name:
+                  type: string
+      responses:
+        200:
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user:
+                    $ref: '#/components/schemas/Staff'
+                  access_token:
+                    type: string
+                  refresh_token:
+                    type: string
+
+  /staff/auth/logout:
+    post:
+      tags: [Auth]
+      summary: Logout current session
+      responses:
+        200:
+          description: Logged out successfully
+
+  # ===== DASHBOARD =====
+  /staff/dashboard/summary:
+    get:
+      tags: [Dashboard]
+      summary: Get dashboard summary
+      parameters:
+        - name: date
+          in: query
+          schema:
+            type: string
+            format: date
+          description: Date for daily summary (defaults to today)
+      responses:
+        200:
+          description: Dashboard data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  daily:
+                    $ref: '#/components/schemas/DailyStats'
+                  monthly:
+                    $ref: '#/components/schemas/MonthlyStats'
+                  notifications:
+                    type: object
+                    properties:
+                      unread_count:
+                        type: integer
+                      latest:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/Notification'
+
+  /staff/dashboard/performance:
+    get:
+      tags: [Dashboard]
+      summary: Get detailed performance metrics
+      parameters:
+        - name: period
+          in: query
+          schema:
+            type: string
+            enum: [week, month, quarter, year]
+          description: Time period for metrics
+      responses:
+        200:
+          description: Performance metrics
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  sales_trend:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        date:
+                          type: string
+                          format: date
+                        amount:
+                          type: number
+                  service_breakdown:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        service_type:
+                          type: string
+                        count:
+                          type: integer
+                        revenue:
+                          type: number
+                  review_summary:
+                    $ref: '#/components/schemas/ReviewStats'
+
+  # ===== COMMISSION =====
+  /staff/commission/rules:
+    get:
+      tags: [Commission]
+      summary: Get active commission rules
+      responses:
+        200:
+          description: Commission rules
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  rules:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/CommissionRule'
+
+  /staff/commission/current:
+    get:
+      tags: [Commission]
+      summary: Get current month commission
+      responses:
+        200:
+          description: Current commission details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommissionCalculation'
+
+  /staff/commission/history:
+    get:
+      tags: [Commission]
+      summary: Get commission history
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 12
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+      responses:
+        200:
+          description: Commission history
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  history:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/CommissionSummary'
+                  total:
+                    type: integer
+
+  /staff/commission/{year}/{month}:
+    get:
+      tags: [Commission]
+      summary: Get specific month commission details
+      parameters:
+        - name: year
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: month
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 12
+      responses:
+        200:
+          description: Commission details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommissionCalculation'
+
+  # ===== REVIEWS =====
+  /staff/reviews:
+    get:
+      tags: [Reviews]
+      summary: Get staff reviews
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+        - name: rating
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 5
+      responses:
+        200:
+          description: Reviews list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  reviews:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Review'
+                  stats:
+                    $ref: '#/components/schemas/ReviewStats'
+                  total:
+                    type: integer
+
+  /staff/reviews/{reviewId}/respond:
+    post:
+      tags: [Reviews]
+      summary: Respond to a review
+      parameters:
+        - name: reviewId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [response]
+              properties:
+                response:
+                  type: string
+                  maxLength: 500
+      responses:
+        200:
+          description: Response saved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Review'
+
+  # ===== PROFILE =====
+  /staff/profile:
+    get:
+      tags: [Profile]
+      summary: Get staff profile
+      responses:
+        200:
+          description: Staff profile
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffProfile'
+    
+    patch:
+      tags: [Profile]
+      summary: Update staff profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                phone:
+                  type: string
+                emergency_contacts:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      name:
+                        type: string
+                      phone:
+                        type: string
+                      relationship:
+                        type: string
+      responses:
+        200:
+          description: Profile updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffProfile'
+
+  # ===== TRAINING =====
+  /staff/training:
+    get:
+      tags: [Training]
+      summary: Get training log
+      parameters:
+        - name: from
+          in: query
+          schema:
+            type: string
+            format: date
+        - name: to
+          in: query
+          schema:
+            type: string
+            format: date
+      responses:
+        200:
+          description: Training log
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  entries:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/TrainingEntry'
+                  total_hours:
+                    type: number
+                  by_category:
+                    type: object
+                    additionalProperties:
+                      type: number
+
+    post:
+      tags: [Training]
+      summary: Log training hours
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [training_date, hours, category]
+              properties:
+                training_date:
+                  type: string
+                  format: date
+                hours:
+                  type: number
+                  minimum: 0.5
+                  maximum: 24
+                category:
+                  type: string
+                  enum: [cut, color, perm, treatment, other]
+                description:
+                  type: string
+                  maxLength: 500
+      responses:
+        201:
+          description: Training logged
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TrainingEntry'
+
+  # ===== NOTIFICATIONS =====
+  /staff/notifications:
+    get:
+      tags: [Notifications]
+      summary: Get notifications
+      parameters:
+        - name: unread_only
+          in: query
+          schema:
+            type: boolean
+            default: false
+      responses:
+        200:
+          description: Notifications list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  notifications:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Notification'
+                  unread_count:
+                    type: integer
+
+  /staff/notifications/{notificationId}/read:
+    post:
+      tags: [Notifications]
+      summary: Mark notification as read
+      parameters:
+        - name: notificationId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        200:
+          description: Marked as read
+
+  /staff/notifications/read-all:
+    post:
+      tags: [Notifications]
+      summary: Mark all notifications as read
+      responses:
+        200:
+          description: All marked as read
+
+  # ===== WEBHOOKS =====
+  /webhooks/commission-update:
+    post:
+      tags: [Webhooks]
+      summary: POS transaction webhook for real-time commission updates
+      description: Receives transaction data from POS tablet for real-time commission calculation
+      security:
+        - webhookAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [event, salon_id, staff_id, transaction_id, commission_data, timestamp, signature]
+              properties:
+                event:
+                  type: string
+                  enum: [transaction.completed, transaction.refunded]
+                  description: "Type of transaction event"
+                salon_id:
+                  type: string
+                  format: uuid
+                  description: "Salon identifier"
+                staff_id:
+                  type: string
+                  format: uuid
+                  description: "Staff member identifier"
+                transaction_id:
+                  type: string
+                  format: uuid
+                  description: "Unique transaction identifier"
+                commission_data:
+                  type: object
+                  required: [services, products, total_commission]
+                  properties:
+                    services:
+                      type: array
+                      items:
+                        type: object
+                        required: [service_id, service_name, amount, commission_rate, commission_amount]
+                        properties:
+                          service_id:
+                            type: string
+                            format: uuid
+                          service_name:
+                            type: string
+                            description: "Service name in Japanese"
+                          amount:
+                            type: number
+                            description: "Service amount in JPY"
+                          commission_rate:
+                            type: number
+                            description: "Commission percentage (e.g. 25.0 for 25%)"
+                          commission_amount:
+                            type: number
+                            description: "Calculated commission amount in JPY"
+                    products:
+                      type: array
+                      items:
+                        type: object
+                        required: [product_id, product_name, amount, commission_rate, commission_amount]
+                        properties:
+                          product_id:
+                            type: string
+                            format: uuid
+                          product_name:
+                            type: string
+                            description: "Product name in Japanese"
+                          amount:
+                            type: number
+                            description: "Product amount in JPY"
+                          commission_rate:
+                            type: number
+                            description: "Commission percentage for products"
+                          commission_amount:
+                            type: number
+                            description: "Calculated commission amount in JPY"
+                    total_commission:
+                      type: number
+                      description: "Total commission amount in JPY"
+                timestamp:
+                  type: string
+                  format: date-time
+                  description: "ISO 8601 timestamp"
+                signature:
+                  type: string
+                  description: "HMAC-SHA256 signature for authentication"
+      responses:
+        200:
+          description: Webhook processed successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: "歩合データを更新しました"
+                    description: "Success message in Japanese"
+        401:
+          description: Invalid signature or expired timestamp
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Unauthorized"
+                  message:
+                    type: string
+                    example: "署名の検証に失敗しました"
+                    description: "Error message in Japanese"
+        429:
+          description: Rate limit exceeded
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Too Many Requests"
+                  message:
+                    type: string
+                    example: "レート制限に達しました。しばらくお待ちください。"
+                    description: "Rate limit message in Japanese"
+        500:
+          description: Server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Internal Server Error"
+                  message:
+                    type: string
+                    example: "サーバーエラーが発生しました"
+                    description: "Server error message in Japanese"
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    
+    webhookAuth:
+      type: apiKey
+      in: header
+      name: X-Webhook-Signature
+      description: HMAC-SHA256 signature with additional X-Webhook-Timestamp header for authentication
+
+  schemas:
+    # ===== USER & AUTH =====
+    Staff:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        email:
+          type: string
+          format: email
+        full_name:
+          type: string
+        full_name_kana:
+          type: string
+        role:
+          type: string
+        salon:
+          $ref: '#/components/schemas/SalonBasicInfo'
+
+    StaffBasicInfo:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        full_name:
+          type: string
+        email:
+          type: string
+
+    StaffProfile:
+      allOf:
+        - $ref: '#/components/schemas/Staff'
+        - type: object
+          properties:
+            phone:
+              type: string
+            employee_id:
+              type: string
+            hire_date:
+              type: string
+              format: date
+            emergency_contacts:
+              type: array
+              items:
+                type: object
+            app_settings:
+              type: object
+              properties:
+                notifications_enabled:
+                  type: boolean
+                notification_types:
+                  type: array
+                  items:
+                    type: string
+
+    SalonBasicInfo:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        name_ja:
+          type: string
+
+    # ===== DASHBOARD =====
+    DailyStats:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+        total_sales:
+          type: number
+        total_services:
+          type: integer
+        total_clients:
+          type: integer
+        commission_earned:
+          type: number
+        appointments:
+          type: array
+          items:
+            type: object
+            properties:
+              time:
+                type: string
+              client_name:
+                type: string
+              service:
+                type: string
+              status:
+                type: string
+
+    MonthlyStats:
+      type: object
+      properties:
+        year:
+          type: integer
+        month:
+          type: integer
+        total_sales:
+          type: number
+        total_commission:
+          type: number
+        days_worked:
+          type: integer
+        clients_served:
+          type: integer
+        average_ticket:
+          type: number
+        progress_percentage:
+          type: number
+
+    # ===== COMMISSION =====
+    CommissionRule:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        rule_type:
+          type: string
+          enum: [service, product, tier_bonus]
+        conditions:
+          type: object
+        commission_type:
+          type: string
+          enum: [percentage, fixed]
+        commission_value:
+          type: number
+        effective_from:
+          type: string
+          format: date
+
+    CommissionCalculation:
+      type: object
+      properties:
+        year:
+          type: integer
+        month:
+          type: integer
+        total_sales:
+          type: number
+        total_services:
+          type: number
+        total_products:
+          type: number
+        service_commission:
+          type: number
+        product_commission:
+          type: number
+        tier_bonus:
+          type: number
+        adjustments:
+          type: number
+        total_commission:
+          type: number
+        status:
+          type: string
+          enum: [calculating, final, paid]
+        calculation_details:
+          type: array
+          items:
+            type: object
+            properties:
+              date:
+                type: string
+                format: date
+              service_name:
+                type: string
+              amount:
+                type: number
+              commission_rate:
+                type: number
+              commission_amount:
+                type: number
+
+    CommissionSummary:
+      type: object
+      properties:
+        year:
+          type: integer
+        month:
+          type: integer
+        total_sales:
+          type: number
+        total_commission:
+          type: number
+        status:
+          type: string
+
+    # ===== REVIEWS =====
+    Review:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        client_name:
+          type: string
+        rating:
+          type: integer
+          minimum: 1
+          maximum: 5
+        service_date:
+          type: string
+          format: date
+        service_type:
+          type: string
+        comment:
+          type: string
+        staff_response:
+          type: string
+        staff_response_at:
+          type: string
+          format: date-time
+        created_at:
+          type: string
+          format: date-time
+
+    ReviewStats:
+      type: object
+      properties:
+        total_reviews:
+          type: integer
+        average_rating:
+          type: number
+        rating_breakdown:
+          type: object
+          properties:
+            five_star:
+              type: integer
+            four_star:
+              type: integer
+            three_star:
+              type: integer
+            two_star:
+              type: integer
+            one_star:
+              type: integer
+        recent_average:
+          type: number
+          description: Last 30 days average
+
+    # ===== TRAINING =====
+    TrainingEntry:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        training_date:
+          type: string
+          format: date
+        hours:
+          type: number
+        category:
+          type: string
+          enum: [cut, color, perm, treatment, other]
+        description:
+          type: string
+        verified:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+
+    # ===== NOTIFICATIONS =====
+    Notification:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          type: string
+          enum: [commission_update, new_review, schedule_change, shift_approved, announcement]
+        title:
+          type: string
+        message:
+          type: string
+        data:
+          type: object
+        is_read:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time

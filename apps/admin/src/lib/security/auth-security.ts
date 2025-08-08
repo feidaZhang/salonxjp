@@ -312,44 +312,69 @@ export function isUserAdmin(user: { role: UserRole; id?: string; salonId?: strin
 // =============================================================================
 
 export interface SecurityEvent {
-  type, _unknown>
+  type: string
+  severity: 'low' | 'medium' | 'high' | 'critical'
+  userId?: string
+  salonId?: string
   ipAddress?: string
-  userAgent?, _// Green
-      medium:  '\x1b[33m', _// Yellow
-      high:  '\x1b[31m', _// Red
-      critical:  '\x1b[41m' // Red background
-    }
-    
-    const color = severityColors[event.severity] || '\x1b[0m'
-    const reset = '\x1b[0m'
-    logger.info(
-      `${color}[SalonX Security ${event.severity.toUpperCase()}]${reset} ` +
-      `${event.type} - User, _Salon:  ${event.salonId}`
-    )
-    
-    if (event.severity === 'critical' || event.severity === 'high') {
-      logger.info('Details, _event.details)
-    }
+  userAgent?: string
+  timestamp: Date
+  details?: Record<string, any>
+}
+
+/**
+ * Log security events with appropriate severity levels
+ */
+export function logSecurityEvent(event: SecurityEvent): void {
+  const severityColors = {
+    low: '\x1b[32m',       // Green
+    medium: '\x1b[33m',   // Yellow
+    high: '\x1b[31m',     // Red
+    critical: '\x1b[41m'  // Red background
   }
   
-  // TODO:  In production, _send to security monitoring service
-  // This would integrate with services like: 
-  // - Supabase Edge Functions for secure logging
-  // - External security monitoring (DataDog, _New Relic)
-  // - Japanese compliance audit systems
+  const color = severityColors[event.severity] || '\x1b[0m'
+  const reset = '\x1b[0m'
   
-  // For now, _we'll use localStorage for client-side audit trail
-  if (typeof window ! = , _timestamp:  event.timestamp.toISOString()
+  console.log(
+    `${color}[SalonX Security ${event.severity.toUpperCase()}]${reset} ` +
+    `${event.type} - User: ${event.userId || 'anonymous'} - Salon: ${event.salonId || 'unknown'}`
+  )
+  
+  if (event.severity === 'critical' || event.severity === 'high') {
+    console.log('Details:', event.details)
+  }
+}
+
+// TODO: In production, send to security monitoring service
+// This would integrate with services like:
+// - Supabase Edge Functions for secure logging
+// - External security monitoring (DataDog, New Relic)
+// - Japanese compliance audit systems
+
+/**
+ * Store security audit log in browser localStorage (for development)
+ */
+export function storeAuditEvent(event: SecurityEvent): void {
+  // For now, we'll use localStorage for client-side audit trail
+  if (typeof window !== 'undefined') {
+    try {
+      const existingAudit = localStorage.getItem('salonx_security_audit')
+      const auditLog = existingAudit ? JSON.parse(existingAudit) : []
+      
+      auditLog.push({
+        ...event,
+        timestamp: event.timestamp.toISOString()
       })
       
       // Keep only last 100 events to prevent storage bloat
       if (auditLog.length > 100) {
-        auditLog.splice(0, _auditLog.length - 100)
+        auditLog.splice(0, auditLog.length - 100)
       }
       
-      localStorage.setItem('salonx_security_audit', _JSON.stringify(auditLog))
+      localStorage.setItem('salonx_security_audit', JSON.stringify(auditLog))
     } catch (error) {
-      logger.error('[SalonX Security] Failed to log security event: ', _error)
+      console.error('Failed to store audit event:', error)
     }
   }
 }
@@ -357,8 +382,19 @@ export interface SecurityEvent {
 /**
  * Determine event severity
  */
-function _getEventSeverity(eventType:  SecurityEvent['type']), _SecurityEvent['severity']> = {
-    'login':  'low', 'logout':  'low', 'access_denied':  'medium', 'access_granted':  'low', 'privilege_escalation':  'critical', 'session_timeout':  'medium', 'session_warning':  'low', 'session_activity':  'low', 'cultural_violation':  'high', 'rls_violation':  'critical', 'suspicious_activity':  'high'
+function getEventSeverity(eventType: SecurityEvent['type']): SecurityEvent['severity'] {
+  const severityMap: Record<string, SecurityEvent['severity']> = {
+    'login': 'low',
+    'logout': 'low', 
+    'access_denied': 'medium',
+    'access_granted': 'low',
+    'privilege_escalation': 'critical',
+    'session_timeout': 'medium',
+    'session_warning': 'low',
+    'session_activity': 'low',
+    'cultural_violation': 'high',
+    'rls_violation': 'critical',
+    'suspicious_activity': 'high'
   }
   
   return severityMap[eventType] || 'medium'
@@ -367,11 +403,24 @@ function _getEventSeverity(eventType:  SecurityEvent['type']), _SecurityEvent['s
 /**
  * Get security audit log (for admin viewing)
  */
-export function getSecurityAuditLog(), _unknown>) => ({
-      ...event, _timestamp:  new Date(event.timestamp)
+export function getSecurityAuditLog(): SecurityEvent[] {
+  if (typeof window === 'undefined') {
+    return []
+  }
+  
+  try {
+    const existingAudit = localStorage.getItem('salonx_security_audit')
+    if (!existingAudit) {
+      return []
+    }
+    
+    const auditLog = JSON.parse(existingAudit)
+    return auditLog.map((event: any) => ({
+      ...event,
+      timestamp: new Date(event.timestamp)
     }))
   } catch (error) {
-    logger.error('[SalonX Security] Failed to retrieve audit log, _error)
+    console.error('Failed to retrieve audit log:', error)
     return []
   }
 }
@@ -381,7 +430,17 @@ export function getSecurityAuditLog(), _unknown>) => ({
 // =============================================================================
 
 export const SECURITY_MESSAGES = {
-  accessDenied:  'アクセスが拒否されました', _sessionExpired:  'セッションの有効期限が切れました', _sessionWarning:  'セッションの有効期限が近づいています', _loginRequired:  'ログインが必要です', _insufficientPermissions:  '権限が不足しています', _securityViolation:  'セキュリティ違反が検出されました', _suspiciousActivity:  '不審な活動が検出されました', _culturalViolation:  '文化的コンプライアンス違反が検出されました', _rlsViolation:  'データアクセス違反が検出されました', _productionSafetyCheck:  '本番環境の安全性チェック', _sessionExtendWarning:  (minutes) => 
+  accessDenied: 'アクセスが拒否されました',
+  sessionExpired: 'セッションの有効期限が切れました',
+  sessionWarning: 'セッションの有効期限が近づいています',
+  loginRequired: 'ログインが必要です',
+  insufficientPermissions: '権限が不足しています',
+  securityViolation: 'セキュリティ違反が検出されました',
+  suspiciousActivity: '不審な活動が検出されました',
+  culturalViolation: '文化的コンプライアンス違反が検出されました',
+  rlsViolation: 'データアクセス違反が検出されました',
+  productionSafetyCheck: '本番環境の安全性チェック',
+  sessionExtendWarning: (minutes: number) => 
     `${minutes}分後にセッションが終了します。続行しますか？`,
   securityAuditTitle: 'セキュリティ監査ログ',
   unauthorizedAccess: '不正なアクセスが試行されました'
@@ -400,5 +459,5 @@ export function getSecurityMessage(
     return message(...args)
   }
   
-  return message || JAPANESE_TERMS.ui.error
+  return message || 'エラーが発生しました'
 }

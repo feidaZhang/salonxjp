@@ -1,99 +1,75 @@
-# SalonX Admin Portal - Docker Compose Configuration
-# Professional Japanese salon management system
-# Persistent local server with health checks and auto-restart
-
 version: '3.8'
 
 services:
   salonx-admin:
-    # Use node image directly for development-like persistent server
     image: node:20-alpine
-    working_dir: /workspace/apps/admin
-    container_name: salonx-admin-server
-    
-    # Restart policy for persistence across system restarts
-    restart: always
-    
+    container_name: salonx-admin-portal
+    working_dir: /app
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/.next
+      - salonx_pnpm_cache:/root/.local/share/pnpm/store
     ports:
       - "3000:3000"
-    
-    # Command to install workspace dependencies and start dev server
-    command: sh -c "apk add --no-cache curl && corepack enable pnpm && cd /workspace && pnpm install && cd apps/admin && pnpm run dev"
-    
-    # Environment variables for development server
     environment:
       - NODE_ENV=development
-      - HOSTNAME=0.0.0.0
-      - PORT=3000
-      # Supabase configuration (from .env.local)
-      - NEXT_PUBLIC_SUPABASE_URL=https://efdbaajwuvlzjbllvqqm.supabase.co
-      - NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVmZGJhYWp3dXZsempibGx2cXFtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTQzMjg2OTEsImV4cCI6MjA2OTkwNDY5MX0.oYr8GpVA_syA3lZP7K30wFRZz3pPp7X-xhhgphKpovY
-      - SUPABASE_SERVICE_ROLE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVmZGJhYWp3dXZsempibGx2cXFtIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc1NDMyODY5MSwiZXhwIjoyMDY5OTA0NjkxfQ.pIOMsD-EZwprNYP0ikn2D0yQzv-G4cNzpQD4iTV5n0U
-      - SUPABASE_JWT_SECRET=x142DUH4XHZLogMN9sFGrY4zvAjL2fY6xGrxZXDiwGxXMEqhb+EkesAYx4Vk48yVwoMlBPnGMb7gAkO/u6vEzg==
-      # Japanese cultural compliance
-      - NEXT_PUBLIC_CULTURAL_VALIDATION=strict
-      - NEXT_PUBLIC_CUSTOMER_TERM=お客様
-      - NEXT_PUBLIC_FORBIDDEN_TERMS_CHECK=true
-      # Performance optimization
-      - NEXT_PUBLIC_PERFORMANCE_TARGET=2000
-      - NEXT_PUBLIC_API_TIMEOUT=5000
-    
-    # Mount entire project for workspace access
-    volumes:
-      - ../..:/workspace
-      - /workspace/apps/admin/node_modules
-      - salonx_cache:/workspace/apps/admin/.next/cache
-      - salonx_static:/workspace/apps/admin/.next/static
-    
-    # Health check for monitoring
+      - NEXT_PUBLIC_SUPABASE_URL=${NEXT_PUBLIC_SUPABASE_URL}
+      - NEXT_PUBLIC_SUPABASE_ANON_KEY=${NEXT_PUBLIC_SUPABASE_ANON_KEY}
+      - SUPABASE_SERVICE_KEY=${SUPABASE_SERVICE_KEY}
+    command: >
+      sh -c "
+        apk add --no-cache curl git &&
+        corepack enable pnpm &&
+        pnpm install --frozen-lockfile &&
+        pnpm run dev
+      "
+    restart: always
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:3000/api/health"]
       interval: 30s
       timeout: 10s
       retries: 3
       start_period: 40s
-    
-    # Resource limits for production-like environment
-    deploy:
-      resources:
-        limits:
-          cpus: '0.5'
-          memory: 512M
-        reservations:
-          cpus: '0.25'
-          memory: 256M
-    
-    # Logging configuration
-    logging:
-      driver: "json-file"
-      options:
-        max-size: "10m"
-        max-file: "3"
-    
-    # Network configuration
-    networks:
-      - salonx-network
 
-# Named volumes for persistence
+  # Optional: Supabase local development
+  supabase-db:
+    image: supabase/postgres:15.1.0.117
+    container_name: salonx-supabase-db
+    ports:
+      - "54322:5432"
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-salonx_dev_password}
+      POSTGRES_DB: postgres
+    volumes:
+      - supabase_db_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  supabase-auth:
+    image: supabase/gotrue:v2.143.0
+    container_name: salonx-supabase-auth
+    depends_on:
+      - supabase-db
+    ports:
+      - "9999:9999"
+    environment:
+      GOTRUE_API_HOST: 0.0.0.0
+      GOTRUE_API_PORT: 9999
+      GOTRUE_DB_DRIVER: postgres
+      GOTRUE_DB_DATABASE_URL: postgres://postgres:${POSTGRES_PASSWORD:-salonx_dev_password}@supabase-db:5432/postgres?search_path=auth
+      GOTRUE_SITE_URL: http://localhost:3000
+      GOTRUE_URI_ALLOW_LIST: http://localhost:3000
+      GOTRUE_JWT_SECRET: ${JWT_SECRET:-super-secret-jwt-token-with-at-least-32-characters-long}
+      GOTRUE_JWT_EXP: 3600
+    restart: unless-stopped
+
 volumes:
-  salonx_cache:
+  salonx_pnpm_cache:
     driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: ./docker-volumes/cache
-  
-  salonx_static:
+  supabase_db_data:
     driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: ./docker-volumes/static
 
-# Custom network for isolation
 networks:
-  salonx-network:
+  default:
+    name: salonx-network
     driver: bridge
-    ipam:
-      config:
-        - subnet: 172.20.0.0/16

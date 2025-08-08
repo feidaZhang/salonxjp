@@ -6,11 +6,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 SalonXJP is a comprehensive Japanese salon management system with **Supabase-first architecture** consisting of:
 
-- **Tablet App**: React Native POS system for iPad
+- **Tablet App**: Flutter 3.16+ POS system for iPad
 - **Web Admin**: Next.js 14 admin portal with Shadcn UI
+- **Staff App**: Next.js 14 PWA for staff commission & performance tracking
 - **Database**: Supabase PostgreSQL with Row Level Security (RLS)
 - **Architecture**: Backend-as-a-Service (BaaS) with event-driven real-time sync
-- **Deployment**: Render (admin), App Store (tablet), Supabase Cloud (backend)
+- **Deployment**: Render (admin), Custom domain (staff), App Store (tablet), Supabase Cloud (backend)
 
 ## 📚 Essential Documentation
 
@@ -252,10 +253,11 @@ gate: "100% pass from Claude + Gemini required"
 - Sprint 0: Foundation (1 week)
 - Sprint 1: Auth & Multi-tenancy (1 week)
 - Sprint 2: Dashboard & Navigation (1 week)
-- Sprint 3: POS Core (2 weeks)
+- Sprint 3: POS Core (2 weeks) - Cash-only MVP
 - Sprint 4: Appointments (2 weeks)
 - Sprint 5: Client Management (1 week)
 - Sprint 6: Polish & Production (1 week)
+- Phase 2: Adyen Payment Integration (Q2 2025)
 
 ### Performance Targets
 
@@ -263,6 +265,101 @@ gate: "100% pass from Claude + Gemini required"
 - Screen transitions: < 300ms
 - Data loading: < 500ms
 - Search results: < 200ms
+
+## 📥 Data Migration & Import (MVP Feature)
+
+### CSV/Excel Import System
+**Location**: Web Admin Portal → System Configuration → Data Import
+
+#### Supported Import Types:
+```typescript
+// Customer Import Template (UTF-8 CSV)
+interface CustomerImport {
+  姓: string;           // Family name
+  名: string;           // Given name
+  フリガナ姓: string;    // Family name kana
+  フリガナ名: string;    // Given name kana
+  電話番号: string;      // Phone (090-1234-5678)
+  メール?: string;       // Email (optional)
+  生年月日?: string;     // Birthday (YYYY-MM-DD)
+  備考?: string;         // Notes
+}
+
+// Staff Import Template
+interface StaffImport {
+  姓: string;
+  名: string;
+  メール: string;
+  役職: 'オーナー' | 'マネージャー' | 'スタイリスト';
+  歩合率: number;        // Commission rate %
+  開始日: string;        // Start date
+}
+
+// Service Import Template
+interface ServiceImport {
+  カテゴリー: string;    // Category
+  サービス名: string;    // Service name
+  所要時間: number;      // Duration (minutes)
+  価格: number;          // Price (excluding tax)
+  説明?: string;         // Description
+}
+
+// Product Import Template
+interface ProductImport {
+  カテゴリー: string;    // Category
+  商品名: string;        // Product name
+  SKU?: string;          // Stock keeping unit
+  在庫数: number;        // Current stock
+  価格: number;          // Price (excluding tax)
+  再注文点?: number;     // Reorder point
+}
+```
+
+#### Import Features:
+- **Template Download**: Pre-formatted CSV templates with Japanese headers
+- **Validation**: Real-time validation with Japanese error messages
+- **Progress Tracking**: Visual progress for large imports
+- **Error Reporting**: Line-by-line error details
+- **Rollback**: Automatic rollback on critical errors
+- **History**: Import audit log for compliance
+
+## 🔄 Offline Sync & Conflict Resolution
+
+### Conflict Resolution Strategy: Last-Write-Wins
+```typescript
+// Offline queue implementation
+interface OfflineOperation {
+  id: string;
+  timestamp: Date;
+  operation: 'CREATE' | 'UPDATE' | 'DELETE';
+  table: string;
+  data: any;
+  retryCount: number;
+}
+
+// Conflict resolution
+const resolveConflict = (local: any, remote: any): any => {
+  // Last-write-wins strategy (MVP)
+  return local.updatedAt > remote.updatedAt ? local : remote;
+  
+  // Future: More sophisticated resolution
+  // - Appointment conflicts: Merge or prompt user
+  // - Inventory: Sum changes
+  // - Customer data: Merge non-conflicting fields
+};
+
+// Sync notification
+const notifyConflict = (conflict: ConflictInfo) => {
+  toast.warning(`データが更新されました: ${conflict.table}`);
+};
+```
+
+### Offline Capabilities:
+- **Full offline mode**: Core POS functions work without internet
+- **Queue management**: Operations stored in SQLite (Drift)
+- **Auto-sync**: Automatic sync when connection restored
+- **Conflict notification**: Users notified of sync conflicts
+- **Manual resolution**: Admin can review conflicts in Web Admin
 
 ## 🛠️ Development Commands
 
@@ -283,8 +380,9 @@ pnpm install
 
 ```bash
 # Development servers
-pnpm dev:tablet     # Start React Native (tablet)
+flutter run         # Start Flutter (tablet)
 pnpm dev:admin      # Start Next.js (admin portal)
+pnpm dev:staff      # Start Next.js (staff app)
 pnpm dev:db         # Start local Supabase
 
 # Testing (BSM-driven)
@@ -306,8 +404,11 @@ pnpm format         # Prettier formatting
 
 # Build & Deploy
 pnpm build:admin    # Next.js production build
-pnpm build:tablet   # React Native build (EAS)
+pnpm build:staff    # Next.js staff app build
+flutter build ios   # Flutter iOS build
+flutter build apk   # Flutter Android build
 pnpm deploy:admin   # Deploy to Render
+pnpm deploy:staff   # Deploy staff app to custom domain
 ```
 
 ### Development Workflow (TDD with Cultural Compliance)
@@ -347,17 +448,20 @@ git commit -m "feat: Add client search with Japanese formatting"
 ### Tablet-Specific Development Commands
 
 ```bash
-# React Native / Expo commands for tablet
-expo start --ios    # Start iOS simulator
-expo build:ios      # Build for TestFlight
-expo doctor         # Check setup health
+# Flutter commands for tablet
+flutter run -d ipad          # Run on iPad simulator
+flutter run -d chrome        # Run in Chrome for web testing
+flutter build ios --release  # Build for TestFlight
+flutter doctor               # Check setup health
 
-# Tablet debugging
-react-devtools      # React Native debugging
-flipper-server      # Native debugging
+# Flutter debugging
+flutter inspect              # Widget inspector
+flutter analyze              # Static analysis
+flutter test                 # Run unit tests
 
 # Performance testing
-expo test:performance # Tablet hardware constraints
+flutter test --coverage      # Test coverage report
+flutter drive                # Integration tests
 ```
 
 ## 🤖 Specialized Agents for SalonXJP
@@ -366,7 +470,9 @@ expo test:performance # Tablet hardware constraints
 
 ```yaml
 agents:
-  mobile_dev: "React Native tablet, 60fps, iPad POS"
+  flutter_dev: "Flutter tablet, 60fps, iPad POS"
+  flutter_pos: "Flutter POS specialist, payment flows"
+  flutter_riverpod: "State management with Riverpod"
   frontend: "Next.js admin, Japanese i18n, Lighthouse >90"
   backend: "Supabase RLS, <100ms queries, salon_id isolation"
   saas_arch: "MT boundaries, data segregation"
@@ -387,7 +493,7 @@ project_phase:
     secondary: [backend-infrastructure-specialist, security-analysis-specialist]
 
   core_development:
-    tablet: [mobile-app-developer, performance-optimization-specialist]
+    tablet: [flutter-pos-specialist, flutter-riverpod-specialist, performance-optimization-specialist]
     admin: [frontend-development-specialist, backend-infrastructure-specialist]
 
   quality_assurance:
@@ -399,7 +505,7 @@ project_phase:
     architecture: [system-architecture-specialist]
 
 common_combinations:
-  tablet_feature: [mobile-app-developer, performance-optimization-specialist]
+  tablet_feature: [flutter-pos-specialist, flutter-supabase-integrator, performance-optimization-specialist]
   admin_feature:
     [frontend-development-specialist, backend-infrastructure-specialist]
   security_review: [security-analysis-specialist, code-review-specialist]
@@ -420,7 +526,7 @@ common_combinations:
 - **cultural-compliance.js** - Enforces Japanese お客様 terminology
 - **naming-validator.js** - Prevents fictional character references
 - **eslint-enforcer.sh** - Validates ESLint standards
-- **react-native-validator.sh** - Ensures React Native compatibility
+- **flutter-validator.sh** - Ensures Flutter/Dart compatibility
 
 #### Post-Tool Hooks (After Write/Edit)
 
@@ -460,6 +566,85 @@ patterns:
   japanese: "snake_case → camelCase + 様 honorifics"
 ```
 
+## 💰 Commission Management System
+
+### Architecture Overview
+The commission system spans three applications with clear separation of concerns:
+
+```yaml
+commission_architecture:
+  pos_tablet:
+    role: "Recording Only"
+    features:
+      - Silent commission recording at checkout
+      - Staff assignment requirement
+      - Webhook triggers after payment
+      - Automatic refund reversal
+    visibility: "No commission data shown to staff"
+  
+  web_admin:
+    role: "Configuration & Approval"
+    features:
+      - Role-based rate configuration (Owner only)
+      - Performance tier setup
+      - Monthly approval workflow
+      - Payroll export
+      - Manual adjustments
+    access: "Owner configures, views all commissions"
+  
+  staff_app:
+    role: "View Only"
+    features:
+      - Real-time commission display (after approval)
+      - Personal commission (staff)
+      - Team commission (managers)
+      - Monthly summaries
+    access: "Staff see own, managers see team"
+```
+
+### Commission Structure (Configurable in Web Admin)
+
+```typescript
+// Base Rates by Role
+const baseRates = {
+  junior_stylist: 25,    // 25%
+  stylist: 30,          // 30%
+  senior_stylist: 35,   // 35%
+  manager: 40          // 40%
+};
+
+// Performance Tiers (Monthly Sales)
+const performanceTiers = {
+  bronze: { min: 300000, max: 499999, bonus: 2 },   // +2%
+  silver: { min: 500000, max: 799999, bonus: 5 },   // +5%
+  gold: { min: 800000, max: 999999, bonus: 8 },     // +8%
+  platinum: { min: 1000000, bonus: 10 }             // +10%
+};
+
+// Products: Flat 10% (configurable)
+// Calculation: On final price after discounts
+// Tips/Nomination fees: 100% to staff (not commissioned)
+```
+
+### Key Business Rules
+
+1. **Primary staff gets full commission** (no splits in MVP)
+2. **Commission calculated on final price** (after discounts)
+3. **Owner approval required** for monthly finalization
+4. **Automatic refund reversal** creates negative entries
+5. **Real-time recording, hourly aggregation** (hybrid model)
+
+### Testing Requirements
+See `/docs/requirements/COMMISSION_TEST_MATRIX.md` for 40+ test scenarios covering:
+- Core calculations (COMM-001 to COMM-006)
+- Configuration (CONFIG-001 to CONFIG-006)
+- Approval workflow (APPROVAL-001 to APPROVAL-006)
+- Refunds (REFUND-001 to REFUND-006)
+- Access control (ACCESS-001 to ACCESS-006)
+
+### Implementation Guide
+See `/docs/requirements/COMMISSION_UNIFIED_SPEC.md` for complete technical specification.
+
 ## 🎯 Success Criteria
 
 ### Technical
@@ -468,6 +653,7 @@ patterns:
 - 80%+ test coverage
 - < 2s load times
 - Proper RLS isolation
+- 100% commission calculation accuracy
 
 ### Business
 
@@ -475,6 +661,7 @@ patterns:
 - Staff can process appointments end-to-end
 - Accurate inventory tracking
 - Japanese cultural compliance
+- Transparent commission tracking
 
 ### Quality
 
@@ -482,6 +669,7 @@ patterns:
 - Simple architecture (avoid over-engineering)
 - Comprehensive error handling
 - Responsive tablet-optimized UI
+- Real-time commission updates
 
 ## 🚨 Pre-Commit Checklist (Zero Tolerance)
 
@@ -602,12 +790,17 @@ const mutation = useMutation({
 
 ```bash
 # Starting a new tablet feature
-/agent mobile-app-developer "Implement client search with Japanese text input"
+/agent flutter-pos-specialist "Implement client search with Japanese text input"
+/agent flutter-riverpod-specialist "Design state management for search"
 /agent performance-optimization-specialist "Ensure 60fps scrolling performance"
 
 # Starting a new admin feature
 /agent frontend-development-specialist "Build appointment dashboard with cultural compliance"
 /agent backend-infrastructure-specialist "Design efficient queries with RLS policies"
+
+# Starting a new staff app feature
+/agent frontend-development-specialist "Implement commission dashboard with Japanese-only UI"
+/agent backend-infrastructure-specialist "Design webhook endpoints for real-time updates"
 
 # Architecture review
 /agent system-architecture-specialist "Review overall design for anti-patterns"
@@ -631,7 +824,7 @@ const mutation = useMutation({
 ```bash
 # Complete feature implementation
 1. /agent system-architecture-specialist "Design feature architecture"
-2. /agent mobile-app-developer OR frontend-development-specialist "Implement UI"
+2. /agent flutter-pos-specialist OR frontend-development-specialist "Implement UI"
 3. /agent backend-infrastructure-specialist "Implement backend logic"
 4. /agent quality-assurance-specialist "Create comprehensive tests"
 5. /agent performance-optimization-specialist "Optimize performance"
@@ -646,6 +839,6 @@ const mutation = useMutation({
 # Performance-critical features (real-time sync)
 1. /agent performance-optimization-specialist "Performance requirements analysis"
 2. /agent backend-infrastructure-specialist "Efficient data sync design"
-3. /agent mobile-app-developer "Optimized mobile implementation"
+3. /agent flutter-pos-specialist "Optimized Flutter implementation"
 4. /agent performance-optimization-specialist "Performance validation"
 ```

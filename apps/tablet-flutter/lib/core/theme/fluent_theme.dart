@@ -14,7 +14,7 @@ class FluentAppTheme {
     return fluent.FluentThemeData(
       brightness: fluent.Brightness.light,
       
-      // Brand colors adapted for Fluent UI
+      // Brand colors adapted for Fluent UI (SalonX Orange #FA8C16)
       accentColor: fluent.AccentColor('salonxOrange', {
         'darkest': AppColors.primaryDark,
         'darker': AppColors.primaryDark,

@@ -1,43 +1,15 @@
-'use client'
-
-import { useEffect } from 'react';
-import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { Button } from '@/components/ui/button';
-import { useAuth } from '@/lib/supabase/auth';
-import { JAPANESE_TERMS } from '@salonx/japanese-compliance';
-import { formatJapaneseDateTime } from "@/lib/utils";
-import { Loader2, LogIn, UserPlus } from 'lucide-react';
+
 export default function SalonAdminHome() {
-  const router = useRouter();
-  const { isAuthenticated:  _isAuthenticated, _isLoading:  _isLoading} = useAuth();
   const currentDateTime = new Date();
-  
-  // Redirect authenticated users to dashboard
-  useEffect(() => {
-    if (!isLoading && isAuthenticated) {
-      router.replace('/dashboard');
-    }
-  }, [isAuthenticated, isLoading, router]);
-
-  // Show loading state during auth check
-  if (isLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800">
-        <div className="text-center">
-          <Loader2 className="h-8 w-8 animate-spin mx-auto mb-4 text-blue-600" />
-          <p className="text-slate-600 dark:text-slate-400">
-            {JAPANESE_TERMS.ui.loading}
-          </p>
-        </div>
-      </div>
-    );
-  }
-
-  // Redirect authenticated users (shouldn't reach here, but safety check)
-  if (isAuthenticated) {
-    return null;
-  }
+  const formattedDate = currentDateTime.toLocaleDateString('ja-JP', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    weekday: 'long',
+    hour: '2-digit',
+    minute: '2-digit'
+  });
   
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800">
@@ -51,7 +23,7 @@ export default function SalonAdminHome() {
             日本のサロン管理システム
           </p>
           <p className="text-sm text-slate-500 dark:text-slate-500">
-            {formatJapaneseDateTime(currentDateTime)}
+            {formattedDate}
           </p>
         </header>
 
@@ -77,22 +49,20 @@ export default function SalonAdminHome() {
               サロン管理システムへようこそ
             </h2>
             <p className="text-slate-600 dark:text-slate-400 mb-6">
-              {JAPANESE_TERMS.customer}、予約、スタッフ、売上を一括管理
+              お客様、予約、スタッフ、売上を一括管理
             </p>
             
             {/* Authentication Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
-              <Link href="/login">
-                <Button size="lg" className="w-full sm:w-auto">
-                  <LogIn className="mr-2 h-4 w-4" />
+              <Link href="/login" className="w-full sm:w-auto">
+                <button className="w-full px-6 py-3 bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors">
                   ログイン
-                </Button>
+                </button>
               </Link>
-              <Link href="/register">
-                <Button variant="outline" size="lg" className="w-full sm:w-auto">
-                  <UserPlus className="mr-2 h-4 w-4" />
+              <Link href="/register" className="w-full sm:w-auto">
+                <button className="w-full px-6 py-3 border border-input bg-background rounded-md hover:bg-accent hover:text-accent-foreground transition-colors">
                   新規登録
-                </Button>
+                </button>
               </Link>
             </div>
             
@@ -106,7 +76,7 @@ export default function SalonAdminHome() {
                 </div>
                 <div>
                   <h3 className="font-medium text-slate-900 dark:text-slate-100">
-                    {JAPANESE_TERMS.customer}管理
+                    お客様管理
                   </h3>
                   <p className="text-sm text-slate-600 dark:text-slate-400">
                     お客様情報、履歴、写真の総合管理
