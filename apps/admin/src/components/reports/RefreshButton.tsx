@@ -9,14 +9,14 @@
  * - Last refresh timestamp display
  */
 
-'use client
-import React, { useState, useEffect, useCallback } from 'react
-import { Button } from '@/components/ui/button
-import { Badge } from '@/components/ui/badge
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSeparator, DropdownMenuLabel } from '@/components/ui/dropdown-menu
-import { RefreshCw, Clock, ChevronDown, Play, Pause, Settings } from 'lucide-react
-import { cn } from '@/lib/utils
-export interface _RefreshButtonProps {
+'use client'
+import React, { useState, useEffect, useCallback } from 'react'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSeparator, DropdownMenuLabel } from '@/components/ui/dropdown-menu'
+import { RefreshCw, Clock, ChevronDown, Play, Pause, Settings } from 'lucide-react'
+import { cn } from '@/lib/utils'
+export interface RefreshButtonProps {
   onRefresh: () => Promise<void> | void
   loading?: boolean
   disabled?: boolean

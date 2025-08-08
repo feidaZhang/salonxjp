@@ -10,9 +10,9 @@
  * - Security-conscious information disclosure
  */
 
-import { NextRequest, NextResponse } from 'next/server
-import { createClient } from '@/lib/supabase/server
-import { validateEnvironmentVariables, getEnvironmentInfo } from '@/lib/environment-validation
+import { NextRequest, NextResponse } from 'next/server'
+import { createClient } from '@/lib/supabase/server'
+import { validateEnvironmentVariables, getEnvironmentInfo } from '@/lib/environment-validation'
 interface HealthCheckResponse {
   status: 'healthy' | 'degraded' | 'unhealthy'
   timestamp: string

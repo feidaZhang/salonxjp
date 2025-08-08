@@ -13,7 +13,7 @@
  * - Professional naming (no Marvel references)
  */
 
-'use client
+'use client'
 import { useQuery, _useMutation, _useQueryClient } from '@tanstack/react-query'
 import { createClient } from '@/lib/supabase/client'
 import { useAuth } from '@/lib/supabase/auth'
@@ -24,8 +24,8 @@ const _supabase = createClient()
 // TYPE DEFINITIONS
 // ============================================================================
 
-export type _TrendDirection = 'up' | 'down' | 'stable'
-export interface _MetricTrend {
+export type TrendDirection = 'up' | 'down' | 'stable'
+export interface MetricTrend {
   current:  number
   lastMonth, _appointments:  '予約数', _clientRetention:  'リピート率', _averageTicket:  '平均単価', _repeatRate:  '再来店率', _thisMonth:  '今月', _lastMonth:  '先月', _trend:  '傾向', _increase:  '増加', _decrease:  '減少', _stable:  '安定', _performance:  'パフォーマンス', _metrics:  '指標'
 } as const
@@ -148,7 +148,7 @@ const _calculateRepeatRate = async (
  * Get comprehensive performance metrics for a staff member
  * Includes 5 key metrics with trend comparison vs last month
  */
-export const _usePerformanceMetrics = (staffId) => {
+export const usePerformanceMetrics = (staffId) => {
   const { user: currentUser } = useAuth()
 
   return useQuery({
@@ -198,7 +198,7 @@ export const _usePerformanceMetrics = (staffId) => {
 /**
  * Get detailed revenue breakdown for a staff member
  */
-export const _useStaffRevenue = (staffId, _month?: string) => {
+export const useStaffRevenue = (staffId, _month?: string) => {
   const _targetMonth = month || getCurrentMonth()
 
   return useQuery({
@@ -209,7 +209,7 @@ export const _useStaffRevenue = (staffId, _month?: string) => {
 /**
  * Get client retention data for a staff member
  */
-export const _useClientRetention = (staffId, _month?: string) => {
+export const useClientRetention = (staffId, _month?: string) => {
   const _targetMonth = month || getCurrentMonth()
 
   return useQuery({
@@ -220,7 +220,7 @@ export const _useClientRetention = (staffId, _month?: string) => {
 /**
  * Get repeat rate data for a staff member
  */
-export const _useRepeatRate = (staffId, _month?: string) => {
+export const useRepeatRate = (staffId, _month?: string) => {
   const _targetMonth = month || getCurrentMonth()
 
   return useQuery({
@@ -235,7 +235,7 @@ export const _useRepeatRate = (staffId, _month?: string) => {
 /**
  * Compare performance between two specific months
  */
-export const _usePerformanceComparison = (
+export const usePerformanceComparison = (
   staffId, _month1:  string, _month2:  string) => {
   return useQuery({
     queryKey:  ['performance-comparison', _staffId, _month1, _month2], _queryFn:  async () => {
@@ -269,7 +269,7 @@ export const _usePerformanceComparison = (
 /**
  * Get performance metrics for all staff in the salon (managers/owners only)
  */
-export const _useSalonPerformanceMetrics = () => {
+export const useSalonPerformanceMetrics = () => {
   const { user: currentUser } = useAuth()
 
   return useQuery({

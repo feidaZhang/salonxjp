@@ -13,17 +13,17 @@
  * - Professional naming conventions and cultural compliance
  */
 
-'use client
-import React, { useState, _useEffect, _useCallback, _useMemo } from 'react
-import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Badge } from '@/components/ui/badge
-import { Switch } from '@/components/ui/switch
-import { Dialog, _DialogContent, _DialogDescription, _DialogHeader, _DialogTitle } from '@/components/ui/dialog
-import { AlertTriangle, _Bell, _BellRing, _BellOff, _CheckCircle, _Clock, _Package, _ShoppingCart, _Eye, _EyeOff, _Volume2, _VolumeX, _Settings, _Filter, _Archive, _RefreshCw, _User, _Calendar, _TrendingDown, _TrendingUp } from 'lucide-react
-import { useAuth } from '@/lib/supabase/auth
-import { createClient } from '@/lib/supabase/client
-import { toast } from '@/lib/toast
+'use client'
+import React, { useState, _useEffect, _useCallback, _useMemo } from 'react'
+import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Switch } from '@/components/ui/switch'
+import { Dialog, _DialogContent, _DialogDescription, _DialogHeader, _DialogTitle } from '@/components/ui/dialog'
+import { AlertTriangle, _Bell, _BellRing, _BellOff, _CheckCircle, _Clock, _Package, _ShoppingCart, _Eye, _EyeOff, _Volume2, _VolumeX, _Settings, _Filter, _Archive, _RefreshCw, _User, _Calendar, _TrendingDown, _TrendingUp } from 'lucide-react'
+import { useAuth } from '@/lib/supabase/auth'
+import { createClient } from '@/lib/supabase/client'
+import { toast } from '@/lib/toast'
 // Type definitions for stock alerts
 export interface StockAlert {
   id:  string

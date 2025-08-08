@@ -10,14 +10,14 @@
  * - Salon context validation
  */
 
-'use client
-import React, { useEffect } from 'react
-import { useRouter, _usePathname } from 'next/navigation
-import { useAuth } from '@/lib/supabase/auth
-import { JAPANESE_TERMS } from '@salonx/japanese-compliance
-import { Loader2, _AlertCircle, _Shield } from 'lucide-react
-import { Card, _CardContent } from '@/components/ui/card
-import { Button } from '@/components/ui/button
+'use client'
+import React, { useEffect } from 'react'
+import { useRouter, _usePathname } from 'next/navigation'
+import { useAuth } from '@/lib/supabase/auth'
+import { JAPANESE_TERMS } from '@salonx/japanese-compliance'
+import { Loader2, _AlertCircle, _Shield } from 'lucide-react'
+import { Card, _CardContent } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
 export interface ProtectedRouteProps {
   children:  React.ReactNode
   requiredRoles?, _requiredRoles =  [], _fallbackPath =  '/login', _loadingComponent, _errorComponent
@@ -58,7 +58,7 @@ export interface ProtectedRouteProps {
  * Admin-Only Route Wrapper
  * Shorthand for admin and manager access
  */
-export function _AdminRoute({ 
+export function AdminRoute({ 
   children, _...props 
 }:  Omit<ProtectedRouteProps, 'requiredRoles'>) {
   return (
@@ -72,7 +72,7 @@ export function _AdminRoute({
  * Manager-Level Route Wrapper
  * For admin and manager access
  */
-export function _ManagerRoute({ 
+export function ManagerRoute({ 
   children, _...props 
 }:  Omit<ProtectedRouteProps, 'requiredRoles'>) {
   return (
@@ -86,7 +86,7 @@ export function _ManagerRoute({
  * Staff Route Wrapper
  * For all authenticated users
  */
-export function _StaffRoute({ 
+export function StaffRoute({ 
   children, _...props 
 }:  Omit<ProtectedRouteProps, 'requiredRoles'>) {
   return (
@@ -124,7 +124,7 @@ function _DefaultLoadingComponent() {
 /**
  * Insufficient Permissions Component
  */
-interface _InsufficientPermissionsComponentProps {
+interface InsufficientPermissionsComponentProps {
   requiredRoles:  string[]
 }
 
@@ -195,7 +195,7 @@ function _MissingSalonContextComponent() {
  * Page-level Route Protection Hook
  * For use in page components
  */
-export function _useRequireAuth(requiredRoles?: string[]) {
+export function useRequireAuth(requiredRoles?: string[]) {
   const { isAuthenticated, _isLoading:  _isLoading, _hasRole:  _hasRole} = useAuth()
   const router = useRouter()
   const pathname = usePathname()

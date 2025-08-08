@@ -13,21 +13,21 @@
  * - Mobile-responsive design with Shadcn UI
  */
 
-'use client
-import React, { useState, _useMemo } from 'react
-import { Plus, _Search, _Filter, _MoreHorizontal, _Eye, _Edit, _Trash2 } from 'lucide-react
-import { Button } from '@/components/ui/button
-import { Input } from '@/components/ui/input
-import { Badge } from '@/components/ui/badge
-import { Card, _CardContent } from '@/components/ui/card
-import { DropdownMenu, _DropdownMenuContent, _DropdownMenuItem, _DropdownMenuSeparator, _DropdownMenuTrigger } from '@/components/ui/dropdown-menu
-import { Skeleton } from '@/components/ui/skeleton
-import { Avatar, _AvatarFallback } from '@/components/ui/avatar
-import { formatJapaneseCurrency, _formatJapaneseDate, _JAPANESE_TERMS } from '@/lib/culturalCompliance
-import { useClients } from '@/hooks/useClients
-import { ClientProfileModal } from '@/components/clients/ClientProfileModal
-import { NewClientModal } from '@/components/clients/NewClientModal
-import { ClientFilters } from '@/components/clients/ClientFilters
+'use client'
+import React, { useState, _useMemo } from 'react'
+import { Plus, _Search, _Filter, _MoreHorizontal, _Eye, _Edit, _Trash2 } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Badge } from '@/components/ui/badge'
+import { Card, _CardContent } from '@/components/ui/card'
+import { DropdownMenu, _DropdownMenuContent, _DropdownMenuItem, _DropdownMenuSeparator, _DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { Skeleton } from '@/components/ui/skeleton'
+import { Avatar, _AvatarFallback } from '@/components/ui/avatar'
+import { formatJapaneseCurrency, _formatJapaneseDate, _JAPANESE_TERMS } from '@/lib/culturalCompliance'
+import { useClients } from '@/hooks/useClients'
+import { ClientProfileModal } from '@/components/clients/ClientProfileModal'
+import { NewClientModal } from '@/components/clients/NewClientModal'
+import { ClientFilters } from '@/components/clients/ClientFilters'
 interface Client {
   id:  string
   name, _setSearchQuery] =  useState('')

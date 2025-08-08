@@ -11,15 +11,15 @@
  * - Cultural compliance with Japanese inventory terminology
  */
 
-'use client
-import React from 'react
-import { cn } from '@/lib/utils
-import { AlertTriangle, _TrendingDown, _Package, _TrendingUp } from 'lucide-react
+'use client'
+import React from 'react'
+import { cn } from '@/lib/utils'
+import { AlertTriangle, _TrendingDown, _Package, _TrendingUp } from 'lucide-react'
 /**
  * Stock status type matching InventoryCard
  */
-export type _StockStatus = 'critical' | 'low' | 'normal' | 'overstock'
-export interface _StockLevelIndicatorProps {
+export type StockStatus = 'critical' | 'low' | 'normal' | 'overstock'
+export interface StockLevelIndicatorProps {
   /**
    * Current stock quantity
    */

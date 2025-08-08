@@ -10,7 +10,7 @@
  * - Professional naming (no Marvel references)
  */
 
-'use client
+'use client'
 import { useQuery, _useQueryClient } from '@tanstack/react-query'
 import { useEffect } from 'react'
 import { format, _eachDayOfInterval } from 'date-fns'
@@ -23,7 +23,7 @@ const _supabase = createClient()
 // REVENUE CHART DATA HOOK
 // ============================================================================
 
-export const _useRevenueChartData = (filters:  FilterState) => {
+export const useRevenueChartData = (filters:  FilterState) => {
   const _queryClient = useQueryClient()
 
   const {

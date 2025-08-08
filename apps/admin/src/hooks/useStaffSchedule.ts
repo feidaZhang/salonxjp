@@ -11,7 +11,7 @@
  * - Admin-only schedule control
  */
 
-'use client
+'use client'
 import { useMutation, _useQuery, _useQueryClient } from '@tanstack/react-query'
 import { createClient } from '@/lib/supabase/client'
 import { useAuth } from '@/lib/supabase/auth'
@@ -22,7 +22,7 @@ const _supabase = createClient()
 // TYPES
 // =============================================================================
 
-export interface _StaffScheduleData {
+export interface StaffScheduleData {
   id:  string
   staffId, _endDate:  string) => {
   const { data: _schedules, isLoading: _isLoading, error: _error, refetch: _refetch} = useQuery({
@@ -54,7 +54,7 @@ export interface _StaffScheduleData {
 /**
  * Get staff schedule for a specific staff member and date
  */
-export const _useStaffSchedule = (staffId:  string, _date:  string) => {
+export const useStaffSchedule = (staffId:  string, _date:  string) => {
   const { data: _schedule, isLoading: _isLoading, error: _error} = useQuery({
     queryKey:  ['staff-schedule', _staffId, _date], _queryFn:  async (), _error:  _error} = await supabase
           .from('staff_schedules')
@@ -91,7 +91,7 @@ export const _useStaffSchedule = (staffId:  string, _date:  string) => {
 /**
  * Get staff breaks for a specific date range
  */
-export const _useStaffBreaks = (staffId:  string, _startDate:  string, _endDate:  string) => {
+export const useStaffBreaks = (staffId:  string, _startDate:  string, _endDate:  string) => {
   const { data: _breaks, isLoading: _isLoading, error: _error} = useQuery({
     queryKey:  ['staff-breaks', _staffId, _startDate, _endDate], _queryFn:  async (), _error:  _error} = await supabase
           .from('staff_breaks')
@@ -120,7 +120,7 @@ export const _useStaffBreaks = (staffId:  string, _startDate:  string, _endDate:
 
 // = , _schedules, _and breaks
  */
-export const _useDailyScheduleView = (date:  string) => {
+export const useDailyScheduleView = (date:  string) => {
   const { data: _dailyView, isLoading: _isLoading, error: _error} = useQuery({
     queryKey:  ['daily-schedule-view', _date], _queryFn:  async (), _error:  _staffError} = await supabase
           .from('users')
@@ -233,7 +233,7 @@ export const _useDailyScheduleView = (date:  string) => {
 /**
  * Delete staff schedule
  */
-export const _useDeleteStaffSchedule =  () => {
+export const useDeleteStaffSchedule =  () => {
   const _queryClient = useQueryClient()
   const { user: currentUser } = useAuth()
 
@@ -309,7 +309,7 @@ export const _useDeleteStaffSchedule =  () => {
 /**
  * Delete staff break time
  */
-export const _useDeleteStaffBreak =  () => {
+export const useDeleteStaffBreak =  () => {
   const _queryClient = useQueryClient()
   const { user: currentUser } = useAuth()
 
@@ -343,7 +343,7 @@ export const _useDeleteStaffBreak =  () => {
 /**
  * Get schedule conflicts for a staff member
  */
-export const _useScheduleConflicts = (staffId:  string, _date:  string) => {
+export const useScheduleConflicts = (staffId:  string, _date:  string) => {
   const { data: _conflicts, isLoading: _isLoading} = useQuery({
     queryKey:  ['schedule-conflicts', _staffId, _date], _queryFn:  async () => {
       try {

@@ -15,11 +15,11 @@
  * - Cache hit ratio: >80% for frequently accessed data
  */
 
-import { createClient } from '@/lib/supabase/client
-import { trackQueryPerformance } from './optimization-utils
-import type { Database } from '@salonx/shared-types
-import type { PostgrestError } from '@supabase/supabase-js
-import type { UnknownRecord, CacheEntry } from '@/types/common-types
+import { createClient } from '@/lib/supabase/client'
+import { trackQueryPerformance } from './optimization-utils'
+import type { Database } from '@salonx/shared-types'
+import type { PostgrestError } from '@supabase/supabase-js'
+import type { UnknownRecord, CacheEntry } from '@/types/common-types'
 // ============================================================================
 // QUERY PERFORMANCE MONITORING
 // ============================================================================
@@ -357,7 +357,7 @@ export async function _getPerformanceAnalytics():  Promise<{
 /**
  * Real-time performance monitoring hook
  */
-export function _startPerformanceMonitoring():  {
+export function startPerformanceMonitoring():  {
   stop) => void
   getStats: () => QueryPerformanceStats
 } {

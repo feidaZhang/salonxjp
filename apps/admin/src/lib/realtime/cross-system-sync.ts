@@ -14,8 +14,8 @@
  * - Performance targets: <500ms sync latency
  */
 
-import { createClient } from '@/lib/supabase/client
-import type { RealtimeChannel, RealtimePostgresChangesPayload } from '@supabase/supabase-js
+import { createClient } from '@/lib/supabase/client'
+import type { RealtimeChannel, RealtimePostgresChangesPayload } from '@supabase/supabase-js'
 const supabase = createClient()
 
 // ============================================================================
@@ -53,7 +53,7 @@ export interface CrossSystemNotification {
 }
 
 // Japanese terminology for sync system
-export const _SYNC_TERMS = {
+export const SYNC_TERMS = {
   realTimeSync: 'リアルタイム同期',
   systemIntegration: 'システム統合',
   dataSync: 'データ同期',
@@ -67,7 +67,7 @@ export const _SYNC_TERMS = {
 } as const
 
 // Error messages in Japanese
-export const _SYNC_ERROR_MESSAGES = {
+export const SYNC_ERROR_MESSAGES = {
   CONNECTION_FAILED: 'リアルタイム接続に失敗しました',
   SYNC_TIMEOUT: '同期がタイムアウトしました',
   DATA_CONFLICT: 'データの競合が発生しました',

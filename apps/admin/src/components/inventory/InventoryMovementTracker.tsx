@@ -14,23 +14,23 @@
  * - Performance optimized for large movement datasets
  */
 
-'use client
-import React, { useState, _useEffect, _useMemo, _useCallback } from 'react
-import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Input } from '@/components/ui/input
-import { Textarea } from '@/components/ui/textarea
-import { Select, _SelectContent, _SelectItem, _SelectTrigger, _SelectValue } from '@/components/ui/select
-import { Badge } from '@/components/ui/badge
-import { Dialog, _DialogContent, _DialogDescription, _DialogHeader, _DialogTitle } from '@/components/ui/dialog
-import { DateRangeSelector } from '@/components/reports/DateRangeSelector
-import { Package, _Plus, _ArrowUpCircle, _ArrowDownCircle, _RotateCcw, _AlertTriangle, _User, _Calendar, _Filter, _Search, _Download, _RefreshCw, _Eye, _Edit, _TrendingUp, _TrendingDown, _BarChart3, _Clock, _CheckCircle, _XCircle, _FileText, _Truck, _ShoppingCart, _Settings, _Building } from 'lucide-react
-import { useAuth } from '@/lib/supabase/auth
-import { useInventoryMovements } from '@/hooks/useInventoryManagement
-import { toast } from '@/lib/toast
+'use client'
+import React, { useState, _useEffect, _useMemo, _useCallback } from 'react'
+import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Textarea } from '@/components/ui/textarea'
+import { Select, _SelectContent, _SelectItem, _SelectTrigger, _SelectValue } from '@/components/ui/select'
+import { Badge } from '@/components/ui/badge'
+import { Dialog, _DialogContent, _DialogDescription, _DialogHeader, _DialogTitle } from '@/components/ui/dialog'
+import { DateRangeSelector } from '@/components/reports/DateRangeSelector'
+import { Package, _Plus, _ArrowUpCircle, _ArrowDownCircle, _RotateCcw, _AlertTriangle, _User, _Calendar, _Filter, _Search, _Download, _RefreshCw, _Eye, _Edit, _TrendingUp, _TrendingDown, _BarChart3, _Clock, _CheckCircle, _XCircle, _FileText, _Truck, _ShoppingCart, _Settings, _Building } from 'lucide-react'
+import { useAuth } from '@/lib/supabase/auth'
+import { useInventoryMovements } from '@/hooks/useInventoryManagement'
+import { toast } from '@/lib/toast'
 // Enhanced movement types
 export type MovementType = 'purchase' | 'sale' | 'adjustment' | 'return' | 'damage' | 'transfer' | 'count'
-export type _MovementReferenceType = 'transaction' | 'manual' | 'appointment' | 'purchase_order' | 'inventory_count' | 'system'
+export type MovementReferenceType = 'transaction' | 'manual' | 'appointment' | 'purchase_order' | 'inventory_count' | 'system'
 // Enhanced inventory movement interface
 export interface InventoryMovement {
   id:  string
@@ -39,7 +39,7 @@ export interface InventoryMovement {
   totalValue?, _any>
 }
 
-export interface _MovementSummary {
+export interface MovementSummary {
   totalMovements:  number
   totalInbound, _number>
   byPeriod:  Array<{

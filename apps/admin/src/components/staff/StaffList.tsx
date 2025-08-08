@@ -14,20 +14,20 @@
  * - Integration with Agent Beta CRUD components
  */
 
-'use client
-import React, { useState, _useRef } from 'react
-import Link from 'next/link
-import { Card, _CardContent, _CardHeader, _CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Input } from '@/components/ui/input
-import { Select, _SelectContent, _SelectItem, _SelectTrigger, _SelectValue } from '@/components/ui/select
-import { StaffCard, _StaffCardSkeleton, _StaffForm } from './index
-import { useStaffList, _getRoleDisplayName, _getStatusDisplayName, _type StaffMember } from '@/hooks/useStaffManagement
-import { Search, _Grid3X3, _List, _Filter, _Users, _UserPlus, _Loader2, _AlertCircle, _RefreshCw } from 'lucide-react
-import { cn } from '@/lib/utils
-import { useOptimizedVirtualizer, _useRenderPerformance, _useStableCallback, _PERFORMANCE_CONFIG } from '@/lib/performance/optimization-utils
+'use client'
+import React, { useState, _useRef } from 'react'
+import Link from 'next/link'
+import { Card, _CardContent, _CardHeader, _CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Select, _SelectContent, _SelectItem, _SelectTrigger, _SelectValue } from '@/components/ui/select'
+import { StaffCard, _StaffCardSkeleton, _StaffForm } from './index'
+import { useStaffList, _getRoleDisplayName, _getStatusDisplayName, _type StaffMember } from '@/hooks/useStaffManagement'
+import { Search, _Grid3X3, _List, _Filter, _Users, _UserPlus, _Loader2, _AlertCircle, _RefreshCw } from 'lucide-react'
+import { cn } from '@/lib/utils'
+import { useOptimizedVirtualizer, _useRenderPerformance, _useStableCallback, _PERFORMANCE_CONFIG } from '@/lib/performance/optimization-utils'
 type _ViewMode = 'grid' | 'list'
-interface _StaffListState {
+interface StaffListState {
   searchQuery:  string
   roleFilter, _manager:  'マネージャー', _staff:  'スタッフ'
 } as const
@@ -36,7 +36,7 @@ const _STAFF_STATUS = {
   working, _break:  '休憩中', _off:  '退勤', _holiday:  '休日'
 } as const
 
-export function _StaffList() {
+export function StaffList() {
   const [state, setState] = useState<StaffListState>({
     searchQuery:  '', _roleFilter:  'all', _statusFilter:  'all', _viewMode:  'grid', _showCreateForm:  false, _editingStaff:  null
   })

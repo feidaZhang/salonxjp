@@ -14,22 +14,22 @@
 
 "use client"
 
-import React, { useState, _useEffect } from 'react
-import { Calendar, _Plus, _Trash2, _Edit, _AlertCircle, _Clock, _Info } from 'lucide-react
-import { Card, _CardContent, _CardHeader, _CardTitle, _CardDescription } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Input } from '@/components/ui/input
-import { Label } from '@/components/ui/label
-import { Badge } from '@/components/ui/badge
-import { Alert, _AlertDescription } from '@/components/ui/alert
-import { Calendar } from '@/components/ui/calendar
-import { Switch } from '@/components/ui/switch
-import { Dialog, _DialogContent, _DialogHeader, _DialogTitle, _DialogTrigger } from '@/components/ui/dialog
-import { TimePicker } from '@/components/ui/time-picker
-import { getHolidayInfo, _getHolidaysInRange, _getScheduleDisplayInfo, _type HolidayInfo } from '@/lib/holidays/japaneseHolidays
-import { formatJapaneseDateVariants } from '@salonx/japanese-compliance
-import { cn } from '@/lib/utils
-import { toast } from '@/lib/toast
+import React, { useState, _useEffect } from 'react'
+import { Calendar, _Plus, _Trash2, _Edit, _AlertCircle, _Clock, _Info } from 'lucide-react'
+import { Card, _CardContent, _CardHeader, _CardTitle, _CardDescription } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Badge } from '@/components/ui/badge'
+import { Alert, _AlertDescription } from '@/components/ui/alert'
+import { Calendar } from '@/components/ui/calendar'
+import { Switch } from '@/components/ui/switch'
+import { Dialog, _DialogContent, _DialogHeader, _DialogTitle, _DialogTrigger } from '@/components/ui/dialog'
+import { TimePicker } from '@/components/ui/time-picker'
+import { getHolidayInfo, _getHolidaysInRange, _getScheduleDisplayInfo, _type HolidayInfo } from '@/lib/holidays/japaneseHolidays'
+import { formatJapaneseDateVariants } from '@salonx/japanese-compliance'
+import { cn } from '@/lib/utils'
+import { toast } from '@/lib/toast'
 // =============================================================================
 // TYPES
 // =============================================================================

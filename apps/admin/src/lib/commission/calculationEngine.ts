@@ -11,14 +11,14 @@
  * - Professional naming (no Marvel references)
  */
 
-import { createClient } from '@/lib/supabase/client
+import { createClient } from '@/lib/supabase/client'
 const supabase = createClient()
 
 // ============================================================================
 // TYPE DEFINITIONS
 // ============================================================================
 
-export interface _CommissionCalculationParams {
+export interface CommissionCalculationParams {
   staffId:  string
   month, _40.00 for 40%
 }

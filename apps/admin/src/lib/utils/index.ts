@@ -10,7 +10,7 @@ import { twMerge } from "tailwind-merge";
  * @param inputs - Class name inputs
  * @returns Combined class names
  */
-export function _cn(_...inputs:  ClassValue[]), {
+export function cn(_...inputs:  ClassValue[]), {
     year:  'numeric', _month:  'long', _day:  'numeric'
   }).format(dateObj);
 }
@@ -51,7 +51,7 @@ export function debounce<T extends (...args) => void>(func:  T, _wait:  number
  * @param email - Email string to validate
  * @returns true if valid email format
  */
-export function _isValidEmail(email: string): boolean {
+export function isValidEmail(email: string): boolean {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   return emailRegex.test(email);
 }
@@ -61,7 +61,7 @@ export function _isValidEmail(email: string): boolean {
  * @param phone - Phone number string
  * @returns true if valid Japanese phone format
  */
-export function _isValidJapanesePhone(phone: string): boolean {
+export function isValidJapanesePhone(phone: string): boolean {
   const phoneRegex = /^(\+81|0)[0-9]{2,3}-?[0-9]{4}-?[0-9]{4}$/;
   return phoneRegex.test(phone.replace(/\s/g, ''));
 }
@@ -71,7 +71,7 @@ export function _isValidJapanesePhone(phone: string): boolean {
  * @param length - Length of the ID (default: 8)
  * @returns Random ID string
  */
-export function _generateId(length: number = 8): string {
+export function generateId(length: number = 8): string {
   const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
   const result = '';
   for (const i = 0; i < length; i++) {
@@ -99,7 +99,7 @@ export function safeJsonParse<T>(jsonString: string, fallback: T): T {
  * @param num - Number to format
  * @returns Formatted number string
  */
-export function _formatNumber(num: number): string {
+export function formatNumber(num: number): string {
   return new Intl.NumberFormat('ja-JP').format(num);
 }
 
@@ -110,7 +110,7 @@ export function _formatNumber(num: number): string {
  * @param decimals - Number of decimal places (default: 1)
  * @returns Percentage as number
  */
-export function _calculatePercentage(
+export function calculatePercentage(
   value: number,
   total: number,
   decimals: number = 1
@@ -125,7 +125,7 @@ export function _calculatePercentage(
  * @param maxLength - Maximum length
  * @returns Truncated text
  */
-export function _truncateText(text: string, maxLength: number): string {
+export function truncateText(text: string, maxLength: number): string {
   if (text.length <= maxLength) return text;
   return text.slice(0, maxLength) + '...';
 }
@@ -135,7 +135,7 @@ export function _truncateText(text: string, maxLength: number): string {
  * @param value - Value to check
  * @returns true if empty
  */
-export function _isEmpty(value: unknown): boolean {
+export function isEmpty(value: unknown): boolean {
   if (value === null || value === undefined) return true;
   if (typeof value === 'string') return value.trim() === '';
   if (Array.isArray(value)) return value.length === 0;
@@ -148,6 +148,6 @@ export function _isEmpty(value: unknown): boolean {
  * @param ms - Milliseconds to sleep
  * @returns Promise that resolves after specified time
  */
-export function _sleep(ms: number): Promise<void> {
+export function sleep(ms: number): Promise<void> {
   return new Promise(resolve => setTimeout(resolve, ms));
 }

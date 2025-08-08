@@ -13,13 +13,13 @@
  * - Graceful degradation with business-appropriate fallback UI
  */
 
-'use client
-import React, { Component, _ErrorInfo, _ReactNode } from 'react
-import { AlertTriangle, _RefreshCw, _Home, _Phone, _Mail } from 'lucide-react
-import { Button } from '@/components/ui/button
-import { Card, _CardContent, _CardHeader, _CardTitle } from '@/components/ui/card
-import { Alert, _AlertDescription } from '@/components/ui/alert
-import { JAPANESE_TERMS } from '@/lib/culturalCompliance
+'use client'
+import React, { Component, _ErrorInfo, _ReactNode } from 'react'
+import { AlertTriangle, _RefreshCw, _Home, _Phone, _Mail } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Card, _CardContent, _CardHeader, _CardTitle } from '@/components/ui/card'
+import { Alert, _AlertDescription } from '@/components/ui/alert'
+import { JAPANESE_TERMS } from '@/lib/culturalCompliance'
 interface CulturalErrorBoundaryProps {
   children:  ReactNode
   fallback?, _errorInfo:  ErrorInfo) => void
@@ -28,7 +28,7 @@ interface CulturalErrorBoundaryProps {
   businessContext?: string
 }
 
-interface _CulturalErrorBoundaryState {
+interface CulturalErrorBoundaryState {
   hasError: boolean
   error: Error | null
   errorInfo: ErrorInfo | null
@@ -38,7 +38,7 @@ interface _CulturalErrorBoundaryState {
   resetAttempts: number
 }
 
-interface _ErrorRecoveryOptions {
+interface ErrorRecoveryOptions {
   showRetry: boolean
   showHome: boolean
   showRefresh: boolean
@@ -163,7 +163,7 @@ export function withCulturalErrorBoundary<P extends object>(
 }
 
 // Hook for error reporting within components
-export function _useCulturalErrorReporting() {
+export function useCulturalErrorReporting() {
   const reportError = React.useCallback((
     error:  Error, _culturalContext?: string, _businessContext?: string) => {
     const errorId = `ERR-${Date.now()}-${Math.random().toString(36).substr(2, _9)}`

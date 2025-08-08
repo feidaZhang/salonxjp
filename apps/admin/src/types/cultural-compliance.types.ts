@@ -26,7 +26,7 @@
  * FORBIDDEN terminology that must never appear in the application
  * Automatic rejection if any of these terms are detected
  */
-export const _FORBIDDEN_TERMS = [
+export const FORBIDDEN_TERMS = [
   // English terms
   'customer', 'client', 'user', 'consumer', 'buyer', 'patron', 'customers', 'clients', 'users', 'consumers', 'buyers', 'patrons', _// Informal Japanese terms
   '顧客', 'お客さん', 'ユーザー', 'クライアント', 'カスタマー', _// Unprofessional terms
@@ -44,7 +44,7 @@ export interface CulturalComplianceResult {
 /**
  * Text cultural compliance checker
  */
-export interface _CulturalComplianceChecker {
+export interface CulturalComplianceChecker {
   validateText:  (text) => CulturalComplianceResult
   validateObject: (obj:  Record<string, _unknown>) => CulturalComplianceResult
   validateComponent: (componentProps:  unknown) => CulturalComplianceResult
@@ -58,7 +58,7 @@ export interface _CulturalComplianceChecker {
 /**
  * Japanese name formatting configuration
  */
-export interface _JapaneseNameFormat {
+export interface JapaneseNameFormat {
   order: 'family-given' | 'given-family'
   separator: string
   includeHonorific: boolean
@@ -70,7 +70,7 @@ export interface _JapaneseNameFormat {
 /**
  * Japanese name data structure
  */
-export interface _JapaneseName {
+export interface JapaneseName {
   familyName:  string
   givenName, _500"
   withTax:  string             // "¥3, _850 (税込)"
@@ -82,7 +82,7 @@ export interface _JapaneseName {
 /**
  * Japanese date formatting configuration
  */
-export interface _JapaneseDateFormat {
+export interface JapaneseDateFormat {
   style, _polite:  'こんにちは', _respectful:  'いらっしゃいませ', _humble:  'お忙しい中お越しいただき', _honorific:  'いらっしゃいませ', _context:  'greeting' as const
     }, goodbye:  {
       casual, _polite:  'さようなら', _respectful:  'ありがとうございました', _humble:  'お疲れさまでした', _honorific:  'またお越しくださいませ', _context:  'greeting' as const
@@ -106,7 +106,7 @@ export interface _JapaneseDateFormat {
 /**
  * Context-appropriate keigo selector
  */
-export interface _KeigoContextSelector {
+export interface KeigoContextSelector {
   userRole, _invalidEmail:  '有効なメールアドレスを入力してください', _invalidPhone:  '有効な電話番号を入力してください', _invalidDate:  '有効な日付を入力してください', _tooShort:  '文字数が足りません', _tooLong:  '文字数が多すぎます', _// System errors
   networkError:  'ネットワークエラーが発生しました。しばらく経ってから再度お試しください', _serverError:  'サーバーエラーが発生しました。申し訳ございません', _timeoutError:  'タイムアウトしました。再度お試しください', _unauthorizedError:  '認証が必要です。ログインしてください', _forbiddenError:  'アクセス権限がありません', _notFoundError:  'データが見つかりません', _// Business errors
   appointmentConflict:  '予約時間が重複しています', _insufficientStock:  '在庫が不足しています', _paymentFailed:  'お支払い処理に失敗しました', _bookingUnavailable:  '予約できません', _// Cultural compliance
@@ -116,14 +116,14 @@ export interface _KeigoContextSelector {
 /**
  * Standard success messages in Japanese
  */
-export const _JAPANESE_SUCCESS_MESSAGES = {
+export const JAPANESE_SUCCESS_MESSAGES = {
   saved, _updated:  '更新しました', _created:  '作成しました', _deleted:  '削除しました', _booked:  '予約を承りました', _cancelled:  'キャンセルしました', _completed:  '完了しました', _paymentSuccessful:  'お支払いが完了しました', _emailSent:  'メールを送信しました'
 } as const
 
 /**
  * Standard loading messages in Japanese
  */
-export const _JAPANESE_LOADING_MESSAGES = {
+export const JAPANESE_LOADING_MESSAGES = {
   loading, _saving:  '保存中...', _processing:  '処理中...', _searching:  '検索中...', _uploading:  'アップロード中...', _connecting:  '接続中...', _validating:  '確認中...', _preparing:  '準備中...', _pleaseWait:  'しばらくお待ちください...'
 } as const
 
@@ -147,7 +147,7 @@ export const DEFAULT_CULTURAL_CONFIG, _checkTerminology:  true, _checkHonorifics
 /**
  * Compliance validation utilities
  */
-export interface _CulturalComplianceUtils {
+export interface CulturalComplianceUtils {
   validateText, _config?: CulturalValidationConfig) => CulturalComplianceResult
   formatName: (name:  JapaneseName) => FormattedJapaneseName
   formatCurrency: (format:  JapaneseCurrencyFormat) => FormattedJapaneseCurrency

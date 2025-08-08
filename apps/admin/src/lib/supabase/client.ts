@@ -9,9 +9,9 @@
  * - Development auth bypass for rapid iteration
  */
 
-import { createBrowserClient } from '@supabase/ssr
-import type { Database } from '@salonx/shared-types
-import { validateJapaneseCompliance } from '@salonx/japanese-compliance
+import { createBrowserClient } from '@supabase/ssr'
+import type { Database } from '@salonx/shared-types'
+import { validateJapaneseCompliance } from '@salonx/japanese-compliance'
 // Environment validation
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY

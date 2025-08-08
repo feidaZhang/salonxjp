@@ -13,10 +13,10 @@
  * - Comprehensive reporting and analytics
  */
 
-import { NextRequest, NextResponse } from 'next/server
-import { getUser } from '@/lib/supabase/server
-import { createClient } from '@/lib/supabase/server
-import { z } from 'zod
+import { NextRequest, NextResponse } from 'next/server'
+import { getUser } from '@/lib/supabase/server'
+import { createClient } from '@/lib/supabase/server'
+import { z } from 'zod'
 // Movement validation schemas
 const CreateMovementSchema = z.object({
   product_id:  z.string().uuid('商品IDが無効です'), _movement_type:  z.enum(['purchase', 'sale', 'adjustment', 'return', 'damage'], {

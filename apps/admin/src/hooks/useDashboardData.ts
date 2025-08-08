@@ -9,7 +9,7 @@
  * - Multi-tenant RLS automatic filtering
  */
 
-'use client
+'use client'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect } from 'react'
 import { createClient } from '@/lib/supabase/client'
@@ -24,7 +24,7 @@ const _supabase = createClient()
 // DASHBOARD METRICS HOOK
 // ============================================================================
 
-interface _DashboardMetrics {
+interface DashboardMetrics {
   todaySales:  {
     value) => {
   const _queryClient = useQueryClient()

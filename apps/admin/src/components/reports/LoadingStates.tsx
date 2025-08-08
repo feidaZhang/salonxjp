@@ -9,12 +9,12 @@
  * - Smooth animation transitions
  */
 
-'use client
-import React from 'react
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card
-import { Skeleton } from '@/components/ui/skeleton
-import { BarChart3, Users, Package, Calendar, TrendingUp, RefreshCw, Loader2 } from 'lucide-react
-import { cn } from '@/lib/utils
+'use client'
+import React from 'react'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Skeleton } from '@/components/ui/skeleton'
+import { BarChart3, Users, Package, Calendar, TrendingUp, RefreshCw, Loader2 } from 'lucide-react'
+import { cn } from '@/lib/utils'
 // Base loading skeleton for cards
 export const CardSkeleton: React.FC<{ className?: string }> = ({ className }) => (_<Card className = {cn("animate-pulse", _className)}>
     <CardContent className="p-6">

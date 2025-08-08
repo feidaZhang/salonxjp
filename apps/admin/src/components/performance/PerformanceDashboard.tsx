@@ -12,17 +12,17 @@
  * Agent Gamma Performance Monitoring Dashboard
  */
 
-'use client
-import React, { useState, useEffect } from 'react
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Badge } from '@/components/ui/badge
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs
-import { Activity, Database, Zap, Package, Clock, TrendingUp, TrendingDown, AlertTriangle, CheckCircle, RefreshCw, Download } from 'lucide-react
-import { getQueryPerformanceMetrics, PERFORMANCE_TARGETS } from '@/lib/api/optimized-queries
-import { getBundleMetrics, BUNDLE_OPTIMIZATION_CONFIG } from '@/lib/performance/bundle-optimization
-import { getSubscriptionMetrics, REALTIME_PERFORMANCE_CONFIG } from '@/lib/performance/realtime-optimization
-import { cn } from '@/lib/utils
+'use client'
+import React, { useState, useEffect } from 'react'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Activity, Database, Zap, Package, Clock, TrendingUp, TrendingDown, AlertTriangle, CheckCircle, RefreshCw, Download } from 'lucide-react'
+import { getQueryPerformanceMetrics, PERFORMANCE_TARGETS } from '@/lib/api/optimized-queries'
+import { getBundleMetrics, BUNDLE_OPTIMIZATION_CONFIG } from '@/lib/performance/bundle-optimization'
+import { getSubscriptionMetrics, REALTIME_PERFORMANCE_CONFIG } from '@/lib/performance/realtime-optimization'
+import { cn } from '@/lib/utils'
 interface PerformanceMetric {
   name: string
   value: number

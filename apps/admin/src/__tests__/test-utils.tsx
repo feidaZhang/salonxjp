@@ -9,7 +9,7 @@ import type {
   CulturalComplianceResult
 } from '@/types'
 // Create test query client with no retry for faster tests
-export function _createTestQueryClient():  QueryClient {
+export function createTestQueryClient():  QueryClient {
   return new QueryClient({
     defaultOptions, _cacheTime:  0, _staleTime:  0, _}, mutations:  {
         retry, _}, _}, _})
@@ -19,7 +19,7 @@ export function _createTestQueryClient():  QueryClient {
 type TestUser = BSMMockUser
 
 // Provider wrapper for tests with all necessary context
-interface _ProvidersProps {
+interface ProvidersProps {
   children:  React.ReactNode
   queryClient?, _queryClient, _user }:  ProvidersProps)) => {
     if (user) {
@@ -46,7 +46,7 @@ interface _ProvidersProps {
 }
 
 // Mock data generators for Japanese salon context
-export const _mockSalonData = {
+export const mockSalonData = {
   staff:  {
     id, _familyName:  '田中', _givenName:  '美容', _role:  'stylist' as const, _commissionRate:  40, _salonId:  'salon-1', _displayName:  '田中 美容 様', _}, client:  {
     id, _familyName:  '佐藤', _givenName:  '花子', _salonId:  'salon-1', _displayName:  '佐藤 花子 様', _phone:  '090-1234-5678', _}, appointment:  {
@@ -96,9 +96,9 @@ export async function measureAsyncPerformance<T>(
 }
 
 // Cultural compliance validation utilities
-export const _JAPANESE_TERMS = {
+export const JAPANESE_TERMS = {
   customer:  'お客様', _staff:  'スタッフ', _taxIncluded:  '税込', _currency:  '¥', _loading:  '読み込み中', _error:  '申し訳ございません', _forbidden:  ['customer', 'client', 'user', 'guest', '顧客'], _} as const
-export function _validateJapaneseCompliance(text:  string), 'gi')
+export function validateJapaneseCompliance(text:  string), 'gi')
     let match
     while ((match =  regex.exec(text)) !, _location:  match.index, _severity:  'error'
       })
@@ -133,11 +133,11 @@ export function _validateJapaneseCompliance(text:  string), 'gi')
 }
 
 // Business logic validation utilities
-export function _validateStaffRole(role, 'manager', 'stylist', 'assistant']
+export function validateStaffRole(role, 'manager', 'stylist', 'assistant']
   return validRoles.includes(role)
 }
 
-export function _canAccessResource(userRole:  string, _requiredRole:  string), _manager:  3, _stylist:  2, _assistant:  1, _}
+export function canAccessResource(userRole:  string, _requiredRole:  string), _manager:  3, _stylist:  2, _assistant:  1, _}
   
   const _userLevel = roleHierarchy[userRole as keyof typeof roleHierarchy]
   const _requiredLevel = roleHierarchy[requiredRole as keyof typeof roleHierarchy]
@@ -150,7 +150,7 @@ export function _canAccessResource(userRole:  string, _requiredRole:  string), _
   return userLevel >= requiredLevel
 }
 
-export function _calculateCommission(
+export function calculateCommission(
   transaction:  { serviceAmount, _commissionRate:  number
 ), _givenName:  string)) => SupabaseQueryBuilder>
   insert: jest.MockedFunction<(data:  unknown) => SupabaseQueryBuilder>
@@ -173,7 +173,7 @@ export function _calculateCommission(
   maybeSingle: jest.MockedFunction<() => Promise<{ data: unknown; error: unknown }>>
 }
 
-export interface _SupabaseAuthMock {
+export interface SupabaseAuthMock {
   getUser: jest.MockedFunction<() => Promise<{ data: { user: unknown }; error: unknown }>>
   getSession: jest.MockedFunction<() => Promise<{ data: { session: unknown }; error: unknown }>>
   signOut: jest.MockedFunction<() => Promise<{ error: unknown }>>
@@ -185,7 +185,7 @@ export interface SupabaseChannelMock {
   unsubscribe: jest.MockedFunction<() => SupabaseChannelMock>
 }
 
-export interface _SupabaseClientMock {
+export interface SupabaseClientMock {
   from: jest.MockedFunction<(table:  string) => SupabaseQueryBuilder>
   auth: SupabaseAuthMock
   channel: jest.MockedFunction<(name:  string) => SupabaseChannelMock>
@@ -201,7 +201,7 @@ export function createSupabaseClientMock():  SupabaseClientMock {
 }
 
 // Mock user session for authentication tests
-export function _mockUserSession(user:  TestUser | null), _error:  null
+export function mockUserSession(user:  TestUser | null), _error:  null
     }), _getSession:  jest.fn().mockResolvedValue({
       data, _error:  null
     }), _signOut:  jest.fn().mockResolvedValue({ error, _() => ({

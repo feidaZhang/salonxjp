@@ -10,13 +10,13 @@
  * - Zero tolerance for forbidden terms
  */
 
-import React, { useState, useEffect } from 'react
-import { Input } from '@/components/ui/input
-import { Label } from '@/components/ui/label
-import { formatJapanesePhone, formatJapanesePostalCode, JAPANESE_TERMS_TERMS, validateJapaneseCompliance, isValidJapanesePhone, isValidJapanesePostalCode, formatCustomerName } from '@salonx/japanese-compliance
-import { cn } from '@/lib/utils
-import { AlertCircle, CheckCircle } from 'lucide-react
-export interface _JapaneseFormFieldProps {
+import React, { useState, useEffect } from 'react'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { formatJapanesePhone, formatJapanesePostalCode, JAPANESE_TERMS_TERMS, validateJapaneseCompliance, isValidJapanesePhone, isValidJapanesePostalCode, formatCustomerName } from '@salonx/japanese-compliance'
+import { cn } from '@/lib/utils'
+import { AlertCircle, CheckCircle } from 'lucide-react'
+export interface JapaneseFormFieldProps {
   id: string
   label: string
   type?: 'text' | 'email' | 'tel' | 'password' | 'japanese-name' | 'japanese-phone' | 'japanese-postal'
@@ -157,7 +157,7 @@ export function JapaneseFormField({
   className?: string
 }
 
-export function _JapaneseNameInput({
+export function JapaneseNameInput({
   familyName,
   givenName,
   onFamilyNameChange,
@@ -204,13 +204,13 @@ export function _JapaneseNameInput({
  * Customer Name Display Component with Honorific
  * Always displays customer names with proper 様 honorific
  */
-export interface _CustomerNameDisplayProps {
+export interface CustomerNameDisplayProps {
   familyName: string
   givenName: string
   className?: string
 }
 
-export function _CustomerNameDisplay({
+export function CustomerNameDisplay({
   familyName,
   givenName,
   className

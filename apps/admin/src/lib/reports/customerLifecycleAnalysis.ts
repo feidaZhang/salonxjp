@@ -14,7 +14,7 @@
  * 
  * Performance Targets: 
  * - Lifecycle calculation, _CohortAnalysis, _ChurnPrediction
-} from '@salonx/shared-types
+} from '@salonx/shared-types'
 // ================================
 // Core Lifecycle Functions
 // ================================
@@ -55,7 +55,7 @@ export function calculateお客様LifecycleStage(okyakusama:  {
 /**
  * Calculate detailed churn risk assessment
  */
-export function _calculateChurnRisk(okyakusama:  {
+export function calculateChurnRisk(okyakusama:  {
   okyakusamaId, _(daysSinceLastVisit - expectedNextVisit) / 2)
   }
 
@@ -107,7 +107,7 @@ export function calculateお客様Value(okyakusama:  {
 /**
  * Predict next visit date based on patterns
  */
-export function _predictNextVisit(okyakusama, _int) => sum + int, 0) / intervals.length
+export function predictNextVisit(okyakusama, _int) => sum + int, 0) / intervals.length
     const variance = intervals.reduce(_(sum, _int) => sum + Math.pow(int - avgInterval, _2), _0) / intervals.length
     const stdDev = Math.sqrt(variance)
     
@@ -127,7 +127,7 @@ export function _predictNextVisit(okyakusama, _int) => sum + int, 0) / intervals
 /**
  * Analyze missed appointments impact on churn risk
  */
-export function _analyzeMissedAppointments(okyakusama:  {
+export function analyzeMissedAppointments(okyakusama:  {
   okyakusamaId, _impactLevel, _recommendedAction
   }
 }
@@ -135,7 +135,7 @@ export function _analyzeMissedAppointments(okyakusama:  {
 /**
  * Calculate okyakusama lifetime value
  */
-export function _calculateLifetimeValue(okyakusama:  {
+export function calculateLifetimeValue(okyakusama:  {
   totalRevenue, _projectedLTV, _monthlyValue, _formattedCurrentLTV:  formatJapaneseCurrency(currentLTV), _formattedProjectedLTV:  formatJapaneseCurrency(projectedLTV)
   }
 }
@@ -143,7 +143,7 @@ export function _calculateLifetimeValue(okyakusama:  {
 /**
  * Identify usage trends and patterns
  */
-export function _identifyUsageTrends(okyakusama, _b) => new Date(a.date).getTime() - new Date(b.date).getTime())
+export function identifyUsageTrends(okyakusama, _b) => new Date(a.date).getTime() - new Date(b.date).getTime())
   
   if (history.length < 4) {
     return {
@@ -188,7 +188,7 @@ export function _identifyUsageTrends(okyakusama, _b) => new Date(a.date).getTime
 /**
  * Generate personalized recommendations
  */
-export function _generatePersonalizedRecommendations(okyakusama: {
+export function generatePersonalizedRecommendations(okyakusama: {
   okyakusamaId: string
   lifecycleStage: string
   churnRisk: string
@@ -281,7 +281,7 @@ function formatJapaneseCurrency(amount: number): string {
 /**
  * Calculate cohort retention rates
  */
-export function _calculateCohortRetention(
+export function calculateCohortRetention(
   cohortData: Array<{
     okyakusamaId: string
     registrationMonth: string

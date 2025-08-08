@@ -244,10 +244,10 @@ export const BundleOptimizer = {
 export type LazyLoadedComponent<T = any> = LazyExoticComponent<
   ComponentType<T>
 >;
-export type _PreloadStrategy = "immediate" | "hover" | "intersection" | "idle";
+export type PreloadStrategy = "immediate" | "hover" | "intersection" | "idle";
 
 // Performance constants for Japanese locale optimization
-export const _PERFORMANCE_CONSTANTS = {
+export const PERFORMANCE_CONSTANTS = {
   // Japanese font loading optimization
   JAPANESE_FONTS: ["Noto Sans JP", "Hiragino Sans", "Yu Gothic"],
   FONT_DISPLAY: "swap" as const,

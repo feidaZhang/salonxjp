@@ -12,18 +12,18 @@
  * - Admin access protection
  */
 
-'use client
-import React from 'react
-import Link from 'next/link
-import { ChevronRight, Home, Settings } from 'lucide-react
-import { cn } from '@/lib/utils
+'use client'
+import React from 'react'
+import Link from 'next/link'
+import { ChevronRight, Home, Settings } from 'lucide-react'
+import { cn } from '@/lib/utils'
 interface BreadcrumbItem {
   name: string
   href: string
   current?: boolean
 }
 
-export interface _SettingsLayoutProps {
+export interface SettingsLayoutProps {
   /**
    * Page title displayed at the top
    */

@@ -9,13 +9,13 @@
  * - Progressive loading indicators
  */
 
-'use client
-import React, { Suspense, useState, useEffect } from 'react
-import { Card, CardContent } from '@/components/ui/card
-import { Skeleton } from '@/components/ui/skeleton
-import { Alert, AlertDescription } from '@/components/ui/alert
-import { RefreshCw, AlertTriangle } from 'lucide-react
-import { Button } from '@/components/ui/button
+'use client'
+import React, { Suspense, useState, useEffect } from 'react'
+import { Card, CardContent } from '@/components/ui/card'
+import { Skeleton } from '@/components/ui/skeleton'
+import { Alert, AlertDescription } from '@/components/ui/alert'
+import { RefreshCw, AlertTriangle } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 // ============================================================================
 // LOADING STATES
 // ============================================================================
@@ -156,7 +156,7 @@ const LoadingSkeleton: React.FC<LoadingSkeletonProps> = ({
 // LAZY COMPONENT WRAPPER
 // ============================================================================
 
-interface _LazyComponentWrapperProps {
+interface LazyComponentWrapperProps {
   children) => void
   enablePerformanceMonitoring?: boolean
   componentName?: string
@@ -201,7 +201,7 @@ export const LazyComponentWrapper: React.FC<LazyComponentWrapperProps> = ({
 /**
  * Preload lazy component for better UX
  */
-export function _preloadLazyComponent(
+export function preloadLazyComponent(
   importFunction) => Promise<{ default: React.ComponentType<Record<string, unknown>> }>
 ): void {
   // Start loading the component in the background

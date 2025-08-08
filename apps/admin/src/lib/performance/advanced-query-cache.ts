@@ -14,10 +14,10 @@
  * - Memory efficiency:  <10MB sustained cache
  */
 
-import { QueryClient, _QueryCache, _MutationCache } from '@tanstack/react-query
+import { QueryClient, _QueryCache, _MutationCache } from '@tanstack/react-query'
 import type { 
   BusinessError, _UnknownRecord
-} from '@/types
+} from '@/types'
 // ============================================================================
 // SIMPLIFIED QUERY CONFIGURATION
 // ============================================================================
@@ -35,7 +35,7 @@ const _QUERY_DEFAULTS = {
 // SIMPLIFIED QUERY CLIENT
 // ============================================================================
 
-interface _SimplifiedQueryCacheStats {
+interface SimplifiedQueryCacheStats {
   totalQueries:  number
   errorCount, _errorCount:  0, _successCount:  0
   }

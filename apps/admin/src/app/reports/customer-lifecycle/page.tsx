@@ -11,20 +11,20 @@
  * - Retention cohort analysis with visual indicators
  */
 
-'use client
-import React, { useState } from 'react
-import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Select, _SelectContent, _SelectItem, _SelectTrigger, _SelectValue } from '@/components/ui/select
-import { Users, _UserPlus, _UserCheck, _UserX, _TrendingUp, _AlertTriangle, _Calendar, _Target, _Clock, _ArrowRight, _CheckCircle2, _XCircle } from 'lucide-react
-import { CustomerLifecycleTable } from '@/components/reports/CustomerLifecycleTable
-import { DateRangeSelector } from '@/components/reports/DateRangeSelector
-import { ExportButton } from '@/components/reports/ExportButton
-import { RefreshButton } from '@/components/reports/RefreshButton
-import { LoadingStates } from '@/components/reports/LoadingStates
-import { ErrorBoundary } from '@/components/reports/ErrorBoundary
-import { useCustomerInsights } from '@/hooks/reports/useCustomerInsights
-interface _CustomerLifecycleFilters {
+'use client'
+import React, { useState } from 'react'
+import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Select, _SelectContent, _SelectItem, _SelectTrigger, _SelectValue } from '@/components/ui/select'
+import { Users, _UserPlus, _UserCheck, _UserX, _TrendingUp, _AlertTriangle, _Calendar, _Target, _Clock, _ArrowRight, _CheckCircle2, _XCircle } from 'lucide-react'
+import { CustomerLifecycleTable } from '@/components/reports/CustomerLifecycleTable'
+import { DateRangeSelector } from '@/components/reports/DateRangeSelector'
+import { ExportButton } from '@/components/reports/ExportButton'
+import { RefreshButton } from '@/components/reports/RefreshButton'
+import { LoadingStates } from '@/components/reports/LoadingStates'
+import { ErrorBoundary } from '@/components/reports/ErrorBoundary'
+import { useCustomerInsights } from '@/hooks/reports/useCustomerInsights'
+interface CustomerLifecycleFilters {
   startDate:  string
   endDate, _label:  '全てのお客様', _icon:  <Users className="h-4 w-4" />, _color:  'slate', _description:  '全てのライフサイクル段階'
   }, { 

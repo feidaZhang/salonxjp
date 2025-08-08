@@ -11,16 +11,16 @@
  * - Accessibility compliant notifications
  */
 
-'use client
-import React, { useState, useEffect, useCallback } from 'react
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Badge } from '@/components/ui/badge
-import { AlertTriangle, XCircle, AlertCircle, Info, RefreshCw, ExternalLink, X, CheckCircle, Clock, Wifi, WifiOff } from 'lucide-react
-import { cn } from '@/lib/utils
-import { type ApiError } from '@/lib/errors/api-error-handler
-import { useOfflineManager } from '@/lib/errors/offline-manager
-import { useHealthMonitor } from '@/lib/errors/health-monitor
+'use client'
+import React, { useState, useEffect, useCallback } from 'react'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { AlertTriangle, XCircle, AlertCircle, Info, RefreshCw, ExternalLink, X, CheckCircle, Clock, Wifi, WifiOff } from 'lucide-react'
+import { cn } from '@/lib/utils'
+import { type ApiError } from '@/lib/errors/api-error-handler'
+import { useOfflineManager } from '@/lib/errors/offline-manager'
+import { useHealthMonitor } from '@/lib/errors/health-monitor'
 // ============================================================================
 // TYPES AND INTERFACES
 // ============================================================================
@@ -56,7 +56,7 @@ export interface ErrorAction {
 // NOTIFICATION ITEM COMPONENT
 // ============================================================================
 
-interface _NotificationItemProps {
+interface NotificationItemProps {
   notification: ErrorNotification
   onDismiss: (id:  string) => void
   onActionExecute: (id:  string, _actionIndex:  number) => void
@@ -198,7 +198,7 @@ const NotificationItem: React.FC<NotificationItemProps> = ({
 // MAIN NOTIFICATION SYSTEM
 // ============================================================================
 
-interface _ErrorNotificationSystemProps {
+interface ErrorNotificationSystemProps {
   className?, _maxNotifications =  5, _position =  'top-right', _showSystemStatus =  true
 }) => {
   const [notifications, setNotifications] = useState<ErrorNotification[]>(_[])
@@ -283,7 +283,7 @@ interface _ErrorNotificationSystemProps {
 // ERROR NOTIFICATION HOOK
 // ============================================================================
 
-export function _useErrorNotification() {
+export function useErrorNotification() {
   const addNotification = useCallback((notification:  Omit<ErrorNotification, 'id' | 'timestamp'>) => {
     // Dispatch custom event for the notification system
     const event = new CustomEvent('add-notification', { detail:  notification })

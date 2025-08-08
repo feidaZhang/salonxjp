@@ -9,12 +9,12 @@
  * - Accessibility compliant with keyboard navigation
  */
 
-'use client
-import React from 'react
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs
-import { BarChart, TrendingUp, Users, Package, Calendar, PieChart } from 'lucide-react
-import { cn } from '@/lib/utils
-export interface _ReportTab {
+'use client'
+import React from 'react'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { BarChart, TrendingUp, Users, Package, Calendar, PieChart } from 'lucide-react'
+import { cn } from '@/lib/utils'
+export interface ReportTab {
   id: string
   label: string
   icon: React.ReactNode
@@ -22,7 +22,7 @@ export interface _ReportTab {
   count?: number
 }
 
-interface _ReportTabsProps {
+interface ReportTabsProps {
   activeTab: string
   onTabChange: (tabId:  string) => void
   className?: string

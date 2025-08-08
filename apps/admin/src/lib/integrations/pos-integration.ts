@@ -13,8 +13,8 @@
  * - Performance targets: <200ms response time
  */
 
-import { createClient } from '@/lib/supabase/client
-import { calculateMonthlyCommission } from '@/lib/commission/calculationEngine
+import { createClient } from '@/lib/supabase/client'
+import { calculateMonthlyCommission } from '@/lib/commission/calculationEngine'
 const supabase = createClient()
 
 // ============================================================================
@@ -66,7 +66,7 @@ export interface TransactionItemValidation {
   }
 }
 
-export interface _POSTransactionPreview {
+export interface POSTransactionPreview {
   subtotal: number
   taxAmount: number
   totalAmount: number
@@ -78,7 +78,7 @@ export interface _POSTransactionPreview {
 }
 
 // Japanese terminology for POS integration
-export const _POS_INTEGRATION_TERMS = {
+export const POS_INTEGRATION_TERMS = {
   serviceSelection: 'サービス選択',
   productSelection: '商品選択',
   stockValidation: '在庫確認',
@@ -94,7 +94,7 @@ export const _POS_INTEGRATION_TERMS = {
 } as const
 
 // Error messages in Japanese
-export const _POS_ERROR_MESSAGES = {
+export const POS_ERROR_MESSAGES = {
   SERVICE_NOT_FOUND: 'サービスが見つかりません',
   PRODUCT_NOT_FOUND: '商品が見つかりません',
   INSUFFICIENT_STOCK: '在庫が不足しています',

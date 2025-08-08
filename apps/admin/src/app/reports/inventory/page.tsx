@@ -11,21 +11,21 @@
  * - Dead stock identification
  */
 
-'use client
-import React, { useState } from 'react
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select
-import { Package, AlertTriangle, TrendingUp, TrendingDown, Clock, DollarSign, ShoppingCart, Zap, XCircle, CheckCircle2, Target } from 'lucide-react
-import { InventoryAlertsList } from '@/components/reports/InventoryAlertsList
-import { DateRangeSelector } from '@/components/reports/DateRangeSelector
-import { ExportButton } from '@/components/reports/ExportButton
-import { RefreshButton } from '@/components/reports/RefreshButton
-import { LoadingStates } from '@/components/reports/LoadingStates
-import { ErrorBoundary } from '@/components/reports/ErrorBoundary
-import { ReportCard } from '@/components/reports/ReportCard
-import { useInventoryReport } from '@/hooks/reports/useInventoryReport
-interface _InventoryFilters {
+'use client'
+import React, { useState } from 'react'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { Package, AlertTriangle, TrendingUp, TrendingDown, Clock, DollarSign, ShoppingCart, Zap, XCircle, CheckCircle2, Target } from 'lucide-react'
+import { InventoryAlertsList } from '@/components/reports/InventoryAlertsList'
+import { DateRangeSelector } from '@/components/reports/DateRangeSelector'
+import { ExportButton } from '@/components/reports/ExportButton'
+import { RefreshButton } from '@/components/reports/RefreshButton'
+import { LoadingStates } from '@/components/reports/LoadingStates'
+import { ErrorBoundary } from '@/components/reports/ErrorBoundary'
+import { ReportCard } from '@/components/reports/ReportCard'
+import { useInventoryReport } from '@/hooks/reports/useInventoryReport'
+interface InventoryFilters {
   startDate: string
   endDate: string
   category?: string

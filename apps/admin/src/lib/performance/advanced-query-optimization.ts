@@ -196,7 +196,7 @@ interface PaginatedResult<T> {
 // MATERIALIZED VIEW REFRESH OPTIMIZATION
 // ============================================================================
 
-interface _RefreshStrategy {
+interface RefreshStrategy {
   viewName, _refreshInterval:  15, _// 15 minutes during business hours
     dependsOn:  ['transactions', 'inventory_items'], _priority:  'high', _businessHours:  true
   }, {
@@ -365,7 +365,7 @@ export class MaterializedViewOptimizer {
 // QUERY EXECUTION PLAN ANALYSIS
 // ============================================================================
 
-interface _QueryPlan {
+interface QueryPlan {
   query:  string
   executionTime, async () => {
       try {

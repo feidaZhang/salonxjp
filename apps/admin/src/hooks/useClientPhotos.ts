@@ -7,7 +7,7 @@
 
 import { useQuery } from '@tanstack/react-query'
 import { createClient } from '@/lib/supabase/client'
-interface _ClientPhoto {
+interface ClientPhoto {
   id: string
   photo_url: string
   thumbnail_url?: string
@@ -15,7 +15,7 @@ interface _ClientPhoto {
   created_at: string
 }
 
-export function _useClientPhotos(clientId?: string) {
+export function useClientPhotos(clientId?: string) {
   const _supabase = createClient()
 
   return useQuery({

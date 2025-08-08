@@ -9,15 +9,15 @@
  * - Real-time data updates
  */
 
-'use client
-import React, { useState, _useMemo } from 'react
-import { BarChart, _Bar, _XAxis, _YAxis, _CartesianGrid, _Tooltip, _ResponsiveContainer, _Legend, _LineChart, _Line } from 'recharts
-import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Badge } from '@/components/ui/badge
-import { TrendingUp, _TrendingDown, _BarChart3, _LineChart, _Calendar, _Filter, _RefreshCw } from 'lucide-react
-import { cn } from '@/lib/utils
-export interface _RevenueDataPoint {
+'use client'
+import React, { useState, _useMemo } from 'react'
+import { BarChart, _Bar, _XAxis, _YAxis, _CartesianGrid, _Tooltip, _ResponsiveContainer, _Legend, _LineChart, _Line } from 'recharts'
+import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { TrendingUp, _TrendingDown, _BarChart3, _LineChart, _Calendar, _Filter, _RefreshCw } from 'lucide-react'
+import { cn } from '@/lib/utils'
+export interface RevenueDataPoint {
   date:  string
   displayDate) => void
   chartType?: 'bar' | 'line'

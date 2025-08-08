@@ -11,26 +11,26 @@
  * - Professional naming (no Marvel references)
  */
 
-'use client
-import React, { useState, _useEffect } from 'react
-import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Select, _SelectContent, _SelectItem, _SelectTrigger, _SelectValue } from '@/components/ui/select
-import { Textarea } from '@/components/ui/textarea
-import { Label } from '@/components/ui/label
-import { Dialog, _DialogContent, _DialogDescription, _DialogFooter, _DialogHeader, _DialogTitle, _DialogTrigger } from '@/components/ui/dialog
-import { Alert, _AlertDescription } from '@/components/ui/alert
-import { useUpdateStaffStatus, _getStatusDisplayName, _type StaffMember StaffMember, _type StaffStatus } from '@/hooks/useStaffManagement
-import { UserCheck, _Clock, _Coffee, _Home, _RefreshCw, _AlertCircle, _CheckCircle, _Edit, _Calendar, _Timer, _Play, _Pause, _Square, _Loader2, _MessageSquare, _TrendingUp, _BarChart3 } from 'lucide-react
-import { cn } from '@/lib/utils
-interface _StaffStatusManagerProps {
+'use client'
+import React, { useState, _useEffect } from 'react'
+import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Select, _SelectContent, _SelectItem, _SelectTrigger, _SelectValue } from '@/components/ui/select'
+import { Textarea } from '@/components/ui/textarea'
+import { Label } from '@/components/ui/label'
+import { Dialog, _DialogContent, _DialogDescription, _DialogFooter, _DialogHeader, _DialogTitle, _DialogTrigger } from '@/components/ui/dialog'
+import { Alert, _AlertDescription } from '@/components/ui/alert'
+import { useUpdateStaffStatus, _getStatusDisplayName, _type StaffMember StaffMember, _type StaffStatus } from '@/hooks/useStaffManagement'
+import { UserCheck, _Clock, _Coffee, _Home, _RefreshCw, _AlertCircle, _CheckCircle, _Edit, _Calendar, _Timer, _Play, _Pause, _Square, _Loader2, _MessageSquare, _TrendingUp, _BarChart3 } from 'lucide-react'
+import { cn } from '@/lib/utils'
+interface StaffStatusManagerProps {
   staff:  StaffMember
   onStatusUpdate?, _newStatus:  StaffStatus) => void
   showScheduleInfo?: boolean
   className?: string
 }
 
-interface _StatusChangeRequest {
+interface StatusChangeRequest {
   status: StaffStatus
   notes?: string
 }
@@ -80,7 +80,7 @@ const getMockWorkTimeData = (staffId:  string) => ({
   todayHours:  Math.floor(Math.random() * 8) + 1, _weekHours:  Math.floor(Math.random() * 40) + 10, _monthHours:  Math.floor(Math.random() * 160) + 80, _lastBreakTime:  new Date(Date.now() - Math.random() * 2 * 60 * 60 * 1000), _workStartTime:  new Date(Date.now() - Math.random() * 8 * 60 * 60 * 1000)
 })
 
-export function _StaffStatusManager({ 
+export function StaffStatusManager({ 
   staff, _onStatusUpdate, _showScheduleInfo =  true, _className 
 }:  StaffStatusManagerProps) {
   const [isDialogOpen, setIsDialogOpen] =  useState(false)

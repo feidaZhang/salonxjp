@@ -13,12 +13,12 @@
  * - Integration with POS system for automatic deduction
  */
 
-import { NextRequest, NextResponse } from 'next/server
-import { getUser } from '@/lib/supabase/server
-import { createClient } from '@/lib/supabase/server
-import { StockUpdateRequestSchema, BatchStockUpdateRequestSchema, InventoryQuerySchema, validateRequestBody, validateQueryParams, validateInventoryBusinessRules, type StockUpdateRequest } from '@/lib/validation/request-validation
-import { withRateLimit, addRateLimitHeaders } from '@/lib/rate-limiting
-import { withPerformanceMonitoring } from '@/lib/performance-monitoring
+import { NextRequest, NextResponse } from 'next/server'
+import { getUser } from '@/lib/supabase/server'
+import { createClient } from '@/lib/supabase/server'
+import { StockUpdateRequestSchema, BatchStockUpdateRequestSchema, InventoryQuerySchema, validateRequestBody, validateQueryParams, validateInventoryBusinessRules, type StockUpdateRequest } from '@/lib/validation/request-validation'
+import { withRateLimit, addRateLimitHeaders } from '@/lib/rate-limiting'
+import { withPerformanceMonitoring } from '@/lib/performance-monitoring'
 /**
  * GET /api/inventory - Fetch current inventory levels
  * 

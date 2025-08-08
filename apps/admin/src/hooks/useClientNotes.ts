@@ -7,7 +7,7 @@
 
 import { useQuery } from '@tanstack/react-query'
 import { createClient } from '@/lib/supabase/client'
-interface _ClientNote {
+interface ClientNote {
   id: string
   content: string
   is_private: boolean
@@ -15,7 +15,7 @@ interface _ClientNote {
   author: string
 }
 
-interface _DatabaseClientNoteWithUser {
+interface DatabaseClientNoteWithUser {
   id: string
   note: string
   is_private: boolean
@@ -25,7 +25,7 @@ interface _DatabaseClientNoteWithUser {
   }
 }
 
-export function _useClientNotes(clientId?: string) {
+export function useClientNotes(clientId?: string) {
   const _supabase = createClient()
 
   return useQuery({

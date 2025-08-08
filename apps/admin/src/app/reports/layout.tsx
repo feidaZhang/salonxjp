@@ -9,14 +9,14 @@
  * - Professional naming conventions
  */
 
-'use client
-import React from 'react
-import { usePathname, useRouter } from 'next/navigation
-import { ReportsLayout } from '@/components/reports/ReportsLayout
-import { useAuth } from '@/lib/supabase/auth
-import { Card, CardContent } from '@/components/ui/card
-import { AlertCircle } from 'lucide-react
-import { Alert, AlertDescription } from '@/components/ui/alert
+'use client'
+import React from 'react'
+import { usePathname, useRouter } from 'next/navigation'
+import { ReportsLayout } from '@/components/reports/ReportsLayout'
+import { useAuth } from '@/lib/supabase/auth'
+import { Card, CardContent } from '@/components/ui/card'
+import { AlertCircle } from 'lucide-react'
+import { Alert, AlertDescription } from '@/components/ui/alert'
 const _REPORT_TABS = [
   {
     id: 'dashboard',
@@ -55,7 +55,7 @@ const _REPORT_TABS = [
   }
 ]
 
-interface _ReportsLayoutProps {
+interface ReportsLayoutProps {
   children: React.ReactNode
 }
 

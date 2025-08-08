@@ -19,7 +19,7 @@
  * - Japanese loading states: 100% cultural compliance
  */
 
-'use client
+'use client'
 import React, { 
   useState, 
   useEffect, 
@@ -29,20 +29,20 @@ import React, {
   forwardRef,
   useImperativeHandle,
   ReactNode
-} from 'react
-import { useIntersectionObserver } from '@/hooks/useIntersectionObserver
+} from 'react'
+import { useIntersectionObserver } from '@/hooks/useIntersectionObserver'
 // ============================================================================
 // INTERFACES & TYPES
 // ============================================================================
 
-export interface _ImageFormat {
+export interface ImageFormat {
   format: 'webp' | 'avif' | 'jpeg' | 'png'
   quality: number
   size: number
   url: string
 }
 
-export interface _OptimizedImageProps {
+export interface OptimizedImageProps {
   src: string
   alt: string
   width?: number
@@ -64,7 +64,7 @@ export interface _OptimizedImageProps {
   culturalCompliance?: boolean
 }
 
-export interface _ImageCache {
+export interface ImageCache {
   url: string
   format: string
   size: number
@@ -279,7 +279,7 @@ export const imageOptimizationManager = new ImageOptimizationManager()
 // OPTIMIZED IMAGE COMPONENT
 // ============================================================================
 
-interface _OptimizedImageState {
+interface OptimizedImageState {
   isLoaded, _OptimizedImageProps>(({
   src, _alt, _width, _height, _sizes, _priority =  false, _quality =  85, _placeholder =  'blur', _blurDataURL, _className =  '', _style, _objectFit =  'cover', _objectPosition =  'center', _loading =  'lazy', _onLoad, _onError, _fallback, _compression =  'balanced', _culturalCompliance =  true
 }, ref) => {

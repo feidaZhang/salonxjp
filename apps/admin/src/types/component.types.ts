@@ -66,7 +66,7 @@ export interface ErrorStateProps {
 /**
  * Empty state props
  */
-export interface _EmptyStateProps {
+export interface EmptyStateProps {
   emptyMessage?: string
   emptyMessageJapanese?: string
   emptyIcon?: React.ReactNode
@@ -83,7 +83,7 @@ export interface _EmptyStateProps {
 /**
  * Form field validation result
  */
-export interface _FieldValidationResult {
+export interface FieldValidationResult {
   isValid: boolean
   error?: string
   errorJapanese?: string
@@ -216,7 +216,7 @@ export interface DataTableProps<T = Record<string, unknown>>
 /**
  * Pagination configuration
  */
-export interface _PaginationConfig {
+export interface PaginationConfig {
   current: number
   pageSize: number
   total: number
@@ -497,7 +497,7 @@ export interface ClientFormData {
 /**
  * Staff form data
  */
-export interface _StaffFormData {
+export interface StaffFormData {
   employeeId: string
   familyName: string
   givenName: string
@@ -517,7 +517,7 @@ export interface _StaffFormData {
 /**
  * Appointment form data
  */
-export interface _AppointmentFormData {
+export interface AppointmentFormData {
   clientId: string
   staffId: string
   serviceId: string
@@ -531,7 +531,7 @@ export interface _AppointmentFormData {
 /**
  * Service form data
  */
-export interface _ServiceFormData {
+export interface ServiceFormData {
   categoryId: string
   name: string
   nameJapanese: string
@@ -546,7 +546,7 @@ export interface _ServiceFormData {
 /**
  * Product form data
  */
-export interface _ProductFormData {
+export interface ProductFormData {
   sku: string
   name: string
   nameJapanese: string
@@ -568,7 +568,7 @@ export interface _ProductFormData {
 /**
  * Validation rule
  */
-export interface _ValidationRule {
+export interface ValidationRule {
   type: 'required' | 'email' | 'phone' | 'url' | 'number' | 'date' | 'pattern' | 'custom'
   message: string
   messageJapanese: string
@@ -580,7 +580,7 @@ export interface _ValidationRule {
 /**
  * Form validation context
  */
-export interface _FormValidationContext {
+export interface FormValidationContext {
   values: Record<string, unknown>
   errors: Record<string, string>
   errorsJapanese: Record<string, string>
@@ -735,7 +735,7 @@ export interface SidebarProps extends BaseComponentProps {
 /**
  * Breadcrumb item
  */
-export interface _BreadcrumbItem {
+export interface BreadcrumbItem {
   key: string
   label: string
   labelJapanese?: string
@@ -760,7 +760,7 @@ export interface BreadcrumbProps extends BaseComponentProps {
 /**
  * Notification data
  */
-export interface _NotificationData {
+export interface NotificationData {
   id: string
   type: 'info' | 'success' | 'warning' | 'error'
   title: string
@@ -835,7 +835,7 @@ export interface ClientProfileModalProps extends BaseComponentProps {
   onUpdate: (client:  BusinessClient) => void
 }
 
-export interface _ClientEditData {
+export interface ClientEditData {
   id: string
   name: string
   name_kana: string | null
@@ -850,7 +850,7 @@ export interface _ClientEditData {
   [key: string]: string | string[] | null  // Index signature for dynamic updates
 }
 
-export interface _ClientStats {
+export interface ClientStats {
   status: 'new' | 'regular' | 'atRisk' | 'churned'
   statusLabel: string
   statusColor: string
@@ -878,7 +878,7 @@ export interface FilterState {
   paymentMethod: 'all' | 'cash' | 'card' | 'other'
 }
 
-export interface _MultiSelectProps {
+export interface MultiSelectProps {
   options: SelectableOption[]
   selectedValues: string[]
   onSelectionChange: (values:  string[]) => void
@@ -886,7 +886,7 @@ export interface _MultiSelectProps {
   label: string
 }
 
-export interface _SelectableOption {
+export interface SelectableOption {
   id: string
   name: string
   category?: string
@@ -896,14 +896,14 @@ export interface _SelectableOption {
 /**
  * Dashboard Component Types - Enhanced specifications
  */
-export interface _DashboardFilterContextProps {
+export interface DashboardFilterContextProps {
   filters: FilterState
   updateFilter: <K extends keyof FilterState>(key:  K, _value:  FilterState[K]) => void
   clearFilters: () => void
   appliedFiltersCount: number
 }
 
-export interface _ChartDataSeriesProps {
+export interface ChartDataSeriesProps {
   data: ChartDataPoint[]
   config: ChartConfiguration
   culturalFormatting: JapaneseChartFormatting
@@ -911,7 +911,7 @@ export interface _ChartDataSeriesProps {
   onLegendClick?: (legendItem:  ChartLegendItem) => void
 }
 
-export interface _ChartLegendItem {
+export interface ChartLegendItem {
   id: string
   label: string
   labelJapanese: string
@@ -923,7 +923,7 @@ export interface _ChartLegendItem {
 /**
  * Japanese Formatting Component Types
  */
-export interface _JapaneseChartFormatting {
+export interface JapaneseChartFormatting {
   currency: 'JPY'
   numberFormat: 'japanese-standard'
   dateFormat: 'japanese-era' | 'japanese-standard'
@@ -953,7 +953,7 @@ export interface ClientModalProps extends ModalProps {
   culturalSettings: JapaneseModalSettings
 }
 
-export interface _JapaneseModalSettings {
+export interface JapaneseModalSettings {
   useHonorificTitles: boolean          // Add "様" to customer names
   politeErrorMessages: boolean         // Use keigo for error messages
   respectfulConfirmations: boolean     // Polite confirmation dialogs
@@ -980,7 +980,7 @@ export interface PendingApprovalsProps extends BaseComponentProps {
   culturalApprovalFlow: JapaneseApprovalWorkflow
 }
 
-export interface _PendingApproval {
+export interface PendingApproval {
   id: string
   type: 'setting_change' | 'user_permission' | 'data_modification' | 'system_configuration'
   title: string
@@ -994,7 +994,7 @@ export interface _PendingApproval {
   securityImplications: string[]
 }
 
-export interface _ApprovalDecision {
+export interface ApprovalDecision {
   approved: boolean
   reason?: string
   reasonJapanese?: string
@@ -1003,7 +1003,7 @@ export interface _ApprovalDecision {
   reviewRequired?: boolean
 }
 
-export interface _JapaneseApprovalWorkflow {
+export interface JapaneseApprovalWorkflow {
   useRingiSystem: boolean              // Traditional Japanese approval process
   requireMultipleApprovers: boolean    // Consensus-based decisions
   respectHierarchy: boolean            // Honor organizational hierarchy
@@ -1035,7 +1035,7 @@ export interface TimeSlot {
   culturallyAcceptable: boolean        // Respects Japanese business customs
 }
 
-export interface _JapaneseAppointmentRules {
+export interface JapaneseAppointmentRules {
   respectBusinessHours: boolean        // Honor traditional business hours
   avoidNationalHolidays: boolean      // Block national holidays automatically
   bufferTimeBetweenClients: number    // Minutes between appointments
@@ -1050,20 +1050,20 @@ export interface _JapaneseAppointmentRules {
 /**
  * Component size variants
  */
-export type _ComponentSize = 'small' | 'medium' | 'large'
+export type ComponentSize = 'small' | 'medium' | 'large'
 /**
  * Component color variants
  */
-export type _ComponentColor = 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info'
+export type ComponentColor = 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info'
 /**
  * Event handler types - Strongly typed
  */
-export type _ClickHandler = (event:  React.MouseEvent<HTMLElement>) => void
+export type ClickHandler = (event:  React.MouseEvent<HTMLElement>) => void
 export type ChangeHandler<T = string> = (value:  T) => void
 export type SubmitHandler<T = Record<string, unknown>> = (data:  T) => void | Promise<void>
 export type SelectHandler<T = string> = (value:  T, _option:  SelectOption) => void
-export type _DateChangeHandler = (date:  Date | null) => void
-export type _MultiSelectHandler = (values:  string[]) => void
+export type DateChangeHandler = (date:  Date | null) => void
+export type MultiSelectHandler = (values:  string[]) => void
 
 /**
  * Render prop types - Enhanced
@@ -1101,17 +1101,17 @@ export interface AsyncOperationState<T = unknown> {
 /**
  * Check if component props are valid
  */
-export function _isValidComponentProps(props:  unknown), _unknown>>(data:  unknown), _client, _user should be お客様
+export function isValidComponentProps(props:  unknown), _unknown>>(data:  unknown), _client, _user should be お客様
   const _forbiddenTerms =  ['customer', 'client', 'user', '顧客', 'クライアント']
   const _lowerText = text.toLowerCase()
   return !forbiddenTerms.some(term => lowerText.includes(term.toLowerCase()))
 }
 
-export function _hasRequiredCustomerTerminology(text:  string)) => Promise<void>
+export function hasRequiredCustomerTerminology(text:  string)) => Promise<void>
   culturalFormatting: JapanesePerformanceFormatting
 }
 
-export interface _JapanesePerformanceFormatting {
+export interface JapanesePerformanceFormatting {
   useJapaneseUnits: boolean        // Use Japanese unit names
   politeStatusMessages: boolean    // Use polite status messages
   businessHourAware: boolean       // Context-aware based on Japanese business hours
@@ -1120,7 +1120,7 @@ export interface _JapanesePerformanceFormatting {
 /**
  * Security dashboard component types
  */
-export interface _SecurityStatus {
+export interface SecurityStatus {
   overallScore: number             // 0-100 security score
   lastAuditDate: Date
   vulnerabilities: SecurityVulnerability[]
@@ -1128,7 +1128,7 @@ export interface _SecurityStatus {
   auditTrail: SecurityAuditEntry[]
 }
 
-export interface _SecurityVulnerability {
+export interface SecurityVulnerability {
   id: string
   type: 'authentication' | 'authorization' | 'data_protection' | 'network' | 'configuration'
   severity: 'low' | 'medium' | 'high' | 'critical'
@@ -1142,7 +1142,7 @@ export interface _SecurityVulnerability {
   status: 'open' | 'investigating' | 'resolved' | 'false_positive'
 }
 
-export interface _SecurityAuditEntry {
+export interface SecurityAuditEntry {
   id: string
   timestamp: Date
   userId: string
@@ -1164,7 +1164,7 @@ export interface SecurityDashboardProps extends BaseComponentProps {
   culturalCompliance: JapaneseSecurityCompliance
 }
 
-export interface _SystemHealthStatus {
+export interface SystemHealthStatus {
   database: HealthCheckResult
   api: HealthCheckResult
   storage: HealthCheckResult
@@ -1182,7 +1182,7 @@ export interface HealthCheckResult {
   uptime?: number
 }
 
-export interface _JapaneseSecurityCompliance {
+export interface JapaneseSecurityCompliance {
   useBusinessFormalTone: boolean   // Use formal Japanese for security messages
   respectPrivacyTerminology: boolean // Use appropriate privacy terminology
   auditLogInJapanese: boolean      // Log security events in Japanese
@@ -1205,7 +1205,7 @@ export interface InventoryFilterConfig {
   }
 }
 
-export interface _InventoryMovementEntry {
+export interface InventoryMovementEntry {
   id: string
   productId: string
   productName: string
@@ -1230,7 +1230,7 @@ export interface InventoryMovementTrackerProps extends BaseComponentProps {
   culturalFormatting: JapaneseInventoryFormatting
 }
 
-export interface _JapaneseInventoryFormatting {
+export interface JapaneseInventoryFormatting {
   useJapaneseMovementTypes: boolean // Use Japanese movement type labels
   currencyFormat: 'japanese'        // Always use Japanese currency format
   dateTimeFormat: 'japanese'        // Use Japanese date/time format

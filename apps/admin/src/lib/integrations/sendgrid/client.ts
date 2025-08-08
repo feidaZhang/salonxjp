@@ -35,7 +35,7 @@ import DOMPurify from "isomorphic-dompurify";
 // TYPES & INTERFACES
 // ============================================================================
 
-export interface _EmailTemplate {
+export interface EmailTemplate {
   templateId:  string;
   templateName, _EmailTemplate> = {
   APPOINTMENT_CONFIRMATION:  {
@@ -52,7 +52,7 @@ export interface _EmailTemplate {
 // JAPANESE TERMINOLOGY
 // ============================================================================
 
-export const _EMAIL_TERMS = {
+export const EMAIL_TERMS = {
   // Professional greetings
   greeting:  "いつもお世話になっております", _closing:  "今後ともよろしくお願いいたします", _thankYou:  "ありがとうございました", _apology:  "申し訳ございません", _// Email subjects
   subjects:  {
@@ -60,7 +60,7 @@ export const _EMAIL_TERMS = {
   customer:  "お客様", _appointment:  "ご予約", _service:  "サービス", _payment:  "お支払い", _receipt:  "ご利用明細書", _total:  "合計金額", _taxIncluded:  "税込", _date:  "日付", _time:  "時間", _staff:  "スタッフ", _salon:  "サロン", _// Privacy and unsubscribe
   privacyNotice:  "個人情報の取り扱いについて", _unsubscribe:  "配信停止をご希望の場合", _unsubscribeInstructions:  "こちらのリンクから配信停止の手続きができます", _} as const;
 
-export const _EMAIL_ERROR_MESSAGES = {
+export const EMAIL_ERROR_MESSAGES = {
   SENDGRID_NOT_CONFIGURED:  "SendGrid APIキーが設定されていません", _INVALID_EMAIL_ADDRESS:  "メールアドレスが無効です", _TEMPLATE_NOT_FOUND:  "メールテンプレートが見つかりません", _PERSONALIZATION_FAILED:  "メールの個人化に失敗しました", _DELIVERY_FAILED:  "メール送信に失敗しました", _BOUNCE_LIMIT_EXCEEDED:  "配信エラーの上限に達しました", _SPAM_DETECTED:  "スパムとして検出されました", _RATE_LIMIT_EXCEEDED:  "送信レート制限に達しました", _ATTACHMENT_TOO_LARGE:  "添付ファイルのサイズが上限を超えています", _BULK_SEND_FAILED:  "一括送信に失敗しました", _} as const;
 
 // ============================================================================
@@ -489,7 +489,7 @@ export const sendGridClient = SendGridEmailClient.getInstance();
 /**
  * Initialize SendGrid client (call once on app startup)
  */
-export function _initializeSendGrid():  void {
+export function initializeSendGrid():  void {
   sendGridClient.initialize();
 }
 

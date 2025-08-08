@@ -10,18 +10,18 @@
  * - Error context preservation for debugging
  */
 
-'use client
-import React, { Component, ErrorInfo, ReactNode } from 'react
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { AlertTriangle, RefreshCw, Home, Bug } from 'lucide-react
-import { JAPANESE_TERMS } from '@salonx/japanese-compliance
-import { cn } from '@/lib/utils
+'use client'
+import React, { Component, ErrorInfo, ReactNode } from 'react'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { AlertTriangle, RefreshCw, Home, Bug } from 'lucide-react'
+import { JAPANESE_TERMS } from '@salonx/japanese-compliance'
+import { cn } from '@/lib/utils'
 // ============================================================================
 // ERROR TYPES AND INTERFACES
 // ============================================================================
 
-interface _ErrorBoundaryState {
+interface ErrorBoundaryState {
   hasError: boolean
   error: Error | null
   errorInfo: ErrorInfo | null
@@ -30,7 +30,7 @@ interface _ErrorBoundaryState {
   isRecovering: boolean
 }
 
-interface _ErrorBoundaryProps {
+interface ErrorBoundaryProps {
   children: ReactNode
   fallback?: ReactNode
   onError?: (error:  Error, _errorInfo:  ErrorInfo) => void
@@ -39,7 +39,7 @@ interface _ErrorBoundaryProps {
   componentName?: string
 }
 
-interface _ErrorContext {
+interface ErrorContext {
   componentStack: string
   timestamp: Date
   userAgent: string
@@ -59,7 +59,7 @@ enum ErrorSeverity {
   CRITICAL = 'critical'
 }
 
-interface _ErrorClassification {
+interface ErrorClassification {
   type: 'network' | 'auth' | 'validation' | 'runtime' | 'permission' | 'unknown'
   severity: ErrorSeverity
   recoverable: boolean

@@ -15,23 +15,23 @@
  * - Performance optimized with React best practices
  */
 
-'use client
-import React, { useState, useCallback, useMemo, useEffect } from 'react
-import { X, User, Phone, Mail, MapPin, Calendar, Tag, Save } from 'lucide-react
-import { Button } from '@/components/ui/button
-import { Input } from '@/components/ui/input
-import { Label } from '@/components/ui/label
-import { Textarea } from '@/components/ui/textarea
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog
-import { Badge } from '@/components/ui/badge
-import { Separator } from '@/components/ui/separator
-import { Alert, AlertDescription } from '@/components/ui/alert
-import { validateJapaneseCompliance, formatJapanesePhoneNumber, JAPANESE_TERMS_TERMS, JAPANESE_PATTERNS } from '@/lib/culturalCompliance
-import { useClients } from '@/hooks/useClients
-import type { Database } from '@salonx/shared-types
+'use client'
+import React, { useState, useCallback, useMemo, useEffect } from 'react'
+import { X, User, Phone, Mail, MapPin, Calendar, Tag, Save } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Textarea } from '@/components/ui/textarea'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { Badge } from '@/components/ui/badge'
+import { Separator } from '@/components/ui/separator'
+import { Alert, AlertDescription } from '@/components/ui/alert'
+import { validateJapaneseCompliance, formatJapanesePhoneNumber, JAPANESE_TERMS_TERMS, JAPANESE_PATTERNS } from '@/lib/culturalCompliance'
+import { useClients } from '@/hooks/useClients'
+import type { Database } from '@salonx/shared-types'
 type ClientInsert = Database['public']['Tables']['clients']['Insert']
-interface _NewClientModalProps {
+interface NewClientModalProps {
   isOpen: boolean
   onClose: () => void
   onSuccess: (client:  ClientInsert) => void
@@ -50,7 +50,7 @@ interface FormData {
   tags: string[]
 }
 
-interface _FormErrors {
+interface FormErrors {
   [key: string]: string
 }
 

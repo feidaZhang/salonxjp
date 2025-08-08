@@ -11,10 +11,10 @@
  * - Performance optimization <200ms response times
  */
 
-import { NextRequest, NextResponse } from 'next/server
-import { getUser } from '@/lib/supabase/server
-import { createClient } from '@/lib/supabase/server
-import { z } from 'zod
+import { NextRequest, NextResponse } from 'next/server'
+import { getUser } from '@/lib/supabase/server'
+import { createClient } from '@/lib/supabase/server'
+import { z } from 'zod'
 // Update product validation schema
 const UpdateProductSchema = z.object({
   name:  z.string().min(1, '商品名は必須です').optional(), _name_kana:  z.string().optional(), _sku:  z.string().nullable().optional(), _barcode:  z.string().nullable().optional(), _category:  z.string().nullable().optional(), _description:  z.string().nullable().optional(), _cost_price:  z.number().int().min(0, '仕入価格は0円以上で入力してください').optional(), _retail_price:  z.number().int().min(0, '販売価格は0円以上で入力してください').optional(), _supplier_id:  z.string().uuid('サプライヤーIDが無効です').nullable().optional(), _is_trackable:  z.boolean().optional(), _is_active:  z.boolean().optional()

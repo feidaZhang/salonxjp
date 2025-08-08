@@ -117,7 +117,7 @@ export async function _initializeAllIntegrations(salonId:  string), );
 /**
  * Get integration system health summary
  */
-export function _getIntegrationHealthSummary():  {
+export function getIntegrationHealthSummary():  {
   overallStatus) => s.status === "healthy",
     ).length;
     const degradedCount = healthStatuses.filter(_(s) => s.status === "degraded",
@@ -409,7 +409,7 @@ export async function _sendEmailNotification(
 /**
  * All Japanese terminology used across integrations
  */
-export const _INTEGRATION_TERMS = {
+export const INTEGRATION_TERMS = {
   // System names
   systemIntegration: "システム統合",
   crossSystemSync: "システム間同期",
@@ -440,7 +440,7 @@ export const _INTEGRATION_TERMS = {
 /**
  * All error messages used across integrations
  */
-export const _INTEGRATION_ERROR_MESSAGES = {
+export const INTEGRATION_ERROR_MESSAGES = {
   SYSTEM_INITIALIZATION_FAILED: "システム初期化に失敗しました",
   INTEGRATION_NOT_AVAILABLE: "統合システムが利用できません",
   DATA_SYNC_FAILED: "データ同期に失敗しました",
@@ -454,7 +454,7 @@ export const _INTEGRATION_ERROR_MESSAGES = {
 /**
  * Performance targets for all integrations
  */
-export const _INTEGRATION_PERFORMANCE_TARGETS = {
+export const INTEGRATION_PERFORMANCE_TARGETS = {
   maxResponseTime: 200, // milliseconds
   maxSyncLatency: 500, // milliseconds
   minAvailability: 0.999, // 99.9%
@@ -471,7 +471,7 @@ export const _INTEGRATION_PERFORMANCE_TARGETS = {
 /**
  * Type guard for POS service selection
  */
-export function _isPOSServiceSelection(
+export function isPOSServiceSelection(
   obj: unknown,
 ): obj is POSServiceSelection {
   return (
@@ -493,7 +493,7 @@ export function _isPOSServiceSelection(
 /**
  * Type guard for workflow step
  */
-export function _isWorkflowStep(obj: unknown): obj is WorkflowStep {
+export function isWorkflowStep(obj: unknown): obj is WorkflowStep {
   return (
     typeof obj === "object" &&
     obj !== null &&
@@ -511,7 +511,7 @@ export function _isWorkflowStep(obj: unknown): obj is WorkflowStep {
 /**
  * Type guard for integration health status
  */
-export function _isIntegrationHealth(obj: unknown): obj is IntegrationHealth {
+export function isIntegrationHealth(obj: unknown): obj is IntegrationHealth {
   return (
     typeof obj === "object" &&
     obj !== null &&

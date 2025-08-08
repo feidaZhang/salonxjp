@@ -19,7 +19,7 @@
  * - Initial render <200ms
  */
 
-'use client
+'use client'
 import React, { 
   useMemo, 
   useCallback, 
@@ -30,12 +30,12 @@ import React, {
   CSSProperties,
   forwardRef,
   useImperativeHandle
-} from 'react
-import { VariableSizeList, areEqual, ListChildComponentProps } from 'react-window
-import { FixedSizeGrid } from 'react-window
-import AutoSizer from 'react-virtualized-auto-sizer
-import { useDebouncedCallback, useThrottledCallback } from '@/lib/performance/frontend-optimization
-import { formatCurrency, formatDate } from '@salonx/japanese-compliance
+} from 'react'
+import { VariableSizeList, areEqual, ListChildComponentProps } from 'react-window'
+import { FixedSizeGrid } from 'react-window'
+import AutoSizer from 'react-virtualized-auto-sizer'
+import { useDebouncedCallback, useThrottledCallback } from '@/lib/performance/frontend-optimization'
+import { formatCurrency, formatDate } from '@salonx/japanese-compliance'
 // ============================================================================
 // INTERFACES & TYPES
 // ============================================================================
@@ -84,7 +84,7 @@ export interface EnhancedVirtualTableProps<T = any> {
   errorMessage?: string
 }
 
-interface _VirtualTableState {
+interface VirtualTableState {
   scrollTop: number
   scrollLeft: number
   visibleStartIndex: number
@@ -92,7 +92,7 @@ interface _VirtualTableState {
   isScrolling: boolean
 }
 
-export interface _VirtualTableRef {
+export interface VirtualTableRef {
   scrollToRow: (index:  number) => void
   scrollToColumn: (index:  number) => void
   forceUpdate: () => void
@@ -332,7 +332,7 @@ EnhancedVirtualTableComponent.displayName = 'EnhancedVirtualTable'
 // ENHANCED SEARCH COMPONENT
 // ============================================================================
 
-interface _TableSearchProps {
+interface TableSearchProps {
   value) => void
   placeholder?: string
   className?: string

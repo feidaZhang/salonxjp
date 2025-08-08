@@ -11,7 +11,7 @@
  * - Default values and migration support
  */
 
-import { z } from 'zod
+import { z } from 'zod'
 // Configure Zod with Japanese error messages
 const japaneseErrorMap:  z.ZodErrorMap = (issue, ctx) => {
   switch (issue.code) {
@@ -196,7 +196,7 @@ export const SalonSettingsSchema = z.object({
 })
 
 // Settings category type
-export type _SettingsCategory = 
+export type SettingsCategory = 
   | 'basic' 
   | 'businessHours' 
   | 'tax' 
@@ -237,17 +237,17 @@ export type SalonSettings = z.infer<typeof SalonSettingsSchema> & {
   lastUpdated: string
 }
 
-export type _BasicSettings = z.infer<typeof BasicSettingsSchema>
-export type _BusinessHours = z.infer<typeof BusinessHoursSchema>
-export type _TaxSettings = z.infer<typeof TaxSettingsSchema>
-export type _POSSettings = z.infer<typeof POSSettingsSchema>
-export type _NotificationSettings = z.infer<typeof NotificationSettingsSchema>
-export type _InventorySettings = z.infer<typeof InventorySettingsSchema>
-export type _AppointmentSettings = z.infer<typeof AppointmentSettingsSchema>
+export type BasicSettings = z.infer<typeof BasicSettingsSchema>
+export type BusinessHours = z.infer<typeof BusinessHoursSchema>
+export type TaxSettings = z.infer<typeof TaxSettingsSchema>
+export type POSSettings = z.infer<typeof POSSettingsSchema>
+export type NotificationSettings = z.infer<typeof NotificationSettingsSchema>
+export type InventorySettings = z.infer<typeof InventorySettingsSchema>
+export type AppointmentSettings = z.infer<typeof AppointmentSettingsSchema>
 
-export type _SettingsUpdateRequest = z.infer<typeof SettingsUpdateRequestSchema>
+export type SettingsUpdateRequest = z.infer<typeof SettingsUpdateRequestSchema>
 
-export interface _SettingsUpdateResult {
+export interface SettingsUpdateResult {
   success: boolean
   data?: {
     salonId: string
@@ -268,7 +268,7 @@ export interface _SettingsUpdateResult {
  * @param requestData - Raw request data
  * @returns Validation result with parsed data or errors
  */
-export function _validateSettingsUpdate(requestData: unknown) {
+export function validateSettingsUpdate(requestData: unknown) {
   try {
     // First validate the request structure
     const requestValidation = SettingsUpdateRequestSchema.safeParse(requestData)
@@ -330,7 +330,7 @@ export function _validateSettingsUpdate(requestData: unknown) {
  * @param settings - Complete settings object
  * @returns Validation result
  */
-export function _validateCompleteSettings(settings: unknown) {
+export function validateCompleteSettings(settings: unknown) {
   return SalonSettingsSchema.safeParse(settings)
 }
 
@@ -339,7 +339,7 @@ export function _validateCompleteSettings(settings: unknown) {
  * 
  * @returns Complete default settings object
  */
-export function _getDefaultSettings(): Omit<SalonSettings, 'salonId' | 'salonName' | 'lastUpdated'> {
+export function getDefaultSettings(): Omit<SalonSettings, 'salonId' | 'salonName' | 'lastUpdated'> {
   return {
     basic: {
       name: '',
@@ -414,7 +414,7 @@ export function _getDefaultSettings(): Omit<SalonSettings, 'salonId' | 'salonNam
  * @param version - Previous version number
  * @returns Migrated settings
  */
-export function _migrateSettings(
+export function migrateSettings(
   oldSettings: Record<string, unknown>,
   version: string
 ): Omit<SalonSettings, 'salonId' | 'salonName' | 'lastUpdated'> {

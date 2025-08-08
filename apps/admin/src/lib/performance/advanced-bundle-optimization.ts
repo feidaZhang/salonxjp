@@ -14,7 +14,7 @@
  * Advanced Performance Targets:
  * - Initial bundle size: <200KB (_33% reduction from 300KB)
  * - Time to Interactive:  <1s (50% improvement from 2s)
- * - Code splitting efficiency, _debounce} from 'lodash-es
+ * - Code splitting efficiency, _debounce} from 'lodash-es'
 // ============================================================================
 // BUNDLE ANALYSIS INTERFACES
 // ============================================================================

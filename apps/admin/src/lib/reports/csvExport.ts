@@ -10,11 +10,11 @@
  * - Cultural compliance with お客様 terminology
  */
 
-import { format } from 'date-fns
-import { ja } from 'date-fns/locale
+import { format } from 'date-fns'
+import { ja } from 'date-fns/locale'
 import type {
   ExportConfig, _CSVExportResult
-} from '@salonx/shared-types
+} from '@salonx/shared-types'
 // Import iconv-lite for Shift-JIS encoding (optional dependency)
 let iconv:  { encode?, _encoding:  string) => Buffer } | null = null
 try {
@@ -26,7 +26,7 @@ try {
 /**
  * Japanese CSV column headers for different report types
  */
-export const _CSV_HEADERS = {
+export const CSV_HEADERS = {
   DAILY_SALES:  [
     '日付', '時間', 'スタッフ名', '売上合計（税込）', '売上（税抜）', '消費税', 'サービス売上', 'サービス件数', '商品売上', '商品件数', '取引件数', '現金売上', 'カード売上', 'その他売上', '平均単価', '日本語日付'
   ], _MONTHLY_REVENUE:  [
@@ -111,7 +111,7 @@ export function convertToCSV<T extends Record<string, _unknown>>(
 /**
  * Generate daily sales CSV content
  */
-interface _DailySalesData {
+interface DailySalesData {
   date:  string
   totalSales, _total_revenue_before_tax:  formatJapaneseCurrency, _total_tax_amount:  formatJapaneseCurrency, _service_revenue:  formatJapaneseCurrency, _product_revenue:  formatJapaneseCurrency, _cash_revenue:  formatJapaneseCurrency, _card_revenue:  formatJapaneseCurrency, _other_revenue:  formatJapaneseCurrency, _average_transaction_value:  formatJapaneseCurrency, _transaction_date:  formatJapaneseDate, _formatted_date_japanese:  (value) => value // Already formatted
   }
@@ -122,7 +122,7 @@ interface _DailySalesData {
 /**
  * Generate monthly revenue CSV content
  */
-interface _MonthlyRevenueData {
+interface MonthlyRevenueData {
   month:  string
   totalRevenue, _service_revenue:  formatJapaneseCurrency, _product_revenue:  formatJapaneseCurrency, _average_transaction_value:  formatJapaneseCurrency, _mom_revenue_growth_percent:  formatJapanesePercentage, _yoy_revenue_growth_percent:  formatJapanesePercentage, _mom_customer_growth_percent:  formatJapanesePercentage, _revenue_month:  formatJapaneseMonth, _formatted_month_japanese:  (value) => value // Already formatted
   }
@@ -133,7 +133,7 @@ interface _MonthlyRevenueData {
 /**
  * Generate customer insights CSV content
  */
-interface _CustomerInsightsData {
+interface CustomerInsightsData {
   name:  string
   totalSpent, _average_spend_per_visit:  formatJapaneseCurrency, _registration_date:  formatJapaneseDate, _first_visit_date:  formatJapaneseDate, _last_visit_date:  formatJapaneseDate, _registration_cohort:  formatJapaneseMonth, _// Japanese terminology
     lifecycle_stage:  (value) => getLifecycleStageJapanese(value), _churn_risk:  (value) => getChurnRiskJapanese(value), _customer_value_segment:  (value) => getValueSegmentJapanese(value)
@@ -145,7 +145,7 @@ interface _CustomerInsightsData {
 /**
  * Generate service analytics CSV content
  */
-interface _ServiceAnalyticsData {
+interface ServiceAnalyticsData {
   serviceName:  string
   bookingCount, _total_revenue:  formatJapaneseCurrency, _average_price_charged:  formatJapaneseCurrency, _revenue_per_minute:  formatJapaneseCurrency, _revenue_category:  (value) => getRevenueCategoryJapanese(value), _popularity_category:  (value) => getPopularityCategoryJapanese(value), _efficiency_category:  (value) => getEfficiencyCategoryJapanese(value)
   }
@@ -156,7 +156,7 @@ interface _ServiceAnalyticsData {
 /**
  * Generate inventory CSV content
  */
-interface _InventoryData {
+interface InventoryData {
   productName:  string
   currentStock, _retail_price:  formatJapaneseCurrency, _current_stock_value_cost:  formatJapaneseCurrency, _current_stock_value_retail:  formatJapaneseCurrency, _revenue_30d_estimated:  formatJapaneseCurrency, _monthly_turnover_rate:  (value) => `${(value || 0).toFixed(2)}回/月`, _stock_status:  (value) => getStockStatusJapanese(value), _reorder_priority:  (value) => getReorderPriorityJapanese(value), _velocity_category:  (value) => getVelocityCategoryJapanese(value), _performance_rating:  (value) => getPerformanceRatingJapanese(value)
   }
@@ -167,7 +167,7 @@ interface _InventoryData {
 /**
  * Create and download CSV file with Shift-JIS encoding
  */
-export function _downloadCSV(content:  string, _filename:  string), { 
+export function downloadCSV(content:  string, _filename:  string), { 
       type:  'text/csv;charset=utf-8' 
     })
     
@@ -358,7 +358,7 @@ export function formatCSVData<T extends Record<string, _any>>(
 /**
  * Encode text to Shift-JIS format for Excel compatibility
  */
-export function _encodeShiftJIS(text: string): Buffer {
+export function encodeShiftJIS(text: string): Buffer {
   if (iconv && iconv.encodingExists('shift-jis')) {
     try {
       return iconv.encode(text, 'shift-jis')
@@ -376,7 +376,7 @@ export function _encodeShiftJIS(text: string): Buffer {
 /**
  * Create export headers with Japanese terminology
  */
-export function _createExportHeaders(
+export function createExportHeaders(
   reportType: 'sales' | 'customers' | 'inventory' | 'services' | Record<string, string>
 ): Record<string, string> {
   if (typeof reportType === 'object') {

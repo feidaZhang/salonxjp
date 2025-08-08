@@ -9,15 +9,15 @@
  * - Tab-based navigation above content
  */
 
-'use client
-import React, { useState } from 'react
-import { Card, CardContent } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Menu, X, BarChart3, TrendingUp, Users, Package, Calendar, PieChart, Download, RefreshCw } from 'lucide-react
-import { cn } from '@/lib/utils
-import { ReportNavigation } from './ReportNavigation
-import { ReportTabs } from './ReportTabs
-export interface _ReportsLayoutProps {
+'use client'
+import React, { useState } from 'react'
+import { Card, CardContent } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Menu, X, BarChart3, TrendingUp, Users, Package, Calendar, PieChart, Download, RefreshCw } from 'lucide-react'
+import { cn } from '@/lib/utils'
+import { ReportNavigation } from './ReportNavigation'
+import { ReportTabs } from './ReportTabs'
+export interface ReportsLayoutProps {
   children: React.ReactNode
   activeTab: string
   onTabChange: (tabId:  string) => void

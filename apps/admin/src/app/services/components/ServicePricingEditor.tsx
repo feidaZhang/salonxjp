@@ -14,18 +14,18 @@
  * - Price validation and ranges
  */
 
-'use client
-import React, { useState, _useMemo } from 'react
-import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Input } from '@/components/ui/input
-import { Label } from '@/components/ui/label
-import { Select, _SelectContent, _SelectItem, _SelectTrigger, _SelectValue } from '@/components/ui/select
-import { Dialog, _DialogContent, _DialogDescription, _DialogHeader, _DialogTitle } from '@/components/ui/dialog
-import { DollarSign, _Calculator, _TrendingUp, _TrendingDown, _Edit, _Save, _Check, _X, _Filter } from 'lucide-react
-import { cn } from '@/lib/utils
-import type { ServiceListItem } from '@salonx/shared-types
-export interface _ServicePricingEditorProps {
+'use client'
+import React, { useState, _useMemo } from 'react'
+import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Select, _SelectContent, _SelectItem, _SelectTrigger, _SelectValue } from '@/components/ui/select'
+import { Dialog, _DialogContent, _DialogDescription, _DialogHeader, _DialogTitle } from '@/components/ui/dialog'
+import { DollarSign, _Calculator, _TrendingUp, _TrendingDown, _Edit, _Save, _Check, _X, _Filter } from 'lucide-react'
+import { cn } from '@/lib/utils'
+import type { ServiceListItem } from '@salonx/shared-types'
+export interface ServicePricingEditorProps {
   /**
    * Available services with pricing
    */

@@ -29,20 +29,20 @@ const _usedBSMMockStaff:  BSMMockStaff = {
 }
 
 // Security test interfaces
-interface _SecurityTestUser {
+interface SecurityTestUser {
   id) => string[]>
   mockRoleCheck: jest.MockedFunction<(userRole:  string, _requiredRole:  string) => boolean>
   mockTenantFilter: jest.MockedFunction<(data:  unknown[], _salonId:  string) => unknown[]>
 }
 
-interface _SessionData {
+interface SessionData {
   id: string
   userId: string
   createdAt: Date
   expiresAt: Date
 }
 
-interface _SecurityEventDetails {
+interface SecurityEventDetails {
   userId?: string
   action?: string
   resource?: string

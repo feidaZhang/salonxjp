@@ -16,9 +16,9 @@
  * - Connection reliability: >99.9% uptime with auto-recovery
  */
 
-import { useEffect, useRef, useState, useCallback } from 'react
-import { createClient } from '@/lib/supabase/client
-import { useThrottle } from '@/lib/performance/optimization-utils
+import { useEffect, useRef, useState, useCallback } from 'react'
+import { createClient } from '@/lib/supabase/client'
+import { useThrottle } from '@/lib/performance/optimization-utils'
 // ============================================================================
 // JAPANESE REAL-TIME MESSAGES
 // ============================================================================

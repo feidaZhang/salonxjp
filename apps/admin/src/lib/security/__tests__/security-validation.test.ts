@@ -13,9 +13,9 @@
 import { render, screen, waitFor, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import '@testing-library/jest-dom';
-import { describe, it, expect, beforeEach, afterEach, jest } from '@jest/globals
-import { isAuthBypassEnabled, validateProductionSecurity, canAccessResource, SessionTimeoutManager, logSecurityEvent, SECURITY_MESSAGES_MESSAGES, ROLE_HIERARCHY } from '../auth-security
-import { validateEnvironment, generateCSRFToken, validateCSRFToken } from '../production-config
+import { describe, it, expect, beforeEach, afterEach, jest } from '@jest/globals'
+import { isAuthBypassEnabled, validateProductionSecurity, canAccessResource, SessionTimeoutManager, logSecurityEvent, SECURITY_MESSAGES_MESSAGES, ROLE_HIERARCHY } from '../auth-security'
+import { validateEnvironment, generateCSRFToken, validateCSRFToken } from '../production-config'
 // =============================================================================
 // MOCK ENVIRONMENT SETUP
 // =============================================================================

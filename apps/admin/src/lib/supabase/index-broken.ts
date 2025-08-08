@@ -14,7 +14,7 @@ export {
   createTenantSubscription,
   performOptimisticUpdate,
   checkConnectionHealth
-} from './client
+} from './client'
 // Server-side Supabase access
 export {
   createClient as createServerClient,
@@ -23,17 +23,17 @@ export {
   validateTenantAccess,
   createServerQuery,
   createServiceQuery
-} from './server
+} from './server'
 // Authentication and user management
 export {
   AuthProvider,
   useAuth,
   useRequireAuth
-} from './auth
+} from './auth'
 // Middleware utilities
 export {
   updateSession
-} from './middleware
+} from './middleware'
 // Type exports for convenience
 export type {
   Database,
@@ -45,9 +45,9 @@ export type {
   Appointment,
   Transaction,
   UserProfile
-} from '@salonx/shared-types
-import { useAuth, useRequireAuth } from './auth
-import { supabase, createTenantQuery } from './client
+} from '@salonx/shared-types'
+import { useAuth, useRequireAuth } from './auth'
+import { supabase, createTenantQuery } from './client'
 /**
  * Quick setup helper for new components
  * Provides commonly needed Supabase utilities

@@ -10,19 +10,19 @@
  * - Japanese form validation
  */
 
-'use client
-import React, { useState } from 'react
-import { useRouter } from 'next/navigation
-import Link from 'next/link
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Input } from '@/components/ui/input
-import { Label } from '@/components/ui/label
-import { useAuth } from '@/lib/supabase/auth
-import { JAPANESE_TERMS_TERMS, isValidJapanesePhone } from '@salonx/japanese-compliance
-import { cn } from '@/lib/utils
-import { AlertCircle, Eye, EyeOff, Loader2, Check } from 'lucide-react
-interface _RegisterFormData {
+'use client'
+import React, { useState } from 'react'
+import { useRouter } from 'next/navigation'
+import Link from 'next/link'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { useAuth } from '@/lib/supabase/auth'
+import { JAPANESE_TERMS_TERMS, isValidJapanesePhone } from '@salonx/japanese-compliance'
+import { cn } from '@/lib/utils'
+import { AlertCircle, Eye, EyeOff, Loader2, Check } from 'lucide-react'
+interface RegisterFormData {
   // User information
   email: string
   password: string
@@ -39,7 +39,7 @@ interface _RegisterFormData {
   agreedToTerms: boolean
 }
 
-interface _RegisterFormErrors {
+interface RegisterFormErrors {
   [key: string]: string | undefined
 }
 

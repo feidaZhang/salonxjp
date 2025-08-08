@@ -34,7 +34,7 @@ export interface SqlInjectionTest {
   securityStatus: "安全" | "警告" | "危険";"
 }
 
-export interface _SqlInjectionPattern {
+export interface SqlInjectionPattern {
   patternType: unknown;
 
     | "union_based""
@@ -85,7 +85,7 @@ export interface XssPreventionTest {
   securityStatus: "安全" | "警告" | "危険";"
 }
 
-export interface _XssPattern {
+export interface XssPattern {
   patternType: "stored" | "reflected" | "dom_based";"
   scriptTags: string[];
   eventHandlers: string[];
@@ -174,7 +174,7 @@ export interface DataIsolationTest {
 /**
  * Comprehensive Security Analysis Report
  */
-export interface _SecurityAnalysisReport {
+export interface SecurityAnalysisReport {
   id: string;
   reportType: "security_analysis";"
   salonId: string;
@@ -197,7 +197,7 @@ export interface _SecurityAnalysisReport {
   securityCompliance: SecurityCulturalCompliance;
 }
 
-export interface _SqlInjectionTestResult {
+export interface SqlInjectionTestResult {
   test: SqlInjectionTest;
   passed: boolean;
   vulnerabilityScore: number; // 0-10
@@ -205,7 +205,7 @@ export interface _SqlInjectionTestResult {
   remediation?: string;
 }
 
-export interface _XssPreventionTestResult {
+export interface XssPreventionTestResult {
   test: XssPreventionTest;
   passed: boolean;
   vulnerabilityScore: number;
@@ -213,7 +213,7 @@ export interface _XssPreventionTestResult {
   remediation?: string;
 }
 
-export interface _AuthBypassTestResult {
+export interface AuthBypassTestResult {
   test: AuthBypassTest;
   passed: boolean;
   vulnerabilityScore: number;
@@ -221,7 +221,7 @@ export interface _AuthBypassTestResult {
   remediation?: string;
 }
 
-export interface _DataIsolationTestResult {
+export interface DataIsolationTestResult {
   test: DataIsolationTest;
   passed: boolean;
   vulnerabilityScore: number;
@@ -241,7 +241,7 @@ export interface SecurityVulnerability {
   timeToResolve: string; // "即時" | "24時間以内" | "1週間以内""
 }
 
-export interface _SecurityRecommendation {
+export interface SecurityRecommendation {
   id: string;
   type: "preventive" | "corrective" | "detective";"
   priority: "高" | "中" | "低";"
@@ -256,7 +256,7 @@ export interface _SecurityRecommendation {
 /**
  * Security Analysis Service Operations
  */
-export interface _SecurityAnalysisOperation {
+export interface SecurityAnalysisOperation {
   operationType: unknown;
 
     | "sql_injection_test""
@@ -278,7 +278,7 @@ export interface _SecurityAnalysisOperation {
 /**
  * Security Test Results
  */
-export interface _SqlInjectionPreventionResult {
+export interface SqlInjectionPreventionResult {
   test: SqlInjectionTest;
   preventionSuccessful: boolean;
   queryBlocked: boolean;
@@ -286,7 +286,7 @@ export interface _SqlInjectionPreventionResult {
   userNotified: boolean;
 }
 
-export interface _XssPreventionResult {
+export interface XssPreventionResult {
   test: XssPreventionTest;
   preventionSuccessful: boolean;
   inputSanitized: boolean;
@@ -294,7 +294,7 @@ export interface _XssPreventionResult {
   safeDisplay: boolean;
 }
 
-export interface _AuthBypassPreventionResult {
+export interface AuthBypassPreventionResult {
   test: AuthBypassTest;
   preventionSuccessful: boolean;
   accessBlocked: boolean;
@@ -302,7 +302,7 @@ export interface _AuthBypassPreventionResult {
   urlPreserved: boolean;
 }
 
-export interface _DataIsolationResult {
+export interface DataIsolationResult {
   test: DataIsolationTest;
   isolationSuccessful: boolean;
   accessDenied: boolean;
@@ -314,7 +314,7 @@ export interface _DataIsolationResult {
 /**
  * Japanese cultural compliance for security
  */
-export interface _SecurityCulturalCompliance {
+export interface SecurityCulturalCompliance {
   terminology: {;
     security: "セキュリティ";"
     vulnerability: "脆弱性";"

@@ -82,7 +82,7 @@ const _JAPANESE_DAY_NAMES = [
 /**
  * Generate large audit log dataset with Japanese compliance
  */
-export function _generateLargeAuditLogDataset(count:  number) {
+export function generateLargeAuditLogDataset(count:  number) {
   const _auditLogs = []
   
   for (const _i = 0; i < count; i++) {
@@ -103,7 +103,7 @@ export function _generateLargeAuditLogDataset(count:  number) {
  * Generate large settings payload for performance testing
  */
 // Type for settings payload  
-interface _SettingsPayload {
+interface SettingsPayload {
   salon_name:  string
   phone_number, _BusinessHours>
   [key:  string], _phone_number:  `0${Math.floor(Math.random() * 9) + 1}-${String(Math.floor(Math.random() * 9000) + 1000)}-${String(Math.floor(Math.random() * 9000) + 1000)}`, _address:  `${faker.helpers.arrayElement(JAPANESE_ADDRESSES)}${Math.floor(Math.random() * 9) + 1}-${Math.floor(Math.random() * 20) + 1}-${Math.floor(Math.random() * 20) + 1}`, _email:  `info@${faker.internet.domainName()}`, _website:  `https, _}
@@ -140,7 +140,7 @@ interface _SettingsPayload {
 /**
  * Generate large staff dataset
  */
-export function _generateLargeStaffDataset(count, _salon_id:  `salon-${Math.floor(i / 50)}`, _// 50 staff per salon
+export function generateLargeStaffDataset(count, _salon_id:  `salon-${Math.floor(i / 50)}`, _// 50 staff per salon
       name:  `${staffName.family} ${staffName.given}`, _name_kana:  staffName.kana, _family_name:  staffName.family, _given_name:  staffName.given, _email:  `${staffName.family.toLowerCase()}${staffName.given.toLowerCase()}@salon.com`, _phone:  `090-${String(Math.floor(Math.random() * 9000) + 1000)}-${String(Math.floor(Math.random() * 9000) + 1000)}`, _role:  role.id, _role_name:  role.name, _status:  faker.helpers.arrayElement(['active', 'inactive', 'on_leave']), _hire_date:  faker.date.past({ years, _birth_date:  faker.date.birthdate({ min, _max:  60, _mode:  'age' }).toISOString(), _commission_rate:  Math.floor(Math.random() * 50) + 20, _// 20-70%
       base_salary:  Math.floor(Math.random() * 200000) + 200000, _// 200k-400k yen
       is_active:  Math.random() > 0.1, _avatar_url:  null, _bio:  generateJapaneseText(), _specialties:  generateSpecialties(), _work_schedule:  generateWorkSchedule(), _performance_metrics:  generatePerformanceMetrics(), _created_at:  faker.date.past({ years, _updated_at:  faker.date.recent({ days, _// 6 months ago

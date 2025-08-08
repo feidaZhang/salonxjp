@@ -12,7 +12,7 @@
  * - Cultural compliance with Japanese inventory practices
  */
 
-'use client
+'use client'
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { createClient } from '@/lib/supabase/client'
@@ -48,7 +48,7 @@ type _MovementWithJoins = InventoryMovement & {
 /**
  * Main inventory management hook
  */
-export function _useInventoryManagement() {
+export function useInventoryManagement() {
   const { user: user } = useAuth()
   const _queryClient = useQueryClient()
   const _supabase = createClient()
@@ -176,7 +176,7 @@ export function _useInventoryManagement() {
 /**
  * Hook for inventory alerts
  */
-export function _useInventoryAlerts() {
+export function useInventoryAlerts() {
   const { user, _isLoading:  _isLoading, _error:  _error, _refetch:  _refetch} = useQuery({
     queryKey, 'alerts', _salonId], _queryFn:  async () => {
       if (_!salonId) throw new Error('Salon ID not found')
@@ -232,7 +232,7 @@ export function _useInventoryAlerts() {
 /**
  * Hook for inventory movements/history
  */
-export function _useInventoryMovements(productId?: string) {
+export function useInventoryMovements(productId?: string) {
   const { user, _isLoading:  _isLoading, _error:  _error, _refetch:  _refetch} = useQuery({
     queryKey, 'movements', _salonId, _productId], _queryFn:  async () => {
       if (_!salonId) throw new Error('Salon ID not found')
@@ -272,7 +272,7 @@ export function _useInventoryMovements(productId?: string) {
 /**
  * Hook for dashboard data
  */
-export function _useInventoryDashboard() {
+export function useInventoryDashboard() {
   const _inventory = useInventoryManagement()
   const _alerts = useInventoryAlerts()
   const _movements = useInventoryMovements()
@@ -302,7 +302,7 @@ export function _useInventoryDashboard() {
 /**
  * Real-time inventory updates hook
  */
-export function _useInventoryRealtimeUpdates() {
+export function useInventoryRealtimeUpdates() {
   const { user: user } = useAuth()
   const _queryClient = useQueryClient()
   const _supabase = createClient()

@@ -16,19 +16,19 @@
 
 "use client"
 
-import React, { useState, _useEffect } from 'react
-import { Clock, _Calendar, _RotateCcw, _Save, _AlertCircle, _Coffee, _Copy, _Trash2 } from 'lucide-react
-import { Card, _CardContent, _CardHeader, _CardTitle, _CardDescription } from '@/components/ui/card
-import { Switch } from '@/components/ui/switch
-import { Button } from '@/components/ui/button
-import { Label } from '@/components/ui/label
-import { Badge } from '@/components/ui/badge
-import { Alert, _AlertDescription } from '@/components/ui/alert
-import { Select, _SelectContent, _SelectItem, _SelectTrigger, _SelectValue } from '@/components/ui/select
-import { TimePicker, _validateTimeRange, _formatJapaneseTime } from '@/components/ui/time-picker
-import { useCulturalCompliance } from '@/lib/culturalCompliance
-import { cn } from '@/lib/utils
-import { toast } from '@/lib/toast
+import React, { useState, _useEffect } from 'react'
+import { Clock, _Calendar, _RotateCcw, _Save, _AlertCircle, _Coffee, _Copy, _Trash2 } from 'lucide-react'
+import { Card, _CardContent, _CardHeader, _CardTitle, _CardDescription } from '@/components/ui/card'
+import { Switch } from '@/components/ui/switch'
+import { Button } from '@/components/ui/button'
+import { Label } from '@/components/ui/label'
+import { Badge } from '@/components/ui/badge'
+import { Alert, _AlertDescription } from '@/components/ui/alert'
+import { Select, _SelectContent, _SelectItem, _SelectTrigger, _SelectValue } from '@/components/ui/select'
+import { TimePicker, _validateTimeRange, _formatJapaneseTime } from '@/components/ui/time-picker'
+import { useCulturalCompliance } from '@/lib/culturalCompliance'
+import { cn } from '@/lib/utils'
+import { toast } from '@/lib/toast'
 // =============================================================================
 // TYPES
 // =============================================================================

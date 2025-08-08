@@ -13,15 +13,15 @@
  * - Initial render:  <200ms for first screen
  * - Scroll responsiveness, { 
   useState, _useEffect, _useRef, _useCallback, _useMemo, _ReactNode
-} from 'react
-import { FixedSizeList, _VariableSizeList, _ListChildComponentProps } from 'react-window
-import { FixedSizeGrid, _GridChildComponentProps } from 'react-window
-import InfiniteLoader from 'react-window-infinite-loader
-import { Skeleton } from '@/components/ui/skeleton
-import { Card } from '@/components/ui/card
-import { Input } from '@/components/ui/input
-import { Button } from '@/components/ui/button
-import { Search, _ArrowUp, _Filter } from 'lucide-react
+} from 'react'
+import { FixedSizeList, _VariableSizeList, _ListChildComponentProps } from 'react-window'
+import { FixedSizeGrid, _GridChildComponentProps } from 'react-window'
+import InfiniteLoader from 'react-window-infinite-loader'
+import { Skeleton } from '@/components/ui/skeleton'
+import { Card } from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
+import { Button } from '@/components/ui/button'
+import { Search, _ArrowUp, _Filter } from 'lucide-react'
 // ============================================================================
 // JAPANESE VIRTUALIZATION MESSAGES
 // ============================================================================

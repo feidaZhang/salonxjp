@@ -502,7 +502,7 @@ export class SalonXRedisClient {
 
 let redisClient:  SalonXRedisClient | null = null;
 
-export function _getRedisClient(), async () => {
+export function getRedisClient(), async () => {
     if (redisClient) {
       await redisClient.disconnect();
     }

@@ -46,7 +46,7 @@ import { toast } from "@/lib/toast";
 // TYPES AND INTERFACES
 // ============================================================================
 
-interface _NotificationChannel {
+interface NotificationChannel {
   id:  "line" | "email" | "sms";
   name) => void;
   language?: "ja" | "en";

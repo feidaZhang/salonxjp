@@ -12,7 +12,7 @@ export interface CustomerRiskData {
   customerValue: "premium" | "standard" | "low";
 }
 
-export function _generateCohortAnalysis(customers:  CustomerRiskData[]), _number>;
+export function generateCohortAnalysis(customers:  CustomerRiskData[]), _number>;
   }>;
   averageRetention:  number;
 } {
@@ -37,7 +37,7 @@ export function _generateCohortAnalysis(customers:  CustomerRiskData[]), _number
     cohorts:  cohortArray, _averageRetention:  72, _};
 }
 
-export function _calculateRetentionMetrics(customers:  CustomerRiskData[]), _number>;
+export function calculateRetentionMetrics(customers:  CustomerRiskData[]), _number>;
 } {
   const totalCustomers =  customers.length;
   const _retainedCustomers ) => c.lifecycleStage !== "churned",
@@ -76,7 +76,7 @@ export function _calculateRetentionMetrics(customers:  CustomerRiskData[]), _num
 /**
  * Format currency in Japanese yen format
  */
-export function _formatJapaneseCurrency(amount: number): string {
+export function formatJapaneseCurrency(amount: number): string {
   return new Intl.NumberFormat('ja-JP', {
     style: 'currency',
     currency: 'JPY',
@@ -87,7 +87,7 @@ export function _formatJapaneseCurrency(amount: number): string {
 /**
  * Format date in Japanese format
  */
-export function _formatJapaneseDate(date: string | Date): string {
+export function formatJapaneseDate(date: string | Date): string {
   const d = typeof date === 'string' ? new Date(date) : date;
   const year = d.getFullYear();
   const month = d.getMonth() + 1;

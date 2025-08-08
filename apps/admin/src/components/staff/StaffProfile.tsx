@@ -11,29 +11,35 @@
  * - Professional naming (no Marvel references)
  */
 
-'use client
-import React, { useState } from 'react
-import Link from 'next/link
-import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { StaffAvatar, _StaffForm, _RoleManager, _StaffStatusManager, _StaffSchedule } from './index
-import StaffPerformance from './StaffPerformance
-import CommissionHistory from './CommissionHistory
-import { useStaff, _useCanEditStaff, _useCanViewSensitive, _getRoleDisplayName, _getStatusDisplayName, _type StaffMember } from '@/hooks/useStaffManagement
-import { Edit, _Calendar, _Phone, _Mail, _TrendingUp, _DollarSign, _UserCheck, _Settings, _Loader2, _ArrowLeft, _AlertCircle, _BarChart3, _History, _Download } from 'lucide-react
-import { cn } from '@/lib/utils
-import { exportStaffData, _getExportPresets } from '@/lib/export/staffExport
-interface _StaffProfileProps {
+'use client'
+import React, { useState } from 'react'
+import Link from 'next/link'
+import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { StaffAvatar, StaffForm, RoleManager, StaffStatusManager, StaffSchedule } from './index'
+import StaffPerformance from './StaffPerformance'
+import CommissionHistory from './CommissionHistory'
+import { useStaff, useCanEditStaff, useCanViewSensitive, getRoleDisplayName, getStatusDisplayName, type StaffMember } from '@/hooks/useStaffManagement'
+import { Edit, Calendar, Phone, Mail, TrendingUp, DollarSign, UserCheck, Settings, Loader2, ArrowLeft, AlertCircle, BarChart3, History, Download } from 'lucide-react'
+import { cn } from '@/lib/utils'
+import { exportStaffData, getExportPresets } from '@/lib/export/staffExport'
+interface StaffProfileProps {
   staffId:  string
 }
 
-interface _ProfileState {
-  isEditing, _setState] = useState<ProfileState>({
-    isEditing:  false, _activeTab:  'overview'
+interface ProfileState {
+  isEditing: boolean
+  activeTab: string
+}
+
+export default function StaffProfile({ staffId }: StaffProfileProps) {
+  const [state, setState] = useState<ProfileState>({
+    isEditing: false, 
+    activeTab: 'overview'
   })
   const [isExporting, setIsExporting] = useState(false)
 
-  const { staff:  _staff, _isLoading:  _isLoading, _error:  _error, _refetch:  _refetch} = useStaff(staffId)
+  const { staff, isLoading, error, refetch } = useStaff(staffId)
   const canEdit = useCanEditStaff(staff?.role || 'staff')
   const canViewSensitive = useCanViewSensitive()
 

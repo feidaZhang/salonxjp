@@ -361,7 +361,7 @@ export const metricsCollector = new SalonMetricsCollector();
 /**
  * Record salon revenue with Japanese formatting
  */
-export function _recordSalonRevenue(
+export function recordSalonRevenue(
   salonId: string,
   amount: number,
   source: "pos" | "appointment" | "product" | "service",
@@ -378,7 +378,7 @@ export function _recordSalonRevenue(
 /**
  * Record appointment completion with satisfaction tracking
  */
-export function _recordAppointmentCompletion(
+export function recordAppointmentCompletion(
   salonId: string,
   appointmentId: string,
   duration: number,
@@ -409,7 +409,7 @@ export function _recordAppointmentCompletion(
 /**
  * Record cultural compliance check result
  */
-export function _recordCulturalCheck(
+export function recordCulturalCheck(
   salonId: string,
   checkType: "terminology" | "formatting" | "localization",
   isCompliant: boolean,

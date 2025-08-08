@@ -388,14 +388,14 @@ export interface LINEConfig {
 /**
  * Create LINE client instance
  */
-export function _createLINEClient(config: LINEConfig): LINEMessagingClient {
+export function createLINEClient(config: LINEConfig): LINEMessagingClient {
   return new LINEMessagingClient(config);
 }
 
 /**
  * Validate LINE configuration
  */
-export function _validateLINEConfig(config: Partial<LINEConfig>): {
+export function validateLINEConfig(config: Partial<LINEConfig>): {
   isValid: boolean;
   errors: string[];
 } {
@@ -423,7 +423,7 @@ export function _validateLINEConfig(config: Partial<LINEConfig>): {
 // ERROR MESSAGES AND CONSTANTS
 // ============================================================================
 
-export const _LINE_ERROR_MESSAGES = {
+export const LINE_ERROR_MESSAGES = {
   INVALID_CONFIG: "設定が不正です",
   RATE_LIMITED: "送信制限に達しました。しばらくお待ちください。",
   UNAUTHORIZED: "認証エラーが発生しました。設定を確認してください。",
@@ -433,7 +433,7 @@ export const _LINE_ERROR_MESSAGES = {
   WEBHOOK_VERIFICATION_FAILED: "Webhook署名の検証に失敗しました",
 } as const;
 
-export const _LINE_MESSAGE_LIMITS = {
+export const LINE_MESSAGE_LIMITS = {
   TEXT_MAX_LENGTH: 5000,
   ALT_TEXT_MAX_LENGTH: 400,
   QUICK_REPLY_MAX_ITEMS: 13,
@@ -441,7 +441,7 @@ export const _LINE_MESSAGE_LIMITS = {
   FLEX_MESSAGE_MAX_SIZE: 10000, // characters
 } as const;
 
-export const _LINE_INTEGRATION_TERMS = {
+export const LINE_INTEGRATION_TERMS = {
   lineMessage: "LINEメッセージ",
   richMessage: "リッチメッセージ",
   quickReply: "クイック返信",

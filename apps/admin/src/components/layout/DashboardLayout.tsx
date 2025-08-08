@@ -10,16 +10,16 @@
  * - Professional naming (no Marvel references)
  */
 
-'use client
-import React, { useState } from 'react
-import { useAuth } from '@/lib/supabase/auth
-import { Sidebar } from './Sidebar
-import { Button } from '@/components/ui/button
-import { formatJapaneseDateTime } from '@/lib/utils
-import { JAPANESE_TERMS } from '@salonx/japanese-compliance
-import { Menu, _X, _Plus, _Bell, _Search, _Loader2 } from 'lucide-react
-import { cn } from '@/lib/utils
-interface _DashboardLayoutProps {
+'use client'
+import React, { useState } from 'react'
+import { useAuth } from '@/lib/supabase/auth'
+import { Sidebar } from './Sidebar'
+import { Button } from '@/components/ui/button'
+import { formatJapaneseDateTime } from '@/lib/utils'
+import { JAPANESE_TERMS } from '@salonx/japanese-compliance'
+import { Menu, _X, _Plus, _Bell, _Search, _Loader2 } from 'lucide-react'
+import { cn } from '@/lib/utils'
+interface DashboardLayoutProps {
   children:  React.ReactNode
   pageTitle?, _pageTitle =  'ダッシュボード', _showNewBookingButton = true 
 }:  DashboardLayoutProps) {

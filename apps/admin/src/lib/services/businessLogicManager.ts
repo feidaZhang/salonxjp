@@ -25,8 +25,8 @@ import type {
   BusinessOperationResult,
   BusinessError,
   CulturalComplianceSummary
-} from '@/types/business.types
-import { clientBusinessLogic } from './clientBusinessLogic
+} from '@/types/business.types'
+import { clientBusinessLogic } from './clientBusinessLogic'
 /**
  * Business Logic Manager - Central coordination service
  * Complete type safety with zero `any` types
@@ -259,7 +259,7 @@ class StaffBusinessLogicService implements StaffBusinessLogic {
 /**
  * Supporting types for system health monitoring
  */
-interface _SystemHealthMetrics {
+interface SystemHealthMetrics {
   overallScore: number // 0-100
   performance: {
     overallScore: number

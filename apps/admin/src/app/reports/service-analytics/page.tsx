@@ -11,21 +11,21 @@
  * - Price optimization recommendations
  */
 
-'use client
-import React, { useState } from 'react
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select
-import { Scissors, TrendingUp, Star, Clock, DollarSign, Award, BarChart3, PieChart, Users, Target, Zap,  } from 'lucide-react
-import { ServiceAnalyticsChart } from '@/components/reports/ServiceAnalyticsChart
-import { DateRangeSelector } from '@/components/reports/DateRangeSelector
-import { ExportButton } from '@/components/reports/ExportButton
-import { RefreshButton } from '@/components/reports/RefreshButton
-import { LoadingStates } from '@/components/reports/LoadingStates
-import { ErrorBoundary } from '@/components/reports/ErrorBoundary
-import { ReportCard } from '@/components/reports/ReportCard
-import { useServiceAnalytics } from '@/hooks/reports/useServiceAnalytics
-interface _ServiceAnalyticsFilters {
+'use client'
+import React, { useState } from 'react'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { Scissors, TrendingUp, Star, Clock, DollarSign, Award, BarChart3, PieChart, Users, Target, Zap,  } from 'lucide-react'
+import { ServiceAnalyticsChart } from '@/components/reports/ServiceAnalyticsChart'
+import { DateRangeSelector } from '@/components/reports/DateRangeSelector'
+import { ExportButton } from '@/components/reports/ExportButton'
+import { RefreshButton } from '@/components/reports/RefreshButton'
+import { LoadingStates } from '@/components/reports/LoadingStates'
+import { ErrorBoundary } from '@/components/reports/ErrorBoundary'
+import { ReportCard } from '@/components/reports/ReportCard'
+import { useServiceAnalytics } from '@/hooks/reports/useServiceAnalytics'
+interface ServiceAnalyticsFilters {
   startDate: string
   endDate: string
   category?: string

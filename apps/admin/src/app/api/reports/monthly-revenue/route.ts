@@ -11,13 +11,13 @@
  * - Performance optimization <200ms response times
  */
 
-import { NextRequest, _NextResponse } from 'next/server
-import { getUser } from '@/lib/supabase/server
-import { createClient } from '@/lib/supabase/server
+import { NextRequest, _NextResponse } from 'next/server'
+import { getUser } from '@/lib/supabase/server'
+import { createClient } from '@/lib/supabase/server'
 import type { 
   MonthlyRevenueSummaryRow, _ReportApiResponse, _PaginatedReportResponse
-} from '@salonx/shared-types
-interface _MonthlyRevenueData {
+} from '@salonx/shared-types'
+interface MonthlyRevenueData {
   salonId:  string
   reportType, _defaults to current)
  * - months:  Number of months to include (optional, _default:  12)

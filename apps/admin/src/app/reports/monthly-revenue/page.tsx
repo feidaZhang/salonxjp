@@ -11,20 +11,20 @@
  * - Professional Japanese formatting
  */
 
-'use client
-import React, { useState } from 'react
-import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Select, _SelectContent, _SelectItem, _SelectTrigger, _SelectValue } from '@/components/ui/select
-import { TrendingUp, _Calendar, _Target, _BarChart3, _PieChart, _RefreshCw, _CheckCircle2 } from 'lucide-react
-import { RevenueChart } from '@/components/reports/RevenueChart
-import { ExportButton } from '@/components/reports/ExportButton
-import { RefreshButton } from '@/components/reports/RefreshButton
-import { LoadingStates } from '@/components/reports/LoadingStates
-import { ErrorBoundary } from '@/components/reports/ErrorBoundary
-import { ReportCard } from '@/components/reports/ReportCard
-import { useMonthlyRevenue } from '@/hooks/reports/useMonthlyRevenue
-interface _MonthlyRevenueFilters {
+'use client'
+import React, { useState } from 'react'
+import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Select, _SelectContent, _SelectItem, _SelectTrigger, _SelectValue } from '@/components/ui/select'
+import { TrendingUp, _Calendar, _Target, _BarChart3, _PieChart, _RefreshCw, _CheckCircle2 } from 'lucide-react'
+import { RevenueChart } from '@/components/reports/RevenueChart'
+import { ExportButton } from '@/components/reports/ExportButton'
+import { RefreshButton } from '@/components/reports/RefreshButton'
+import { LoadingStates } from '@/components/reports/LoadingStates'
+import { ErrorBoundary } from '@/components/reports/ErrorBoundary'
+import { ReportCard } from '@/components/reports/ReportCard'
+import { useMonthlyRevenue } from '@/hooks/reports/useMonthlyRevenue'
+interface MonthlyRevenueFilters {
   year:  number
   month?, '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'
 ]

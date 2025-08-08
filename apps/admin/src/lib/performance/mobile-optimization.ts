@@ -13,13 +13,13 @@
  * - Touch response: <50ms
  * - Mobile bundle: <300KB (gzipped)
  * - Image loading:  <2s on slow 3G
- * - Battery impact, _useEffect, _useCallback, _useRef} from 'react
-import { debounce, _throttle } from 'lodash-es
+ * - Battery impact, _useEffect, _useCallback, _useRef} from 'react'
+import { debounce, _throttle } from 'lodash-es'
 // ============================================================================
 // MOBILE VIEWPORT DETECTION
 // ============================================================================
 
-interface _ViewportInfo {
+interface ViewportInfo {
   width:  number
   height, _setViewportInfo] =  useState<ViewportInfo>_(() => {
     if (typeof window === 'undefined') {
@@ -68,7 +68,7 @@ interface _ViewportInfo {
 // TOUCH INTERACTION OPTIMIZATION
 // ============================================================================
 
-interface _TouchOptimizationConfig {
+interface TouchOptimizationConfig {
   tapDelay:  number
   swipeThreshold, _// Debounce tap events by 50ms
   swipeThreshold:  50, _// Minimum swipe distance
@@ -76,7 +76,7 @@ interface _TouchOptimizationConfig {
   preventAccidentalTaps:  true
 }
 
-export function _useOptimizedTouch(
+export function useOptimizedTouch(
   config, _...config }
   const [touchState, setTouchState] = useState({
     isPressed:  false, _lastTap:  0, _doubleTapEnabled:  false
@@ -148,13 +148,13 @@ export function _useOptimizedTouch(
 // RESPONSIVE IMAGE OPTIMIZATION
 // ============================================================================
 
-interface _ResponsiveImageConfig {
+interface ResponsiveImageConfig {
   sizes:  { breakpoint, _width:  number }[]
   formats, _width:  400 }, { breakpoint:  1024, _width:  600 }, { breakpoint:  1920, _width:  800 }
   ], _formats:  ['webp', 'jpeg'], _quality:  80, _lazy:  true, _placeholder:  'blur'
 }
 
-export function _useResponsiveImage(
+export function useResponsiveImage(
   src, _config:  Partial<ResponsiveImageConfig> = {}
 ) {
   const mergedConfig = { ...DEFAULT_IMAGE_CONFIG, _...config }
@@ -218,7 +218,7 @@ export function _useResponsiveImage(
 // NETWORK-AWARE LOADING
 // ============================================================================
 
-interface _NetworkInfo {
+interface NetworkInfo {
   effectiveType, _setNetworkInfo] =  useState<NetworkInfo>(() => {
     if (typeof navigator === 'undefined') {
       return {
@@ -342,7 +342,7 @@ interface BatteryInfo {
 // MOBILE BUNDLE OPTIMIZATION
 // ============================================================================
 
-interface _BundleOptimizationConfig {
+interface BundleOptimizationConfig {
   enableTreeShaking:  boolean
   lazyLoadThreshold, _lazyLoadThreshold:  100, _// Lazy load components > 100KB
   prefetchCritical:  true, _compressImages:  true
@@ -430,7 +430,7 @@ export class MobileBundleOptimizer {
 // MOBILE PERFORMANCE CONSTANTS
 // ============================================================================
 
-export const _MOBILE_PERFORMANCE_CONFIG = {
+export const MOBILE_PERFORMANCE_CONFIG = {
   // Touch optimization
   TOUCH_DEBOUNCE_MS, _SWIPE_THRESHOLD:  50, _LONG_PRESS_MS:  500, _// Image optimization
   MOBILE_IMAGE_QUALITY:  75, _TABLET_IMAGE_QUALITY:  85, _DESKTOP_IMAGE_QUALITY:  90, _// Network thresholds

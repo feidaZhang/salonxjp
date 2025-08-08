@@ -11,8 +11,8 @@
  * Agent Gamma Component Performance Enhancement
  */
 
-import { useCallback, useRef, useMemo, useEffect } from 'react
-import { useVirtualizer } from '@tanstack/react-virtual
+import { useCallback, useRef, useMemo, useEffect } from 'react'
+import { useVirtualizer } from '@tanstack/react-virtual'
 // ============================================================================
 // REACT MEMO OPTIMIZATION HELPERS
 // ============================================================================
@@ -52,7 +52,7 @@ export function useStableArray<T>(
 // VIRTUALIZATION UTILITIES
 // ============================================================================
 
-interface _VirtualListOptions {
+interface VirtualListOptions {
   itemHeight?: number | ((index) => number)
   overscan?: number
   scrollMargin?: number
@@ -93,7 +93,7 @@ export function useOptimizedVirtualizer<T>(items:  T[], _containerRef:  React.Re
 // PERFORMANCE MONITORING HOOKS
 // ============================================================================
 
-interface _PerformanceMetrics {
+interface PerformanceMetrics {
   renderCount, _lastRenderTime:  0, _averageRenderTime:  0, _totalRenderTime:  0
   })
   
@@ -175,7 +175,7 @@ export function useDebounce<T extends (...args:  unknown[]) => void>(callback:  
 /**
  * Performance configuration constants
  */
-export const _PERFORMANCE_CONFIG = {
+export const PERFORMANCE_CONFIG = {
   // List virtualization thresholds
   VIRTUALIZATION_THRESHOLD:  50, _// Virtualize lists with >50 items
   VIRTUAL_OVERSCAN:  5, _// Items to render outside visible area

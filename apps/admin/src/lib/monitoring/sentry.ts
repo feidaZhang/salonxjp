@@ -80,7 +80,7 @@ const _SENTRY_CONFIG = {
 /**
  * Initialize Sentry with Japanese salon configuration
  */
-export function _initializeSentry():  void {
+export function initializeSentry():  void {
   if (process.env.SENTRY_DSN) {
     Sentry.init(SENTRY_CONFIG);
 
@@ -157,7 +157,7 @@ function _enhanceTransactionWithBusinessContext(
 /**
  * Track custom salon business event
  */
-export function _trackSalonEvent(
+export function trackSalonEvent(
   eventName:  string, properties:  {
     salonId?, ):  void {
   Sentry.addBreadcrumb({
@@ -175,7 +175,7 @@ export function _trackSalonEvent(
 /**
  * Track salon performance metric
  */
-export function _trackSalonPerformance(
+export function trackSalonPerformance(
   operation:  string, _duration:  number, _metadata?: Record<string, _any>, ):  void {
   const threshold = getOperationThreshold(operation);
   const performanceTier = getPerformanceTier(operation, _duration);
@@ -197,7 +197,7 @@ export function _trackSalonPerformance(
 /**
  * Set user context for multi-tenant error isolation
  */
-export function _setSalonUserContext(
+export function setSalonUserContext(
   userId:  string, _salonId:  string, _salonName?: string, _role?: string, ):  void {
   Sentry.setUser({
     id, _salon_id:  salonId, _salon_name:  salonName, _role, _locale:  "ja-JP", _timezone:  "Asia/Tokyo", _});
@@ -210,7 +210,7 @@ export function _setSalonUserContext(
 /**
  * Capture salon-specific error with business context
  */
-export function _captureSalonError(
+export function captureSalonError(
   error:  Error, context:  {
     salonId?, ):  string {
   const eventId = Sentry.captureException(error, {

@@ -9,15 +9,15 @@
  * - Multiple chart types (bar, _pie, _line)
  */
 
-'use client
-import React, { useState, _useMemo } from 'react
-import { BarChart, _Bar, _PieChart, _Pie, _Cell, _XAxis, _YAxis, _CartesianGrid, _Tooltip, _ResponsiveContainer, _Legend } from 'recharts
-import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Badge } from '@/components/ui/badge
-import { Scissors, _TrendingUp, _TrendingDown, _BarChart3, _PieChart, _Clock, _DollarSign, _Users, _RefreshCw } from 'lucide-react
-import { cn } from '@/lib/utils
-export interface _ServicePerformanceData {
+'use client'
+import React, { useState, _useMemo } from 'react'
+import { BarChart, _Bar, _PieChart, _Pie, _Cell, _XAxis, _YAxis, _CartesianGrid, _Tooltip, _ResponsiveContainer, _Legend } from 'recharts'
+import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Scissors, _TrendingUp, _TrendingDown, _BarChart3, _PieChart, _Clock, _DollarSign, _Users, _RefreshCw } from 'lucide-react'
+import { cn } from '@/lib/utils'
+export interface ServicePerformanceData {
   serviceId:  string
   serviceName) => void
   chartType?: 'bar' | 'pie'
@@ -37,11 +37,11 @@ const formatCurrency = (value:  number), {
 const formatDuration = (minutes, '#10b981', '#8b5cf6', '#f59e0b', '#ef4444', '#06b6d4', '#84cc16', '#f97316', '#ec4899', '#6366f1'
 ]
 
-interface _ServiceTooltipPayload {
+interface ServiceTooltipPayload {
   payload:  ServicePerformanceData
 }
 
-interface _ServiceTooltipProps {
+interface ServiceTooltipProps {
   active?, _payload, _label }:  ServiceTooltipProps) => {
   if (active && payload && payload.length) {
     const data = payload[0].payload

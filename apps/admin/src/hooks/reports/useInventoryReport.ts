@@ -9,7 +9,7 @@
  * - Financial impact analysis and profitability tracking
  */
 
-'use client
+'use client'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect } from 'react'
 import { createClient } from '@/lib/supabase/client'
@@ -17,7 +17,7 @@ import { toast } from '@/lib/toast'
 import type { InventoryAnalyticsData, PaginatedReportResponse } from '@salonx/shared-types'
 const _supabase = createClient()
 
-interface _UseInventoryReportOptions {
+interface UseInventoryReportOptions {
   stockStatus?:  'out_of_stock' | 'low_stock' | 'normal_stock' | 'overstock'
   velocityCategory?) => {
   const _queryClient = useQueryClient()
@@ -117,7 +117,7 @@ interface _UseInventoryReportOptions {
 /**
  * Hook for critical inventory alerts
  */
-export const _useCriticalInventoryAlerts =  () => {
+export const useCriticalInventoryAlerts =  () => {
   const { data: _data, isLoading: _isLoading, error: _error, refetch: _refetch} = useInventoryReport({
     alertsOnly:  true, _sortBy:  'days_remaining', _limit:  50 // Focus on most critical alerts
   })
@@ -138,7 +138,7 @@ export const _useCriticalInventoryAlerts =  () => {
 /**
  * Hook for inventory turnover analysis
  */
-export const _useInventoryTurnover =  () => {
+export const useInventoryTurnover =  () => {
   const { data: _data, isLoading: _isLoading, error: _error} = useInventoryReport({
     sortBy:  'turnover_rate', _limit:  200 // Get comprehensive data for turnover analysis
   })
@@ -163,7 +163,7 @@ export const _useInventoryTurnover =  () => {
 /**
  * Hook for inventory valuation and financial impact
  */
-export const _useInventoryValuation =  () => {
+export const useInventoryValuation =  () => {
   const { data: _data, isLoading: _isLoading, error: _error} = useInventoryReport({
     sortBy:  'stock_value', _limit:  500 // Get all products for valuation
   })
@@ -191,7 +191,7 @@ export const _useInventoryValuation =  () => {
 /**
  * Hook for inventory reorder recommendations
  */
-export const _useInventoryReorderRecommendations =  () => {
+export const useInventoryReorderRecommendations =  () => {
   const { data: _data, isLoading: _isLoading, error: _error} = useInventoryReport({
     alertsOnly:  false, _sortBy:  'days_remaining', _limit:  300
   })
@@ -221,7 +221,7 @@ export const _useInventoryReorderRecommendations =  () => {
 /**
  * Hook for exporting inventory data
  */
-export const _useExportInventoryReport =  () => {
+export const useExportInventoryReport =  () => {
   const _exportToCSV = async (options:  UseInventoryReportOptions & { filename?) => {
     try {
       const _params = new URLSearchParams({

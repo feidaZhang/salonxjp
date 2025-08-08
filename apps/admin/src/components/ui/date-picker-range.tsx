@@ -9,14 +9,14 @@ import { Button } from "@/components/ui/button"
 import { Calendar } from "@/components/ui/calendar"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 
-interface _DatePickerWithRangeProps {
+interface DatePickerWithRangeProps {
   from: Date | null
   to: Date | null
   onSelect: (range:  DateRange | undefined) => void
   className?: string
 }
 
-export function _DatePickerWithRange({
+export function DatePickerWithRange({
   from,
   to,
   onSelect,

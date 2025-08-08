@@ -1,7 +1,7 @@
 import { clsx, type ClassValue } from "clsx"
 import { twMerge } from "tailwind-merge"
 
-export function _cn(...inputs: ClassValue[]) {
+export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
 
@@ -10,7 +10,7 @@ export function _cn(...inputs: ClassValue[]) {
  * @param date - Date to format
  * @returns Formatted Japanese date time string
  */
-export function _formatJapaneseDateTime(date: Date): string {
+export function formatJapaneseDateTime(date: Date): string {
   return new Intl.DateTimeFormat('ja-JP', {
     year: 'numeric',
     month: 'long',

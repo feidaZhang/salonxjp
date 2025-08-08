@@ -11,22 +11,22 @@
  * - Professional naming (no Marvel references)
  */
 
-'use client
-import React, { useState, _useMemo, _memo } from 'react
-import { format, _subDays, _startOfMonth, _endOfMonth, _isWithinInterval, _parseISO } from 'date-fns
-import { ja } from 'date-fns/locale
-import { BarChart, _Bar, _XAxis, _YAxis, _CartesianGrid, _Tooltip, _ResponsiveContainer, _Legend } from 'recharts
-import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { formatCurrency } from '@salonx/japanese-compliance
-import { ChevronRight, _ChevronDown, _Filter, _RefreshCw } from 'lucide-react
-import { ChartFilters, _type FilterState } from './ChartFilters
-import { useRevenueChartData } from '@/hooks/useRevenueChartData
+'use client'
+import React, { useState, _useMemo, _memo } from 'react'
+import { format, _subDays, _startOfMonth, _endOfMonth, _isWithinInterval, _parseISO } from 'date-fns'
+import { ja } from 'date-fns/locale'
+import { BarChart, _Bar, _XAxis, _YAxis, _CartesianGrid, _Tooltip, _ResponsiveContainer, _Legend } from 'recharts'
+import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { formatCurrency } from '@salonx/japanese-compliance'
+import { ChevronRight, _ChevronDown, _Filter, _RefreshCw } from 'lucide-react'
+import { ChartFilters, _type FilterState } from './ChartFilters'
+import { useRevenueChartData } from '@/hooks/useRevenueChartData'
 // ============================================================================
 // INTERFACES
 // ============================================================================
 
-export interface _RevenueDataPoint {
+export interface RevenueDataPoint {
   date:  string
   displayDate, _number>
   serviceBreakdown:  Record<string, _number>
@@ -74,7 +74,7 @@ const RevenueChartComponent:  React.FC = () => {
   }, _[chartData])
 
   // Tooltip interface for Recharts
-  interface _TooltipProps {
+  interface TooltipProps {
     active?: boolean
     payload?, _payload, _label }:  TooltipProps) => {
     if (active && payload && payload.length) {

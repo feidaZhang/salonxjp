@@ -12,11 +12,11 @@
  * - Japanese cultural compliance
  */
 
-import { createClient } from '@/lib/supabase/client
-import { logAuditTrail } from './audit
+import { createClient } from '@/lib/supabase/client'
+import { logAuditTrail } from './audit'
 import type { 
   SalonSettings, _SettingsCategory, _BusinessHours, _SettingsUpdateResult 
-} from '@/types/settings
+} from '@/types/settings'
 /**
  * Fetch salon settings with automatic RLS filtering
  * 

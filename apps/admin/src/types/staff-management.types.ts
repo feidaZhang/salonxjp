@@ -9,7 +9,7 @@
 /**
  * BSM STAFF-001: Staff invitation and onboarding
  */
-export interface _StaffInvitation {
+export interface StaffInvitation {
   id: string;
   email: string;
   role: StaffRole;
@@ -26,7 +26,7 @@ export interface _StaffInvitation {
   };
 }
 
-export type _InvitationStatus = "pending" | "accepted" | "expired" | "cancelled";"
+export type InvitationStatus = "pending" | "accepted" | "expired" | "cancelled";"
 
 export type StaffRole =
   | "owner""
@@ -38,7 +38,7 @@ export type StaffRole =
 /**
  * BSM STAFF-002: Schedule management and shift assignment
  */
-export interface _StaffSchedule {
+export interface StaffSchedule {
   id: string;
   staffId: string;
   salonId: string;
@@ -52,7 +52,7 @@ export interface _StaffSchedule {
   notificationSent: boolean;
 }
 
-export interface _WeeklySchedulePattern {
+export interface WeeklySchedulePattern {
   monday?: DaySchedule;
   tuesday?: DaySchedule;
   wednesday?: DaySchedule;
@@ -71,14 +71,14 @@ export interface DaySchedule {
   notes?: string;
 }
 
-export interface _CustomScheduleEntry {
+export interface CustomScheduleEntry {
   date: string; // "2024-01-15""
   schedule?: DaySchedule;
   override: boolean; // Overrides weekly pattern
   reason?: string;
 }
 
-export interface _ScheduleConflict {
+export interface ScheduleConflict {
   type: "overlap" | "insufficient_coverage" | "break_violation";"
   description: string;
   affectedStaff: string[];
@@ -88,7 +88,7 @@ export interface _ScheduleConflict {
 /**
  * BSM STAFF-003: Role assignment and permissions
  */
-export interface _StaffRoleAssignment {
+export interface StaffRoleAssignment {
   id: string;
   staffId: string;
   salonId: string;
@@ -103,7 +103,7 @@ export interface _StaffRoleAssignment {
   auditLogEntry: string;
 }
 
-export interface _RolePermissions {
+export interface RolePermissions {
   // Core salon operations
   canViewDashboard: boolean;
   canManageAppointments: boolean;
@@ -141,7 +141,7 @@ export interface _RolePermissions {
 /**
  * BSM STAFF-004: Staff deactivation and lifecycle management
  */
-export interface _StaffDeactivation {
+export interface StaffDeactivation {
   id: string;
   staffId: string;
   salonId: string;
@@ -164,7 +164,7 @@ export type DeactivationReason =
   | "performance_issues""
   | "other";"
 
-export interface _FutureAppointmentAction {
+export interface FutureAppointmentAction {
   appointmentId: string;
   clientId: string;
   scheduledDate: Date;
@@ -175,7 +175,7 @@ export interface _FutureAppointmentAction {
   rescheduled: boolean;
 }
 
-export interface _DataRetentionPolicy {
+export interface DataRetentionPolicy {
   personalDataRetained: boolean;
   performanceDataRetained: boolean;
   scheduleHistoryRetained: boolean;
@@ -185,7 +185,7 @@ export interface _DataRetentionPolicy {
   anonymizationApplied: boolean;
 }
 
-export interface _AccessRevocationLog {
+export interface AccessRevocationLog {
   supabaseUserDeactivated: boolean;
   sessionTokensInvalidated: boolean;
   permissionsRevoked: boolean;
@@ -195,7 +195,7 @@ export interface _AccessRevocationLog {
   verificationChecks: AccessVerificationCheck[];
 }
 
-export interface _AccessVerificationCheck {
+export interface AccessVerificationCheck {
   checkType: "login_attempt" | "api_access" | "mobile_app_access";"
   attemptTimestamp: Date;
   accessDenied: boolean;
@@ -206,7 +206,7 @@ export interface _AccessVerificationCheck {
 /**
  * Core staff member profile
  */
-export interface _StaffMember {
+export interface StaffMember {
   id: string;
   supabaseUserId?: string;
   salonId: string;
@@ -248,7 +248,7 @@ export type StaffStatus =
   | "on_leave""
   | "terminated";"
 
-export interface _EmergencyContact {
+export interface EmergencyContact {
   name: string;
   relationship: string;
   phoneNumber: string;
@@ -258,7 +258,7 @@ export interface _EmergencyContact {
 /**
  * Staff management service operations
  */
-export interface _StaffManagementOperation {
+export interface StaffManagementOperation {
   operationType: unknown;
 
     | "invite_staff""
@@ -279,7 +279,7 @@ export interface _StaffManagementOperation {
 /**
  * Staff management service responses
  */
-export interface _StaffInvitationResult {
+export interface StaffInvitationResult {
   invitation: StaffInvitation;
   supabaseUserCreated: boolean;
   emailSent: boolean;
@@ -287,7 +287,7 @@ export interface _StaffInvitationResult {
   expirationWarning: string;
 }
 
-export interface _ScheduleSetResult {
+export interface ScheduleSetResult {
   schedule: StaffSchedule;
   conflicts: ScheduleConflict[];
   conflictsResolved: boolean;
@@ -295,7 +295,7 @@ export interface _ScheduleSetResult {
   calendarUpdated: boolean;
 }
 
-export interface _RoleAssignmentResult {
+export interface RoleAssignmentResult {
   roleAssignment: StaffRoleAssignment;
   permissionsUpdated: boolean;
   sessionRefreshed: boolean;
@@ -303,7 +303,7 @@ export interface _RoleAssignmentResult {
   immediateEffect: boolean;
 }
 
-export interface _StaffDeactivationResult {
+export interface StaffDeactivationResult {
   deactivation: StaffDeactivation;
   accessRevoked: boolean;
   appointmentsHandled: number;
@@ -316,7 +316,7 @@ export interface _StaffDeactivationResult {
 /**
  * Japanese cultural compliance for staff management
  */
-export interface _StaffCulturalCompliance {
+export interface StaffCulturalCompliance {
   terminology: {;
     staffMember: "スタッフ";"
     owner: "オーナー";"

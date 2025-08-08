@@ -10,20 +10,20 @@
  * - Real-time data updates
  */
 
-'use client
-import React, { useState } from 'react
-import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { RefreshCw, _TrendingUp, _Clock, _Users, _CreditCard } from 'lucide-react
-import { DateRangeSelector } from '@/components/reports/DateRangeSelector
-import { FilterPanel } from '@/components/reports/FilterPanel
-import { ExportButton } from '@/components/reports/ExportButton
-import { RefreshButton } from '@/components/reports/RefreshButton
-import { LoadingStates } from '@/components/reports/LoadingStates
-import { ErrorBoundary } from '@/components/reports/ErrorBoundary
-import { ReportCard } from '@/components/reports/ReportCard
-import { useDailySalesReport } from '@/hooks/reports/useDailySalesReport
-interface _DailySalesFilters {
+'use client'
+import React, { useState } from 'react'
+import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { RefreshCw, _TrendingUp, _Clock, _Users, _CreditCard } from 'lucide-react'
+import { DateRangeSelector } from '@/components/reports/DateRangeSelector'
+import { FilterPanel } from '@/components/reports/FilterPanel'
+import { ExportButton } from '@/components/reports/ExportButton'
+import { RefreshButton } from '@/components/reports/RefreshButton'
+import { LoadingStates } from '@/components/reports/LoadingStates'
+import { ErrorBoundary } from '@/components/reports/ErrorBoundary'
+import { ReportCard } from '@/components/reports/ReportCard'
+import { useDailySalesReport } from '@/hooks/reports/useDailySalesReport'
+interface DailySalesFilters {
   startDate:  string
   endDate, _setFilters] = useState<DailySalesFilters>({
     startDate:  new Date().toISOString().split('T')[0], _endDate:  new Date().toISOString().split('T')[0]

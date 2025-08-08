@@ -9,20 +9,20 @@
  * - Mobile-responsive design
  */
 
-'use client
-import React from 'react
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { BarChart3, TrendingUp, Users, Package, Calendar, AlertCircle, ArrowRight, Download, RefreshCw } from 'lucide-react
-import { useRouter } from 'next/navigation
-import { MetricsCards } from '@/components/reports/MetricsCards
-import { RevenueChart } from '@/components/reports/RevenueChart
-import { InventoryAlertsList } from '@/components/reports/InventoryAlertsList
-import { useDailySalesReport } from '@/hooks/reports/useDailySalesReport
-import { useMonthlyRevenue } from '@/hooks/reports/useMonthlyRevenue
-import { useInventoryReport } from '@/hooks/reports/useInventoryReport
-import { LoadingStates } from '@/components/reports/LoadingStates
-import { ErrorBoundary } from '@/components/reports/ErrorBoundary
+'use client'
+import React from 'react'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { BarChart3, TrendingUp, Users, Package, Calendar, AlertCircle, ArrowRight, Download, RefreshCw } from 'lucide-react'
+import { useRouter } from 'next/navigation'
+import { MetricsCards } from '@/components/reports/MetricsCards'
+import { RevenueChart } from '@/components/reports/RevenueChart'
+import { InventoryAlertsList } from '@/components/reports/InventoryAlertsList'
+import { useDailySalesReport } from '@/hooks/reports/useDailySalesReport'
+import { useMonthlyRevenue } from '@/hooks/reports/useMonthlyRevenue'
+import { useInventoryReport } from '@/hooks/reports/useInventoryReport'
+import { LoadingStates } from '@/components/reports/LoadingStates'
+import { ErrorBoundary } from '@/components/reports/ErrorBoundary'
 const _REPORT_QUICK_ACCESS = [
   {
     id: 'daily-sales',

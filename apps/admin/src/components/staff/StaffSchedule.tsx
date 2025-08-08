@@ -12,26 +12,26 @@
  * - Japanese cultural compliance
  */
 
-'use client
-import React, { useState, _useMemo } from 'react
-import { Calendar, _Clock, _Users, _Plus, _Settings, _AlertCircle } from 'lucide-react
-import { Card, _CardContent, _CardHeader, _CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Badge } from '@/components/ui/badge
-import { Tabs, _TabsContent, _TabsList, _TabsTrigger } from '@/components/ui/tabs
-import { Calendar } from '@/components/ui/calendar
-import { Alert, _AlertDescription } from '@/components/ui/alert
-import { AvailabilityCalendar } from './AvailabilityCalendar
-import { BreakTimeManager } from './BreakTimeManager
-import { useDailyScheduleView, _useCanManageSchedules, _type DailyScheduleView } from '@/hooks/useStaffSchedule
-import { getScheduleDisplayInfo, _formatBreakDuration, _getBreakDisplayName, _SCHEDULE_TERMS } from '@/lib/holidays/japaneseHolidays
-import { formatJapaneseDateVariants } from '@salonx/japanese-compliance
-import { cn } from '@/lib/utils
+'use client'
+import React, { useState, _useMemo } from 'react'
+import { Calendar, _Clock, _Users, _Plus, _Settings, _AlertCircle } from 'lucide-react'
+import { Card, _CardContent, _CardHeader, _CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Tabs, _TabsContent, _TabsList, _TabsTrigger } from '@/components/ui/tabs'
+import { Calendar } from '@/components/ui/calendar'
+import { Alert, _AlertDescription } from '@/components/ui/alert'
+import { AvailabilityCalendar } from './AvailabilityCalendar'
+import { BreakTimeManager } from './BreakTimeManager'
+import { useDailyScheduleView, _useCanManageSchedules, _type DailyScheduleView } from '@/hooks/useStaffSchedule'
+import { getScheduleDisplayInfo, _formatBreakDuration, _getBreakDisplayName, _SCHEDULE_TERMS } from '@/lib/holidays/japaneseHolidays'
+import { formatJapaneseDateVariants } from '@salonx/japanese-compliance'
+import { cn } from '@/lib/utils'
 // =============================================================================
 // TYPES
 // =============================================================================
 
-interface _StaffScheduleProps {
+interface StaffScheduleProps {
   className?: string
   initialDate?, _initialDate = new Date() }:  StaffScheduleProps) {
   const [viewMode, setViewMode] = useState<ScheduleViewMode>({
@@ -180,7 +180,7 @@ interface _StaffScheduleProps {
 // STAFF SCHEDULE LIST COMPONENT
 // =============================================================================
 
-interface _StaffScheduleListProps {
+interface StaffScheduleListProps {
   dailyView:  DailyScheduleView | undefined
   onStaffSelect) => void
   selectedStaffId: string | null

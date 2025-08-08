@@ -14,7 +14,7 @@
 
 // Core settings interfaces aligned with validation schemas
 
-export interface _Address {
+export interface Address {
   postalCode?: string
   prefecture?: string
   city?: string
@@ -52,7 +52,7 @@ export interface TaxSettings {
   roundingRule: 'floor' | 'ceil' | 'round''
 }
 
-export interface _ReceiptSettings {
+export interface ReceiptSettings {
   showLogo: boolean
   footerMessage: string
   showTaxBreakdown: boolean
@@ -72,13 +72,13 @@ export interface POSSettings {
   }
 }
 
-export interface _EmailNotificationSettings {
+export interface EmailNotificationSettings {
   appointmentReminders: boolean
   lowInventoryAlerts: boolean
   dailyReports: boolean
 }
 
-export interface _SystemNotificationSettings {
+export interface SystemNotificationSettings {
   realTimeUpdates: boolean
   soundNotifications: boolean
 }
@@ -127,12 +127,12 @@ export type SettingsCategory =
   | 'appointment''
   | 'batch''
 // API request/response types
-export interface _SettingsUpdateRequest {
+export interface SettingsUpdateRequest {
   category: Exclude<SettingsCategory, 'batch'>'
   data: Record<string, unknown>
 }
 
-export interface _SettingsUpdateResult {
+export interface SettingsUpdateResult {
   success: boolean
   data?: {
     salonId: string
@@ -147,7 +147,7 @@ export interface _SettingsUpdateResult {
   }
 }
 
-export interface _SettingsResponse {
+export interface SettingsResponse {
   success: boolean
   data?: {
     salonId: string
@@ -163,7 +163,7 @@ export interface _SettingsResponse {
 }
 
 // Real-time subscription types
-export interface _SettingsChangeEvent {
+export interface SettingsChangeEvent {
   type: 'settings_updated''
   salonId: string
   category: SettingsCategory
@@ -173,7 +173,7 @@ export interface _SettingsChangeEvent {
   timestamp: string
 }
 
-export interface _SettingsSubscription {
+export interface SettingsSubscription {
   subscription: {
     unsubscribe: () => void
   }
@@ -181,7 +181,7 @@ export interface _SettingsSubscription {
 }
 
 // Audit trail types
-export interface _SettingsAuditLog {
+export interface SettingsAuditLog {
   id: string
   timestamp: string
   category: string
@@ -204,7 +204,7 @@ export interface _SettingsAuditLog {
   }
 }
 
-export interface _AuditQueryOptions {
+export interface AuditQueryOptions {
   category?: string
   startDate?: string
   endDate?: string
@@ -213,7 +213,7 @@ export interface _AuditQueryOptions {
   userId?: string
 }
 
-export interface _AuditResponse {
+export interface AuditResponse {
   success: boolean
   data?: {
     logs: SettingsAuditLog[]
@@ -235,7 +235,7 @@ export interface _AuditResponse {
 }
 
 // Error types for Japanese localization
-export interface _SettingsError {
+export interface SettingsError {
   code: string
   message: string
   details?: Array<{
@@ -253,7 +253,7 @@ export interface ValidationError extends SettingsError {
 }
 
 // Form state types for UI components
-export interface _SettingsFormState {
+export interface SettingsFormState {
   category: SettingsCategory
   data: Record<string, unknown>
   isLoading: boolean
@@ -262,7 +262,7 @@ export interface _SettingsFormState {
   errors: Record<string, string>
 }
 
-export interface _SettingsFormMethods {
+export interface SettingsFormMethods {
   setValue: (field:  string, _value:  unknown) => void
   getValue: (field:  string) => unknown
   setError: (field:  string, _message:  string) => void
@@ -272,7 +272,7 @@ export interface _SettingsFormMethods {
 }
 
 // Settings context for React providers
-export interface _SettingsContextValue {
+export interface SettingsContextValue {
   settings: SalonSettings | null
   isLoading: boolean
   error: string | null
@@ -301,13 +301,13 @@ export type SettingsCategoryData<T extends SettingsCategory> =
   T extends 'appointment' ? AppointmentSettings :'
 never: unknown;
 // Migration types for backward compatibility
-export interface _SettingsMigration {
+export interface SettingsMigration {
   fromVersion: string
   toVersion: string
   migrate: (oldSettings:  Record<string, _unknown>) => SalonSettings
 }
 
-export interface _SettingsVersion {
+export interface SettingsVersion {
   version: string
   schema: Record<string, unknown>
   migrations: SettingsMigration[]
@@ -322,7 +322,7 @@ export interface SettingsPerformanceMetrics {
   totalTime: number
 }
 
-export interface _SettingsPerformanceReport {
+export interface SettingsPerformanceReport {
   operation: string
   metrics: SettingsPerformanceMetrics
   timestamp: string
@@ -332,13 +332,13 @@ export interface _SettingsPerformanceReport {
 }
 
 // Batch operation types
-export interface _BatchSettingsUpdate {
+export interface BatchSettingsUpdate {
   updates: Record<SettingsCategory, Record<string, unknown>>
   userId: string
   metadata?: Record<string, unknown>
 }
 
-export interface _BatchUpdateResult {
+export interface BatchUpdateResult {
   success: boolean
   results: Array<{
     category: SettingsCategory

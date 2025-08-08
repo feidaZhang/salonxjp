@@ -14,20 +14,20 @@
  * - Professional naming (no Marvel references)
  */
 
-'use client
-import React, { useState } from 'react
-import Link from 'next/link
-import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { StaffAvatar, _StaffForm, _RoleManager, _StaffStatusManager, _StaffSchedule } from './index
-import { useStaff, _useCanEditStaff, _useCanViewSensitive, _getRoleDisplayName, _getStatusDisplayName, _type StaffMember } from '@/hooks/useStaffManagement
-import { Edit, _Calendar, _Phone, _Mail, _MapPin, _Clock, _TrendingUp, _DollarSign, _UserCheck, _Settings, _Loader2, _ArrowLeft, _Coffee, _Home, _AlertCircle, _BarChart3, _Target, _Award, _Users } from 'lucide-react
-import { cn } from '@/lib/utils
-interface _StaffProfileProps {
+'use client'
+import React, { useState } from 'react'
+import Link from 'next/link'
+import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { StaffAvatar, _StaffForm, _RoleManager, _StaffStatusManager, _StaffSchedule } from './index'
+import { useStaff, _useCanEditStaff, _useCanViewSensitive, _getRoleDisplayName, _getStatusDisplayName, _type StaffMember } from '@/hooks/useStaffManagement'
+import { Edit, _Calendar, _Phone, _Mail, _MapPin, _Clock, _TrendingUp, _DollarSign, _UserCheck, _Settings, _Loader2, _ArrowLeft, _Coffee, _Home, _AlertCircle, _BarChart3, _Target, _Award, _Users } from 'lucide-react'
+import { cn } from '@/lib/utils'
+interface StaffProfileProps {
   staffId:  string
 }
 
-interface _ProfileState {
+interface ProfileState {
   isEditing) => ({
   thisMonth:  {
     appointments, _revenue:  Math.floor(Math.random() * 200000) + 100000, _rating:  (Math.random() * 1 + 4).toFixed(1), _utilization:  Math.floor(Math.random() * 30) + 70
@@ -36,7 +36,7 @@ interface _ProfileState {
   }
 })
 
-export function _StaffProfile({ staffId }, _setState] = useState<ProfileState>({
+export function StaffProfile({ staffId }, _setState] = useState<ProfileState>({
     isEditing:  false, _activeTab:  'overview'
   })
   const [performanceData] = useState(() => getMockPerformanceData())

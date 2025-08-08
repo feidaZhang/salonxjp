@@ -23,7 +23,7 @@ import type {
 // MESSAGE TEMPLATE TYPES
 // ============================================================================
 
-export interface _AppointmentData {
+export interface AppointmentData {
   appointmentId:  string;
   customerName, ):  FlexMessage {
   const formattedDate = formatJapaneseDate(data.appointmentDate);
@@ -85,7 +85,7 @@ export interface _AppointmentData {
 /**
  * Simple text appointment confirmation
  */
-export function _createAppointmentConfirmationText(
+export function createAppointmentConfirmationText(
   data:  AppointmentData, ):  string {
   const formattedDate = formatJapaneseDate(data.appointmentDate);
   const formattedPrice = formatJapaneseCurrency(data.price);
@@ -159,7 +159,7 @@ ${data.customerName} 様
 /**
  * Simple text appointment reminder
  */
-export function _createAppointmentReminderText(data:  ReminderData), ):  FlexMessage {
+export function createAppointmentReminderText(data:  ReminderData), ):  FlexMessage {
   const formattedSubtotal = formatJapaneseCurrency(data.subtotal);
   const formattedTax = formatJapaneseCurrency(data.tax);
   const formattedTotal = formatJapaneseCurrency(data.total);
@@ -229,7 +229,7 @@ export function _createAppointmentReminderText(data:  ReminderData), ):  FlexMes
 /**
  * Service completion message with gratitude
  */
-export function _createServiceCompletionMessage(data:  ServiceData), _altText:  `本日はご来店ありがとうございました - ${data.serviceName}`, contents:  {
+export function createServiceCompletionMessage(data:  ServiceData), _altText:  `本日はご来店ありがとうございました - ${data.serviceName}`, contents:  {
       type, hero:  {
         type, _layout:  "vertical", _contents:  [
           {
@@ -275,7 +275,7 @@ export function _createServiceCompletionMessage(data:  ServiceData), _altText:  
 /**
  * Appointment confirmation quick replies
  */
-export function _createAppointmentQuickReplies():  QuickReply {
+export function createAppointmentQuickReplies():  QuickReply {
   return {
     items, action:  {
           type, _label:  "承知いたしました", _text:  "承知いたしました。よろしくお願いします。", _}, _}, {
@@ -290,7 +290,7 @@ export function _createAppointmentQuickReplies():  QuickReply {
 /**
  * Service feedback quick replies
  */
-export function _createServiceFeedbackQuickReplies():  QuickReply {
+export function createServiceFeedbackQuickReplies():  QuickReply {
   return {
     items, action:  {
           type, _label:  "満足", _text:  "とても満足しています。ありがとうございました。", _}, _}, {
@@ -309,7 +309,7 @@ export function _createServiceFeedbackQuickReplies():  QuickReply {
 /**
  * Appointment management actions
  */
-export function _createAppointmentActions(
+export function createAppointmentActions(
   appointmentId:  string, ):  TemplateAction[] {
   return [
     {
@@ -322,7 +322,7 @@ export function _createAppointmentActions(
 /**
  * Service booking actions
  */
-export function _createServiceBookingActions():  TemplateAction[] {
+export function createServiceBookingActions():  TemplateAction[] {
   return [
     {
       type, _label:  "予約する", _data:  "action=book_appointment", _}, {
@@ -338,7 +338,7 @@ export function _createServiceBookingActions():  TemplateAction[] {
 /**
  * Validate message content for Japanese compliance
  */
-export function _validateMessageTemplate(content:  string)) => {
+export function validateMessageTemplate(content:  string)) => {
     if (content.toLowerCase().includes(term.toLowerCase())) {
       violations.push(
         `"${term}" は "${JAPANESE_TERMS.customer}" を使用してください`,
@@ -376,7 +376,7 @@ export function _validateMessageTemplate(content:  string)) => {
 // TEMPLATE CONSTANTS AND ERROR MESSAGES
 // ============================================================================
 
-export const _LINE_TEMPLATE_TERMS = {
+export const LINE_TEMPLATE_TERMS = {
   appointmentConfirmation: "予約確認",
   appointmentReminder: "予約リマインダー",
   paymentConfirmation: "お支払い確認",
@@ -387,7 +387,7 @@ export const _LINE_TEMPLATE_TERMS = {
   serviceRecommendation: "サービスのご提案",
 } as const;
 
-export const _LINE_TEMPLATE_ERROR_MESSAGES = {
+export const LINE_TEMPLATE_ERROR_MESSAGES = {
   INVALID_DATA: "テンプレートデータが不正です",
   MISSING_CUSTOMER_NAME: "お客様名が必要です",
   MISSING_SERVICE_NAME: "サービス名が必要です",
@@ -397,7 +397,7 @@ export const _LINE_TEMPLATE_ERROR_MESSAGES = {
   CULTURAL_COMPLIANCE_VIOLATION: "日本語表記規則に違反しています",
 } as const;
 
-export const _MESSAGE_COLORS = {
+export const MESSAGE_COLORS = {
   primary: "#1a202c", // Dark text
   secondary: "#666666", // Gray text
   success: "#059669", // Green

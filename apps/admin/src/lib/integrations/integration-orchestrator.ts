@@ -14,13 +14,13 @@
  * - Performance targets: <1s for complex multi-system workflows
  */
 
-import { createClient } from '@/lib/supabase/client
-import { getAvailableServices, getAvailableProducts, validateTransactionItems, calculateTransactionPreview, processInventoryDeduction, type POSServiceSelection POSServiceSelection, type POSProductSelection POSProductSelection, type POSTransactionPreview } from './pos-integration
-import { calculateServiceDuration, getStaffServiceCapabilities, generateAppointmentEstimate, getAvailableTimeSlots, type ServiceBasedAppointment ServiceBasedAppointment, type AppointmentServiceEstimate } from './appointments-integration
-import { assignServiceToStaff, calculateCommissionPreview, getStaffSpecializationSummary, type StaffServiceAssignment StaffServiceAssignment, type CommissionPreview } from './staff-integration
-import { applyTaxToPrice, applyPricingRules, checkInventoryRules, type BusinessTaxConfiguration } from './settings-integration
-import { getSyncManager } from '../realtime/cross-system-sync
-import { getIntegrationMonitor } from '../realtime/integration-monitoring
+import { createClient } from '@/lib/supabase/client'
+import { getAvailableServices, getAvailableProducts, validateTransactionItems, calculateTransactionPreview, processInventoryDeduction, type POSServiceSelection POSServiceSelection, type POSProductSelection POSProductSelection, type POSTransactionPreview } from './pos-integration'
+import { calculateServiceDuration, getStaffServiceCapabilities, generateAppointmentEstimate, getAvailableTimeSlots, type ServiceBasedAppointment ServiceBasedAppointment, type AppointmentServiceEstimate } from './appointments-integration'
+import { assignServiceToStaff, calculateCommissionPreview, getStaffSpecializationSummary, type StaffServiceAssignment StaffServiceAssignment, type CommissionPreview } from './staff-integration'
+import { applyTaxToPrice, applyPricingRules, checkInventoryRules, type BusinessTaxConfiguration } from './settings-integration'
+import { getSyncManager } from '../realtime/cross-system-sync'
+import { getIntegrationMonitor } from '../realtime/integration-monitoring'
 const supabase = createClient()
 
 // ============================================================================
@@ -33,7 +33,7 @@ export interface CompleteTransactionWorkflow {
 } as const
 
 // Error messages in Japanese
-export const _ORCHESTRATION_ERROR_MESSAGES = {
+export const ORCHESTRATION_ERROR_MESSAGES = {
   WORKFLOW_CREATION_FAILED, _STEP_EXECUTION_FAILED:  'ステップの実行に失敗しました', _ROLLBACK_FAILED:  'ロールバックに失敗しました', _VALIDATION_FAILED:  '検証に失敗しました', _INTEGRATION_ERROR:  'システム統合エラー', _TIMEOUT_ERROR:  'タイムアウトエラー', _COMPENSATION_FAILED:  '補償処理に失敗しました', _WORKFLOW_NOT_FOUND:  'ワークフローが見つかりません'
 } as const
 

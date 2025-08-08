@@ -13,17 +13,17 @@
  * - Cultural compliance with Japanese business practices
  */
 
-'use client
-import React, { useState, useMemo } from 'react
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Input } from '@/components/ui/input
-import { Textarea } from '@/components/ui/textarea
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select
-import { Badge } from '@/components/ui/badge
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog
-import { ShoppingCart, Plus, FileText, Clock, CheckCircle, AlertTriangle, User, Calculator, Send, Eye, Download, RefreshCw, Building, Phone, Mail, Calendar, Package } from 'lucide-react
-import { toast } from '@/lib/toast
+'use client'
+import React, { useState, useMemo } from 'react'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Textarea } from '@/components/ui/textarea'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { Badge } from '@/components/ui/badge'
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
+import { ShoppingCart, Plus, FileText, Clock, CheckCircle, AlertTriangle, User, Calculator, Send, Eye, Download, RefreshCw, Building, Phone, Mail, Calendar, Package } from 'lucide-react'
+import { toast } from '@/lib/toast'
 // Type definitions for purchase orders
 export interface Supplier {
   id: string
@@ -72,7 +72,7 @@ export interface PurchaseOrder {
   isUrgent: boolean
 }
 
-interface _PurchaseOrderManagerProps {
+interface PurchaseOrderManagerProps {
   // Mock data for demonstration - in real app this would come from props/context
   suppliers?: Supplier[]
   pendingOrders?: PurchaseOrder[]

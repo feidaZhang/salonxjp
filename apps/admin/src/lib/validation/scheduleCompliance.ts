@@ -5,8 +5,8 @@
  * Zero tolerance policy for non-compliant terms.
  */
 
-import { validateJapaneseCompliance } from '@salonx/japanese-compliance
-import { SCHEDULE_TERMS_TERMS, BREAK_TYPE_LABELS } from '@/lib/holidays/japaneseHolidays
+import { validateJapaneseCompliance } from '@salonx/japanese-compliance'
+import { SCHEDULE_TERMS_TERMS, BREAK_TYPE_LABELS } from '@/lib/holidays/japaneseHolidays'
 // =============================================================================
 // SCHEDULE-SPECIFIC COMPLIANCE RULES
 // =============================================================================
@@ -37,7 +37,7 @@ export function validateScheduleCompliance(text:  string), _violations
 /**
  * Get correct Japanese term for schedule concepts
  */
-export function _getCorrectScheduleTerm(englishTerm:  string), _string> = {
+export function getCorrectScheduleTerm(englishTerm:  string), _string> = {
     'schedule':  SCHEDULE_TERMS.schedule, 'availability':  SCHEDULE_TERMS.availability, 'working hours':  SCHEDULE_TERMS.workingHours, 'break':  SCHEDULE_TERMS.break, 'lunch':  BREAK_TYPE_LABELS.lunch, 'holiday':  SCHEDULE_TERMS.holiday, 'day off':  SCHEDULE_TERMS.dayOff, 'working day':  SCHEDULE_TERMS.workingDay, 'optional work':  SCHEDULE_TERMS.optionalWork, 'time slot':  SCHEDULE_TERMS.timeSlot, 'available':  SCHEDULE_TERMS.available, 'booked':  SCHEDULE_TERMS.booked, 'blocked':  SCHEDULE_TERMS.blocked
   }
   
@@ -47,14 +47,14 @@ export function _getCorrectScheduleTerm(englishTerm:  string), _string> = {
 /**
  * Validate break time data for compliance
  */
-export function _validateBreakTimeCompliance(breakData, _violations, _correctedData:  violations.length > 0 ? correctedData , _violations
+export function validateBreakTimeCompliance(breakData, _violations, _correctedData:  violations.length > 0 ? correctedData , _violations
   }
 }
 
 /**
  * Batch validate schedule UI text
  */
-export function _validateScheduleUIText(uiTexts:  Record<string, _string>):  {
+export function validateScheduleUIText(uiTexts:  Record<string, _string>):  {
   isValid, _string[]>
   hasViolations:  boolean
 } {
@@ -79,7 +79,7 @@ export function _validateScheduleUIText(uiTexts:  Record<string, _string>):  {
 /**
  * Test schedule component for compliance
  */
-export function _testScheduleComponentCompliance(componentName, _props:  any), _path:  string) => {
+export function testScheduleComponentCompliance(componentName, _props:  any), _path:  string) => {
     if (typeof value === 'string') {
       const validation = validateScheduleCompliance(value)
       if (!validation.isValid) {

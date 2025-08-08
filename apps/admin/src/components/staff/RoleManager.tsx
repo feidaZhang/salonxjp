@@ -11,23 +11,23 @@
  * - Professional naming (no Marvel references)
  */
 
-'use client
-import React, { useState } from 'react
-import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Select, _SelectContent, _SelectItem, _SelectTrigger, _SelectValue } from '@/components/ui/select
-import { Dialog, _DialogContent, _DialogDescription, _DialogFooter, _DialogHeader, _DialogTitle } from '@/components/ui/dialog
-import { Alert, _AlertDescription } from '@/components/ui/alert
-import { useUpdateStaff, _useAvailableRoles, _getRoleDisplayName, _type StaffMember } from '@/hooks/useStaffManagement
-import { Shield, _User, _Users, _Crown, _CheckCircle, _XCircle, _ArrowRight, _AlertTriangle, _Loader2, _Save, _X, _Eye, _Edit, _CreditCard, _FileText, _Settings, _UserPlus, _Package2, _TrendingUp } from 'lucide-react
-import { cn } from '@/lib/utils
-interface _RoleManagerProps {
+'use client'
+import React, { useState } from 'react'
+import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Select, _SelectContent, _SelectItem, _SelectTrigger, _SelectValue } from '@/components/ui/select'
+import { Dialog, _DialogContent, _DialogDescription, _DialogFooter, _DialogHeader, _DialogTitle } from '@/components/ui/dialog'
+import { Alert, _AlertDescription } from '@/components/ui/alert'
+import { useUpdateStaff, _useAvailableRoles, _getRoleDisplayName, _type StaffMember } from '@/hooks/useStaffManagement'
+import { Shield, _User, _Users, _Crown, _CheckCircle, _XCircle, _ArrowRight, _AlertTriangle, _Loader2, _Save, _X, _Eye, _Edit, _CreditCard, _FileText, _Settings, _UserPlus, _Package2, _TrendingUp } from 'lucide-react'
+import { cn } from '@/lib/utils'
+interface RoleManagerProps {
   staff:  StaffMember
   onSuccess?) => void
   className?: string
 }
 
-interface _RoleChangeRequest {
+interface RoleChangeRequest {
   staffId: string
   currentRole: string
   newRole: string
@@ -92,7 +92,7 @@ const _PERMISSION_ICONS = {
   canViewFinancials: TrendingUp
 } as const
 
-export function _RoleManager({ staff, _onSuccess, _className }:  RoleManagerProps) {
+export function RoleManager({ staff, _onSuccess, _className }:  RoleManagerProps) {
   const [isOpen, setIsOpen] =  useState(false)
   const [selectedRole, setSelectedRole] =  useState<string>(staff.role)
   const [roleChangeRequest, setRoleChangeRequest] =  useState<RoleChangeRequest | null>(null)

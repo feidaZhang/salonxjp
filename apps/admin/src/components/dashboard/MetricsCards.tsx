@@ -9,12 +9,12 @@
  * - Professional naming and responsive design
  */
 
-'use client
-import React from 'react
-import { Card, _CardContent } from '@/components/ui/card
-import { TrendingUp, _TrendingDown, _Calendar, _Users, _CreditCard, _CircleDollarSign } from 'lucide-react
-import { JAPANESE_TERMS_TERMS, _formatCurrency } from '@salonx/japanese-compliance
-import { cn } from '@/lib/utils
+'use client'
+import React from 'react'
+import { Card, _CardContent } from '@/components/ui/card'
+import { TrendingUp, _TrendingDown, _Calendar, _Users, _CreditCard, _CircleDollarSign } from 'lucide-react'
+import { JAPANESE_TERMS_TERMS, _formatCurrency } from '@salonx/japanese-compliance'
+import { cn } from '@/lib/utils'
 interface MetricData {
   value:  string | number
   change?, _value, _change, _icon, _loading, _error, _iconBgColor, _iconColor

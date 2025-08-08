@@ -12,15 +12,15 @@
  * - Cultural compliance with お客様 terminology
  */
 
-'use client
-import React from 'react
-import { Card, CardContent } from '@/components/ui/card
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs
-import { Settings, Clock, Receipt, CreditCard, Database, LinkIcon, Bell, Shield, Palette, Globe } from 'lucide-react
-import { useAuth } from '@/lib/supabase/auth
-import { SettingsCard } from '@/components/settings/SettingsCard
-import { SettingsLayout } from '@/components/settings/SettingsLayout
-import { JAPANESE_TERMS } from '@salonx/japanese-compliance
+'use client'
+import React from 'react'
+import { Card, CardContent } from '@/components/ui/card'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Settings, Clock, Receipt, CreditCard, Database, LinkIcon, Bell, Shield, Palette, Globe } from 'lucide-react'
+import { useAuth } from '@/lib/supabase/auth'
+import { SettingsCard } from '@/components/settings/SettingsCard'
+import { SettingsLayout } from '@/components/settings/SettingsLayout'
+import { JAPANESE_TERMS } from '@salonx/japanese-compliance'
 /**
  * Settings configuration data structure
  */

@@ -10,16 +10,16 @@
  * - Cross-system data correlation and trend analysis
  */
 
-'use client
-import React, { useState, useEffect, useMemo } from 'react
-import { Card, CardContent , CardDescription , CardHeader , CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Badge } from '@/components/ui/badge
-import { Tabs, TabsContent , TabsList , TabsTrigger } from '@/components/ui/tabs
-import { Select, SelectContent , SelectItem , SelectTrigger , SelectValue } from '@/components/ui/select
-import { Bar, Line , Scatter , XAxis , YAxis , CartesianGrid , Tooltip , ResponsiveContainer , Legend , AreaChart , Area , ComposedChart , FunnelChart , Funnel , Cell } from 'recharts
-import { Activity, Brain , TrendingUp , TrendingDown , Target , Lightbulb , Users , Calendar , Clock , Zap , Eye , Star , AlertTriangle , CheckCircle , RefreshCw , Download , AlertCircle , BarChart3, PieChart , LineChart , ArrowRight , Award , Sparkles } from 'lucide-react
-import { cn } from '@/lib/utils
+'use client'
+import React, { useState, useEffect, useMemo } from 'react'
+import { Card, CardContent , CardDescription , CardHeader , CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Tabs, TabsContent , TabsList , TabsTrigger } from '@/components/ui/tabs'
+import { Select, SelectContent , SelectItem , SelectTrigger , SelectValue } from '@/components/ui/select'
+import { Bar, Line , Scatter , XAxis , YAxis , CartesianGrid , Tooltip , ResponsiveContainer , Legend , AreaChart , Area , ComposedChart , FunnelChart , Funnel , Cell } from 'recharts'
+import { Activity, Brain , TrendingUp , TrendingDown , Target , Lightbulb , Users , Calendar , Clock , Zap , Eye , Star , AlertTriangle , CheckCircle , RefreshCw , Download , AlertCircle , BarChart3, PieChart , LineChart , ArrowRight , Award , Sparkles } from 'lucide-react'
+import { cn } from '@/lib/utils'
 interface BusinessIntelligenceData {
   patternRecognition: {
     customerBehavior: Array<{

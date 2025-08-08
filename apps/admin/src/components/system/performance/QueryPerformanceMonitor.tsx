@@ -9,15 +9,15 @@
  * - Performance trend analysis with predictive insights
  */
 
-'use client
-import React, { useState, useEffect, useRef } from 'react
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card
-import { Badge } from '@/components/ui/badge
-import { Button } from '@/components/ui/button
-import { Alert, AlertDescription } from '@/components/ui/alert
-import { Progress } from '@/components/ui/progress
-import { Database, Clock, AlertTriangle, TrendingUp, TrendingDown, Activity, Zap, CheckCircle, XCircle } from 'lucide-react
-import { getPerformanceAnalytics, startPerformanceMonitoring } from '@/lib/performance/query-optimization
+'use client'
+import React, { useState, useEffect, useRef } from 'react'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Alert, AlertDescription } from '@/components/ui/alert'
+import { Progress } from '@/components/ui/progress'
+import { Database, Clock, AlertTriangle, TrendingUp, TrendingDown, Activity, Zap, CheckCircle, XCircle } from 'lucide-react'
+import { getPerformanceAnalytics, startPerformanceMonitoring } from '@/lib/performance/query-optimization'
 // ============================================================================
 // JAPANESE MESSAGES FOR QUERY PERFORMANCE
 // ============================================================================
@@ -54,7 +54,7 @@ const _JAPANESE_QUERY_MESSAGES = {
 // QUERY PERFORMANCE INTERFACES
 // ============================================================================
 
-interface _QueryMetrics {
+interface QueryMetrics {
   queryType: string
   table: string
   executionTime: number
@@ -63,7 +63,7 @@ interface _QueryMetrics {
   timestamp: number
 }
 
-interface _QueryPerformanceData {
+interface QueryPerformanceData {
   averageExecutionTime: number
   totalQueries: number
   cacheHitRatio: number

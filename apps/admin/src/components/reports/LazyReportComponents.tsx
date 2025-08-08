@@ -9,9 +9,9 @@
  * - Code splitting optimization
  */
 
-'use client
-import React from 'react
-import { createLazyComponent, preloadLazyComponent } from '@/components/performance/LazyComponentLoader
+'use client'
+import React from 'react'
+import { createLazyComponent, preloadLazyComponent } from '@/components/performance/LazyComponentLoader'
 // ============================================================================
 // LAZY REPORT COMPONENTS
 // ============================================================================
@@ -136,7 +136,7 @@ export const preloadDashboardComponents =  () => {
 /**
  * Registry of all lazy components for easy management
  */
-export const _LAZY_COMPONENT_REGISTRY = {
+export const LAZY_COMPONENT_REGISTRY = {
   // Reports
   reports: {
     customerInsights: LazyCustomerInsightsReport,

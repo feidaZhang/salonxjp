@@ -643,21 +643,21 @@ export class BSMMockDataFactoryRegistry {
 // CONVENIENCE EXPORTS
 // ============================================================================
 
-export const _mockDataFactory = BSMMockDataFactoryRegistry.getInstance()
+export const mockDataFactory = BSMMockDataFactoryRegistry.getInstance()
 
 // Individual factory exports for backward compatibility
-export const _mockClientFactory = mockDataFactory.getFactory('client')
-export const _mockStaffFactory = mockDataFactory.getFactory('staff')
-export const _mockServiceFactory = mockDataFactory.getFactory('service')
-export const _mockAppointmentFactory = mockDataFactory.getFactory('appointment')
-export const _mockProductFactory = mockDataFactory.getFactory('product')
-export const _mockTransactionFactory = mockDataFactory.getFactory('transaction')
+export const mockClientFactory = mockDataFactory.getFactory('client')
+export const mockStaffFactory = mockDataFactory.getFactory('staff')
+export const mockServiceFactory = mockDataFactory.getFactory('service')
+export const mockAppointmentFactory = mockDataFactory.getFactory('appointment')
+export const mockProductFactory = mockDataFactory.getFactory('product')
+export const mockTransactionFactory = mockDataFactory.getFactory('transaction')
 // Utility functions for common use cases
-export function _createMockDataForBSMScenario(scenarioId: BSMScenarioId) {
+export function createMockDataForBSMScenario(scenarioId: BSMScenarioId) {
   return mockDataFactory.createAllForScenario(scenarioId)
 }
 
-export function _createCulturallyCompliantMockData() {
+export function createCulturallyCompliantMockData() {
   return mockDataFactory.createCulturallyCompliantSet()
 }
 

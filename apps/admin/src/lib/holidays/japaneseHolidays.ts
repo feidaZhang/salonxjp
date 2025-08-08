@@ -11,7 +11,7 @@
  * - Integration with existing japanese-compliance package
  */
 
-import { JAPANESE_HOLIDAYS_2024_HOLIDAYS_2024, JAPANESE_HOLIDAYS_2025_HOLIDAYS_2025, isJapaneseHoliday, getJapaneseHolidayName, toJapanTime } from '@salonx/japanese-compliance
+import { JAPANESE_HOLIDAYS_2024_HOLIDAYS_2024, JAPANESE_HOLIDAYS_2025_HOLIDAYS_2025, isJapaneseHoliday, getJapaneseHolidayName, toJapanTime } from '@salonx/japanese-compliance'
 // =============================================================================
 // TYPES
 // =============================================================================
@@ -23,7 +23,7 @@ export interface HolidayInfo {
   workingStaff?: string[] // Staff IDs who choose to work on this holiday
 }
 
-export interface _ScheduleDay {
+export interface ScheduleDay {
   date: string // YYYY-MM-DD format
   isHoliday: boolean
   holidayName?: string
@@ -53,7 +53,7 @@ export interface StaffBreakTime {
 // JAPANESE SCHEDULE TERMINOLOGY
 // =============================================================================
 
-export const _SCHEDULE_TERMS = {
+export const SCHEDULE_TERMS = {
   schedule: 'スケジュール',
   availability: '勤務可能時間',
   workingHours: '勤務時間',
@@ -74,7 +74,7 @@ export const _SCHEDULE_TERMS = {
   monthlyView: '月間表示'
 } as const
 
-export const _BREAK_TYPE_LABELS = {
+export const BREAK_TYPE_LABELS = {
   lunch: '昼休み',
   short: '小休憩', 
   personal: '私用休憩'
@@ -109,7 +109,7 @@ export function getHolidayInfo(date: Date): HolidayInfo | null {
 /**
  * Get all holidays for a date range
  */
-export function _getHolidaysInRange(startDate: Date, endDate: Date): HolidayInfo[] {
+export function getHolidaysInRange(startDate: Date, endDate: Date): HolidayInfo[] {
   const holidays: HolidayInfo[] = []
   const current = new Date(startDate)
   
@@ -127,7 +127,7 @@ export function _getHolidaysInRange(startDate: Date, endDate: Date): HolidayInfo
 /**
  * Check if a date is a holiday and return display info
  */
-export function _getScheduleDisplayInfo(date: Date): {
+export function getScheduleDisplayInfo(date: Date): {
   isHoliday: boolean
   holidayName?: string
   displayClass: string
@@ -157,7 +157,7 @@ export function _getScheduleDisplayInfo(date: Date): {
 /**
  * Generate 10-minute time slots for a day
  */
-export function _generateTimeSlots(
+export function generateTimeSlots(
   startHour: number = 9, 
   endHour: number = 21
 ): string[] {
@@ -176,7 +176,7 @@ export function _generateTimeSlots(
 /**
  * Check if a time slot is blocked by a break
  */
-export function _isTimeSlotBlocked(
+export function isTimeSlotBlocked(
   timeSlot: string,
   breaks: StaffBreakTime[]
 ): { blocked: boolean; breakInfo?: StaffBreakTime } {
@@ -199,7 +199,7 @@ export function _isTimeSlotBlocked(
 /**
  * Format break duration for display
  */
-export function _formatBreakDuration(durationMinutes: number): string {
+export function formatBreakDuration(durationMinutes: number): string {
   if (durationMinutes < 60) {
     return `${durationMinutes}分`
   }
@@ -217,7 +217,7 @@ export function _formatBreakDuration(durationMinutes: number): string {
 /**
  * Get display name for break type
  */
-export function _getBreakDisplayName(breakType: 'lunch' | 'short' | 'personal'): string {
+export function getBreakDisplayName(breakType: 'lunch' | 'short' | 'personal'): string {
   return BREAK_TYPE_LABELS[breakType] || BREAK_TYPE_LABELS.short
 }
 
@@ -228,7 +228,7 @@ export function _getBreakDisplayName(breakType: 'lunch' | 'short' | 'personal'):
 /**
  * Validate staff schedule for Japanese business rules
  */
-export function _validateStaffSchedule(schedule: StaffDaySchedule): {
+export function validateStaffSchedule(schedule: StaffDaySchedule): {
   isValid: boolean
   errors: string[]
 } {

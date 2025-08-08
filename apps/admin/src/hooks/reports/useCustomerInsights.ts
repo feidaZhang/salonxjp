@@ -9,7 +9,7 @@
  * - Export functionality for marketing campaigns
  */
 
-'use client
+'use client'
 import { useQuery, _useQueryClient } from '@tanstack/react-query'
 import { useEffect } from 'react'
 import { createClient } from '@/lib/supabase/client'
@@ -17,7 +17,7 @@ import { toast } from '@/lib/toast'
 import type { CustomerAnalyticsData, _PaginatedReportResponse } from '@salonx/shared-types'
 const _supabase = createClient()
 
-interface _UseCustomerInsightsOptions {
+interface UseCustomerInsightsOptions {
   segment?:  'all' | 'vip' | 'premium' | 'regular' | 'at_risk' | 'churned'
   cohortMonth?) => {
   const _queryClient = useQueryClient()
@@ -112,7 +112,7 @@ interface _UseCustomerInsightsOptions {
 /**
  * Hook for customer segmentation overview
  */
-export const _useCustomerSegmentation =  () => {
+export const useCustomerSegmentation =  () => {
   const { data: _data, isLoading: _isLoading, error: _error} = useCustomerInsights({
     segment:  'all', _includeChurnPrediction:  true, _limit:  1000 // Get all customers for segmentation
   })
@@ -145,7 +145,7 @@ export const _useCustomerSegmentation =  () => {
 /**
  * Hook for customer retention cohort analysis
  */
-export const _useCustomerRetentionCohorts = (monthsBack:  number = 12) => {
+export const useCustomerRetentionCohorts = (monthsBack:  number = 12) => {
   const { data: _data, isLoading: _isLoading, error: _error} = useCustomerInsights({
     segment:  'all', _includeChurnPrediction:  true, _limit:  2000 // Large limit for cohort analysis
   })
@@ -172,7 +172,7 @@ export const _useCustomerRetentionCohorts = (monthsBack:  number = 12) => {
 /**
  * Hook for at-risk customer identification
  */
-export const _useAtRiskCustomers =  () => {
+export const useAtRiskCustomers =  () => {
   const { data: _data, isLoading: _isLoading, error: _error} = useCustomerInsights({
     segment:  'at_risk', _sortBy:  'risk_score', _limit:  200 // Focus on most at-risk customers
   })
@@ -190,7 +190,7 @@ export const _useAtRiskCustomers =  () => {
 /**
  * Hook for exporting customer insights data
  */
-export const _useExportCustomerInsights =  () => {
+export const useExportCustomerInsights =  () => {
   const _exportToCSV = async (options:  UseCustomerInsightsOptions & { filename?) => {
     try {
       const _params = new URLSearchParams({

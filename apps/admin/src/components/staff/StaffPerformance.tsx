@@ -13,18 +13,18 @@
  * - Professional naming (no Marvel references)
  */
 
-'use client
-import React from 'react
-import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { TrendingUp, _TrendingDown, _Minus, _Users, _Calendar, _Repeat, _Target, _DollarSign, _Loader2, _AlertCircle, _RefreshCw, _BarChart3, _ArrowUp, _ArrowDown } from 'lucide-react
-import { usePerformanceMetrics, _type StaffPerformanceMetrics StaffPerformanceMetrics, _type MetricTrend MetricTrend, _PERFORMANCE_TERMS } from '@/hooks/usePerformanceMetrics
-import { cn } from '@/lib/utils
+'use client'
+import React from 'react'
+import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { TrendingUp, _TrendingDown, _Minus, _Users, _Calendar, _Repeat, _Target, _DollarSign, _Loader2, _AlertCircle, _RefreshCw, _BarChart3, _ArrowUp, _ArrowDown } from 'lucide-react'
+import { usePerformanceMetrics, _type StaffPerformanceMetrics StaffPerformanceMetrics, _type MetricTrend MetricTrend, _PERFORMANCE_TERMS } from '@/hooks/usePerformanceMetrics'
+import { cn } from '@/lib/utils'
 // ============================================================================
 // TYPE DEFINITIONS
 // ============================================================================
 
-interface _StaffPerformanceProps {
+interface StaffPerformanceProps {
   staffId:  string
   staffName?) => string
   suffix?: string

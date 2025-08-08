@@ -85,7 +85,7 @@ describe('Performance Benchmark Validation', () => {
       }
       
       const { duration: duration } = await measureAsyncPerformance(async () => {
-        interface _DashboardData { todaysSales: number; staffCapacity: Array<{ id: string; name: string; capacity: number }> }
+        interface DashboardData { todaysSales: number; staffCapacity: Array<{ id: string; name: string; capacity: number }> }
         const _data = await mockLoadDashboardData() as DashboardData
         
         // Simulate component rendering work

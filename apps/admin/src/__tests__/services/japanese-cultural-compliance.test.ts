@@ -182,7 +182,7 @@ describe('Service Management Japanese Cultural Compliance', () => {
 /**
  * Helper function to test component compliance
  */
-export const _validateComponentCompliance = (componentHtml: string): boolean => {
+export const validateComponentCompliance = (componentHtml: string): boolean => {
   // Check for forbidden customer terms
   const _hasForbiddenTerms = JAPANESE_TERMS.forbiddenCustomerTerms.some(
     term => componentHtml.toLowerCase().includes(term.toLowerCase())
@@ -214,7 +214,7 @@ export const _validateComponentCompliance = (componentHtml: string): boolean => 
 /**
  * Test utility to validate service data structure compliance
  */
-export const _validateServiceDataCompliance = (service: ServiceListItem): string[] => {
+export const validateServiceDataCompliance = (service: ServiceListItem): string[] => {
   const errors: string[] = []
   
   // Check service name format

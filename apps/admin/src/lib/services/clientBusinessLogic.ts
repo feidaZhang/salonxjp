@@ -12,8 +12,8 @@ import type { ClientData } from '@/types';
  * 
  * ARCHITECTURE:  Implements ClientBusinessLogic interface from business.types.ts
  * CULTURAL, _BusinessClient, _ClientSearchQuery, _ClientRegistrationRequest, _ClientProfileChanges, _LoyaltyMetrics, _ServiceHistory, _BusinessOperationResult, _ValidationResult, _FormattedClientDisplay, _ChurnAssessment, _ServiceRecommendation, _DatabaseClient, _BusinessError
-} from '@/types/business.types
-import { toBusinessClient } from '@/types/business.types
+} from '@/types/business.types'
+import { toBusinessClient } from '@/types/business.types'
 /**
  * Client Business Logic Service Implementation
  * Zero tolerance for any types - complete type safety

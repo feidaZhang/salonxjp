@@ -8,9 +8,9 @@
  * - Fast response time (<100ms target)
  */
 
-import { NextRequest, NextResponse } from 'next/server
-import { createClient } from '@/lib/supabase/server
-interface _ReadinessResponse {
+import { NextRequest, NextResponse } from 'next/server'
+import { createClient } from '@/lib/supabase/server'
+interface ReadinessResponse {
   ready: boolean
   timestamp: string
   checks: {

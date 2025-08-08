@@ -10,13 +10,13 @@
  * This component runs before the main app initializes
  */
 
-'use client
-import React, { useEffect, useState } from 'react
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert
-import { Button } from '@/components/ui/button
-import { AlertTriangle, RefreshCw } from 'lucide-react
-import { validateEnvironmentVariables, validateProductionSafety, getEnvironmentInfo, logValidationResults } from '@/lib/environment-validation
-interface _EnvironmentValidatorProps {
+'use client'
+import React, { useEffect, useState } from 'react'
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
+import { Button } from '@/components/ui/button'
+import { AlertTriangle, RefreshCw } from 'lucide-react'
+import { validateEnvironmentVariables, validateProductionSafety, getEnvironmentInfo, logValidationResults } from '@/lib/environment-validation'
+interface EnvironmentValidatorProps {
   children: React.ReactNode
 }
 

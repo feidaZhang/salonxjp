@@ -28,7 +28,7 @@ export interface QueuedNotification extends NotificationRequest {
   priorityDistribution:  Record<string, _number>;
 }
 
-export interface _RetryConfig {
+export interface RetryConfig {
   maxRetries:  number;
   baseDelayMs, _RateLimitConfig>;
   deadLetterThreshold:  number; // Max retries before dead letter
@@ -745,7 +745,7 @@ export async function _sendAppointmentConfirmation(
 /**
  * Format queue statistics for dashboard display
  */
-export function _formatQueueStats(metrics: QueueMetrics): {
+export function formatQueueStats(metrics: QueueMetrics): {
   status: "healthy" | "warning" | "critical";
   summary: string;
   details: Record<string, string | number>;

@@ -10,7 +10,7 @@
  * - Integration with external monitoring systems (DataDog, Sentry)
  */
 
-import { headers } from 'next/headers
+import { headers } from 'next/headers'
 // Log Levels (Following RFC 5424)
 export enum LogLevel {
   EMERGENCY = 0, // System is unusable

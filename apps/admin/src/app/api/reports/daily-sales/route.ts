@@ -12,15 +12,15 @@
  * - Comprehensive date range filtering
  */
 
-import { NextRequest, NextResponse } from 'next/server
-import { getUser } from '@/lib/supabase/server
-import { createClient } from '@/lib/supabase/server
+import { NextRequest, NextResponse } from 'next/server'
+import { getUser } from '@/lib/supabase/server'
+import { createClient } from '@/lib/supabase/server'
 import type { 
   DailySalesSummaryRow, 
   SalesReportData,
   ReportApiResponse,
   PaginatedReportResponse
-} from '@salonx/shared-types
+} from '@salonx/shared-types'
 /**
  * GET /api/reports/daily-sales - Fetch daily sales analytics
  * 

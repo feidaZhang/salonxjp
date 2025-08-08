@@ -12,15 +12,15 @@
  * - Responsive design for tablet access
  */
 
-'use client
-import React, { useState, useCallback } from 'react
-import { Input } from '@/components/ui/input
-import { Label } from '@/components/ui/label
-import { Button } from '@/components/ui/button
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue,  } from '@/components/ui/select
-import { AlertCircle, Check, Loader2, Save, Eye, EyeOff } from 'lucide-react
-import { cn } from '@/lib/utils
-import { JAPANESE_TERMS } from '@salonx/japanese-compliance
+'use client'
+import React, { useState, useCallback } from 'react'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Button } from '@/components/ui/button'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue,  } from '@/components/ui/select'
+import { AlertCircle, Check, Loader2, Save, Eye, EyeOff } from 'lucide-react'
+import { cn } from '@/lib/utils'
+import { JAPANESE_TERMS } from '@salonx/japanese-compliance'
 export interface SettingsFormFieldProps {
   /**
    * Field label in Japanese

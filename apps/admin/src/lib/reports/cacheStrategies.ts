@@ -10,12 +10,12 @@
  * - Japanese error messages and monitoring
  */
 
-import { QueryClient, QueryKey } from '@tanstack/react-query
-import { toast } from '@/lib/toast
+import { QueryClient, QueryKey } from '@tanstack/react-query'
+import { toast } from '@/lib/toast'
 /**
  * Cache configuration for different report types
  */
-export const _CACHE_CONFIG = {
+export const CACHE_CONFIG = {
   // Sales reports - frequent updates
   DAILY_SALES: {
     staleTime: 5 * 60 * 1000, // 5 minutes
@@ -53,14 +53,14 @@ export const _CACHE_CONFIG = {
 /**
  * Query key patterns for different report types
  */
-export const _QUERY_KEY_PATTERNS = {
+export const QUERY_KEY_PATTERNS = {
   DAILY_SALES:  'daily-sales-report', _MONTHLY_REVENUE:  'monthly-revenue-report', _CUSTOMER_INSIGHTS:  'customer-insights-report', _CUSTOMER_LIFECYCLE:  'customer-lifecycle-report', _SERVICE_ANALYTICS:  'service-analytics-report', _INVENTORY:  'inventory-analytics-report'
 } as const
 
 /**
  * Cache performance metrics
  */
-interface _CacheMetrics {
+interface CacheMetrics {
   hitRate, _missRate:  0, _totalQueries:  0, _averageResponseTime:  0, _lastUpdated:  new Date().toISOString()
   }
   private backgroundRefreshQueues, _Set<string>> = new Map()

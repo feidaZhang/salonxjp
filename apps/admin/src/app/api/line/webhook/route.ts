@@ -25,7 +25,7 @@ import { getErrorMessage } from "@/lib/culturalCompliance";
 // TYPES AND INTERFACES
 // ============================================================================
 
-interface _APIError {
+interface APIError {
   success: false;
   error: string;
   code: string;
@@ -33,7 +33,7 @@ interface _APIError {
   timestamp: string;
 }
 
-interface _APISuccess {
+interface APISuccess {
   success: true;
   data: unknown;
   processingTime: number;

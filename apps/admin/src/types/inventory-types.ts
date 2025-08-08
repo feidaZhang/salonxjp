@@ -17,17 +17,17 @@ import type { Database } from '@salonx/shared-types'
  * Database table types
  */
 export type Product = Database['public']['Tables']['products']['Row']
-export type _ProductInsert = Database['public']['Tables']['products']['Insert']
-export type _ProductUpdate = Database['public']['Tables']['products']['Update']
+export type ProductInsert = Database['public']['Tables']['products']['Insert']
+export type ProductUpdate = Database['public']['Tables']['products']['Update']
 export type Inventory = Database['public']['Tables']['inventory']['Row']
-export type _InventoryInsert = Database['public']['Tables']['inventory']['Insert']
-export type _InventoryUpdate = Database['public']['Tables']['inventory']['Update']
+export type InventoryInsert = Database['public']['Tables']['inventory']['Insert']
+export type InventoryUpdate = Database['public']['Tables']['inventory']['Update']
 export type InventoryMovement = Database['public']['Tables']['inventory_movements']['Row']
-export type _InventoryMovementInsert = Database['public']['Tables']['inventory_movements']['Insert']
-export type _InventoryMovementUpdate = Database['public']['Tables']['inventory_movements']['Update']
-export type _Supplier = Database['public']['Tables']['suppliers']['Row']
-export type _SupplierInsert = Database['public']['Tables']['suppliers']['Insert']
-export type _SupplierUpdate = Database['public']['Tables']['suppliers']['Update']
+export type InventoryMovementInsert = Database['public']['Tables']['inventory_movements']['Insert']
+export type InventoryMovementUpdate = Database['public']['Tables']['inventory_movements']['Update']
+export type Supplier = Database['public']['Tables']['suppliers']['Row']
+export type SupplierInsert = Database['public']['Tables']['suppliers']['Insert']
+export type SupplierUpdate = Database['public']['Tables']['suppliers']['Update']
 /**
  * Movement types with Japanese labels
  */
@@ -141,7 +141,7 @@ export interface EnhancedInventoryMovement extends InventoryMovement {
 /**
  * Inventory alert interface
  */
-export interface _InventoryAlert {
+export interface InventoryAlert {
   id: string
   productId: string
   productName: string
@@ -168,7 +168,7 @@ export interface _InventoryAlert {
 /**
  * Stock level distribution
  */
-export interface _StockDistribution {
+export interface StockDistribution {
   critical: number
   low: number
   normal: number
@@ -179,7 +179,7 @@ export interface _StockDistribution {
 /**
  * Inventory metrics and analytics
  */
-export interface _InventoryMetrics {
+export interface InventoryMetrics {
   // Basic metrics
   totalProducts: number
   totalValue: number
@@ -220,7 +220,7 @@ export interface _InventoryMetrics {
 /**
  * Search and filter interfaces
  */
-export interface _InventoryFilters {
+export interface InventoryFilters {
   category?: ProductCategory
   status?: StockStatus | 'all'
   supplier?: string
@@ -236,7 +236,7 @@ export interface _InventoryFilters {
   showInactive?: boolean
 }
 
-export interface _InventorySearchOptions {
+export interface InventorySearchOptions {
   query: string
   filters: InventoryFilters
   sortBy: 'name' | 'sku' | 'category' | 'stock' | 'value' | 'status' | 'lastRestocked'
@@ -248,7 +248,7 @@ export interface _InventorySearchOptions {
 /**
  * Inventory operations interfaces
  */
-export interface _StockAdjustmentRequest {
+export interface StockAdjustmentRequest {
   productId: string
   quantity: number // Positive or negative
   reason: string
@@ -257,7 +257,7 @@ export interface _StockAdjustmentRequest {
   referenceId?: string
 }
 
-export interface _BulkStockUpdate {
+export interface BulkStockUpdate {
   updates: Array<{
     productId: string
     newStock: number
@@ -267,7 +267,7 @@ export interface _BulkStockUpdate {
   countDate?: string
 }
 
-export interface _ReorderRecommendation {
+export interface ReorderRecommendation {
   productId: string
   productName: string
   currentStock: number
@@ -288,7 +288,7 @@ export interface _ReorderRecommendation {
 /**
  * Dashboard and reporting interfaces
  */
-export interface _InventoryDashboardData {
+export interface InventoryDashboardData {
   metrics: InventoryMetrics
   alerts: InventoryAlert[]
   recentMovements: EnhancedInventoryMovement[]
@@ -297,7 +297,7 @@ export interface _InventoryDashboardData {
   lowStockProducts: EnhancedProduct[]
 }
 
-export interface _InventoryReportParams {
+export interface InventoryReportParams {
   startDate: string
   endDate: string
   categories?: ProductCategory[]
@@ -309,7 +309,7 @@ export interface _InventoryReportParams {
 /**
  * Form interfaces for UI components
  */
-export interface _ProductFormData {
+export interface ProductFormData {
   name: string
   nameKana?: string
   sku?: string
@@ -327,7 +327,7 @@ export interface _ProductFormData {
   maximumStock?: number
 }
 
-export interface _MovementFormData {
+export interface MovementFormData {
   productId: string
   movementType: MovementType
   quantity: number
@@ -336,7 +336,7 @@ export interface _MovementFormData {
   notes?: string
 }
 
-export interface _SupplierFormData {
+export interface SupplierFormData {
   name: string
   nameKana?: string
   contactPerson?: string
@@ -369,14 +369,14 @@ export interface PaginatedInventoryResponse<T> extends InventoryApiResponse<T[]>
 /**
  * Real-time subscription interfaces
  */
-export interface _InventorySubscriptionPayload {
+export interface InventorySubscriptionPayload {
   eventType: 'INSERT' | 'UPDATE' | 'DELETE'
   old?: Partial<Inventory>
   new?: Partial<Inventory>
   timestamp: string
 }
 
-export interface _MovementSubscriptionPayload {
+export interface MovementSubscriptionPayload {
   eventType: 'INSERT' | 'UPDATE' | 'DELETE'
   old?: Partial<InventoryMovement>
   new?: Partial<InventoryMovement>
@@ -386,7 +386,7 @@ export interface _MovementSubscriptionPayload {
 /**
  * Export interfaces
  */
-export interface _InventoryExportOptions {
+export interface InventoryExportOptions {
   format: 'csv' | 'xlsx' | 'pdf'
   includeCategories?: ProductCategory[]
   includeSuppliers?: string[]
@@ -401,7 +401,7 @@ export interface _InventoryExportOptions {
 /**
  * Configuration interfaces
  */
-export interface _InventorySettings {
+export interface InventorySettings {
   // Alert settings
   enableLowStockAlerts: boolean
   enableCriticalStockAlerts: boolean
@@ -431,7 +431,7 @@ export interface _InventorySettings {
 /**
  * Error interfaces
  */
-export interface _InventoryError {
+export interface InventoryError {
   code: string
   message: string
   details?: Record<string, unknown> | string | number
@@ -451,7 +451,7 @@ export type InventoryErrorCode =
 /**
  * Utility types
  */
-export type _InventoryAction = 
+export type InventoryAction = 
   | 'view'
   | 'create'
   | 'update' 
@@ -464,7 +464,7 @@ export type _InventoryAction =
 /**
  * Japanese business constants
  */
-export const _JAPANESE_BUSINESS_CONSTANTS = {
+export const JAPANESE_BUSINESS_CONSTANTS = {
   CURRENCY_SYMBOL: '¥',
   TAX_RATE: 0.10, // 10% consumption tax
   FISCAL_YEAR_START: 4, // April

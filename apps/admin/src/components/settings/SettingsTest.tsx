@@ -5,11 +5,11 @@
  * For development and validation purposes only
  */
 
-'use client
-import React from 'react
-import { SettingsCard } from './SettingsCard
-import { SettingsLayout } from './SettingsLayout
-import { Settings, Check, X, Clock, AlertCircle } from 'lucide-react
+'use client'
+import React from 'react'
+import { SettingsCard } from './SettingsCard'
+import { SettingsLayout } from './SettingsLayout'
+import { Settings, Check, X, Clock, AlertCircle } from 'lucide-react'
 export const SettingsComponentsTest: React.FC = () => {
   return (_<SettingsLayout 
       title="設定テスト" 

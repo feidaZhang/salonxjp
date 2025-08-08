@@ -20,7 +20,7 @@ import { formatJapaneseCurrency, formatJapaneseDate,  } from "./reports/business
 // JAPANESE TERMS AND COMPLIANCE CONSTANTS
 // ============================================================================
 
-export const _JAPANESE_TERMS = {
+export const JAPANESE_TERMS = {
   // Customer terminology (_ZERO TOLERANCE)
   customer:  "お客様", _forbiddenCustomerTerms:  [
     "customer", _"client", _"user", _"patron", _"顧客", _"カスタマー", _"クライアント", _"ユーザー", _], _// Status labels
@@ -42,20 +42,20 @@ export const _JAPANESE_TERMS = {
  * Validate that content uses proper Japanese customer terminology
  * ZERO TOLERANCE:  Any forbidden term results in failure
  */
-export function _validateJapaneseCompliance(content) =>
+export function validateJapaneseCompliance(content) =>
     lowerContent.includes(term.toLowerCase()), );
 }
 
 /**
  * Validate customer terminology specifically
  */
-export function _validateCustomerTerminology(content:  string), _tax, _total, _formattedBase:  formatJapaneseCurrency(baseAmount), _formattedTax:  formatJapaneseCurrency(tax), _formattedTotal:  `${formatJapaneseCurrency(total)} ${JAPANESE_TERMS.taxIncluded}`, _};
+export function validateCustomerTerminology(content:  string), _tax, _total, _formattedBase:  formatJapaneseCurrency(baseAmount), _formattedTax:  formatJapaneseCurrency(tax), _formattedTotal:  `${formatJapaneseCurrency(total)} ${JAPANESE_TERMS.taxIncluded}`, _};
 }
 
 /**
  * Format Japanese phone numbers to standard XXX-XXXX-XXXX format
  */
-export function _formatJapanesePhoneNumber(phoneNumber:  string), _"");
+export function formatJapanesePhoneNumber(phoneNumber:  string), _"");
 
   // Handle different phone number patterns
   if (digits.length = , _080, _070)
@@ -75,14 +75,14 @@ export function _formatJapanesePhoneNumber(phoneNumber:  string), _"");
 /**
  * Get JST timezone offset
  */
-export function _getJSTOffset():  number {
+export function getJSTOffset():  number {
   return 9 * 60; // JST is UTC+9
 }
 
 /**
  * Convert date to JST
  */
-export function _toJST(date, _closeHour:  number, ):  string {
+export function toJST(date, _closeHour:  number, ):  string {
   return `営業時間, _decimals:  number = 1, ):  string {
   return `${(value * 100).toFixed(decimals)}%`;
 }
@@ -90,20 +90,20 @@ export function _toJST(date, _closeHour:  number, ):  string {
 /**
  * Format large numbers with Japanese grouping
  */
-export function _formatJapaneseNumber(value, _"2月", _"3月", _"4月", _"5月", _"6月", _"7月", _"8月", _"9月", _"10月", _"11月", _"12月", _];
+export function formatJapaneseNumber(value, _"2月", _"3月", _"4月", _"5月", _"6月", _"7月", _"8月", _"9月", _"10月", _"11月", _"12月", _];
 }
 
 /**
  * Get Japanese weekdays array
  */
-export function _getJapaneseWeekdays():  string[] {
+export function getJapaneseWeekdays():  string[] {
   return ["日曜日", _"月曜日", _"火曜日", _"水曜日", _"木曜日", _"金曜日", _"土曜日"];
 }
 
 /**
  * Get inventory status labels in Japanese
  */
-export function _getInventoryStatusLabels():  Record<string, _string> {
+export function getInventoryStatusLabels():  Record<string, _string> {
   return {
     normal:  JAPANESE_TERMS.status.normal, _lowStock:  JAPANESE_TERMS.status.lowStock, _outOfStock:  JAPANESE_TERMS.status.outOfStock, _overStock:  JAPANESE_TERMS.status.overStock, _};
 }
@@ -111,7 +111,7 @@ export function _getInventoryStatusLabels():  Record<string, _string> {
 /**
  * Get priority labels in Japanese
  */
-export function _getPriorityLabels():  Record<string, _string> {
+export function getPriorityLabels():  Record<string, _string> {
   return {
     urgent:  JAPANESE_TERMS.priority.urgent, _high:  JAPANESE_TERMS.priority.high, _medium:  JAPANESE_TERMS.priority.medium, _low:  JAPANESE_TERMS.priority.low, _normal:  JAPANESE_TERMS.priority.normal, _attention:  JAPANESE_TERMS.priority.attention, _confirmation:  JAPANESE_TERMS.priority.confirmation, _};
 }
@@ -119,7 +119,7 @@ export function _getPriorityLabels():  Record<string, _string> {
 /**
  * Get churn risk labels in Japanese
  */
-export function _getChurnRiskLabels():  Record<string, _string> {
+export function getChurnRiskLabels():  Record<string, _string> {
   return {
     low:  "低リスク", _medium:  "中リスク", _high:  "高リスク", _};
 }
@@ -127,13 +127,13 @@ export function _getChurnRiskLabels():  Record<string, _string> {
 /**
  * Regular expression patterns for Japanese character validation
  */
-export const _JAPANESE_PATTERNS = {
+export const JAPANESE_PATTERNS = {
   hiragana:  /[\u3040-\u309F]/, _katakana:  /[\u30A0-\u30FF]/, _kanji:  /[\u4E00-\u9FAF]/, _japanese:  /[\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FAF]/, _fullWidth:  /[\uFF00-\uFFEF]/, _currency:  /¥[\d, _]+/, _phoneNumber:  /^\d{2, _3}-\d{3, _4}-\d{4}$/, _postalCode:  /^\d{3}-\d{4}$/, _};
 
 /**
  * Validate Japanese character usage
  */
-export function _containsJapaneseCharacters(text:  string), options:  {
+export function containsJapaneseCharacters(text:  string), options:  {
     includeWeekday?, ):  {
   long, _includeFiscalYear = false:  _includeFiscalYear = false, _short = false:  _short = false, _endDate:  _endDate, _:  _} = options;
 
@@ -166,13 +166,13 @@ export function _containsJapaneseCharacters(text:  string), options:  {
 /**
  * Get customer segment labels for lifecycle analysis
  */
-export function _getCustomerSegmentLabels(), _regular:  "常連お客様", _atRisk:  "要注意お客様", _churned:  "離脱お客様", _};
+export function getCustomerSegmentLabels(), _regular:  "常連お客様", _atRisk:  "要注意お客様", _churned:  "離脱お客様", _};
 }
 
 /**
  * Format Japanese fiscal year string
  */
-export function _formatJapaneseFiscalYear(date:  Date = new Date()), _string> = {
+export function formatJapaneseFiscalYear(date:  Date = new Date()), _string> = {
     network:  "ネットワークエラーが発生しました", _server:  "サーバーエラーが発生しました", _validation:  "入力データに問題があります", _unauthorized:  "ログインが必要です", _forbidden:  "アクセス権限がありません", _notFound:  "データが見つかりません", _generic:  "申し訳ございません、エラーが発生しました", _};
 
   return errorMessages[errorType] || errorMessages.generic;
@@ -181,7 +181,7 @@ export function _formatJapaneseFiscalYear(date:  Date = new Date()), _string> = 
 /**
  * Get loading and status messages
  */
-export function _getLoadingMessage(action:  string), _string> = {
+export function getLoadingMessage(action:  string), _string> = {
     loading:  "読み込み中...", _saving:  "保存中...", _updating:  "更新中...", _processing:  "処理中...", _sending:  "送信中...", _};
 
   return loadingMessages[action] || loadingMessages.loading;
@@ -190,7 +190,7 @@ export function _getLoadingMessage(action:  string), _string> = {
 /**
  * Format date as JST string
  */
-export function _formatJSTDate(date:  Date = new Date()), _"0");
+export function formatJSTDate(date:  Date = new Date()), _"0");
   const day =  String(jstDate.getDate()).padStart(2, _"0");
   const hours =  String(jstDate.getHours()).padStart(2, _"0");
   const minutes =  String(jstDate.getMinutes()).padStart(2, _"0");
@@ -391,7 +391,7 @@ export class DashboardComplianceValidator {
 /**
  * React hook for monitoring cultural compliance
  */
-export function _useCulturalCompliance() {
+export function useCulturalCompliance() {
   const validator = new DashboardComplianceValidator();
 
   const validateDashboard = async ():  Promise<ComplianceReport> => {
@@ -420,7 +420,7 @@ export function _useCulturalCompliance() {
 /**
  * Quick compliance check for component text
  */
-export function _quickComplianceCheck(text:  string)) => v.severity === "critical",
+export function quickComplianceCheck(text:  string)) => v.severity === "critical",
   );
 
   return {
@@ -433,7 +433,7 @@ export function _quickComplianceCheck(text:  string)) => v.severity === "critica
 /**
  * Auto-fix common compliance violations
  */
-export function _autoFixCompliance(text:  string)) => {
+export function autoFixCompliance(text:  string)) => {
     const regex = new RegExp(_`\\b${term}\\b`, _"gi");
     fixedText =  fixedText.replace(regex, _JAPANESE_TERMS.customer);
   });
@@ -461,7 +461,7 @@ export const culturalComplianceScanner = new CulturalComplianceScanner();
 /**
  * Calculate Japanese fiscal year in Reiwa format
  */
-export function _calculateJapaneseFiscalYear(date: Date = new Date()): string {
+export function calculateJapaneseFiscalYear(date: Date = new Date()): string {
   const _fiscalYear =
     date.getMonth() >= 3 ? date.getFullYear() : date.getFullYear() - 1;
   const reiwaYear = fiscalYear - 2018;

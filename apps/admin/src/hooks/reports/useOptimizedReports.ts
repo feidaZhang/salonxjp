@@ -52,7 +52,7 @@ const DEFAULT_CONFIG: OptimizedReportsConfig = {
 // OPTIMIZED DAILY SALES HOOK
 // ============================================================================
 
-interface _OptimizedDailySalesOptions {
+interface OptimizedDailySalesOptions {
   startDate: string
   endDate: string
   staffIds?: string[]
@@ -61,7 +61,7 @@ interface _OptimizedDailySalesOptions {
   config?: Partial<OptimizedReportsConfig>
 }
 
-export function _useOptimizedDailySales(options:  OptimizedDailySalesOptions) {
+export function useOptimizedDailySales(options:  OptimizedDailySalesOptions) {
   const {
     startDate, _endDate, _staffIds =  [], _groupBy =  'date', _page =  1, _config:  userConfig = {}
   } = options
@@ -257,7 +257,7 @@ export function _useOptimizedDailySales(options:  OptimizedDailySalesOptions) {
 // OPTIMIZED MONTHLY REVENUE HOOK
 // ============================================================================
 
-interface _OptimizedMonthlyRevenueOptions {
+interface OptimizedMonthlyRevenueOptions {
   year:  number
   month, _month, _includeProjections =  false, _config:  userConfig = {} } = options
   const _config = { ...DEFAULT_CONFIG, _...userConfig }
@@ -317,7 +317,7 @@ interface _OptimizedMonthlyRevenueOptions {
 // OPTIMIZED INVENTORY REPORTS HOOK
 // ============================================================================
 
-interface _OptimizedInventoryOptions {
+interface OptimizedInventoryOptions {
   alertsOnly?, _sortBy =  'name', _includeProjections =  false, _config:  userConfig = {} } = options
   const _config = { ...DEFAULT_CONFIG, _...userConfig }
 

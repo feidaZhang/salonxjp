@@ -3,7 +3,7 @@
  * SalonX Admin Portal - Multi-Tenant Architecture
  *
  * CRITICAL: This file only exports client-side Supabase functionality
- * Server-side functions should be imported directly from './server
+ * Server-side functions should be imported directly from './server'
  */
 
 // Client-side Supabase access only
@@ -56,7 +56,7 @@ export const supabaseKit = {
 // Import them directly from './server' in server components only:
 //
 // // Server components only
-// import { createServerClient, getCurrentUser } from '@/lib/supabase/server
+// import { createServerClient, getCurrentUser } from '@/lib/supabase/server'
 //
 // // Client components use this index:
-// import { _supabase, useAuth } from '@/lib/supabase
+// import { _supabase, useAuth } from '@/lib/supabase'

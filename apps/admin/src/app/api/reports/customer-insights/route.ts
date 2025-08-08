@@ -11,12 +11,12 @@
  * - Automatic salon_id filtering via RLS
  */
 
-import { NextRequest, _NextResponse } from 'next/server
-import { getUser } from '@/lib/supabase/server
-import { createClient } from '@/lib/supabase/server
+import { NextRequest, _NextResponse } from 'next/server'
+import { getUser } from '@/lib/supabase/server'
+import { createClient } from '@/lib/supabase/server'
 import type { 
   CustomerLifecycleCohortRow, _CustomerAnalyticsData, _ReportApiResponse, _PaginatedReportResponse
-} from '@salonx/shared-types
+} from '@salonx/shared-types'
 /**
  * GET /api/reports/customer-insights - Fetch customer analytics
  * 

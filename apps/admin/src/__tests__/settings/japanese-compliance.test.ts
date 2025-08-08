@@ -554,7 +554,7 @@ describe('Settings Japanese Cultural Compliance - ZERO TOLERANCE', () => {
 // ============================================================================
 
 // Type definitions for business hours
-interface _BusinessHoursDay {
+interface BusinessHoursDay {
   isOpen: boolean
   openTime?: string
   closeTime?: string
@@ -562,7 +562,7 @@ interface _BusinessHoursDay {
   breakEnd?: string
 }
 
-interface _BusinessHoursSettings {
+interface BusinessHoursSettings {
   [dayName: string]: BusinessHoursDay
 }
 
@@ -575,7 +575,7 @@ interface ValidationResult {
 /**
  * Validate business hours format and terminology
  */
-export function _validateBusinessHours(businessHours: BusinessHoursSettings | null | undefined): ValidationResult {
+export function validateBusinessHours(businessHours: BusinessHoursSettings | null | undefined): ValidationResult {
   const violations: string[] = []
   const suggestions: string[] = []
   
@@ -604,7 +604,7 @@ export function _validateBusinessHours(businessHours: BusinessHoursSettings | nu
 }
 
 // Type definitions for tax settings
-interface _TaxSettings {
+interface TaxSettings {
   rate: number | string
   inclusive?: boolean
   displayFormat?: 'inclusive' | 'exclusive'
@@ -613,7 +613,7 @@ interface _TaxSettings {
 /**
  * Validate tax settings format and terminology
  */
-export function _validateTaxSettings(taxSettings: TaxSettings | null | undefined): ValidationResult {
+export function validateTaxSettings(taxSettings: TaxSettings | null | undefined): ValidationResult {
   const violations: string[] = []
   const suggestions: string[] = []
   
@@ -642,7 +642,7 @@ export function _validateTaxSettings(taxSettings: TaxSettings | null | undefined
 /**
  * Quick settings compliance check
  */
-export function _quickSettingsComplianceCheck(content: string): {
+export function quickSettingsComplianceCheck(content: string): {
   isCompliant: boolean
   score: number
   criticalViolations: number

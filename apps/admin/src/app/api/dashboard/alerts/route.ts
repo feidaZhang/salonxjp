@@ -9,9 +9,9 @@
  * - Professional caching and performance
  */
 
-import { NextRequest, NextResponse } from 'next/server
-import { createClient } from '@/lib/supabase/server
-interface _AlertsResponse {
+import { NextRequest, NextResponse } from 'next/server'
+import { createClient } from '@/lib/supabase/server'
+interface AlertsResponse {
   lowStockItems: number
   pendingPayouts: number
   lowStockDetails?: Array<{

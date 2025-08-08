@@ -8,7 +8,7 @@
  * - Used by Kubernetes/Docker health checks
  */
 
-import { NextRequest, NextResponse } from 'next/server
+import { NextRequest, NextResponse } from 'next/server'
 interface LivenessResponse {
   alive: boolean
   timestamp: string

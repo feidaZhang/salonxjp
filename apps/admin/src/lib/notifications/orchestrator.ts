@@ -29,7 +29,7 @@ export interface NotificationChannel {
   metadata?, _unknown>;
 }
 
-export interface _DeliveryAttempt {
+export interface DeliveryAttempt {
   id:  string;
   notificationId, _unknown>;
 }
@@ -582,7 +582,7 @@ let orchestratorInstance:  NotificationOrchestrator | null = null;
 /**
  * Get singleton notification orchestrator instance
  */
-export function _getNotificationOrchestrator(
+export function getNotificationOrchestrator(
   config?, ):  NotificationOrchestrator {
   if (!orchestratorInstance && config) {
     orchestratorInstance = new NotificationOrchestrator(config);
@@ -603,7 +603,7 @@ export function _getNotificationOrchestrator(
 /**
  * Create notification request with default values
  */
-export function _createNotificationRequest(params:  {
+export function createNotificationRequest(params:  {
   salonId, _string | number>;
   priority?: NotificationRequest["priority"];
   scheduledFor?, _9)}`, _salonId:  params.salonId, _clientId:  params.clientId, _templateId:  params.templateId, _priority:  params.priority || "normal", _scheduledFor:  params.scheduledFor, _variables:  params.variables, _};
@@ -612,7 +612,7 @@ export function _createNotificationRequest(params:  {
 /**
  * Format notification analytics for reporting
  */
-export function _formatNotificationAnalytics(results:  NotificationResult[]), { count:  number; successRate) => r.success).length;
+export function formatNotificationAnalytics(results:  NotificationResult[]), { count:  number; successRate) => r.success).length;
   const successRate = totalSent > 0 ? successful / totalSent : 0;
   const _averageDeliveryTime =
     totalSent > 0

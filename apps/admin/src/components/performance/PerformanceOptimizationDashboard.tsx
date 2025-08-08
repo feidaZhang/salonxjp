@@ -74,7 +74,7 @@ const calculatePerformanceGrade = (metrics:  Partial<WebVitalsMetrics>, _bundleS
   return { grade, _score:  Math.max(0, _Math.round(score)), _issues };
 };
 
-export function _PerformanceOptimizationDashboard() {
+export function PerformanceOptimizationDashboard() {
   const [webVitals, setWebVitals] =  useState<Partial<WebVitalsMetrics>>({});
   const [bundleMetrics, setBundleMetrics] = useState<{
     loadTime:  number;

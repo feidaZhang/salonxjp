@@ -13,17 +13,17 @@
  * - Card-based layout with hover effects
  */
 
-'use client
-import React, { useState } from 'react
-import { Card, _CardContent, _CardHeader, _CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Input } from '@/components/ui/input
-import { Label } from '@/components/ui/label
-import { Badge } from '@/components/ui/badge
-import { Switch } from '@/components/ui/switch
-import { Dialog, _DialogContent, _DialogDescription, _DialogHeader, _DialogTitle } from '@/components/ui/dialog
-import { Tag, _Plus, _Edit, _Trash2, _GripVertical, _Check, _X, _Eye, _EyeOff, _AlertCircle } from 'lucide-react
-import { cn } from '@/lib/utils
+'use client'
+import React, { useState } from 'react'
+import { Card, _CardContent, _CardHeader, _CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Badge } from '@/components/ui/badge'
+import { Switch } from '@/components/ui/switch'
+import { Dialog, _DialogContent, _DialogDescription, _DialogHeader, _DialogTitle } from '@/components/ui/dialog'
+import { Tag, _Plus, _Edit, _Trash2, _GripVertical, _Check, _X, _Eye, _EyeOff, _AlertCircle } from 'lucide-react'
+import { cn } from '@/lib/utils'
 export interface ServiceCategory {
   id:  string
   name, 'id' | 'serviceCount' | 'createdAt' | 'updatedAt'>) => Promise<void>

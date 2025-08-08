@@ -9,14 +9,14 @@
  * - Color coding:  Blue->Pink->Purple->Red for lifecycle stages
  */
 
-'use client
-import React, { useState, _useMemo } from 'react
-import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Badge } from '@/components/ui/badge
-import { Users, _TrendingUp, _TrendingDown, _RefreshCw, _Info, _Filter, _Download } from 'lucide-react
-import { cn } from '@/lib/utils
-export interface _CustomerCohortData {
+'use client'
+import React, { useState, _useMemo } from 'react'
+import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Users, _TrendingUp, _TrendingDown, _RefreshCw, _Info, _Filter, _Download } from 'lucide-react'
+import { cn } from '@/lib/utils'
+export interface CustomerCohortData {
   cohortMonth:  string
   displayMonth) => void
   onExport?: () => void

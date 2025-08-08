@@ -9,15 +9,15 @@
  * - Professional naming and responsive design
  */
 
-'use client
-import React from 'react
-import Link from 'next/link
-import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { UserCheck, _User, _ArrowRight, _Clock, _Users } from 'lucide-react
-import { cn } from '@/lib/utils
-export type _StaffRole = 'owner' | 'manager' | 'senior_stylist' | 'stylist' | 'junior_stylist' | 'assistant'
-export interface _StaffMember {
+'use client'
+import React from 'react'
+import Link from 'next/link'
+import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { UserCheck, _User, _ArrowRight, _Clock, _Users } from 'lucide-react'
+import { cn } from '@/lib/utils'
+export type StaffRole = 'owner' | 'manager' | 'senior_stylist' | 'stylist' | 'junior_stylist' | 'assistant'
+export interface StaffMember {
   id:  string
   name, _string> = {
     owner:  'オーナー', _manager:  'マネージャー', _senior_stylist:  'シニアスタイリスト', _stylist:  'スタイリスト', _junior_stylist:  'ジュニアスタイリスト', _assistant:  'アシスタント'

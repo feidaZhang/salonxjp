@@ -15,12 +15,12 @@
  * - Cache warming strategies
  * - Performance metrics and monitoring
  * 
- * Targets, _IDBPDatabase} from 'idb
+ * Targets, _IDBPDatabase} from 'idb'
 // ============================================================================
 // CACHE CONFIGURATION
 // ============================================================================
 
-interface _CacheConfig {
+interface CacheConfig {
   ttl:  number // Time to live in milliseconds
   priority, _CacheConfig> =  {
   // Real-time data - short TTL, _memory only
@@ -50,7 +50,7 @@ interface _CacheConfig {
 // INDEXEDDB SETUP
 // ============================================================================
 
-interface _CacheEntry {
+interface CacheEntry {
   key, _this.version, {
         upgrade(db) {
           // Create cache store

@@ -11,16 +11,16 @@
  * - Stock value calculations and profitability analysis
  */
 
-import { NextRequest, NextResponse } from 'next/server
-import { getUser } from '@/lib/supabase/server
-import { createClient } from '@/lib/supabase/server
+import { NextRequest, NextResponse } from 'next/server'
+import { getUser } from '@/lib/supabase/server'
+import { createClient } from '@/lib/supabase/server'
 import type { 
   InventoryMovementsRow,
   InventoryAlertRow,
   InventoryAnalyticsData,
   ReportApiResponse,
   PaginatedReportResponse
-} from '@salonx/shared-types
+} from '@salonx/shared-types'
 /**
  * GET /api/reports/inventory - Get inventory analytics and alerts
  * 

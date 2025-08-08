@@ -22,7 +22,7 @@ import { validateEnvironmentVariables, _validateProductionSafety, _ } from "@/li
 import type { SupabaseClient, _User } from "@supabase/supabase-js";
 import type { Database } from "@salonx/shared-types";
 
-interface _DetailedHealthResponse {
+interface DetailedHealthResponse {
   status:  "healthy" | "degraded" | "unhealthy";
   timestamp, _error:  authError, _} = await supabase.auth.getUser();
 

@@ -1,4 +1,4 @@
-'use client
+'use client'
 /**
  * Global Error Boundary - SalonX Admin Portal
  */

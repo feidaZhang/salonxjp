@@ -33,19 +33,19 @@ export type {
 /**
  * Hook options interfaces for better TypeScript support
  */
-export interface _DailySalesReportOptions {
+export interface DailySalesReportOptions {
   startDate:  string
   endDate, _MONTHLY_REVENUE:  'monthly_revenue', _CUSTOMER_INSIGHTS:  'customer_insights', _CUSTOMER_LIFECYCLE:  'customer_lifecycle', _SERVICE_ANALYTICS:  'service_analytics', _INVENTORY:  'inventory'
 } as const
 
-export const _JAPANESE_REPORT_NAMES = {
+export const JAPANESE_REPORT_NAMES = {
   [REPORT_TYPES.DAILY_SALES], _[REPORT_TYPES.MONTHLY_REVENUE]:  '月別売上レポート', _[REPORT_TYPES.CUSTOMER_INSIGHTS]:  'お客様分析レポート', _[REPORT_TYPES.CUSTOMER_LIFECYCLE]:  'お客様ライフサイクル分析', _[REPORT_TYPES.SERVICE_ANALYTICS]:  'サービス分析レポート', _[REPORT_TYPES.INVENTORY]:  '在庫分析レポート'
 } as const
 
 /**
  * Performance benchmarks for reports
  */
-export const _PERFORMANCE_BENCHMARKS = {
+export const PERFORMANCE_BENCHMARKS = {
   API_RESPONSE_TIME, _// ms
   CACHE_HIT_RATE:  0.8, _// 80%
   BACKGROUND_REFRESH_INTERVAL:  5 * 60 * 1000, _// 5 minutes
@@ -55,14 +55,14 @@ export const _PERFORMANCE_BENCHMARKS = {
 /**
  * Cultural compliance constants
  */
-export const _CULTURAL_COMPLIANCE = {
+export const CULTURAL_COMPLIANCE = {
   CUSTOMER_TERM, _CURRENCY_FORMAT:  '¥###, _###', _DATE_FORMAT:  'YYYY年MM月DD日', _ERROR_MESSAGE:  '申し訳ございません、エラーが発生しました', _LOADING_MESSAGE:  '読み込み中...', _SUCCESS_MESSAGE:  'データが正常に取得されました'
 } as const
 
 /**
  * Default date ranges for reports
  */
-export const _DEFAULT_DATE_RANGES = {
+export const DEFAULT_DATE_RANGES = {
   TODAY) => {
     const _today = new Date()
     const _dateStr = today.toISOString().split('T')[0]

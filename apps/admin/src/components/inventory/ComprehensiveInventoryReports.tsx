@@ -15,19 +15,19 @@
  * - Mobile-responsive dashboard design
  */
 
-'use client
-import React, { useState, _useMemo, _useCallback } from 'react
-import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Select, _SelectContent, _SelectItem, _SelectTrigger, _SelectValue } from '@/components/ui/select
-import { Badge } from '@/components/ui/badge
-import { Tabs, _TabsContent, _TabsList, _TabsTrigger } from '@/components/ui/tabs
-import { BarChart3, _TrendingUp, _TrendingDown, _Package, _DollarSign, _AlertTriangle, _Target, _Calendar, _Download, _RefreshCw, _Filter, _Eye, _PieChart, _LineChart, _Activity, _Zap, _Clock, _ShoppingCart, _Building, _Users, _Percent, _ArrowUpCircle, _ArrowDownCircle } from 'lucide-react
-import { DateRangeSelector } from '@/components/reports/DateRangeSelector
-import { ExportButton } from '@/components/reports/ExportButton
-import { toast } from '@/lib/toast
+'use client'
+import React, { useState, _useMemo, _useCallback } from 'react'
+import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Select, _SelectContent, _SelectItem, _SelectTrigger, _SelectValue } from '@/components/ui/select'
+import { Badge } from '@/components/ui/badge'
+import { Tabs, _TabsContent, _TabsList, _TabsTrigger } from '@/components/ui/tabs'
+import { BarChart3, _TrendingUp, _TrendingDown, _Package, _DollarSign, _AlertTriangle, _Target, _Calendar, _Download, _RefreshCw, _Filter, _Eye, _PieChart, _LineChart, _Activity, _Zap, _Clock, _ShoppingCart, _Building, _Users, _Percent, _ArrowUpCircle, _ArrowDownCircle } from 'lucide-react'
+import { DateRangeSelector } from '@/components/reports/DateRangeSelector'
+import { ExportButton } from '@/components/reports/ExportButton'
+import { toast } from '@/lib/toast'
 // Types for comprehensive reporting
-export interface _InventoryKPIs {
+export interface InventoryKPIs {
   // Stock Level KPIs
   totalInventoryValue:  number
   totalInventoryItems, _filters:  ReportFilters) => Promise<void>

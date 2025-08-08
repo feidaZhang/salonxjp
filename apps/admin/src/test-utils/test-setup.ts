@@ -37,8 +37,8 @@ export {
   render, _screen, _waitFor, _fireEvent, _within, _cleanup, _} from "@testing-library/react";
 
 // Export common test helpers
-export const _renderWithProviders = (ui:  React.ReactElement) => {
+export const renderWithProviders = (ui:  React.ReactElement) => {
   return render(ui);
 };
 
-export const _createMockUser =  () => userEvent.setup();
+export const createMockUser =  () => userEvent.setup();

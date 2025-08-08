@@ -37,7 +37,7 @@ export interface InvalidationEvent {
   businessAware?: boolean;
 }
 
-export interface _CacheInvalidationMetrics {
+export interface CacheInvalidationMetrics {
   totalInvalidations: number;
   averageInvalidationTime: number;
   peakHourInvalidations: number;
@@ -686,7 +686,7 @@ export class SmartCacheInvalidationEngine {
 
 let invalidationEngine: SmartCacheInvalidationEngine | null = null;
 
-export function _getInvalidationEngine(): SmartCacheInvalidationEngine {
+export function getInvalidationEngine(): SmartCacheInvalidationEngine {
   if (!invalidationEngine) {
     invalidationEngine = new SmartCacheInvalidationEngine();
   }

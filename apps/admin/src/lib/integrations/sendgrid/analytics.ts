@@ -25,8 +25,8 @@
  * - Export functionality for reports
  */
 
-import { createClient } from '@/lib/supabase/server
-import { getUser } from '@/lib/supabase/server
+import { createClient } from '@/lib/supabase/server'
+import { getUser } from '@/lib/supabase/server'
 // ============================================================================
 // TYPES & INTERFACES
 // ============================================================================
@@ -40,7 +40,7 @@ export interface EmailMetrics {
   january:  '1月', _february:  '2月', _march:  '3月', _april:  '4月', _may:  '5月', _june:  '6月', _july:  '7月', _august:  '8月', _september:  '9月', _october:  '10月', _november:  '11月', _december:  '12月'
 } as const
 
-export const _ANALYTICS_ERROR_MESSAGES = {
+export const ANALYTICS_ERROR_MESSAGES = {
   UNAUTHORIZED, _INSUFFICIENT_PERMISSIONS:  'メール分析データにアクセスする権限がありません', _INVALID_DATE_RANGE:  '日付範囲が無効です', _DATA_RETRIEVAL_FAILED:  'データの取得に失敗しました', _ANALYTICS_PROCESSING_FAILED:  '分析処理に失敗しました', _EXPORT_FAILED:  'データのエクスポートに失敗しました'
 } as const
 

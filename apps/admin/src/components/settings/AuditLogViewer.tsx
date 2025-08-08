@@ -11,31 +11,31 @@
  * - Export functionality for compliance reporting
  */
 
-'use client
-import React, { useState, useEffect, useMemo } from 'react
-import { createClient } from '@/lib/supabase/client
-import { useAuth } from '@/lib/supabase/auth
-import { useSettingsPermission, useAdminSettingsAccess } from '@/lib/permissions/settings
+'use client'
+import React, { useState, useEffect, useMemo } from 'react'
+import { createClient } from '@/lib/supabase/client'
+import { useAuth } from '@/lib/supabase/auth'
+import { useSettingsPermission, useAdminSettingsAccess } from '@/lib/permissions/settings'
 import type { 
   AuditLogEntry, 
   SettingCategory, 
   ChangeSeverity, 
   ApprovalStatus,
   SecurityEvent 
-} from '@/lib/permissions/settings
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card
-import { Badge } from '@/components/ui/badge
-import { Button } from '@/components/ui/button
-import { Input } from '@/components/ui/input
-import { Select } from '@/components/ui/select
-import { Alert } from '@/components/ui/alert
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs
-import { CalendarIcon, FilterIcon, DownloadIcon, AlertTriangleIcon, CheckCircleIcon, XCircleIcon, ClockIcon, ShieldAlertIcon } from 'lucide-react
+} from '@/lib/permissions/settings'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Select } from '@/components/ui/select'
+import { Alert } from '@/components/ui/alert'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { CalendarIcon, FilterIcon, DownloadIcon, AlertTriangleIcon, CheckCircleIcon, XCircleIcon, ClockIcon, ShieldAlertIcon } from 'lucide-react'
 // ==============================================================================
 // INTERFACES & TYPES
 // ==============================================================================
 
-interface _AuditLogFilters {
+interface AuditLogFilters {
   category?: SettingCategory
   userId?: string
   severity?: ChangeSeverity
@@ -45,7 +45,7 @@ interface _AuditLogFilters {
   searchQuery?: string
 }
 
-interface _AuditLogViewerProps {
+interface AuditLogViewerProps {
   maxEntries?: number
   showFilters?: boolean
   showExport?: boolean
@@ -262,7 +262,7 @@ AuditLogViewer.displayName = 'AuditLogViewer'
 // AUDIT LOGS TAB COMPONENT
 // ==============================================================================
 
-interface _AuditLogsTabProps {
+interface AuditLogsTabProps {
   logs:  AuditLogEntry[]
   filters) => void
   loading: boolean
@@ -327,7 +327,7 @@ AuditLogsTab.displayName = 'AuditLogsTab'
 // AUDIT LOG CARD COMPONENT
 // ==============================================================================
 
-interface _AuditLogCardProps {
+interface AuditLogCardProps {
   log:  AuditLogEntry
   canApprove) => void
 }
@@ -416,7 +416,7 @@ AuditLogCard.displayName = 'AuditLogCard'
 // SECURITY EVENTS TAB COMPONENT
 // ==============================================================================
 
-interface _SecurityEventsTabProps {
+interface SecurityEventsTabProps {
   events) => void
 }
 

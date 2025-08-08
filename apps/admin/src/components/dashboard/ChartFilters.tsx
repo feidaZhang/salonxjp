@@ -10,30 +10,30 @@
  * - Professional naming (no Marvel references)
  */
 
-'use client
-import React, { useState, _useEffect } from 'react
-import { format } from 'date-fns
-import { ja } from 'date-fns/locale
-import { Calendar, _X, _Check, _ChevronsUpDown } from 'lucide-react
-import { Button } from '@/components/ui/button
-import { Calendar } from '@/components/ui/calendar
-import { Popover, _PopoverContent, _PopoverTrigger } from '@/components/ui/popover
-import { Select, _SelectContent, _SelectItem, _SelectTrigger, _SelectValue } from '@/components/ui/select
-import { Checkbox } from '@/components/ui/checkbox
-import { Label } from '@/components/ui/label
-import { cn } from '@/lib/utils
-// import { useQuery } from '@tanstack/react-query
-// import { createClient } from '@/lib/supabase/client
+'use client'
+import React, { useState, _useEffect } from 'react'
+import { format } from 'date-fns'
+import { ja } from 'date-fns/locale'
+import { Calendar, _X, _Check, _ChevronsUpDown } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Calendar } from '@/components/ui/calendar'
+import { Popover, _PopoverContent, _PopoverTrigger } from '@/components/ui/popover'
+import { Select, _SelectContent, _SelectItem, _SelectTrigger, _SelectValue } from '@/components/ui/select'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Label } from '@/components/ui/label'
+import { cn } from '@/lib/utils'
+// import { useQuery } from '@tanstack/react-query'
+// import { createClient } from '@/lib/supabase/client'
 // Use centralized types from component.types.ts
 import type {
   ChartFiltersProps, _FilterState, _MultiSelectProps, _SelectableOption
-} from '@/types/component.types
-import type { BusinessStaff, _BusinessService, _BusinessProduct } from '@/types/business.types
+} from '@/types/component.types'
+import type { BusinessStaff, _BusinessService, _BusinessProduct } from '@/types/business.types'
 // ============================================================================
 // LOCAL COMPONENT INTERFACES
 // ============================================================================
 
-interface _FilterDataHook {
+interface FilterDataHook {
   staff:  BusinessStaff[]
   services, _this would use React Query
   // with proper Supabase integration and RLS filtering

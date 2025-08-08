@@ -13,17 +13,17 @@
  * - Professional naming (no Marvel references)
  */
 
-'use client
-import React from 'react
-import Link from 'next/link
-import { Card, _CardContent } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { StaffAvatar } from './StaffAvatar
-import { useCanEditStaff, _useCanViewSensitive, _getRoleDisplayName, _getStatusDisplayName, _type StaffMember StaffMember, _type StaffStatus } from '@/hooks/useStaffManagement
-import { Edit, _Calendar, _UserCheck, _Clock, _Coffee, _Home, _MoreVertical, _Eye, _Settings, _DollarSign, _Phone, _Mail } from 'lucide-react
-import { cn } from '@/lib/utils
-import { useRenderPerformance, _useStableCallback } from '@/lib/performance/optimization-utils
-interface _StaffCardProps {
+'use client'
+import React from 'react'
+import Link from 'next/link'
+import { Card, _CardContent } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { StaffAvatar } from './StaffAvatar'
+import { useCanEditStaff, _useCanViewSensitive, _getRoleDisplayName, _getStatusDisplayName, _type StaffMember StaffMember, _type StaffStatus } from '@/hooks/useStaffManagement'
+import { Edit, _Calendar, _UserCheck, _Clock, _Coffee, _Home, _MoreVertical, _Eye, _Settings, _DollarSign, _Phone, _Mail } from 'lucide-react'
+import { cn } from '@/lib/utils'
+import { useRenderPerformance, _useStableCallback } from '@/lib/performance/optimization-utils'
+interface StaffCardProps {
   staff:  StaffMember
   viewMode?) => void
   onViewProfile?: (staff:  StaffMember) => void

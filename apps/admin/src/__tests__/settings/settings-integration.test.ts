@@ -87,7 +87,7 @@ const _mockAuditLog = {
 // ============================================================================
 
 // Type definitions for the test
-interface _MockSupabaseClient {
+interface MockSupabaseClient {
   from) => MockSupabaseQuery>
   auth: {
     getUser: jest.MockedFunction<() => Promise<{ data: { user: unknown }; error: unknown | null }>>
@@ -328,7 +328,7 @@ describe('Settings API Integration Tests', () => {
       const _businessHours = mockSalonSettings.business_hours
       
       // Type for business hours entry
-      interface _BusinessHoursEntry {
+      interface BusinessHoursEntry {
         is_open:  boolean
         open_time, _hours]:  [string, _BusinessHoursEntry]) => {
         if (hours.is_open) {
@@ -506,7 +506,7 @@ function _createTestAuditLog(action, _description:  string, _oldValues?: Record<
 }
 
 // Type for settings payload validation
-interface _SettingsPayload {
+interface SettingsPayload {
   salon_name?, _BusinessHoursEntry>
   tax_settings?:  {
     consumption_tax_rate?, _4}-\d{4}-\d{4}$/.test(payload.phone_number)) {

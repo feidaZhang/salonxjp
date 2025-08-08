@@ -12,7 +12,7 @@
  * - Offline support with queue management
  */
 
-'use client
+'use client'
 import { useQuery, _useMutation, _useQueryClient } from '@tanstack/react-query'
 import { useState, _useCallback, _useMemo, _useEffect } from 'react'
 import { createClient } from '@/lib/supabase/client'
@@ -34,7 +34,7 @@ export interface AppointmentView {
   detail: (id:  string) => [...appointmentKeys.details(), _id] as const, _calendar:  (date, _view:  string) => [...appointmentKeys.all, 'calendar', date.toISOString(), _view] as const, _conflicts:  (data) => [...appointmentKeys.all, 'conflicts', data] as const
 }
 
-interface _ConflictCheckData {
+interface ConflictCheckData {
   staffId: string
   startTime: Date
   duration: number
@@ -42,7 +42,7 @@ interface _ConflictCheckData {
 }
 
 // Database query result type with relations
-interface _DatabaseAppointmentWithRelations {
+interface DatabaseAppointmentWithRelations {
   id: string
   appointment_date: string
   start_time: string
@@ -78,7 +78,7 @@ interface _DatabaseAppointmentWithRelations {
 }
 
 // Database update type
-interface _DatabaseAppointmentUpdate {
+interface DatabaseAppointmentUpdate {
   customer_id?: string
   staff_id?: string
   appointment_date?: string
@@ -94,7 +94,7 @@ interface _DatabaseAppointmentUpdate {
 // MAIN HOOK
 // ============================================================================
 
-export function _useAppointmentManagement(currentDate:  Date, _viewMode:  'week' | 'day' | 'month') {
+export function useAppointmentManagement(currentDate:  Date, _viewMode:  'week' | 'day' | 'month') {
   const _queryClient = useQueryClient()
   const [optimisticUpdates, setOptimisticUpdates] =  useState<Map<string, _AppointmentView>>(new Map())
 

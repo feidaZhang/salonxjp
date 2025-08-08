@@ -25,7 +25,7 @@
 /**
  * Calculate total revenue with Japanese tax compliance (10%)
  */
-export function _calculateTotalRevenue(
+export function calculateTotalRevenue(
   transactions:  Array<{ amount, _tax:  0, _total:  0
     }
   }
@@ -44,7 +44,7 @@ export function _calculateTotalRevenue(
 /**
  * Calculate average transaction value
  */
-export function _calculateAverageTransactionValue(transactionAmounts:  number[] | null | undefined
+export function calculateAverageTransactionValue(transactionAmounts:  number[] | null | undefined
 ), _amount) => sum + amount, 0)
   return total / transactionAmounts.length
 }
@@ -70,7 +70,7 @@ export function calculateGrowthRate(current:  number, _previous:  number
 /**
  * Categorize customer value based on Japanese salon standards
  */
-export function _categorizeCustomerValue(customer:  {
+export function categorizeCustomerValue(customer:  {
   totalRevenue, _visitCount:  _visitCount, _averageSpend:  _averageSpend} = customer
 
   // VIP customers, _frequent visits, _high average
@@ -127,7 +127,7 @@ export function _categorizeCustomerValue(customer:  {
 /**
  * Format inventory status with Japanese terminology and color coding
  */
-export function _formatInventoryStatus(
+export function formatInventoryStatus(
   currentStock:  number, _minimumStock:  number, _maximumStock:  number
 ), _colorClass:  'text-red-600', _priority:  '緊急', _message:  '在庫が切れています。至急補充が必要です。'
     }
@@ -153,7 +153,7 @@ export function _formatInventoryStatus(
 /**
  * Calculate inventory turnover rate
  */
-export function _calculateInventoryTurnover(
+export function calculateInventoryTurnover(
   soldQuantity, _averageStock:  number, _periodDays:  number = 30
 ), _turnoverCategory:  'low', _velocityLabel:  '回転なし', _daysOfStock:  0
     }
@@ -172,7 +172,7 @@ export function _calculateInventoryTurnover(
 /**
  * Calculate staff performance metrics
  */
-export function _calculateStaffPerformance(staff, _totalServices:  0, _totalProducts:  0, _averageTicket:  0, _revenuePerHour:  0, _efficiency:  'low', _performanceRating:  0
+export function calculateStaffPerformance(staff, _totalServices:  0, _totalProducts:  0, _averageTicket:  0, _revenuePerHour:  0, _efficiency:  'low', _performanceRating:  0
     }
   }
 
@@ -204,7 +204,7 @@ export function _calculateStaffPerformance(staff, _totalServices:  0, _totalProd
 /**
  * Calculate Japanese fiscal year information
  */
-export function _calculateFiscalYear(date, _Q2:  Jul-Sep, _Q3:  Oct-Dec, _Q4:  Jan-Mar)
+export function calculateFiscalYear(date, _Q2:  Jul-Sep, _Q3:  Oct-Dec, _Q4:  Jan-Mar)
   let quarter, _fiscalYearLabel, _quarter, _quarterLabel, _isNewFiscalYear
   }
 }
@@ -212,7 +212,7 @@ export function _calculateFiscalYear(date, _Q2:  Jul-Sep, _Q3:  Oct-Dec, _Q4:  J
 /**
  * Calculate business hours metrics
  */
-export function _calculateBusinessHoursMetrics(
+export function calculateBusinessHoursMetrics(
   transactions:  Array<{
     timestamp, businessHours:  { open, _close:  20 }
 ), { transactions:  number; revenue, { transactions:  0, _revenue:  0 })
@@ -255,7 +255,7 @@ export function _calculateBusinessHoursMetrics(
 /**
  * Calculate period-over-period comparisons
  */
-export function _calculatePeriodComparison(currentPeriod:  { revenue, previousPeriod:  { revenue, _previousPeriod.revenue)
+export function calculatePeriodComparison(currentPeriod:  { revenue, previousPeriod:  { revenue, _previousPeriod.revenue)
   const transactionGrowth =  calculateGrowthRate(currentPeriod.transactions, _previousPeriod.transactions)
   const customerGrowth =  calculateGrowthRate(currentPeriod.customers, _previousPeriod.customers)
 
@@ -290,8 +290,8 @@ export function _calculatePeriodComparison(currentPeriod:  { revenue, previousPe
 /**
  * Validate calculation inputs
  */
-import type { UnknownRecord } from '@/types/common-types
-export function _validateCalculationInputs(data: UnknownRecord): {
+import type { UnknownRecord } from '@/types/common-types'
+export function validateCalculationInputs(data: UnknownRecord): {
   isValid: boolean;
   errors: string[];
   warnings?: string[];

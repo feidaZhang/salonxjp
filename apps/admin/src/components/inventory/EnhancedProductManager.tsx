@@ -15,19 +15,19 @@
  * - Cultural compliance with Japanese product terminology
  */
 
-'use client
-import React, { useState, _useCallback, _useMemo } from 'react
-import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Input } from '@/components/ui/input
-import { Textarea } from '@/components/ui/textarea
-import { Select, _SelectContent, _SelectItem, _SelectTrigger, _SelectValue } from '@/components/ui/select
-import { Badge } from '@/components/ui/badge
-import { Dialog, _DialogContent, _DialogDescription, _DialogHeader, _DialogTitle, _DialogTrigger } from '@/components/ui/dialog
-import { Checkbox } from '@/components/ui/checkbox
-import { Package, _Plus, _Edit, _Trash2, _Search, _Filter, _Download, _Upload, _Scan, _Eye, _Copy, _Archive, _RefreshCw, _AlertTriangle, _CheckCircle, _Star, _BarChart3, _TrendingUp, _TrendingDown, _DollarSign, _Calendar, _User, _Building } from 'lucide-react
-import { useInventoryManagement } from '@/hooks/useInventoryManagement
-import { toast } from '@/lib/toast
+'use client'
+import React, { useState, _useCallback, _useMemo } from 'react'
+import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Textarea } from '@/components/ui/textarea'
+import { Select, _SelectContent, _SelectItem, _SelectTrigger, _SelectValue } from '@/components/ui/select'
+import { Badge } from '@/components/ui/badge'
+import { Dialog, _DialogContent, _DialogDescription, _DialogHeader, _DialogTitle, _DialogTrigger } from '@/components/ui/dialog'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Package, _Plus, _Edit, _Trash2, _Search, _Filter, _Download, _Upload, _Scan, _Eye, _Copy, _Archive, _RefreshCw, _AlertTriangle, _CheckCircle, _Star, _BarChart3, _TrendingUp, _TrendingDown, _DollarSign, _Calendar, _User, _Building } from 'lucide-react'
+import { useInventoryManagement } from '@/hooks/useInventoryManagement'
+import { toast } from '@/lib/toast'
 // Enhanced product types
 export interface EnhancedProduct {
   id:  string

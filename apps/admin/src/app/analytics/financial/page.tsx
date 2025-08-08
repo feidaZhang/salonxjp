@@ -9,16 +9,16 @@
  * - Responsive design for tablet and desktop
  */
 
-'use client
-import React, { useState, useEffect, useMemo } from 'react
-import { Card, CardContent , CardDescription , CardHeader , CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Badge } from '@/components/ui/badge
-import { Tabs, TabsContent , TabsList , TabsTrigger } from '@/components/ui/tabs
-import { Select, SelectContent , SelectItem , SelectTrigger , SelectValue } from '@/components/ui/select
-import { BarChart, Bar , LineChart , Line , PieChart , Pie , Cell , XAxis , YAxis , CartesianGrid , Tooltip , ResponsiveContainer , Legend , AreaChart , Area , ComposedChart , RadialBarChart , RadialBar } from 'recharts
-import { DollarSign, TrendingUp , TrendingDown , Target , Calculator , PieChart , BarChart3, Activity , RefreshCw , Download , AlertCircle , CheckCircle , Award , ArrowUpRight , ArrowDownRight } from 'lucide-react
-import { cn } from '@/lib/utils
+'use client'
+import React, { useState, useEffect, useMemo } from 'react'
+import { Card, CardContent , CardDescription , CardHeader , CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Tabs, TabsContent , TabsList , TabsTrigger } from '@/components/ui/tabs'
+import { Select, SelectContent , SelectItem , SelectTrigger , SelectValue } from '@/components/ui/select'
+import { BarChart, Bar , LineChart , Line , PieChart , Pie , Cell , XAxis , YAxis , CartesianGrid , Tooltip , ResponsiveContainer , Legend , AreaChart , Area , ComposedChart , RadialBarChart , RadialBar } from 'recharts'
+import { DollarSign, TrendingUp , TrendingDown , Target , Calculator , PieChart , BarChart3, Activity , RefreshCw , Download , AlertCircle , CheckCircle , Award , ArrowUpRight , ArrowDownRight } from 'lucide-react'
+import { cn } from '@/lib/utils'
 interface FinancialAnalyticsData {
   profitMarginAnalysis: {
     overview: {
@@ -199,16 +199,16 @@ const MetricCard: React.FC<MetricCardProps> = ({ title, value, icon, color, tren
  * - Responsive design for tablet and desktop
  */
 
-'use client
-import React, { useState, useEffect, useMemo } from 'react
-import { Card, CardContent , CardDescription , CardHeader , CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Badge } from '@/components/ui/badge
-import { Tabs, TabsContent , TabsList , TabsTrigger } from '@/components/ui/tabs
-import { Select, SelectContent , SelectItem , SelectTrigger , SelectValue } from '@/components/ui/select
-import { BarChart, Bar , LineChart , Line , PieChart , Pie , Cell , XAxis , YAxis , CartesianGrid , Tooltip , ResponsiveContainer , Legend , AreaChart , Area , ComposedChart , RadialBarChart , RadialBar } from 'recharts
-import { DollarSign, TrendingUp , TrendingDown , Target , Calculator , PieChart , BarChart3, Activity , RefreshCw , Download , AlertCircle , CheckCircle , Award , ArrowUpRight , ArrowDownRight } from 'lucide-react
-import { cn } from '@/lib/utils
+'use client'
+import React, { useState, useEffect, useMemo } from 'react'
+import { Card, CardContent , CardDescription , CardHeader , CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Tabs, TabsContent , TabsList , TabsTrigger } from '@/components/ui/tabs'
+import { Select, SelectContent , SelectItem , SelectTrigger , SelectValue } from '@/components/ui/select'
+import { BarChart, Bar , LineChart , Line , PieChart , Pie , Cell , XAxis , YAxis , CartesianGrid , Tooltip , ResponsiveContainer , Legend , AreaChart , Area , ComposedChart , RadialBarChart , RadialBar } from 'recharts'
+import { DollarSign, TrendingUp , TrendingDown , Target , Calculator , PieChart , BarChart3, Activity , RefreshCw , Download , AlertCircle , CheckCircle , Award , ArrowUpRight , ArrowDownRight } from 'lucide-react'
+import { cn } from '@/lib/utils'
 interface FinancialAnalyticsData {
   profitMarginAnalysis: {
     overview: {

@@ -10,7 +10,7 @@
  * - Real-time updates via WebSocket subscriptions
  */
 
-'use client
+'use client'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect } from 'react'
 import { createClient } from '@/lib/supabase/client'
@@ -18,7 +18,7 @@ import { toast } from '@/lib/toast'
 import type { SalesReportData, ReportFilters, PaginatedReportResponse } from '@salonx/shared-types'
 const _supabase = createClient()
 
-interface _UseDailySalesReportOptions {
+interface UseDailySalesReportOptions {
   startDate:  string
   endDate) => {
   const _queryClient = useQueryClient()
@@ -115,7 +115,7 @@ interface _UseDailySalesReportOptions {
 /**
  * Hook for daily sales summary metrics
  */
-export const _useDailySalesSummary = (dateRange:  { startDate) => {
+export const useDailySalesSummary = (dateRange:  { startDate) => {
   const { data: _data, isLoading: _isLoading, error: _error} = useDailySalesReport({
     startDate:  dateRange.startDate, _endDate:  dateRange.endDate, _groupBy:  'date', _limit:  1000 // Get all data for summary
   })
@@ -130,7 +130,7 @@ export const _useDailySalesSummary = (dateRange:  { startDate) => {
 /**
  * Hook for exporting daily sales data to CSV
  */
-export const _useExportDailySales =  () => {
+export const useExportDailySales =  () => {
   const _queryClient = useQueryClient()
 
   const _exportToCSV = async (options:  UseDailySalesReportOptions & { filename?) => {

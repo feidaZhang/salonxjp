@@ -4,7 +4,7 @@
  * Comprehensive compliance validation for Japanese cultural requirements
  */
 
-export const _JAPANESE_TERMS = {
+export const JAPANESE_TERMS = {
   customer: 'お客様',
   forbiddenCustomerTerms: [
     'customer', 'client', 'user', 'patron', '顧客'
@@ -29,7 +29,7 @@ const _FORBIDDEN_TERMS = [
   'wintersoldier', 'daredevil', 'punisher'
 ]
 
-export function _validateJapaneseCompliance(content: string): boolean {
+export function validateJapaneseCompliance(content: string): boolean {
   const lowerContent = content.toLowerCase()
   
   return !FORBIDDEN_TERMS.some(

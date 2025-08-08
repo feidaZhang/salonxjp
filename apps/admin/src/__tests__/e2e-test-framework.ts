@@ -474,7 +474,7 @@ export class E2EPerformanceMonitor {
 // TYPES AND INTERFACES
 // ============================================================================
 
-interface _E2ETestConfig {
+interface E2ETestConfig {
   enableScreenshots: boolean
   enablePerformanceMonitoring: boolean
   enableCulturalValidation: boolean
@@ -659,7 +659,7 @@ const E2E_SCENARIO_REGISTRY: Record<BSMCategory, BSME2ETestScenario[]> = {
 // CONVENIENCE EXPORTS
 // ============================================================================
 
-export const _e2eTestRunner = new BSME2ETestRunner(
+export const e2eTestRunner = new BSME2ETestRunner(
   {
     enableScreenshots: true,
     enablePerformanceMonitoring: true,

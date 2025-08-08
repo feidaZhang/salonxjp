@@ -11,21 +11,21 @@
  * - Japanese cultural compliance
  */
 
-'use client
-import React, { useMemo } from 'react
-import { Calendar, TrendingUp, TrendingDown, Users, Clock, DollarSign, CheckCircle, AlertCircle, XCircle, UserPlus } from 'lucide-react
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card
-import { Badge } from '@/components/ui/badge
-import { Progress } from '@/components/ui/progress
-import { formatCurrency } from '@salonx/japanese-compliance
-import { cn } from '@/lib/utils
-export interface _AppointmentStatsProps {
+'use client'
+import React, { useMemo } from 'react'
+import { Calendar, TrendingUp, TrendingDown, Users, Clock, DollarSign, CheckCircle, AlertCircle, XCircle, UserPlus } from 'lucide-react'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Badge } from '@/components/ui/badge'
+import { Progress } from '@/components/ui/progress'
+import { formatCurrency } from '@salonx/japanese-compliance'
+import { cn } from '@/lib/utils'
+export interface AppointmentStatsProps {
   appointments: AppointmentView[]
   currentDate: Date
   className?: string
 }
 
-export interface _AppointmentView {
+export interface AppointmentView {
   id: string
   startTime: Date
   endTime: Date
@@ -42,7 +42,7 @@ export interface _AppointmentView {
   priceWithTax?: number
 }
 
-interface _StatCard {
+interface StatCard {
   title: string
   value: string | number
   change?: {
@@ -55,7 +55,7 @@ interface _StatCard {
   description?: string
 }
 
-export function _AppointmentStats({ 
+export function AppointmentStats({ 
   appointments, _currentDate, _className 
 }:  AppointmentStatsProps) {
   

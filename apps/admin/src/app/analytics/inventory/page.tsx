@@ -10,16 +10,16 @@
  * - Professional business intelligence
  */
 
-'use client
-import React, { useState, useEffect, useMemo } from 'react
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Badge } from '@/components/ui/badge
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select
-import { BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend, AreaChart, Area, ComposedChart } from 'recharts
-import { Package, TrendingUp, TrendingDown, AlertTriangle, DollarSign, Truck, BarChart3, Target, Activity, RefreshCw, Download, AlertCircle, Clock, Zap } from 'lucide-react
-import { cn } from '@/lib/utils
+'use client'
+import React, { useState, useEffect, useMemo } from 'react'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend, AreaChart, Area, ComposedChart } from 'recharts'
+import { Package, TrendingUp, TrendingDown, AlertTriangle, DollarSign, Truck, BarChart3, Target, Activity, RefreshCw, Download, AlertCircle, Clock, Zap } from 'lucide-react'
+import { cn } from '@/lib/utils'
 interface InventoryAnalyticsData {
   movementAnalysis: {
     categories: Array<{
@@ -92,7 +92,7 @@ const formatCurrency = (value:  number), {
   }).format(value)
 }
 
-interface _TooltipProps {
+interface TooltipProps {
   active?, _payload, _label }:  TooltipProps) => {
   if (active && payload && payload.length) {
     return (

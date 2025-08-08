@@ -159,7 +159,7 @@ export const getCurrentUser =  cache(async () => {
  * @param userSalonId - User's actual salon ID
  * @returns Boolean indicating access permission
  */
-export function _validateTenantAccess(
+export function validateTenantAccess(
   requestedSalonId:  string, _userSalonId:  string, ):  boolean {
   const hasAccess = requestedSalonId === userSalonId;
 

@@ -7,7 +7,7 @@
  * Cultural:  Japanese compliance validation across all scenarios
  */
 
-export interface _BSMScenario {
+export interface BSMScenario {
   id, { total:  number; implemented, { total:  number; implemented, _category:  "authentication", _priority:  "P0", _testType:  "e2e", _description:  "Primary login flow with JWT token and device registration", _implemented:  true, _fileLocation:  "apps/tablet/src/__tests__/auth.bsm.test.tsx", _culturalCompliance:  true, _performanceTarget:  "<3s login time", _}, {
     id:  "AUTH-002", _category:  "authentication", _priority:  "P0", _testType:  "integration", _description:  "Login error handling with Japanese error messages", _implemented:  true, _fileLocation:  "apps/tablet/src/__tests__/auth.bsm.test.tsx", _culturalCompliance:  true, _}, {
     id:  "AUTH-003", _category:  "authentication", _priority:  "P1", _testType:  "e2e", _description:  "TouchID/FaceID biometric authentication flow", _implemented:  true, _fileLocation:  "apps/tablet/src/__tests__/auth.bsm.test.tsx", _culturalCompliance:  true, _}, {
@@ -222,7 +222,7 @@ export interface _BSMScenario {
 /**
  * Generate comprehensive BSM coverage report
  */
-export function _generateBSMCoverageReport():  BSMCoverageReport {
+export function generateBSMCoverageReport():  BSMCoverageReport {
   const _totalScenarios = BSM_SCENARIOS.length;
   const _implementedScenarios = BSM_SCENARIOS.filter(_(s) => s.implemented ===
   ).length;
@@ -316,7 +316,7 @@ export function _generateBSMCoverageReport():  BSMCoverageReport {
 /**
  * Generate detailed test implementation roadmap
  */
-export function _generateTestImplementationRoadmap():  {
+export function generateTestImplementationRoadmap():  {
   phase1) => !s.implemented);
 
   const _phase1 = missingScenarios.filter(_(s) => s.priority === "P0");
@@ -339,7 +339,7 @@ export function _generateTestImplementationRoadmap():  {
 /**
  * Validate BSM test execution results
  */
-export interface _BSMTestResult {
+export interface BSMTestResult {
   scenarioId:  string;
   passed) => r.passed).length;
   const _passRate = Math.round(_(passedTests / totalTests) * 100);

@@ -14,14 +14,14 @@
  * - Performance targets: <100ms response time for settings queries
  */
 
-import { createClient } from '@/lib/supabase/client
+import { createClient } from '@/lib/supabase/client'
 const supabase = createClient()
 
 // ============================================================================
 // TYPE DEFINITIONS
 // ============================================================================
 
-export interface _BusinessTaxConfiguration {
+export interface BusinessTaxConfiguration {
   taxRate: number
   taxType: 'consumption' | 'service' | 'luxury'
   taxName: string
@@ -32,7 +32,7 @@ export interface _BusinessTaxConfiguration {
   taxId: string
 }
 
-export interface _PricingStrategyRule {
+export interface PricingStrategyRule {
   id: string
   name: string
   nameKana: string
@@ -55,7 +55,7 @@ export interface PricingCondition {
   description: string
 }
 
-export interface _InventoryBusinessRule {
+export interface InventoryBusinessRule {
   id: string
   name: string
   nameKana: string
@@ -73,7 +73,7 @@ export interface _InventoryBusinessRule {
   priority: number
 }
 
-export interface _InventoryAction {
+export interface InventoryAction {
   actionType: 'send_alert' | 'create_order' | 'adjust_price' | 'restrict_sales'
   parameters: Record<string, unknown>
   delayMinutes: number
@@ -97,7 +97,7 @@ export interface ServiceCategoryConfiguration {
   displayOrder: number
 }
 
-export interface _AppointmentBusinessRule {
+export interface AppointmentBusinessRule {
   id: string
   name: string
   nameKana: string
@@ -108,21 +108,21 @@ export interface _AppointmentBusinessRule {
   priority: number
 }
 
-export interface _BusinessRuleCondition {
+export interface BusinessRuleCondition {
   field: string
   operator: string
   value: any
   logicalOperator?: 'and' | 'or'
 }
 
-export interface _BusinessRuleAction {
+export interface BusinessRuleAction {
   actionType: string
   parameters: Record<string, unknown>
   isImmediate: boolean
 }
 
 // Japanese terminology for settings integration
-export const _SETTINGS_INTEGRATION_TERMS = {
+export const SETTINGS_INTEGRATION_TERMS = {
   taxConfiguration: '税金設定',
   pricingStrategy: '価格戦略',
   businessRules: 'ビジネスルール',
@@ -138,7 +138,7 @@ export const _SETTINGS_INTEGRATION_TERMS = {
 } as const
 
 // Error messages in Japanese
-export const _SETTINGS_ERROR_MESSAGES = {
+export const SETTINGS_ERROR_MESSAGES = {
   TAX_RATE_INVALID: '無効な税率です',
   PRICING_RULE_CONFLICT: '価格ルールが競合しています',
   CATEGORY_NOT_FOUND: 'カテゴリが見つかりません',

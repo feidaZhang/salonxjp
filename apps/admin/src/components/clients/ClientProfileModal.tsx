@@ -14,34 +14,34 @@
  * - Mobile-responsive tabs interface
  */
 
-'use client
-import React, { useState, useEffect } from 'react
-import { User, Phone, MapPin, Tag, Camera, FileText, History, Edit, Save, Plus, Trash2, ExternalLink } from 'lucide-react
-import { Button } from '@/components/ui/button
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card
-import { Badge } from '@/components/ui/badge
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar
-import { Separator } from '@/components/ui/separator
-import { Input } from '@/components/ui/input
-import { Label } from '@/components/ui/label
-import { Textarea } from '@/components/ui/textarea
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select
-import { Alert, AlertDescription } from '@/components/ui/alert
-import { formatJapaneseCurrency, formatJapaneseDate, JAPANESE_TERMS_TERMS, formatJapanesePhoneNumber } from '@/lib/culturalCompliance
-import { useClient, useClients } from '@/hooks/useClients
-import { useClientHistory } from '@/hooks/useClientHistory
-import { useClientPhotos } from '@/hooks/useClientPhotos
-import { useClientNotes } from '@/hooks/useClientNotes
+'use client'
+import React, { useState, useEffect } from 'react'
+import { User, Phone, MapPin, Tag, Camera, FileText, History, Edit, Save, Plus, Trash2, ExternalLink } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Badge } from '@/components/ui/badge'
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import { Separator } from '@/components/ui/separator'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Textarea } from '@/components/ui/textarea'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { Alert, AlertDescription } from '@/components/ui/alert'
+import { formatJapaneseCurrency, formatJapaneseDate, JAPANESE_TERMS_TERMS, formatJapanesePhoneNumber } from '@/lib/culturalCompliance'
+import { useClient, useClients } from '@/hooks/useClients'
+import { useClientHistory } from '@/hooks/useClientHistory'
+import { useClientPhotos } from '@/hooks/useClientPhotos'
+import { useClientNotes } from '@/hooks/useClientNotes'
 // Use centralized types from component.types.ts and business.types.ts
 import type {
   ClientProfileModalProps,
   ClientEditData,
   ClientStats
-} from '@/types/component.types
-import type { BusinessClient } from '@/types/business.types
-export function _ClientProfileModal({ 
+} from '@/types/component.types'
+import type { BusinessClient } from '@/types/business.types'
+export function ClientProfileModal({ 
   client, _isOpen, _onClose, _onUpdate 
 }:  ClientProfileModalProps) {
   const [activeTab, setActiveTab] =  useState<'overview' | 'history' | 'photos' | 'notes'>('overview')

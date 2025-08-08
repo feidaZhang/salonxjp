@@ -9,17 +9,17 @@
  * - Multi-tenant isolation validation
  */
 
-'use client
-import React from 'react
-import { useAuth } from '../supabase/auth
-import { canAccessResource, validateAdminAccess, logSecurityEvent, SECURITY_MESSAGES_MESSAGES, type UserRole } from './auth-security
-import { Alert, AlertDescription } from '@/components/ui/alert
-import { Shield, AlertTriangle } from 'lucide-react
+'use client'
+import React from 'react'
+import { useAuth } from '../supabase/auth'
+import { canAccessResource, validateAdminAccess, logSecurityEvent, SECURITY_MESSAGES_MESSAGES, type UserRole } from './auth-security'
+import { Alert, AlertDescription } from '@/components/ui/alert'
+import { Shield, AlertTriangle } from 'lucide-react'
 // =============================================================================
 // PROTECTED COMPONENT WRAPPER
 // =============================================================================
 
-export interface _ProtectedComponentProps {
+export interface ProtectedComponentProps {
   children: React.ReactNode
   requiredRole: UserRole
   resourceOwnerId?: string
@@ -82,7 +82,7 @@ export function ProtectedComponent({
 // ACCESS DENIED ALERT COMPONENT
 // =============================================================================
 
-interface _AccessDeniedAlertProps {
+interface AccessDeniedAlertProps {
   reason, _userRole, _requiredRole }:  AccessDeniedAlertProps) {
   const getMessage = () => {
     switch (reason) {
@@ -162,7 +162,7 @@ export function usePermission() {
 // ROUTE PROTECTION HOC
 // =============================================================================
 
-export interface _ProtectedRouteProps {
+export interface ProtectedRouteProps {
   children: React.ReactNode
   requiredRole?: UserRole
   redirectTo?: string
@@ -172,7 +172,7 @@ export interface _ProtectedRouteProps {
 /**
  * Higher-order component for route protection
  */
-export function _ProtectedRoute({ 
+export function ProtectedRoute({ 
   children, 
   requiredRole = 'assistant',
   redirectTo = '/login',
@@ -222,7 +222,7 @@ export function _ProtectedRoute({
 // CONDITIONAL RENDERING COMPONENTS
 // =============================================================================
 
-interface _ConditionalRenderProps {
+interface ConditionalRenderProps {
   children: React.ReactNode
   condition: boolean
 }
@@ -230,7 +230,7 @@ interface _ConditionalRenderProps {
 /**
  * Render children only if user is admin
  */
-export function _IfAdmin({ children }: { children: React.ReactNode }) {
+export function IfAdmin({ children }: { children: React.ReactNode }) {
   const { user: user } = useAuth()
   return validateAdminAccess(user) ? <>{children}</> : null
 }
@@ -238,7 +238,7 @@ export function _IfAdmin({ children }: { children: React.ReactNode }) {
 /**
  * Render children only if user has specific role
  */
-export function _IfRole({ role, children }: { role: UserRole; children: React.ReactNode }) {
+export function IfRole({ role, children }: { role: UserRole; children: React.ReactNode }) {
   const { hasRole: hasRole } = usePermission()
   return hasRole(role) ? <>{children}</> : null
 }
@@ -246,7 +246,7 @@ export function _IfRole({ role, children }: { role: UserRole; children: React.Re
 /**
  * Render children only if user has unknown of the specified roles
  */
-export function _IfAnyRole({ roles, children }: { roles: UserRole[]; children: React.ReactNode }) {
+export function IfAnyRole({ roles, children }: { roles: UserRole[]; children: React.ReactNode }) {
   const { hasAnyRole: hasAnyRole } = usePermission()
   return hasAnyRole(roles) ? <>{children}</> : null
 }
@@ -254,7 +254,7 @@ export function _IfAnyRole({ roles, children }: { roles: UserRole[]; children: R
 /**
  * Render children conditionally based on permission check
  */
-export function _ConditionalRender({ condition, children }: ConditionalRenderProps) {
+export function ConditionalRender({ condition, children }: ConditionalRenderProps) {
   return condition ? <>{children}</> : null
 }
 
@@ -262,7 +262,7 @@ export function _ConditionalRender({ condition, children }: ConditionalRenderPro
 // SECURITY STATUS INDICATOR
 // =============================================================================
 
-export function _SecurityStatusIndicator() {
+export function SecurityStatusIndicator() {
   const { user: _user, isAuthenticated: _isAuthenticated} = useAuth()
   
   if (!isAuthenticated || !user) return null

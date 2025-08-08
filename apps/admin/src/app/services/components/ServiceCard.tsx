@@ -14,15 +14,15 @@
  * - Hover effects and animations
  */
 
-'use client
-import React from 'react
-import { Card, _CardContent, _CardHeader, _CardTitle } from '@/components/ui/card
-import { Badge } from '@/components/ui/badge
-import { Button } from '@/components/ui/button
-import { Scissors, _Clock, _DollarSign, _TrendingUp, _Edit, _MoreHorizontal, _Eye, _EyeOff } from 'lucide-react
-import { cn } from '@/lib/utils
-import type { ServiceListItem } from '@salonx/shared-types
-export interface _ServiceCardProps {
+'use client'
+import React from 'react'
+import { Card, _CardContent, _CardHeader, _CardTitle } from '@/components/ui/card'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Scissors, _Clock, _DollarSign, _TrendingUp, _Edit, _MoreHorizontal, _Eye, _EyeOff } from 'lucide-react'
+import { cn } from '@/lib/utils'
+import type { ServiceListItem } from '@salonx/shared-types'
+export interface ServiceCardProps {
   /**
    * Service data from business layer
    */

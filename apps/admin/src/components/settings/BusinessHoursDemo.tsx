@@ -14,15 +14,15 @@
 
 "use client"
 
-import React, { useState } from 'react
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card
-import { Badge } from '@/components/ui/badge
-import { Button } from '@/components/ui/button
-import { Clock, Calendar, Settings, Info } from 'lucide-react
-import { BusinessHours, HolidaySettings, type BusinessHoursType BusinessHoursType, type CustomHoliday } from './index
-import { Alert, AlertDescription } from '@/components/ui/alert
-import { toast } from '@/lib/toast
+import React, { useState } from 'react'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Clock, Calendar, Settings, Info } from 'lucide-react'
+import { BusinessHours, HolidaySettings, type BusinessHoursType BusinessHoursType, type CustomHoliday } from './index'
+import { Alert, AlertDescription } from '@/components/ui/alert'
+import { toast } from '@/lib/toast'
 // =============================================================================
 // DEMO DATA
 // =============================================================================
@@ -64,7 +64,7 @@ const DEMO_CUSTOM_HOLIDAYS: CustomHoliday[] = [
 // MAIN DEMO COMPONENT
 // =============================================================================
 
-export function _BusinessHoursDemo() {
+export function BusinessHoursDemo() {
   const [businessHours, setBusinessHours] =  useState<BusinessHoursType>(DEMO_BUSINESS_HOURS)
   const [customHolidays, setCustomHolidays] =  useState<CustomHoliday[]>(DEMO_CUSTOM_HOLIDAYS)
   const [loading, setLoading] = useState(false)

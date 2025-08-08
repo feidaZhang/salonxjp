@@ -14,17 +14,17 @@
  * - Responsive design with card layout
  */
 
-'use client
-import React, { useState, _useMemo } from 'react
-import { Button } from '@/components/ui/button
-import { Input } from '@/components/ui/input
-import { Select, _SelectContent, _SelectItem, _SelectTrigger, _SelectValue } from '@/components/ui/select
-import { Badge } from '@/components/ui/badge
-import { Search, _Grid, _List, _SortAsc, _SortDesc, _Plus, _MoreHorizontal, _Eye, _EyeOff, _Trash2 } from 'lucide-react
-import { cn } from '@/lib/utils
-import type { ServiceListItem } from '@salonx/shared-types
-import { ServiceCard, _ServiceCardSkeleton } from './ServiceCard
-export interface _ServiceListProps {
+'use client'
+import React, { useState, _useMemo } from 'react'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Select, _SelectContent, _SelectItem, _SelectTrigger, _SelectValue } from '@/components/ui/select'
+import { Badge } from '@/components/ui/badge'
+import { Search, _Grid, _List, _SortAsc, _SortDesc, _Plus, _MoreHorizontal, _Eye, _EyeOff, _Trash2 } from 'lucide-react'
+import { cn } from '@/lib/utils'
+import type { ServiceListItem } from '@salonx/shared-types'
+import { ServiceCard, _ServiceCardSkeleton } from './ServiceCard'
+export interface ServiceListProps {
   /**
    * List of services to display
    */

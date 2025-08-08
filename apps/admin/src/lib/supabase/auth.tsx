@@ -10,13 +10,13 @@
  * - Role-based access control (admin, _manager, _staff)
  */
 
-'use client
-import React, { createContext, _useContext, _useEffect, _useState, _useCallback } from 'react
-import { createClient } from './client
-import { JAPANESE_TERMS_TERMS, _validateJapaneseCompliance, _getErrorMessage } from '@salonx/japanese-compliance
-import { isAuthBypassEnabled, _logSecurityEvent, _canAccessResource, _validateAdminAccess, _SECURITY_MESSAGES } from '../security/auth-security
-import type { User, _AuthState } from '@salonx/shared-types
-import type { AuthError, _Session, _User as SupabaseUser } from '@supabase/supabase-js
+'use client'
+import React, { createContext, _useContext, _useEffect, _useState, _useCallback } from 'react'
+import { createClient } from './client'
+import { JAPANESE_TERMS_TERMS, _validateJapaneseCompliance, _getErrorMessage } from '@salonx/japanese-compliance'
+import { isAuthBypassEnabled, _logSecurityEvent, _canAccessResource, _validateAdminAccess, _SECURITY_MESSAGES } from '../security/auth-security'
+import type { User, _AuthState } from '@salonx/shared-types'
+import type { AuthError, _Session, _User as SupabaseUser } from '@supabase/supabase-js'
 /**
  * Create a proper AuthError object
  */
@@ -66,7 +66,7 @@ function _transformSupabaseUser(
  * Authentication Provider Component
  * Manages authentication state and provides auth methods to the app
  */
-export function _AuthProvider({ children }, _setAuthState] = useState<AuthState>({
+export function AuthProvider({ children }, _setAuthState] = useState<AuthState>({
     user:  null, _isAuthenticated:  false, _salonId:  null, _isLoading:  true
   })
 
@@ -412,7 +412,7 @@ export function _AuthProvider({ children }, _setAuthState] = useState<AuthState>
  * Hook to use authentication context
  * Provides type-safe access to auth state and methods
  */
-export function _useAuth() {
+export function useAuth() {
   const _context ) => {
     if (!auth.isLoading && !auth.isAuthenticated) {
       // Redirect to login page
@@ -427,7 +427,7 @@ export function _useAuth() {
  * Hook for admin-only features
  * Returns null if user doesn't have admin access
  */
-export function _useAdminAuth() {
+export function useAdminAuth() {
   const auth = useAuth()
   
   if (!auth.canAccessAdminFeatures) {
@@ -440,7 +440,7 @@ export function _useAdminAuth() {
 /**
  * Development helper to check auth bypass status
  */
-export function _useAuthBypassStatus() {
+export function useAuthBypassStatus() {
   return {
     isEnabled: process.env.NODE_ENV === 'development' && 
                process.env.NEXT_PUBLIC_AUTH_BYPASS === 'true',
@@ -456,7 +456,7 @@ export function _useAuthBypassStatus() {
  * @param honorific - Whether to include 様 honorific
  * @returns Formatted name
  */
-export function _formatUserName(user: User | null, honorific = false): string {
+export function formatUserName(user: User | null, honorific = false): string {
   if (!user) return ''
   const name = user.displayName || `${user.familyName} ${user.givenName}`.trim()
   
@@ -467,4 +467,4 @@ export function _formatUserName(user: User | null, honorific = false): string {
  * CRITICAL: Import secure auth bypass validation
  * This replaces the previous unsafe implementation
  */
-export { isAuthBypassEnabled } from '../security/auth-security
+export { isAuthBypassEnabled } from '../security/auth-security'

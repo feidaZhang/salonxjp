@@ -10,19 +10,19 @@
  * - Japanese error messages
  */
 
-'use client
-import React, { useState, _useEffect } from 'react
-import { useRouter, _useSearchParams } from 'next/navigation
-import Link from 'next/link
-import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Input } from '@/components/ui/input
-import { Label } from '@/components/ui/label
-import { useAuth } from '@/lib/supabase/auth
-import { JAPANESE_TERMS } from '@salonx/japanese-compliance
-import { cn } from '@/lib/utils
-import { AlertCircle, _Eye, _EyeOff, _Loader2 } from 'lucide-react
-interface _LoginFormData {
+'use client'
+import React, { useState, _useEffect } from 'react'
+import { useRouter, _useSearchParams } from 'next/navigation'
+import Link from 'next/link'
+import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { useAuth } from '@/lib/supabase/auth'
+import { JAPANESE_TERMS } from '@salonx/japanese-compliance'
+import { cn } from '@/lib/utils'
+import { AlertCircle, _Eye, _EyeOff, _Loader2 } from 'lucide-react'
+interface LoginFormData {
   email:  string
   password, _isLoading:  _isLoading, _isAuthenticated:  _isAuthenticated} = useAuth()
   

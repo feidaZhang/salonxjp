@@ -12,19 +12,19 @@
  * - Cultural compliance with Japanese business practices
  */
 
-'use client
-import React from 'react
-import { Card, _CardContent } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Badge } from '@/components/ui/badge
-import { AlertTriangle, _AlertCircle, _Clock, _ShoppingCart, _Package, _Phone, _Eye, _TrendingDown } from 'lucide-react
-import { cn } from '@/lib/utils
-import type { InventoryProduct } from './InventoryCard
+'use client'
+import React from 'react'
+import { Card, _CardContent } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { AlertTriangle, _AlertCircle, _Clock, _ShoppingCart, _Package, _Phone, _Eye, _TrendingDown } from 'lucide-react'
+import { cn } from '@/lib/utils'
+import type { InventoryProduct } from './InventoryCard'
 /**
  * Alert priority levels
  */
-export type _AlertPriority = 'critical' | 'high' | 'medium' | 'low'
-interface _AlertPriorityConfig {
+export type AlertPriority = 'critical' | 'high' | 'medium' | 'low'
+interface AlertPriorityConfig {
   label:  string
   description, _AlertPriorityConfig> = {
   critical:  {
@@ -38,7 +38,7 @@ interface _AlertPriorityConfig {
   }
 }
 
-export interface _LowStockAlertProps {
+export interface LowStockAlertProps {
   /**
    * Product information
    */

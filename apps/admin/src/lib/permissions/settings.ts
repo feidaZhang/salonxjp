@@ -11,9 +11,9 @@
  * - Approval workflow for sensitive changes
  */
 
-import { createClient } from '@/lib/supabase/client
-import { useAuth } from '@/lib/supabase/auth
-import type { User } from '@salonx/shared-types
+import { createClient } from '@/lib/supabase/client'
+import { useAuth } from '@/lib/supabase/auth'
+import type { User } from '@salonx/shared-types'
 // ==============================================================================
 // TYPES & INTERFACES
 // ==============================================================================
@@ -31,7 +31,7 @@ export type UserRole = 'owner' | 'manager' | 'staff'
 export type PermissionOperation = 'read' | 'write' | 'approve'
 export type ChangeSeverity = 'low' | 'medium' | 'high' | 'critical'
 export type ApprovalStatus = 'pending' | 'approved' | 'rejected' | 'auto_approved'
-export interface _SettingsPermission {
+export interface SettingsPermission {
   id: string
   salonId: string
   category: SettingCategory
@@ -69,7 +69,7 @@ export interface AuditLogEntry {
   appliedAt?: string
 }
 
-export interface _PendingChange {
+export interface PendingChange {
   id: string
   salonId: string
   auditLogId: string
@@ -523,7 +523,7 @@ async function _createPendingChange({
 /**
  * Sanitize values to prevent XSS attacks
  */
-import type { UnknownRecord } from '@/types/common-types
+import type { UnknownRecord } from '@/types/common-types'
 function sanitizeValue(value: unknown): unknown {
   if (value === null || value === undefined) return value
   
@@ -602,7 +602,7 @@ function _inferTableName(category: SettingCategory): string {
 /**
  * Transform database audit log to application type
  */
-interface _RawAuditLog {
+interface RawAuditLog {
   id: string
   action: string
   resource: string
@@ -648,7 +648,7 @@ function _transformAuditLog(dbLog: RawAuditLog): AuditLogEntry {
 /**
  * Hook to check if current user has permission for settings operation
  */
-export function _useSettingsPermission(
+export function useSettingsPermission(
   category: SettingCategory,
   operation: PermissionOperation = 'read',
   settingKey?: string
@@ -678,7 +678,7 @@ export function _useSettingsPermission(
 /**
  * Hook for admin-only settings access
  */
-export function _useAdminSettingsAccess() {
+export function useAdminSettingsAccess() {
   const auth = useAuth()
   
   const isAdmin = auth.user?.role === 'owner'

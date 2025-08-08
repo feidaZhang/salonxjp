@@ -98,7 +98,7 @@ const _canManageStaff = (
 // INDIVIDUAL STAFF QUERY HOOK
 // ============================================================================
 
-export const _useStaff = (staffId:  string) => {
+export const useStaff = (staffId:  string) => {
   const {
     data: _staff, isLoading: _isLoading, error: _error, refetch: _refetch, : _} = useQuery({
     queryKey:  ["staff", _staffId], _queryFn:  async (), _error:  _error} = await supabase
@@ -454,7 +454,7 @@ export const _useStaff = (staffId:  string) => {
 /**
  * Get user's role display name in Japanese
  */
-export const _getRoleDisplayName = (role:  string)) => {
+export const getRoleDisplayName = (role:  string)) => {
   const { user: currentUser } = useAuth();
 
   if (!currentUser) return false;
@@ -464,7 +464,7 @@ export const _getRoleDisplayName = (role:  string)) => {
 /**
  * Check if current user can view sensitive information (commission rates)
  */
-export const _useCanViewSensitive =  () => {
+export const useCanViewSensitive =  () => {
   const { user: currentUser } = useAuth();
 
   if (!currentUser) return false;
@@ -474,7 +474,7 @@ export const _useCanViewSensitive =  () => {
 /**
  * Get available roles for assignment based on current user's role
  */
-export const _useAvailableRoles =  () => {
+export const useAvailableRoles =  () => {
   const { user: currentUser } = useAuth();
 
   if (!currentUser) return [];
@@ -501,7 +501,7 @@ export type {
 };
 
 // Main useStaffManagement hook for compatibility
-export function _useStaffManagement() {
+export function useStaffManagement() {
   return {
     useStaff,
     useAllStaff,

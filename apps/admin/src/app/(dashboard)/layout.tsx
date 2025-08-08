@@ -8,9 +8,9 @@
  * - Japanese cultural compliance
  */
 
-import React from 'react
-import { DashboardLayout } from '@/components/layout/DashboardLayout
-import { ProtectedRoute } from '@/components/features/auth/ProtectedRoute
+import React from 'react'
+import { DashboardLayout } from '@/components/layout/DashboardLayout'
+import { ProtectedRoute } from '@/components/features/auth/ProtectedRoute'
 export default function DashboardLayoutPage({
   children,
 }: {

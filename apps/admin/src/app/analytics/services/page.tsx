@@ -10,16 +10,16 @@
  * - Professional business intelligence
  */
 
-'use client
-import React, { useState, useEffect, useMemo } from 'react
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Badge } from '@/components/ui/badge
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select
-import { BarChart, Bar, LineChart, Line, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend, AreaChart, Area } from 'recharts
-import { Scissors, TrendingUp, TrendingDown, Clock, Users, DollarSign, Calendar, Target, Star, Activity, RefreshCw, Download, Filter, AlertCircle } from 'lucide-react
-import { cn } from '@/lib/utils
+'use client'
+import React, { useState, useEffect, useMemo } from 'react'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { BarChart, Bar, LineChart, Line, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend, AreaChart, Area } from 'recharts'
+import { Scissors, TrendingUp, TrendingDown, Clock, Users, DollarSign, Calendar, Target, Star, Activity, RefreshCw, Download, Filter, AlertCircle } from 'lucide-react'
+import { cn } from '@/lib/utils'
 interface ServiceAnalyticsData {
   popularityTrends: Array<{
     serviceId: string
@@ -68,7 +68,7 @@ const formatCurrency = (value:  number), {
   }).format(value)
 }
 
-interface _ServiceAnalyticsTooltipPayload {
+interface ServiceAnalyticsTooltipPayload {
   payload, _unknown>
   value:  number
   name, _payload, _label }:  ServiceAnalyticsTooltipProps) => {

@@ -9,14 +9,14 @@
  * - Japanese compliance in security logging
  */
 
-import { createClient } from '../supabase/client
-import { logSecurityEvent, _SECURITY_MESSAGES } from './auth-security
-import type { SupabaseClient } from '@supabase/supabase-js
+import { createClient } from '../supabase/client'
+import { logSecurityEvent, _SECURITY_MESSAGES } from './auth-security'
+import type { SupabaseClient } from '@supabase/supabase-js'
 // =============================================================================
 // RLS VALIDATION INTERFACES
 // =============================================================================
 
-export interface _RLSValidationResult {
+export interface RLSValidationResult {
   table:  string
   passed, 'appointments', 'staff', 'services', 'transactions', 'inventory_items', 'user_profiles'
 ] as const

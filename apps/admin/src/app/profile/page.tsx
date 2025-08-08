@@ -10,31 +10,31 @@
  * - Cultural compliance validation
  */
 
-'use client
-import React, { useState } from 'react
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Input } from '@/components/ui/input
-import { Label } from '@/components/ui/label
-import { ProtectedRoute } from '@/components/features/auth/ProtectedRoute
-import { JapaneseFormField, JapaneseNameInput } from '@/components/features/auth/JapaneseFormField
-import { useAuth } from '@/lib/supabase/auth
-import { JAPANESE_TERMS_TERMS, formatJapaneseDate } from '@salonx/japanese-compliance
-import { cn } from '@/lib/utils
-import { AlertCircle, Eye, EyeOff, Loader2, Save, User, Shield, Clock, Edit } from 'lucide-react
-interface _ProfileFormData {
+'use client'
+import React, { useState } from 'react'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { ProtectedRoute } from '@/components/features/auth/ProtectedRoute'
+import { JapaneseFormField, JapaneseNameInput } from '@/components/features/auth/JapaneseFormField'
+import { useAuth } from '@/lib/supabase/auth'
+import { JAPANESE_TERMS_TERMS, formatJapaneseDate } from '@salonx/japanese-compliance'
+import { cn } from '@/lib/utils'
+import { AlertCircle, Eye, EyeOff, Loader2, Save, User, Shield, Clock, Edit } from 'lucide-react'
+interface ProfileFormData {
   familyName: string
   givenName: string
   email: string
 }
 
-interface _PasswordFormData {
+interface PasswordFormData {
   currentPassword: string
   newPassword: string
   confirmPassword: string
 }
 
-interface _ProfileFormErrors {
+interface ProfileFormErrors {
   [key: string]: string | undefined
 }
 

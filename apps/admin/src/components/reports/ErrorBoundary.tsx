@@ -9,14 +9,14 @@
  * - Mobile-responsive design
  */
 
-'use client
-import React, { Component, ErrorInfo, ReactNode } from 'react
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Badge } from '@/components/ui/badge
-import { AlertTriangle, RefreshCw, Bug, Home, ChevronDown, ChevronUp, Copy, CheckCircle } from 'lucide-react
-import { cn } from '@/lib/utils
-interface _ErrorBoundaryState {
+'use client'
+import React, { Component, ErrorInfo, ReactNode } from 'react'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { AlertTriangle, RefreshCw, Bug, Home, ChevronDown, ChevronUp, Copy, CheckCircle } from 'lucide-react'
+import { cn } from '@/lib/utils'
+interface ErrorBoundaryState {
   hasError: boolean
   error: Error | null
   errorInfo: ErrorInfo | null

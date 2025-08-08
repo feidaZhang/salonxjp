@@ -5,15 +5,15 @@
  * Professional naming conventions with Japanese cultural compliance
  */
 
-import type { ServiceListItem, BusinessService, ServiceFormData } from '@salonx/shared-types
+import type { ServiceListItem, BusinessService, ServiceFormData } from '@salonx/shared-types'
 /**
  * Service management view modes
  */
-export type _ServiceViewMode = 'grid' | 'list'
+export type ServiceViewMode = 'grid' | 'list'
 /**
  * Service sort options
  */
-export type _ServiceSortOption = 
+export type ServiceSortOption = 
   | 'name_asc' 
   | 'name_desc' 
   | 'price_asc' 
@@ -25,11 +25,11 @@ export type _ServiceSortOption =
 /**
  * Service bulk action types
  */
-export type _ServiceBulkAction = 'activate' | 'deactivate' | 'delete' | 'price_update'
+export type ServiceBulkAction = 'activate' | 'deactivate' | 'delete' | 'price_update'
 /**
  * Service management state
  */
-export interface _ServiceManagementState {
+export interface ServiceManagementState {
   services: ServiceListItem[]
   categories: ServiceCategoryOption[]
   selectedCategory: string
@@ -56,7 +56,7 @@ export interface ServiceCategoryOption {
 /**
  * Service pricing update data
  */
-export interface _ServicePricingUpdate {
+export interface ServicePricingUpdate {
   serviceId: string
   oldPrice: number
   newPrice: number
@@ -68,7 +68,7 @@ export interface _ServicePricingUpdate {
 /**
  * Bulk pricing update options
  */
-export interface _BulkPricingOption {
+export interface BulkPricingOption {
   value: string
   label: string
   type: 'increase' | 'decrease' | 'round' | 'fixed'
@@ -80,7 +80,7 @@ export interface _BulkPricingOption {
 /**
  * Service statistics for dashboard
  */
-export interface _ServiceStatistics {
+export interface ServiceStatistics {
   totalServices: number
   activeServices: number
   inactiveServices: number
@@ -94,7 +94,7 @@ export interface _ServiceStatistics {
 /**
  * Service creation/edit modal state
  */
-export interface _ServiceModalState {
+export interface ServiceModalState {
   isOpen: boolean
   mode: 'create' | 'edit'
   service?: BusinessService
@@ -105,7 +105,7 @@ export interface _ServiceModalState {
 /**
  * Service search and filter state
  */
-export interface _ServiceSearchState {
+export interface ServiceSearchState {
   query: string
   category: string
   priceRange: {
@@ -123,7 +123,7 @@ export interface _ServiceSearchState {
 /**
  * Service assignment to staff
  */
-export interface _ServiceStaffAssignment {
+export interface ServiceStaffAssignment {
   serviceId: string
   staffId: string
   commissionRate: number
@@ -136,7 +136,7 @@ export interface _ServiceStaffAssignment {
 /**
  * Japanese service category presets
  */
-export const _JAPANESE_SERVICE_CATEGORIES = [
+export const JAPANESE_SERVICE_CATEGORIES = [
   {
     id: 'hair_cut',
     name: 'カット',
@@ -205,7 +205,7 @@ export const _JAPANESE_SERVICE_CATEGORIES = [
 /**
  * Standard service duration options (in minutes)
  */
-export const _STANDARD_DURATIONS = [
+export const STANDARD_DURATIONS = [
   { value: 15, label: '15分' },
   { value: 30, label: '30分' },
   { value: 45, label: '45分' },
@@ -223,7 +223,7 @@ export const _STANDARD_DURATIONS = [
 /**
  * Price range options for filtering
  */
-export const _PRICE_RANGES = [
+export const PRICE_RANGES = [
   { value: 'all', label: 'すべて', min: 0, max: Infinity },
   { value: 'under_3000', label: '3,000円未満', min: 0, max: 2999 },
   { value: '3000_5000', label: '3,000円 - 5,000円', min: 3000, max: 5000 },
@@ -235,7 +235,7 @@ export const _PRICE_RANGES = [
 /**
  * Service validation rules
  */
-export const _SERVICE_VALIDATION = {
+export const SERVICE_VALIDATION = {
   name: {
     minLength: 1,
     maxLength: 100,
@@ -267,7 +267,7 @@ export const _SERVICE_VALIDATION = {
 /**
  * Error message constants in Japanese
  */
-export const _SERVICE_ERROR_MESSAGES = {
+export const SERVICE_ERROR_MESSAGES = {
   REQUIRED_FIELD: '必須項目です',
   INVALID_NAME: 'サービス名に無効な文字が含まれています',
   INVALID_KANA: 'フリガナはひらがな・カタカナで入力してください',

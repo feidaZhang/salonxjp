@@ -1,5 +1,5 @@
 import '@testing-library/jest-dom';
-import React from 'react
+import React from 'react'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { validateJapaneseCompliance, measureAsyncPerformance } from '../test-utils'
@@ -30,7 +30,7 @@ interface ProductData {
   lastUpdated: Date
 }
 
-interface _StockMovement {
+interface StockMovement {
   id: string
   productId: string
   type: 'sale' | 'adjustment' | 'restock'

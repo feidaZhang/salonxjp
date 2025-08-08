@@ -12,7 +12,7 @@
  */
 
 // Error classification types
-export type _SettingsErrorType = 
+export type SettingsErrorType = 
   | 'VALIDATION_ERROR'
   | 'PERMISSION_ERROR'
   | 'NETWORK_ERROR'

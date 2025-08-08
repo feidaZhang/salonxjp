@@ -24,7 +24,7 @@ export interface QueryCacheOptions<TData = unknown> {
   enableRedis?, _any>;
 }
 
-export interface _CacheMetrics {
+export interface CacheMetrics {
   l1Stats:  {
     hits, _// 5 minutes
     gcTime:  10 * 60 * 1000, _// 10 minutes garbage collection
@@ -493,7 +493,7 @@ export function useCachedMutation<TData =  unknown, _TVariables = void>(
 
 let enhancedQueryClient: EnhancedQueryCacheClient | null = null;
 
-export function _getEnhancedQueryClient(): EnhancedQueryCacheClient {
+export function getEnhancedQueryClient(): EnhancedQueryCacheClient {
   if (!enhancedQueryClient) {
     enhancedQueryClient = new EnhancedQueryCacheClient();
   }

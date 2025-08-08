@@ -16,23 +16,23 @@
  * - Professional naming throughout
  */
 
-'use client
-import React, { useState } from 'react
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs
-import { Badge } from '@/components/ui/badge
-import { StaffList } from './StaffList
-import { StaffPerformance } from './StaffPerformance
-import { CommissionHistory } from './CommissionHistory
-import { BreakTimeManager } from './BreakTimeManager
-import { StaffSchedule } from './StaffSchedule
-import { RoleManager } from './RoleManager
-import { StaffForm } from './StaffForm
-import { useStaffList as useStaffList, getRoleDisplayName as getRoleDisplayName, getStatusDisplayName as getStatusDisplayName, type StaffMember } from '@/hooks/useStaffManagement
-import { useAuth } from '@/lib/supabase/auth
-import { Users, UserPlus, TrendingUp, Calendar, DollarSign, Settings, Download, Upload, Clock, Shield, BarChart3, Activity, Coffee, UserCheck, AlertCircle, Loader2, RefreshCw } from 'lucide-react
-import { cn } from '@/lib/utils
+'use client'
+import React, { useState } from 'react'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Badge } from '@/components/ui/badge'
+import { StaffList } from './StaffList'
+import { StaffPerformance } from './StaffPerformance'
+import { CommissionHistory } from './CommissionHistory'
+import { BreakTimeManager } from './BreakTimeManager'
+import { StaffSchedule } from './StaffSchedule'
+import { RoleManager } from './RoleManager'
+import { StaffForm } from './StaffForm'
+import { useStaffList as useStaffList, getRoleDisplayName as getRoleDisplayName, getStatusDisplayName as getStatusDisplayName, type StaffMember } from '@/hooks/useStaffManagement'
+import { useAuth } from '@/lib/supabase/auth'
+import { Users, UserPlus, TrendingUp, Calendar, DollarSign, Settings, Download, Upload, Clock, Shield, BarChart3, Activity, Coffee, UserCheck, AlertCircle, Loader2, RefreshCw } from 'lucide-react'
+import { cn } from '@/lib/utils'
 // ============================================================================
 // TYPE DEFINITIONS
 // ============================================================================
@@ -46,7 +46,7 @@ interface StaffOverviewMetrics {
   newHires: StaffMember[]
 }
 
-type DashboardTab = 'overview' | 'list' | 'performance' | 'commissions' | 'schedules' | 'roles
+type DashboardTab = 'overview' | 'list' | 'performance' | 'commissions' | 'schedules' | 'roles'
 interface StaffDashboardProps {
   className?: string
 }
@@ -67,7 +67,9 @@ interface QuickActionsProps {
   onAddStaff: () => void
   onExportData: () => void
   onImportData: () => void
-}> = ({ onAddStaff, onExportData, onImportData }) => {
+}
+
+const QuickActions: React.FC<QuickActionsProps> = ({ onAddStaff, onExportData, onImportData }) => {
   const { user: user} = useAuth()
   const canManageStaff =  user && ['owner', 'manager'].includes(user.role)
   return (
@@ -79,20 +81,27 @@ interface QuickActionsProps {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <div className="grid grid-cols-1 sm: grid-cols-2 lg) => {
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        </div>
+      </CardContent>
+    </Card>
+  )
+}
+
+const RecentActivities: React.FC = () => {
   // Mock recent activities - in real app this would come from API
   const recentActivities = [
     {
       id: '1',
       type: 'staff_added' as const,
       message: '新しいスタッフが追加されました',
-      timestamp: new Date(_Date.now() - 1000 * 60 * 30), _// 30 minutes ago
+      timestamp: new Date(Date.now() - 1000 * 60 * 30), // 30 minutes ago
       staffName:  '田中 太郎'
     }, {
-      id:  '2', type:  'status_change' as const, message:  'スタッフが勤務を開始しました', timestamp:  new Date(Date.now() - 1000 * 60 * 60 * 2), _// 2 hours ago
+      id:  '2', type:  'status_change' as const, message:  'スタッフが勤務を開始しました', timestamp:  new Date(Date.now() - 1000 * 60 * 60 * 2), // 2 hours ago
       staffName:  '佐藤 花子'
     }, {
-      id:  '3', type:  'break_started' as const, message:  'スタッフが休憩を開始しました', timestamp:  new Date(Date.now() - 1000 * 60 * 60 * 4), _// 4 hours ago
+      id:  '3', type:  'break_started' as const, message:  'スタッフが休憩を開始しました', timestamp:  new Date(Date.now() - 1000 * 60 * 60 * 4), // 4 hours ago
       staffName:  '鈴木 次郎'
     }
   ]
@@ -101,7 +110,27 @@ interface QuickActionsProps {
     switch (type) {
       case 'staff_added': 
         return <UserPlus className="h-4 w-4 text-green-600" />
-      case 'status_change') => (_<div key={activity.id} className="flex items-start gap-3">
+      case 'status_change':
+        return <Clock className="h-4 w-4 text-blue-600" />
+      case 'break_started':
+        return <Coffee className="h-4 w-4 text-yellow-600" />
+      default:
+        return <Activity className="h-4 w-4 text-slate-400" />
+    }
+  }
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="text-lg">最近の活動</CardTitle>
+        <CardDescription>
+          スタッフに関する最新の更新
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <div className="space-y-4">
+          {recentActivities.map((activity) => (
+            <div key={activity.id} className="flex items-start gap-3">
               <div className="mt-0.5">
                 {getActivityIcon(activity.type)}
               </div>
@@ -118,7 +147,21 @@ interface QuickActionsProps {
           ))}
           
           {recentActivities.length === 0 && (
-            <div className="text-center text-slate-600 dark) => {
+            <div className="text-center text-slate-600 dark:text-slate-400">
+              まだ活動がありません
+            </div>
+          )}
+        </div>
+      </CardContent>
+    </Card>
+  )
+}
+
+// ============================================================================
+// MAIN STAFF DASHBOARD COMPONENT
+// ============================================================================
+
+export default function StaffDashboard({ className }: StaffDashboardProps) {
   const [activeTab, setActiveTab] = useState<DashboardTab>('overview')
   const [showStaffForm, setShowStaffForm] =  useState(false)
   const [selectedStaffId, setSelectedStaffId] = useState<string | null>(null)

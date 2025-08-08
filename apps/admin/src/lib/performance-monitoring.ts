@@ -40,7 +40,7 @@ interface PerformanceAlert {
 /**
  * Performance thresholds based on TAB architecture requirements
  */
-export const _PERFORMANCE_THRESHOLDS = {
+export const PERFORMANCE_THRESHOLDS = {
   // Response time thresholds (milliseconds)
   RESPONSE_TIME:  {
     FAST, _// < 100ms = excellent
@@ -292,7 +292,7 @@ const performanceAlerts, 'timestamp' | 'memoryUsage'>) {
 /**
  * Performance statistics interfaces
  */
-export interface _PerformanceStats {
+export interface PerformanceStats {
   endpoint: string
   totalRequests: number
   averageResponseTime: number
@@ -304,7 +304,7 @@ export interface _PerformanceStats {
   alertCount: number
 }
 
-export interface _SystemPerformanceStats {
+export interface SystemPerformanceStats {
   totalRequests: number
   averageResponseTime: number
   totalErrors: number
@@ -332,7 +332,7 @@ export interface _SystemPerformanceStats {
 /**
  * Performance monitoring middleware for Next.js API routes
  */
-export function _withPerformanceMonitoring() {
+export function withPerformanceMonitoring() {
   const monitor = PerformanceMonitor.getInstance()
   
   return function _performanceMiddleware(
@@ -377,7 +377,7 @@ export const performanceMonitor = PerformanceMonitor.getInstance()
 /**
  * Japanese performance messages
  */
-export const _PERFORMANCE_MESSAGES = {
+export const PERFORMANCE_MESSAGES = {
   SLOW_RESPONSE: 'レスポンス時間が遅いです',
   HIGH_ERROR_RATE: 'エラー率が高いです',
   MEMORY_LEAK: 'メモリ使用量が異常です',

@@ -11,14 +11,14 @@
  * - Professional naming (no Marvel references)
  */
 
-'use client
-import React, { useState, _useRef } from 'react
-import Image from 'next/image
-import { Button } from '@/components/ui/button
-import { Camera, _Upload, _User, _X, _Loader2 } from 'lucide-react
-import { cn } from '@/lib/utils
-import { createClient } from '@/lib/supabase/client
-interface _StaffAvatarProps {
+'use client'
+import React, { useState, _useRef } from 'react'
+import Image from 'next/image'
+import { Button } from '@/components/ui/button'
+import { Camera, _Upload, _User, _X, _Loader2 } from 'lucide-react'
+import { cn } from '@/lib/utils'
+import { createClient } from '@/lib/supabase/client'
+interface StaffAvatarProps {
   staffId:  string
   photoUrl?) => void
   className?: string
@@ -38,7 +38,7 @@ const iconSizes = {
   xl: 'h-12 w-12'
 }
 
-export function _StaffAvatar({ 
+export function StaffAvatar({ 
   staffId, _photoUrl, _staffName =  'スタッフ', _size =  'md', _editable =  false, _onPhotoUpdate, _className
 }:  StaffAvatarProps) {
   const [uploading, setUploading] =  useState(false)

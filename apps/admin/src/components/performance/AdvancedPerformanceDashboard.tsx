@@ -18,15 +18,15 @@
  * - Zero impact on application performance
  */
 
-'use client
-import React, { useState, useEffect, useMemo, useCallback } from 'react
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card
-import { Badge } from '@/components/ui/badge
-import { Button } from '@/components/ui/button
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs
-import { Activity, Database, Smartphone, Zap, TrendingUp, AlertTriangle, CheckCircle, Clock, MemoryStick, Wifi, Eye } from 'lucide-react
-import { OptimizedChart } from '@/lib/performance/frontend-optimization
-import { useNetworkInfo, useViewportInfo, useBatteryOptimization } from '@/lib/performance/mobile-optimization
+'use client'
+import React, { useState, useEffect, useMemo, useCallback } from 'react'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Activity, Database, Smartphone, Zap, TrendingUp, AlertTriangle, CheckCircle, Clock, MemoryStick, Wifi, Eye } from 'lucide-react'
+import { OptimizedChart } from '@/lib/performance/frontend-optimization'
+import { useNetworkInfo, useViewportInfo, useBatteryOptimization } from '@/lib/performance/mobile-optimization'
 // ============================================================================
 // TYPES AND INTERFACES
 // ============================================================================
@@ -41,7 +41,7 @@ interface PerformanceMetric {
   timestamp: number
 }
 
-interface _QueryPerformanceData {
+interface QueryPerformanceData {
   queryType: string
   averageTime: number
   count: number
@@ -49,7 +49,7 @@ interface _QueryPerformanceData {
   status: 'good' | 'needs-improvement' | 'poor'
 }
 
-interface _CachePerformanceData {
+interface CachePerformanceData {
   hitRatio: number
   totalRequests: number
   averageResponseTime: number
@@ -57,7 +57,7 @@ interface _CachePerformanceData {
   status: 'good' | 'needs-improvement' | 'poor'
 }
 
-interface _MemoryUsageData {
+interface MemoryUsageData {
   used: number
   total: number
   percentage: number
@@ -65,7 +65,7 @@ interface _MemoryUsageData {
   leakDetected: boolean
 }
 
-interface _MobilePerformanceData {
+interface MobilePerformanceData {
   touchResponseTime: number
   bundleSize: number
   imageLoadTime: number

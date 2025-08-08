@@ -11,21 +11,21 @@
  * - User-friendly fallback UIs for different contexts
  */
 
-'use client
-import React, { Component, ErrorInfo, ReactNode, Suspense } from 'react
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Badge } from '@/components/ui/badge
-import { Skeleton } from '@/components/ui/skeleton
-import { AlertTriangle, RefreshCw, Home, Bug, Database, Wifi, Settings, BarChart3, Users, Calendar, ShoppingCart, FileText } from 'lucide-react
-import { cn } from '@/lib/utils
-import { ApiErrorHandler, ApiError } from '@/lib/errors/api-error-handler
-import { healthMonitor } from '@/lib/errors/health-monitor
+'use client'
+import React, { Component, ErrorInfo, ReactNode, Suspense } from 'react'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Skeleton } from '@/components/ui/skeleton'
+import { AlertTriangle, RefreshCw, Home, Bug, Database, Wifi, Settings, BarChart3, Users, Calendar, ShoppingCart, FileText } from 'lucide-react'
+import { cn } from '@/lib/utils'
+import { ApiErrorHandler, ApiError } from '@/lib/errors/api-error-handler'
+import { healthMonitor } from '@/lib/errors/health-monitor'
 // ============================================================================
 // ERROR BOUNDARY TYPES
 // ============================================================================
 
-export type _ErrorBoundaryLevel = 'app' | 'page' | 'feature' | 'component'
+export type ErrorBoundaryLevel = 'app' | 'page' | 'feature' | 'component'
 export type ErrorBoundaryContext = 
   | 'dashboard' 
   | 'appointments' 
@@ -37,7 +37,7 @@ export type ErrorBoundaryContext =
   | 'pos'
   | 'auth'
   | 'general'
-interface _ErrorBoundaryState {
+interface ErrorBoundaryState {
   hasError: boolean
   error: Error | null
   errorInfo: ErrorInfo | null
@@ -47,7 +47,7 @@ interface _ErrorBoundaryState {
   lastErrorTime: number
 }
 
-interface _ErrorBoundaryProps {
+interface ErrorBoundaryProps {
   children: ReactNode
   level: ErrorBoundaryLevel
   context: ErrorBoundaryContext
@@ -60,7 +60,7 @@ interface _ErrorBoundaryProps {
   showErrorDetails?: boolean
 }
 
-interface _RecoveryStrategy {
+interface RecoveryStrategy {
   canRecover: boolean
   strategy: () => Promise<boolean>
   description: string
@@ -161,7 +161,7 @@ class ErrorBoundaryClassifier {
 // FALLBACK UI COMPONENTS
 // ============================================================================
 
-interface _FallbackUIProps {
+interface FallbackUIProps {
   context) => void
   onGoHome?: () => void
   onReportError?: () => void

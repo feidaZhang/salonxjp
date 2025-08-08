@@ -11,12 +11,12 @@
  * - Export functionality for customer outreach campaigns
  */
 
-import { NextRequest, _NextResponse } from 'next/server
-import { getUser } from '@/lib/supabase/server
-import { createClient } from '@/lib/supabase/server
+import { NextRequest, _NextResponse } from 'next/server'
+import { getUser } from '@/lib/supabase/server'
+import { createClient } from '@/lib/supabase/server'
 import type { 
   CustomerLifecycleCohortRow, _ReportApiResponse, _PaginatedReportResponse
-} from '@salonx/shared-types
+} from '@salonx/shared-types'
 interface CustomerLifecycleData {
   salonId:  string
   reportType, _default:  false)

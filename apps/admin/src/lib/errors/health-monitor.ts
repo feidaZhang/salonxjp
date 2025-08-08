@@ -12,9 +12,9 @@
  * - Predictive failure detection
  */
 
-import { toast } from '@/lib/toast
-import { createClient } from '@/lib/supabase/client
-import { ApiErrorFactory, type ApiErrorDetails } from './api-error-handler
+import { toast } from '@/lib/toast'
+import { createClient } from '@/lib/supabase/client'
+import { ApiErrorFactory, type ApiErrorDetails } from './api-error-handler'
 // ============================================================================
 // TYPES AND INTERFACES
 // ============================================================================
@@ -64,7 +64,7 @@ export interface HealthStatus {
   uptime: number
 }
 
-export interface _HealthAlert {
+export interface HealthAlert {
   id: string
   type: 'warning' | 'error' | 'critical'
   component: keyof HealthStatus['components']
@@ -75,7 +75,7 @@ export interface _HealthAlert {
   autoRecovery?: boolean
 }
 
-export interface _RecoveryAction {
+export interface RecoveryAction {
   name: string
   description: string
   action: () => Promise<boolean>
@@ -463,7 +463,7 @@ export class HealthMonitor {
 /**
  * React hook for health monitoring
  */
-export function _useHealthMonitor() {
+export function useHealthMonitor() {
   const healthMonitor = HealthMonitor.getInstance()
   
   return {

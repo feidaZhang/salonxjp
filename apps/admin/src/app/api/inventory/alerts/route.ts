@@ -13,10 +13,10 @@
  * - Email and dashboard alerts
  */
 
-import { NextRequest, NextResponse } from 'next/server
-import { getUser } from '@/lib/supabase/server
-import { createClient } from '@/lib/supabase/server
-import { z } from 'zod
+import { NextRequest, NextResponse } from 'next/server'
+import { getUser } from '@/lib/supabase/server'
+import { createClient } from '@/lib/supabase/server'
+import { z } from 'zod'
 // Alert configuration schemas
 const AlertSettingsSchema = z.object({
   low_stock_threshold:  z.number().int().min(0, '最小在庫しきい値は0以上で入力してください').optional(), _email_notifications:  z.boolean().optional(), _dashboard_notifications:  z.boolean().optional(), _notification_frequency:  z.enum(['immediate', 'daily', 'weekly']).optional()

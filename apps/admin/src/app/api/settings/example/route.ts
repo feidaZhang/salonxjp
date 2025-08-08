@@ -11,11 +11,11 @@
  * - Rate limiting and request throttling
  */
 
-import { NextRequest, NextResponse } from 'next/server
-import { withWriteSecurity, withReadSecurity, type SecurityContext } from '@/lib/middleware/settingsSecurityMiddleware
-import { validateInput, validateSalonData, prepareForDatabase } from '@/lib/security/inputValidation
-import { createClient } from '@/lib/supabase/server
-import { logSettingsChange, logSecurityEvent } from '@/lib/permissions/settings
+import { NextRequest, NextResponse } from 'next/server'
+import { withWriteSecurity, withReadSecurity, type SecurityContext } from '@/lib/middleware/settingsSecurityMiddleware'
+import { validateInput, validateSalonData, prepareForDatabase } from '@/lib/security/inputValidation'
+import { createClient } from '@/lib/supabase/server'
+import { logSettingsChange, logSecurityEvent } from '@/lib/permissions/settings'
 // ============================================================================== 
 // TYPE DEFINITIONS
 // ==============================================================================

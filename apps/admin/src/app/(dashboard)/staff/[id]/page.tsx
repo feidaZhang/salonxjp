@@ -12,12 +12,12 @@
  * - Professional naming (no Marvel references)
  */
 
-'use client
-import React from 'react
-import { use } from 'react
-import { StaffLayout } from '@/components/staff/StaffLayout
-import { StaffProfile } from '@/components/staff/StaffProfile
-interface _StaffProfilePageProps {
+'use client'
+import React from 'react'
+import { use } from 'react'
+import { StaffLayout } from '@/components/staff/StaffLayout'
+import { StaffProfile } from '@/components/staff/StaffProfile'
+interface StaffProfilePageProps {
   params: Promise<{
     id: string
   }>

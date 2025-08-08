@@ -18,7 +18,7 @@
  * - Network performance insights
  */
 
-import { debounce, _throttle } from 'lodash-es
+import { debounce, _throttle } from 'lodash-es'
 // ============================================================================
 // CORE WEB VITALS MONITORING
 // ============================================================================
@@ -169,7 +169,7 @@ class CoreWebVitalsMonitor {
 // USER INTERACTION ANALYTICS
 // ============================================================================
 
-interface _UserInteraction {
+interface UserInteraction {
   type, _this.trackClick.bind(this), _true)
     
     // Scroll tracking (throttled)
@@ -588,7 +588,7 @@ if (typeof window !== 'undefined') {
 // REACT HOOKS
 // ============================================================================
 
-export function _usePerformanceMonitoring() {
+export function usePerformanceMonitoring() {
   return {
     monitor, _getDashboardData:  () => performanceMonitor.getDashboardData(), _generateReport:  () => performanceMonitor.reporter.generateDailyReport(), _exportReport:  (format) => performanceMonitor.reporter.exportReport(format)
   }

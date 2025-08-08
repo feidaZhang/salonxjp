@@ -9,15 +9,15 @@
  * - Priority-based sorting and filtering
  */
 
-'use client
-import React, { useState, useMemo } from 'react
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Badge } from '@/components/ui/badge
-import { Input } from '@/components/ui/input
-import { Package, AlertTriangle, AlertCircle, CheckCircle, Search, Filter, RefreshCw, TrendingDown, TrendingUp, ShoppingCart } from 'lucide-react
-import { cn } from '@/lib/utils
-export interface _InventoryAlert {
+'use client'
+import React, { useState, useMemo } from 'react'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Input } from '@/components/ui/input'
+import { Package, AlertTriangle, AlertCircle, CheckCircle, Search, Filter, RefreshCw, TrendingDown, TrendingUp, ShoppingCart } from 'lucide-react'
+import { cn } from '@/lib/utils'
+export interface InventoryAlert {
   productId: string
   productName: string
   category: string
@@ -35,7 +35,7 @@ export interface _InventoryAlert {
   stockValue: number
 }
 
-interface _InventoryAlertsListProps {
+interface InventoryAlertsListProps {
   alerts: InventoryAlert[]
   loading?: boolean
   error?: string

@@ -11,27 +11,27 @@
  * - Mobile-responsive design
  */
 
-'use client
-import React, { useState, _useEffect } from 'react
-import { Coffee, _Clock, _User, _Plus, _Trash2, _AlertCircle } from 'lucide-react
-import { Dialog, _DialogContent, _DialogHeader, _DialogTitle } from '@/components/ui/dialog
-import { Button } from '@/components/ui/button
-import { Card, _CardContent, _CardHeader, _CardTitle } from '@/components/ui/card
-import { Input } from '@/components/ui/input
-import { Label } from '@/components/ui/label
-import { Select, _SelectContent, _SelectItem, _SelectTrigger, _SelectValue } from '@/components/ui/select
-import { Badge } from '@/components/ui/badge
-import { Alert, _AlertDescription } from '@/components/ui/alert
-import { useCreateStaffBreak, _useDeleteStaffBreak, _useStaffBreaks, _type BreakFormData } from '@/hooks/useStaffSchedule
-import { getBreakDisplayName, _formatBreakDuration, _BREAK_TYPE_LABELS_TYPE_LABELS, _SCHEDULE_TERMS } from '@/lib/holidays/japaneseHolidays
-import { formatJapaneseDateVariants } from '@salonx/japanese-compliance
-import { cn } from '@/lib/utils
-import { toast } from '@/lib/toast
+'use client'
+import React, { useState, _useEffect } from 'react'
+import { Coffee, _Clock, _User, _Plus, _Trash2, _AlertCircle } from 'lucide-react'
+import { Dialog, _DialogContent, _DialogHeader, _DialogTitle } from '@/components/ui/dialog'
+import { Button } from '@/components/ui/button'
+import { Card, _CardContent, _CardHeader, _CardTitle } from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Select, _SelectContent, _SelectItem, _SelectTrigger, _SelectValue } from '@/components/ui/select'
+import { Badge } from '@/components/ui/badge'
+import { Alert, _AlertDescription } from '@/components/ui/alert'
+import { useCreateStaffBreak, _useDeleteStaffBreak, _useStaffBreaks, _type BreakFormData } from '@/hooks/useStaffSchedule'
+import { getBreakDisplayName, _formatBreakDuration, _BREAK_TYPE_LABELS_TYPE_LABELS, _SCHEDULE_TERMS } from '@/lib/holidays/japaneseHolidays'
+import { formatJapaneseDateVariants } from '@salonx/japanese-compliance'
+import { cn } from '@/lib/utils'
+import { toast } from '@/lib/toast'
 // =============================================================================
 // TYPES
 // =============================================================================
 
-interface _BreakTimeManagerProps {
+interface BreakTimeManagerProps {
   date:  Date
   staffList) => void
   initialStaffId?: string
@@ -44,7 +44,7 @@ interface BreakFormState extends Omit<BreakFormData, 'date'> {
   breakType: 'lunch' | 'short' | 'personal'
 }
 
-interface _ExistingBreakProps {
+interface ExistingBreakProps {
   breakData: {
     id: string
     staffId: string

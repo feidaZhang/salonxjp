@@ -35,7 +35,7 @@ import type {
 /**
  * Business Salon - Enhanced with computed properties
  */
-export interface _BusinessSalon {
+export interface BusinessSalon {
   id: string
   name: string
   nameJapanese: string
@@ -228,7 +228,7 @@ export interface BusinessService {
 /**
  * Business Service Category - Enhanced categorization
  */
-export interface _BusinessServiceCategory {
+export interface BusinessServiceCategory {
   id: string
   salonId: string
   name: string
@@ -251,7 +251,7 @@ export interface _BusinessServiceCategory {
 /**
  * Business Product - Enhanced inventory management
  */
-export interface _BusinessProduct {
+export interface BusinessProduct {
   id: string
   salonId: string
   sku?: string
@@ -291,7 +291,7 @@ export interface _BusinessProduct {
 /**
  * Business Transaction - Enhanced financial data
  */
-export interface _BusinessTransaction {
+export interface BusinessTransaction {
   id: string
   salonId: string
   clientId?: string
@@ -401,7 +401,7 @@ export interface SearchResponse<T> extends PaginatedBusinessResponse<T> {
 /**
  * Client Management Business Logic - Complete type-safe operations
  */
-export interface _ClientBusinessLogic {
+export interface ClientBusinessLogic {
   searchClients(query: ClientSearchQuery): Promise<BusinessOperationResult<BusinessClient[]>>
   registerNewClient(data: ClientRegistrationRequest): Promise<BusinessOperationResult<BusinessClient>>
   updateClientProfile(clientId: string, changes: ClientProfileChanges): Promise<BusinessOperationResult<BusinessClient>>
@@ -413,7 +413,7 @@ export interface _ClientBusinessLogic {
   generateClientRecommendations(clientId: string): Promise<BusinessOperationResult<ServiceRecommendation[]>>
 }
 
-export interface _ClientSearchQuery {
+export interface ClientSearchQuery {
   term: string                      // Search term
   searchBy: 'name' | 'phone' | 'email' | 'all'
   salonId: string                   // Multi-tenant isolation
@@ -435,7 +435,7 @@ export interface _ClientSearchQuery {
   culturalFormat: boolean           // Always format with お客様
 }
 
-export interface _ClientProfileChanges {
+export interface ClientProfileChanges {
   personalInfo?: {
     familyName?: string
     givenName?: string
@@ -455,7 +455,7 @@ export interface _ClientProfileChanges {
   isActive?: boolean
 }
 
-export interface _LoyaltyMetrics {
+export interface LoyaltyMetrics {
   currentLevel: 'bronze' | 'silver' | 'gold' | 'platinum'
   lifetimeValue: number
   lifetimeValueDisplay: string      // "¥150,000 (税込)"
@@ -476,7 +476,7 @@ export interface _LoyaltyMetrics {
   culturalPreferences: JapaneseCulturalPreferences
 }
 
-export interface _ServiceHistory {
+export interface ServiceHistory {
   id: string
   appointmentId: string
   serviceId: string
@@ -503,7 +503,7 @@ export interface _ServiceHistory {
   }[]
 }
 
-export interface _FormattedClientDisplay {
+export interface FormattedClientDisplay {
   formalName: string                // "田中 太郎 様" - ALWAYS for お客様 display
   displayName: string               // "田中 太郎"
   displayNameWithKana: string       // "田中 太郎 (たなか たろう)"
@@ -532,7 +532,7 @@ export interface _FormattedClientDisplay {
   }
 }
 
-export interface _ChurnAssessment {
+export interface ChurnAssessment {
   riskLevel: 'low' | 'medium' | 'high'
   riskScore: number                 // 0-100
   riskFactors: string[]
@@ -552,7 +552,7 @@ export interface _ChurnAssessment {
 /**
  * Appointment Management Business Logic - Enhanced scheduling
  */
-export interface _AppointmentBusinessLogic {
+export interface AppointmentBusinessLogic {
   bookAppointment(request: AppointmentBookingRequest): Promise<BusinessOperationResult<BusinessAppointment>>
   checkAvailability(query: AvailabilityQuery): Promise<BusinessOperationResult<TimeSlot[]>>
   handleWalkIn(walkInData: WalkInRequest): Promise<BusinessOperationResult<WalkInResult>>
@@ -566,7 +566,7 @@ export interface _AppointmentBusinessLogic {
   generateAppointmentReminders(): Promise<BusinessOperationResult<ReminderBatch>>
 }
 
-export interface _AvailabilityQuery {
+export interface AvailabilityQuery {
   staffId?: string                  // Specific staff or all staff
   serviceId?: string                // Specific service for duration calculation
   date: Date
@@ -592,7 +592,7 @@ export interface TimeSlot {
   priceDisplay?: string             // "¥3,500 (税込)"
 }
 
-export interface _WalkInRequest {
+export interface WalkInRequest {
   clientId?: string                 // If existing client
   newClientData?: ClientRegistrationRequest
   serviceId: string
@@ -603,7 +603,7 @@ export interface _WalkInRequest {
   culturalPreferences?: JapaneseCulturalPreferences
 }
 
-export interface _WalkInResult {
+export interface WalkInResult {
   appointment: BusinessAppointment
   waitTime: number                  // Minutes to wait
   waitTimeDisplay: string           // "30分後"
@@ -613,7 +613,7 @@ export interface _WalkInResult {
   estimatedStartTimeDisplay: string // "14:30頃"
 }
 
-export interface _ConflictDetection {
+export interface ConflictDetection {
   hasConflict: boolean
   conflicts: ConflictDetail[]
   suggestedAlternatives: TimeSlot[]
@@ -621,7 +621,7 @@ export interface _ConflictDetection {
   culturalConsiderations: string[]
 }
 
-export interface _ConflictDetail {
+export interface ConflictDetail {
   type: 'appointment' | 'break' | 'unavailable' | 'overtime'
   severity: 'info' | 'warning' | 'error' | 'critical'
   message: string
@@ -631,7 +631,7 @@ export interface _ConflictDetail {
   resolutionOptions: string[]
 }
 
-export interface _CalendarData {
+export interface CalendarData {
   dateRange: DateRange
   appointments: BusinessAppointment[]
   staffSchedules: StaffSchedule[]
@@ -652,7 +652,7 @@ export interface _CalendarData {
   }
 }
 
-export interface _RescheduleData {
+export interface RescheduleData {
   appointmentId: string
   newStartTime: Date
   newStaffId?: string
@@ -663,7 +663,7 @@ export interface _RescheduleData {
   clientApprovalRequired: boolean
 }
 
-export interface _CancellationData {
+export interface CancellationData {
   appointmentId: string
   reason: string
   reasonJapanese: string
@@ -677,7 +677,7 @@ export interface _CancellationData {
 /**
  * POS Transaction Business Logic - Complete financial operations
  */
-export interface _POSBusinessLogic {
+export interface POSBusinessLogic {
   processTransaction(transaction: TransactionRequest): Promise<BusinessOperationResult<TransactionResult>>
   calculateTotal(items: TransactionItem[], discounts?: Discount[]): BusinessOperationResult<POSCalculation>
   generateReceipt(transactionId: string): Promise<BusinessOperationResult<JapaneseReceipt>>
@@ -707,7 +707,7 @@ export interface TransactionItem {
   notes?: string
 }
 
-export interface _POSCalculation {
+export interface POSCalculation {
   subtotal: number
   subtotalDisplay: string           // "¥10,000 (税抜)"
   taxAmount: number
@@ -722,7 +722,7 @@ export interface _POSCalculation {
   culturalFormatting: JapanesePricingFormat
 }
 
-export interface _JapaneseReceipt {
+export interface JapaneseReceipt {
   receiptNumber: string
   transactionId: string
   timestamp: Date
@@ -776,7 +776,7 @@ export interface _JapaneseReceipt {
   visitCount?: number
 }
 
-export interface _ReceiptItem {
+export interface ReceiptItem {
   itemName: string
   itemNameJapanese: string
   quantity: number
@@ -789,7 +789,7 @@ export interface _ReceiptItem {
   taxIncluded: boolean
 }
 
-export interface _PaymentData {
+export interface PaymentData {
   method: 'cash' | 'card' | 'digital' | 'gift_card' | 'account_credit' | 'split'
   amount: number
   cashReceived?: number             // For cash payments
@@ -805,7 +805,7 @@ export interface _PaymentData {
   splitDetails?: SplitPaymentDetail[]
 }
 
-export interface _EODSummary {
+export interface EODSummary {
   date: Date
   dateDisplay: string               // "2024年1月15日"
   
@@ -851,7 +851,7 @@ export interface _EODSummary {
 /**
  * Appointment Booking Request - Enhanced with cultural compliance
  */
-export interface _AppointmentBookingRequest {
+export interface AppointmentBookingRequest {
   clientId: string
   staffId: string
   serviceId: string
@@ -889,7 +889,7 @@ export interface ClientRegistrationRequest {
 /**
  * Service Pricing Request
  */
-export interface _ServicePricingRequest {
+export interface ServicePricingRequest {
   serviceId: string
   staffId?: string
   date?: string
@@ -900,7 +900,7 @@ export interface _ServicePricingRequest {
 /**
  * Inventory Movement Request
  */
-export interface _InventoryMovementRequest {
+export interface InventoryMovementRequest {
   productId: string
   movementType: 'purchase' | 'sale' | 'adjustment' | 'return' | 'waste'
   quantity: number
@@ -913,7 +913,7 @@ export interface _InventoryMovementRequest {
 /**
  * Transaction Creation Request
  */
-export interface _TransactionRequest {
+export interface TransactionRequest {
   clientId?: string
   appointmentId?: string
   items: TransactionItemRequest[]
@@ -926,7 +926,7 @@ export interface _TransactionRequest {
 /**
  * Transaction Item Request
  */
-export interface _TransactionItemRequest {
+export interface TransactionItemRequest {
   itemType: 'service' | 'product'
   itemId: string
   staffId?: string
@@ -942,7 +942,7 @@ export interface _TransactionItemRequest {
 /**
  * Dashboard Metrics Summary
  */
-export interface _DashboardMetrics {
+export interface DashboardMetrics {
   dateRange: {
     startDate: Date
     endDate: Date
@@ -988,7 +988,7 @@ export interface _DashboardMetrics {
 /**
  * Revenue Analytics
  */
-export interface _RevenueAnalytics {
+export interface RevenueAnalytics {
   period: 'day' | 'week' | 'month' | 'quarter' | 'year'
   dataPoints: {
     date: Date
@@ -1018,7 +1018,7 @@ export interface _RevenueAnalytics {
 /**
  * Client Lifecycle Analytics
  */
-export interface _ClientLifecycleAnalytics {
+export interface ClientLifecycleAnalytics {
   newClients: BusinessClient[]
   returningClients: BusinessClient[]
   atRiskClients: BusinessClient[]
@@ -1045,7 +1045,7 @@ export interface _ClientLifecycleAnalytics {
 /**
  * Transform database client to business client
  */
-export function _toBusinessClient(dbClient: DatabaseClient): BusinessClient {
+export function toBusinessClient(dbClient: DatabaseClient): BusinessClient {
   const _now = new Date()
   const _createdAt = new Date(dbClient.created_at)
   const _updatedAt = new Date(dbClient.updated_at)
@@ -1201,7 +1201,7 @@ function assessChurnRisk(visitCount: number, totalSpent: number, lastVisitDate?:
 /**
  * Service Management Business Logic
  */
-export interface _ServiceBusinessLogic {
+export interface ServiceBusinessLogic {
   calculateServicePricing(serviceId: string, modifiers?: PriceModifier[]): Promise<BusinessOperationResult<ServicePricing>>
   validateServiceCombination(serviceIds: string[]): Promise<BusinessOperationResult<ServiceCombinationResult>>
   updateServiceCatalog(changes: ServiceCatalogChanges): Promise<BusinessOperationResult<CatalogUpdateResult>>
@@ -1211,7 +1211,7 @@ export interface _ServiceBusinessLogic {
   getServiceHistory(serviceId: string): Promise<BusinessOperationResult<ServiceAnalytics>>
 }
 
-export interface _ServicePricing {
+export interface ServicePricing {
   serviceId: string
   basePriceExTax: number
   basePriceIncTax: number
@@ -1262,7 +1262,7 @@ export interface ServiceRecommendation {
 /**
  * Inventory Management Business Logic
  */
-export interface _InventoryBusinessLogic {
+export interface InventoryBusinessLogic {
   trackStockLevels(): Promise<BusinessOperationResult<StockStatus[]>>
   processStockDeduction(usage: ServiceUsage[]): Promise<BusinessOperationResult<DeductionResult>>
   generateRestockAlerts(): Promise<BusinessOperationResult<RestockAlert[]>>
@@ -1273,7 +1273,7 @@ export interface _InventoryBusinessLogic {
   optimizeStockLevels(): Promise<BusinessOperationResult<StockOptimization>>
 }
 
-export interface _StockStatus {
+export interface StockStatus {
   productId: string
   productName: string
   productNameJapanese: string
@@ -1294,7 +1294,7 @@ export interface _StockStatus {
   suggestedOrderQuantity?: number
 }
 
-export interface _ServiceUsage {
+export interface ServiceUsage {
   serviceId: string
   productId: string
   quantityUsed: number
@@ -1306,7 +1306,7 @@ export interface _ServiceUsage {
   totalCost: number
 }
 
-export interface _RestockAlert {
+export interface RestockAlert {
   productId: string
   productName: string
   productNameJapanese: string
@@ -1326,7 +1326,7 @@ export interface _RestockAlert {
 /**
  * Staff Management Business Logic
  */
-export interface _StaffBusinessLogic {
+export interface StaffBusinessLogic {
   calculateCapacity(staffId: string, date: Date): Promise<BusinessOperationResult<StaffCapacity>>
   manageSchedule(staffId: string, schedule: ScheduleData): Promise<BusinessOperationResult<ScheduleResult>>
   trackPerformance(staffId: string, period: DateRange): Promise<BusinessOperationResult<PerformanceMetrics>>
@@ -1336,7 +1336,7 @@ export interface _StaffBusinessLogic {
   optimizeScheduling(constraints: SchedulingConstraints): Promise<BusinessOperationResult<OptimizedSchedule>>
 }
 
-export interface _StaffCapacity {
+export interface StaffCapacity {
   staffId: string
   staffName: string
   date: Date
@@ -1372,7 +1372,7 @@ export interface BreakSlot {
   notes?: string
 }
 
-export interface _PerformanceMetrics {
+export interface PerformanceMetrics {
   staffId: string
   period: DateRange
   appointments: {
@@ -1454,7 +1454,7 @@ export interface JapanesePricingFormat {
   thankYouMessage: 'ありがとうございました'
 }
 
-export interface _JapaneseReceiptFormatting {
+export interface JapaneseReceiptFormatting {
   headerStyle: 'formal' | 'casual' | 'modern'
   dateFormat: 'YYYY年MM月DD日'
   timeFormat: 'HH:MM'
@@ -1465,7 +1465,7 @@ export interface _JapaneseReceiptFormatting {
   logoPosition: 'top' | 'bottom' | 'watermark'
 }
 
-export interface _ValidationResult {
+export interface ValidationResult {
   isValid: boolean
   errors: ValidationError[]
   warnings: ValidationWarning[]
@@ -1473,7 +1473,7 @@ export interface _ValidationResult {
   suggestedImprovements: string[]
 }
 
-export interface _ValidationError {
+export interface ValidationError {
   field: string
   message: string
   messageJapanese: string
@@ -1482,7 +1482,7 @@ export interface _ValidationError {
   culturalContext?: string
 }
 
-export interface _ValidationWarning {
+export interface ValidationWarning {
   field: string
   message: string
   messageJapanese: string
@@ -1490,7 +1490,7 @@ export interface _ValidationWarning {
   culturalImplication?: string
 }
 
-export interface _CulturalComplianceSummary {
+export interface CulturalComplianceSummary {
   overallScore: number              // 0-100
   terminologyScore: number          // お客様 usage
   formatScore: number               // Currency, date formats
@@ -1500,7 +1500,7 @@ export interface _CulturalComplianceSummary {
   improvements: CulturalImprovement[]
 }
 
-export interface _CulturalViolation {
+export interface CulturalViolation {
   type: 'terminology' | 'format' | 'politeness' | 'cultural'
   severity: 'minor' | 'major' | 'critical'
   description: string
@@ -1510,7 +1510,7 @@ export interface _CulturalViolation {
   impact: string
 }
 
-export interface _CulturalImprovement {
+export interface CulturalImprovement {
   area: string
   currentScore: number
   targetScore: number
@@ -1520,7 +1520,7 @@ export interface _CulturalImprovement {
 }
 
 // Additional supporting types
-export interface _PaymentBreakdown {
+export interface PaymentBreakdown {
   method: string
   methodDisplay: string             // Japanese payment method
   amount: number
@@ -1536,7 +1536,7 @@ export interface TaxBreakdown {
   taxAmountDisplay: string
 }
 
-export interface _TaxCalculation {
+export interface TaxCalculation {
   subtotal: number
   taxRate: number                   // 0.10 for 10%
   taxAmount: number
@@ -1545,7 +1545,7 @@ export interface _TaxCalculation {
   culturalFormatting: JapanesePricingFormat
 }
 
-export interface _StaffSchedule {
+export interface StaffSchedule {
   staffId: string
   date: Date
   shifts: ShiftSlot[]
@@ -1556,7 +1556,7 @@ export interface _StaffSchedule {
   utilizationRate: number
 }
 
-export interface _ShiftSlot {
+export interface ShiftSlot {
   startTime: Date
   endTime: Date
   type: 'regular' | 'overtime' | 'holiday'
@@ -1564,7 +1564,7 @@ export interface _ShiftSlot {
   notes?: string
 }
 
-export interface _ReminderSettings {
+export interface ReminderSettings {
   enabled: boolean
   methods: ('email' | 'sms' | 'phone')[]
   timing: number[]                  // Hours before appointment
@@ -1572,7 +1572,7 @@ export interface _ReminderSettings {
   culturalTone: 'formal' | 'casual'
 }
 
-export interface _JapaneseHoliday {
+export interface JapaneseHoliday {
   date: Date
   name: string
   nameJapanese: string
@@ -1580,7 +1580,7 @@ export interface _JapaneseHoliday {
   impact: 'closed' | 'reduced_hours' | 'normal'
 }
 
-export interface _CulturalEvent {
+export interface CulturalEvent {
   date: Date
   name: string
   nameJapanese: string
@@ -1603,7 +1603,7 @@ export type BusinessEntity =
   | BusinessProduct
   | BusinessTransaction
 
-export type _BusinessLogicService = 
+export type BusinessLogicService = 
   | ClientBusinessLogic
   | AppointmentBusinessLogic
   | POSBusinessLogic

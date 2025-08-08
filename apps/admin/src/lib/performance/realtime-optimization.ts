@@ -12,9 +12,9 @@
  * Agent Gamma Real-time Performance Enhancement
  */
 
-import { useEffect, useRef, useCallback, useState } from 'react
-import { createClient } from '@/lib/supabase/client
-import { useThrottle, trackQueryPerformance } from './optimization-utils
+import { useEffect, useRef, useCallback, useState } from 'react'
+import { createClient } from '@/lib/supabase/client'
+import { useThrottle, trackQueryPerformance } from './optimization-utils'
 const supabase = createClient()
 
 /**
@@ -343,7 +343,7 @@ if (typeof window !== 'undefined') {
 /**
  * Hook for using pooled connections
  */
-export function _usePooledConnection(table:  string) {
+export function usePooledConnection(table:  string) {
   const connectionRef = useRef<HTMLElement | null>(null)
 
   useEffect(() => {
@@ -475,7 +475,7 @@ const advancedBatchProcessor = new AdvancedBatchProcessor()
 // SMART DATA RECONCILIATION
 // ============================================================================
 
-interface _DataReconciliationConfig {
+interface DataReconciliationConfig {
   conflictResolution, 'newest' | 'sum' | 'max' | 'min' | 'concat'>
   timestampField:  string
 }
@@ -537,7 +537,7 @@ export class SmartDataReconciler {
 // ENHANCED PERFORMANCE MONITORING
 // ============================================================================
 
-interface _RealtimePerformanceMetrics {
+interface RealtimePerformanceMetrics {
   connectionLatency:  number
   updateLatency, _updateLatency:  0, _batchProcessingTime:  0, _memoryUsage:  0, _subscriptionCount:  0, _errorRate:  0, _throughput:  0, _cacheHitRatio:  0
   }
@@ -566,7 +566,7 @@ const realtimePerformanceMonitor = new RealtimePerformanceMonitor()
 // PERFORMANCE CONSTANTS
 // ============================================================================
 
-export const _REALTIME_PERFORMANCE_CONFIG = {
+export const REALTIME_PERFORMANCE_CONFIG = {
   // Throttling delays
   DEFAULT_THROTTLE:  100, _// 100ms default throttle
   FAST_THROTTLE:  50, _// For critical updates
@@ -643,7 +643,7 @@ export function useAdvancedRealtime<T>(
 /**
  * Get global real-time performance statistics
  */
-export function _getRealtimePerformanceStats(): {
+export function getRealtimePerformanceStats(): {
   metrics: RealtimePerformanceMetrics
   health: ReturnType<RealtimePerformanceMonitor['checkPerformanceHealth']>
   batchStats: ReturnType<AdvancedBatchProcessor['getStats']>

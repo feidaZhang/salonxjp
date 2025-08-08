@@ -1,5 +1,5 @@
 import { render, screen, waitFor } from '@testing-library/react'
-import React from 'react
+import React from 'react'
 import '@testing-library/jest-dom';
 import userEvent from '@testing-library/user-event';
 import { validateJapaneseCompliance, measureAsyncPerformance } from '../test-utils'
@@ -286,7 +286,7 @@ describe('BSM Comprehensive Validation Framework', () => {
      */
     it('validates salon_id isolation patterns', () => {
       // Mock RLS-style filtering function
-      interface _SalonDataItem {
+      interface SalonDataItem {
         id: string
         salonId: string
         data: string

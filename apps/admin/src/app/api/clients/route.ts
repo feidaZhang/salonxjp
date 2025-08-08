@@ -5,9 +5,9 @@
  * Handles CRUD operations for client data with Japanese compliance validation
  */
 
-import { NextRequest, NextResponse } from 'next/server
-import { createClient } from '@/lib/supabase/server
-import { validateJapaneseCompliance, JAPANESE_TERMS } from '@/lib/culturalCompliance
+import { NextRequest, NextResponse } from 'next/server'
+import { createClient } from '@/lib/supabase/server'
+import { validateJapaneseCompliance, JAPANESE_TERMS } from '@/lib/culturalCompliance'
 // GET /api/clients - Fetch clients with optional filtering and search
 export async function _GET(request:  NextRequest) {
   try {

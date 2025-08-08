@@ -11,10 +11,10 @@
  * - Japanese search support (hiragana, katakana, kanji)
  */
 
-import { NextRequest, NextResponse } from 'next/server
-import { getUser } from '@/lib/supabase/server
-import { createClient } from '@/lib/supabase/server
-import { z } from 'zod
+import { NextRequest, NextResponse } from 'next/server'
+import { getUser } from '@/lib/supabase/server'
+import { createClient } from '@/lib/supabase/server'
+import { z } from 'zod'
 // Search validation schema
 const ProductSearchSchema = z.object({
   q: z.string().min(1, '検索クエリは必須です').optional(),

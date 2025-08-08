@@ -12,22 +12,22 @@
  * - Mobile-responsive design with Shadcn UI
  */
 
-'use client
-import React, { useState, _useCallback } from 'react
-import { Calendar, _Clock, _Plus, _Filter, _Search, _Users, _CalendarDays, _CalendarClock, _RefreshCw } from 'lucide-react
-import { Card, _CardContent, _CardHeader, _CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Input } from '@/components/ui/input
-import { Tabs, _TabsList, _TabsTrigger } from '@/components/ui/tabs
-import { Select, _SelectContent, _SelectItem, _SelectTrigger, _SelectValue } from '@/components/ui/select
-import { EnhancedAppointmentCalendar } from '@/components/appointments/EnhancedAppointmentCalendar
-import { AppointmentDetailsModal } from '@/components/appointments/AppointmentDetailsModal
-import { NewAppointmentModal } from '@/components/appointments/NewAppointmentModal
-import { AppointmentStats } from '@/components/appointments/AppointmentStats
-import { useAppointmentManagement } from '@/hooks/useAppointmentManagement
-import { useStaffManagement } from '@/hooks/useStaffManagement
-import { cn } from '@/lib/utils
-import { toast } from '@/lib/toast
+'use client'
+import React, { useState, _useCallback } from 'react'
+import { Calendar, _Clock, _Plus, _Filter, _Search, _Users, _CalendarDays, _CalendarClock, _RefreshCw } from 'lucide-react'
+import { Card, _CardContent, _CardHeader, _CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Tabs, _TabsList, _TabsTrigger } from '@/components/ui/tabs'
+import { Select, _SelectContent, _SelectItem, _SelectTrigger, _SelectValue } from '@/components/ui/select'
+import { EnhancedAppointmentCalendar } from '@/components/appointments/EnhancedAppointmentCalendar'
+import { AppointmentDetailsModal } from '@/components/appointments/AppointmentDetailsModal'
+import { NewAppointmentModal } from '@/components/appointments/NewAppointmentModal'
+import { AppointmentStats } from '@/components/appointments/AppointmentStats'
+import { useAppointmentManagement } from '@/hooks/useAppointmentManagement'
+import { useStaffManagement } from '@/hooks/useStaffManagement'
+import { cn } from '@/lib/utils'
+import { toast } from '@/lib/toast'
 // Japanese terminology for appointments
 const _APPOINTMENT_TERMS = {
   title:  '予約管理', _subtitle:  'お客様の予約スケジュール管理', _newAppointment:  '新規予約', _todaySchedule:  '本日のスケジュール', _weekView:  '週表示', _dayView:  '日表示', _monthView:  '月表示', _searchPlaceholder:  'お客様名またはサービス名で検索...', _staffFilter:  'スタッフでフィルター', _statusFilter:  'ステータスでフィルター', _refreshData:  'データ更新'

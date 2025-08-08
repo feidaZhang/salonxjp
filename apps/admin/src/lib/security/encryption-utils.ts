@@ -23,7 +23,7 @@ import { createClient } from "@/lib/supabase/client";
 // TYPE DEFINITIONS
 // =============================================================================
 
-export interface _EncryptionConfig {
+export interface EncryptionConfig {
   algorithm:  "AES-256-GCM" | "ChaCha20-Poly1305";
   keySize, _keySize:  256, _ivLength:  12, _tagLength:  16, _iterations:  10000, _// PBKDF2 iterations
   saltLength:  32, _};
@@ -40,7 +40,7 @@ export const SENSITIVE_FIELDS:  Record<string, _string[]> = {
   ], _appointments:  ["private_notes", _"medical_notes"], _audit_logs:  ["old_data", _"new_data", _"context"], _};
 
 // Japanese PII categories for compliance
-export const _JAPANESE_PII_CATEGORIES = {
+export const JAPANESE_PII_CATEGORIES = {
   BASIC_PERSONAL:  ["name", _"name_kana", _"birthday", _"gender"], _CONTACT:  ["phone", _"email", _"address", _"postal_code"], _FINANCIAL:  ["commission_rate", _"salary", _"bank_details", _"payment_reference"], _MEDICAL:  ["medical_notes", _"allergies", _"skin_conditions"], _BEHAVIORAL:  ["notes", _"preferences", _"visit_history"], _} as const;
 
 // = , _EncryptionKey>();
@@ -546,7 +546,7 @@ export async function _decryptSensitiveField(
 /**
  * Check if a field should be encrypted based on table and field name
  */
-export function _shouldEncryptField(
+export function shouldEncryptField(
   tableName: string,
   fieldName: string,
 ): boolean {
@@ -558,14 +558,14 @@ export function _shouldEncryptField(
 /**
  * Get all sensitive fields for a table
  */
-export function _getSensitiveFields(tableName: string): string[] {
+export function getSensitiveFields(tableName: string): string[] {
   return SENSITIVE_FIELDS[tableName as keyof typeof SENSITIVE_FIELDS] || [];
 }
 
 /**
  * Determine PII category for Japanese compliance
  */
-export function _getPIICategory(
+export function getPIICategory(
   fieldName: string,
 ): keyof typeof JAPANESE_PII_CATEGORIES | null {
   for (const [category, fields] of Object.entries(JAPANESE_PII_CATEGORIES)) {
@@ -579,7 +579,7 @@ export function _getPIICategory(
 /**
  * Japanese compliance messages
  */
-export const _ENCRYPTION_MESSAGES = {
+export const ENCRYPTION_MESSAGES = {
   FIELD_ENCRYPTED: "フィールドが暗号化されました",
   FIELD_DECRYPTED: "フィールドが復号化されました",
   KEY_ROTATED: "暗号化キーがローテーションされました",
@@ -591,8 +591,8 @@ export const _ENCRYPTION_MESSAGES = {
   AUDIT_ENCRYPTED: "監査ログが暗号化されました",
 } as const;
 
-export type _EncryptionMessage = keyof typeof ENCRYPTION_MESSAGES;
+export type EncryptionMessage = keyof typeof ENCRYPTION_MESSAGES;
 
-export function _getEncryptionMessage(key: EncryptionMessage): string {
+export function getEncryptionMessage(key: EncryptionMessage): string {
   return ENCRYPTION_MESSAGES[key];
 }

@@ -11,14 +11,14 @@
  * - Admin approval workflow integration
  */
 
-'use client
-import React, { useEffect, useState, ReactNode } from 'react
-import { useAuth } from '@/lib/supabase/auth
-import { useSettingsPermission, useAdminSettingsAccess, logSecurityEvent, checkSettingsPermission, type SettingCategory SettingCategory, type PermissionOperation } from '@/lib/permissions/settings
-import { Alert } from '@/components/ui/alert
-import { Card, CardContent } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { ShieldAlertIcon, ArrowLeftIcon, AlertTriangleIcon, ClockIcon, CheckCircleIcon } from 'lucide-react
+'use client'
+import React, { useEffect, useState, ReactNode } from 'react'
+import { useAuth } from '@/lib/supabase/auth'
+import { useSettingsPermission, useAdminSettingsAccess, logSecurityEvent, checkSettingsPermission, type SettingCategory SettingCategory, type PermissionOperation } from '@/lib/permissions/settings'
+import { Alert } from '@/components/ui/alert'
+import { Card, CardContent } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { ShieldAlertIcon, ArrowLeftIcon, AlertTriangleIcon, ClockIcon, CheckCircleIcon } from 'lucide-react'
 // ==============================================================================
 // INTERFACES & TYPES  
 // ==============================================================================
@@ -35,7 +35,7 @@ interface ProtectedSettingsRouteProps {
   onUnauthorized?: () => void
 }
 
-interface _PermissionCheckResult {
+interface PermissionCheckResult {
   hasPermission: boolean
   reason?: string
   severity?: 'info' | 'warning' | 'error' | 'critical'
@@ -309,7 +309,7 @@ export function ProtectedSettingsRoute({
 /**
  * Wrapper for owner-only settings
  */
-export function _OwnerOnlySettings({ children, ...props }: Omit<ProtectedSettingsRouteProps, 'category' | 'operation'>) {
+export function OwnerOnlySettings({ children, ...props }: Omit<ProtectedSettingsRouteProps, 'category' | 'operation'>) {
   return (
     <ProtectedSettingsRoute
       category="system"
@@ -325,7 +325,7 @@ export function _OwnerOnlySettings({ children, ...props }: Omit<ProtectedSetting
 /**
  * Wrapper for critical financial settings
  */
-export function _CriticalFinancialSettings({ 
+export function CriticalFinancialSettings({ 
   category, 
   children, 
   ...props 
@@ -345,7 +345,7 @@ export function _CriticalFinancialSettings({
 /**
  * Wrapper for read-only settings access
  */
-export function _ReadOnlySettingsAccess({ 
+export function ReadOnlySettingsAccess({ 
   category, 
   children, 
   ...props 

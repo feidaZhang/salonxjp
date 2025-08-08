@@ -13,23 +13,23 @@
  * - Cultural compliance with Japanese inventory terminology
  */
 
-'use client
-import React, { useState } from 'react
-import { Dialog, _DialogContent, _DialogDescription, _DialogFooter, _DialogHeader, _DialogTitle } from '@/components/ui/dialog
-import { Button } from '@/components/ui/button
-import { Input } from '@/components/ui/input
-import { Label } from '@/components/ui/label
-import { Textarea } from '@/components/ui/textarea
-import { Select, _SelectContent, _SelectItem, _SelectTrigger, _SelectValue } from '@/components/ui/select
-import { Badge } from '@/components/ui/badge
-import { Package, _ShoppingCart, _Settings, _AlertTriangle, _Plus, _Minus, _Calculator, _FileText } from 'lucide-react
-import { cn } from '@/lib/utils
-import type { InventoryProduct } from './InventoryCard
+'use client'
+import React, { useState } from 'react'
+import { Dialog, _DialogContent, _DialogDescription, _DialogFooter, _DialogHeader, _DialogTitle } from '@/components/ui/dialog'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Textarea } from '@/components/ui/textarea'
+import { Select, _SelectContent, _SelectItem, _SelectTrigger, _SelectValue } from '@/components/ui/select'
+import { Badge } from '@/components/ui/badge'
+import { Package, _ShoppingCart, _Settings, _AlertTriangle, _Plus, _Minus, _Calculator, _FileText } from 'lucide-react'
+import { cn } from '@/lib/utils'
+import type { InventoryProduct } from './InventoryCard'
 /**
  * Movement type configuration with Japanese labels
  */
 export type MovementType = 'purchase' | 'sale' | 'adjustment' | 'damage'
-interface _MovementTypeConfig {
+interface MovementTypeConfig {
   label:  string
   description, _MovementTypeConfig> = {
   purchase:  {

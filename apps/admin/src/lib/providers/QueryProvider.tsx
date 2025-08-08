@@ -10,15 +10,15 @@
  * - Performance monitoring and optimization
  */
 
-'use client
-import React, { useState, useEffect } from 'react
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query
-import { ReactQueryDevtools } from '@tanstack/react-query-devtools
-import { ApiErrorHandler, ApiError } from '@/lib/errors/api-error-handler
-import { offlineManager } from '@/lib/errors/offline-manager
-import { healthMonitor } from '@/lib/errors/health-monitor
-import { toast } from '@/lib/toast
-interface _QueryProviderProps {
+'use client'
+import React, { useState, useEffect } from 'react'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
+import { ApiErrorHandler, ApiError } from '@/lib/errors/api-error-handler'
+import { offlineManager } from '@/lib/errors/offline-manager'
+import { healthMonitor } from '@/lib/errors/health-monitor'
+import { toast } from '@/lib/toast'
+interface QueryProviderProps {
   children: React.ReactNode
 }
 

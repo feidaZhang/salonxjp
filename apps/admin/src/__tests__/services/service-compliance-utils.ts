@@ -16,7 +16,7 @@ const _JAPANESE_TERMS = {
 /**
  * Helper function to test component compliance
  */
-export const _validateComponentCompliance = (componentHtml: string): boolean => {
+export const validateComponentCompliance = (componentHtml: string): boolean => {
   // Check for forbidden customer terms
   const _hasForbiddenTerms = JAPANESE_TERMS.forbiddenCustomerTerms.some(
     term => componentHtml.toLowerCase().includes(term.toLowerCase())
@@ -51,7 +51,7 @@ export const _validateComponentCompliance = (componentHtml: string): boolean => 
 /**
  * Test utility to validate service data structure compliance
  */
-export const _validateServiceDataCompliance = (service: ServiceListItem): string[] => {
+export const validateServiceDataCompliance = (service: ServiceListItem): string[] => {
   const errors: string[] = []
   
   // Check service name format
@@ -82,7 +82,7 @@ export const _validateServiceDataCompliance = (service: ServiceListItem): string
 /**
  * Validate pricing format compliance
  */
-export const _validatePricingFormat = (priceString: string): boolean => {
+export const validatePricingFormat = (priceString: string): boolean => {
   // Must include ¥ symbol
   if (!priceString.includes('¥')) {
     return false
@@ -101,7 +101,7 @@ export const _validatePricingFormat = (priceString: string): boolean => {
 /**
  * Validate Japanese name format
  */
-export const _validateJapaneseName = (name: string): boolean => {
+export const validateJapaneseName = (name: string): boolean => {
   // Must contain only Japanese characters, alphanumeric, spaces, hyphens, and middle dots
   const _nameRegex = /^[\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FAFa-zA-Z0-9\s\-・]+$/
   return nameRegex.test(name)
@@ -110,7 +110,7 @@ export const _validateJapaneseName = (name: string): boolean => {
 /**
  * Validate service category compliance
  */
-export const _validateServiceCategory = (categoryName: string): boolean => {
+export const validateServiceCategory = (categoryName: string): boolean => {
   const _validCategories = [
     'ヘアケア', 'カット', 'カラー', 'パーマ', 'ストレート', 
     'トリートメント', 'ヘッドスパ', 'セット・スタイリング',
@@ -123,7 +123,7 @@ export const _validateServiceCategory = (categoryName: string): boolean => {
 /**
  * Check for professional naming (no Marvel references)
  */
-export const _validateProfessionalNaming = (text: string): boolean => {
+export const validateProfessionalNaming = (text: string): boolean => {
   const _marvelReferences = [
     'stark', 'tony', 'ironman', 'hulk', 'banner', 'thor', 'captain', 
     'america', 'widow', 'hawkeye', 'fury', 'shield', 'avengers',
@@ -137,7 +137,7 @@ export const _validateProfessionalNaming = (text: string): boolean => {
 /**
  * Validate complete service object compliance
  */
-export const _validateCompleteServiceCompliance = (service: ServiceListItem): {
+export const validateCompleteServiceCompliance = (service: ServiceListItem): {
   isCompliant: boolean
   errors: string[]
 } => {

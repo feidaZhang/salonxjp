@@ -7,7 +7,7 @@
 
 import { useQuery } from '@tanstack/react-query'
 import { createClient } from '@/lib/supabase/client'
-interface _ClientHistoryItem {
+interface ClientHistoryItem {
   date: string
   staff_name: string
   services: string[]
@@ -17,7 +17,7 @@ interface _ClientHistoryItem {
   transaction_id?: string
 }
 
-export function _useClientHistory(clientId?: string) {
+export function useClientHistory(clientId?: string) {
   const _supabase = createClient()
 
   return useQuery({

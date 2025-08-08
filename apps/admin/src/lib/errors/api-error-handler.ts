@@ -11,12 +11,12 @@
  * - Graceful degradation strategies
  */
 
-import { toast } from '@/lib/toast
+import { toast } from '@/lib/toast'
 // ============================================================================
 // ERROR TYPES AND INTERFACES
 // ============================================================================
 
-export type _ApiErrorType = 
+export type ApiErrorType = 
   | 'NETWORK_ERROR'
   | 'AUTH_ERROR' 
   | 'VALIDATION_ERROR'
@@ -27,7 +27,7 @@ export type _ApiErrorType =
   | 'CONFLICT_ERROR'
   | 'NOT_FOUND_ERROR'
   | 'UNKNOWN_ERROR'
-export type _ErrorSeverity = 'low' | 'medium' | 'high' | 'critical'
+export type ErrorSeverity = 'low' | 'medium' | 'high' | 'critical'
 export interface ApiErrorDetails {
   type: ApiErrorType
   severity: ErrorSeverity
@@ -69,7 +69,7 @@ export class ApiError extends Error {
 // CIRCUIT BREAKER PATTERN
 // ============================================================================
 
-interface _CircuitBreakerState {
+interface CircuitBreakerState {
   isOpen, _failureCount:  0, _lastFailureTime:  0, _successCount:  0
   }
 

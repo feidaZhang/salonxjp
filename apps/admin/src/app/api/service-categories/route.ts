@@ -12,10 +12,10 @@
  * - Color coding support for visual organization
  */
 
-import { NextRequest, NextResponse } from 'next/server
-import { getUser } from '@/lib/supabase/server
-import { createClient } from '@/lib/supabase/server
-import { z } from 'zod
+import { NextRequest, NextResponse } from 'next/server'
+import { getUser } from '@/lib/supabase/server'
+import { createClient } from '@/lib/supabase/server'
+import { z } from 'zod'
 // Service category validation schemas
 const CreateCategorySchema = z.object({
   name:  z.string().min(1, 'カテゴリー名は必須です'), _name_kana:  z.string().optional(), _display_order:  z.number().int().default(0), _color:  z.string().regex(/^#[0-9A-F]{6}$/i, '色は#HEXフォーマットで入力してください').optional(), _is_active:  z.boolean().default(true)

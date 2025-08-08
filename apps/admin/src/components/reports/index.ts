@@ -14,66 +14,66 @@
  */
 
 // Navigation Components
-export { ReportTabs, _type ReportTab } from './ReportTabs
-export { ReportNavigation, _ReportSectionNavigation } from './ReportNavigation
-export { ReportCard, _ReportCardsGrid, _type ReportCardData } from './ReportCard
+export { ReportTabs, _type ReportTab } from './ReportTabs'
+export { ReportNavigation, _ReportSectionNavigation } from './ReportNavigation'
+export { ReportCard, _ReportCardsGrid, _type ReportCardData } from './ReportCard'
 // Data Visualization Components
-export { RevenueChart, _type RevenueDataPoint } from './RevenueChart
-export { CustomerLifecycleTable, _type CustomerCohortData, _type CustomerLifecycleStage } from './CustomerLifecycleTable
-export { ServiceAnalyticsChart, _type ServicePerformanceData } from './ServiceAnalyticsChart
-export { InventoryAlertsList, _type InventoryAlert } from './InventoryAlertsList
+export { RevenueChart, _type RevenueDataPoint } from './RevenueChart'
+export { CustomerLifecycleTable, _type CustomerCohortData, _type CustomerLifecycleStage } from './CustomerLifecycleTable'
+export { ServiceAnalyticsChart, _type ServicePerformanceData } from './ServiceAnalyticsChart'
+export { InventoryAlertsList, _type InventoryAlert } from './InventoryAlertsList'
 export { 
   MetricsCards, _MetricCard, _RevenueMetricCard, _CustomerMetricCard, _AppointmentMetricCard, _InventoryMetricCard, _type MetricData 
-} from './MetricsCards
+} from './MetricsCards'
 // Layout Components  
-export { ReportsLayout, _type ReportsLayoutProps } from './ReportsLayout
+export { ReportsLayout, _type ReportsLayoutProps } from './ReportsLayout'
 export { 
   ReportHeader, _SalesReportHeader, _CustomerReportHeader, _InventoryReportHeader, _type ReportHeaderProps 
-} from './ReportHeader
+} from './ReportHeader'
 export { 
   DateRangeSelector, _SalesDateRangeSelector, _CustomerAnalysisDateRangeSelector, _InventoryDateRangeSelector, _type DateRange, _type DateRangeSelectorProps 
-} from './DateRangeSelector
+} from './DateRangeSelector'
 export { 
   FilterPanel, _SalesFilterPanel, _CustomerFilterPanel, _type FilterValue, _type FilterOption, _type FilterPanelProps 
-} from './FilterPanel
+} from './FilterPanel'
 // Utility Components
 export { 
   ExportButton, _SalesExportButton, _CustomerExportButton, _InventoryExportButton, _type ExportData, _type ExportButtonProps 
-} from './ExportButton
+} from './ExportButton'
 export { 
   RefreshButton, _SalesRefreshButton, _RealtimeRefreshButton, _InventoryRefreshButton, _type RefreshButtonProps 
-} from './RefreshButton
+} from './RefreshButton'
 export { 
   ReportsErrorBoundary, _ReportsErrorBoundaryWrapper, _withErrorBoundary, _SimpleErrorFallback, _ChartErrorFallback, _TableErrorFallback 
-} from './ErrorBoundary
+} from './ErrorBoundary'
 // Loading States
 export {
   default as LoadingStates, _CardSkeleton, _MetricsCardsLoading, _ChartLoadingSkeleton, _TableLoadingSkeleton, _ReportTabsLoading, _CustomerLifecycleLoading, _InventoryAlertsLoading, _CustomLoadingState, _ReportPageLoading
-} from './LoadingStates
+} from './LoadingStates'
 // Mobile Responsive Components
 export {
   MobileReportWrapper, _withMobileOptimization, _MobileSalesReportWrapper, _MobileCustomerReportWrapper, _MobileInventoryReportWrapper, _type MobileReportWrapperProps
-} from './MobileReportWrapper
+} from './MobileReportWrapper'
 // Common Types and Constants
-export interface _ReportComponentProps {
+export interface ReportComponentProps {
   loading?: boolean
   error?) => void
   className?: string
 }
 
-export interface _ReportDataProps {
+export interface ReportDataProps {
   data: unknown[]
   totalCount?: number
   lastUpdated?: string
 }
 
-export interface _ReportFilterProps {
+export interface ReportFilterProps {
   filters: Record<string, unknown>
   onFiltersChange: (filters:  Record<string, _unknown>) => void
 }
 
 // Japanese Report Constants
-export const _JAPANESE_REPORT_TERMS = {
+export const JAPANESE_REPORT_TERMS = {
   CUSTOMER: 'お客様',
   SALES: '売上',
   REVENUE: '売上高',
@@ -97,7 +97,7 @@ export const _JAPANESE_REPORT_TERMS = {
 } as const
 
 // Performance and UX Constants
-export const _REPORT_PERFORMANCE_TARGETS = {
+export const REPORT_PERFORMANCE_TARGETS = {
   CHART_RENDER_TIME_MS: 200,
   TABLE_LOAD_TIME_MS: 500,
   EXPORT_PROCESS_TIME_MS: 2000,
@@ -108,7 +108,7 @@ export const _REPORT_PERFORMANCE_TARGETS = {
 } as const
 
 // Color Schemes for Japanese Business Context
-export const _JAPANESE_BUSINESS_COLORS = {
+export const JAPANESE_BUSINESS_COLORS = {
   PRIMARY: {
     BLUE: '#3b82f6',    // 信頼感のある青
     GREEN: '#10b981',   // 成長を表す緑
@@ -130,7 +130,7 @@ export const _JAPANESE_BUSINESS_COLORS = {
 } as const
 
 // Mobile Responsive Utilities
-export const _MOBILE_RESPONSIVE_CONFIG = {
+export const MOBILE_RESPONSIVE_CONFIG = {
   CARD_GRID_BREAKPOINTS: {
     MOBILE: 'grid-cols-1',
     TABLET: 'md:grid-cols-2',
@@ -188,7 +188,7 @@ export const useReportPerformanceTracking = (componentName) => {
  * - Color contrast validation
  * - Focus management
  */
-export const _ACCESSIBILITY_CONFIG = {
+export const ACCESSIBILITY_CONFIG = {
   ARIA_LABELS: {
     CHART: 'データチャート',
     TABLE: 'データテーブル', 

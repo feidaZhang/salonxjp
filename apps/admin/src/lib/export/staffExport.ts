@@ -12,16 +12,16 @@
  * - Professional naming (no Marvel references)
  */
 
-import { createClient } from '@/lib/supabase/client
-import { calculateStaffRevenue, _getCommissionHistory, _getCurrentMonth, _getPreviousMonth, _formatCommissionAmount, _formatCommissionRate, _type StaffRevenueData StaffRevenueData, _type CommissionHistoryRecord } from '@/lib/commission/calculationEngine
-import { usePerformanceMetrics, _type StaffPerformanceMetrics } from '@/hooks/usePerformanceMetrics
+import { createClient } from '@/lib/supabase/client'
+import { calculateStaffRevenue, _getCommissionHistory, _getCurrentMonth, _getPreviousMonth, _formatCommissionAmount, _formatCommissionRate, _type StaffRevenueData StaffRevenueData, _type CommissionHistoryRecord } from '@/lib/commission/calculationEngine'
+import { usePerformanceMetrics, _type StaffPerformanceMetrics } from '@/hooks/usePerformanceMetrics'
 const supabase = createClient()
 
 // ============================================================================
 // TYPE DEFINITIONS
 // ============================================================================
 
-export interface _StaffExportData {
+export interface StaffExportData {
   id:  string
   name, _nameKana:  'ふりがな', _role:  '役職', _email:  'メールアドレス', _phone:  '電話番号', _commissionRate:  '歩合率', _isActive:  'アクティブ', _createdAt:  '登録日', _// Performance metrics
   currentRevenue:  '今月売上', _lastMonthRevenue:  '先月売上', _revenueChange:  '売上変化率', _appointments:  '予約数', _appointmentChange:  '予約変化率', _clientRetention:  'リピート率', _retentionChange:  'リピート率変化', _averageTicket:  '平均単価', _ticketChange:  '単価変化率', _repeatRate:  '再来店率', _repeatRateChange:  '再来店率変化', _// Commission data

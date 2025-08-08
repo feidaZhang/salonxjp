@@ -12,17 +12,17 @@
  * - Mobile-responsive design
  */
 
-'use client
-import React from 'react
-import { X, Filter } from 'lucide-react
-import { Button } from '@/components/ui/button
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card
-import { Label } from '@/components/ui/label
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select
-import { Checkbox } from '@/components/ui/checkbox
-import { Badge } from '@/components/ui/badge
-import { Separator } from '@/components/ui/separator
-import { JAPANESE_TERMS } from '@/lib/culturalCompliance
+'use client'
+import React from 'react'
+import { X, Filter } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Label } from '@/components/ui/label'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Badge } from '@/components/ui/badge'
+import { Separator } from '@/components/ui/separator'
+import { JAPANESE_TERMS } from '@/lib/culturalCompliance'
 interface ClientFiltersProps {
   filters: {
     gender?: string
@@ -73,7 +73,7 @@ const _COMMON_TAGS = [
   '敏感肌', 'アレルギー', '妊娠中', 'メンズ', 'シニア'
 ]
 
-export function _ClientFilters({
+export function ClientFilters({
   filters, _onFiltersChange, _onClose, _className
 }:  ClientFiltersProps) {
   // Update specific filter

@@ -14,15 +14,15 @@
  * - Component lazy loading, _<1s for scripts
  */
 
-import { lazy, _ComponentType, _ReactElement, _Suspense } from 'react
-import dynamic from 'next/dynamic
-import { Skeleton } from '@/components/ui/skeleton
-import { Loader2 } from 'lucide-react
+import { lazy, _ComponentType, _ReactElement, _Suspense } from 'react'
+import dynamic from 'next/dynamic'
+import { Skeleton } from '@/components/ui/skeleton'
+import { Loader2 } from 'lucide-react'
 // ============================================================================
 // JAPANESE LOADING MESSAGES
 // ============================================================================
 
-export const _JAPANESE_LOADING_MESSAGES = {
+export const JAPANESE_LOADING_MESSAGES = {
   general:  {
     loading, _preparing:  '準備中...', _optimizing:  '最適化中...', _almostReady:  'もうすぐ完了します...'
   }, components:  {
@@ -76,7 +76,7 @@ const DashboardLoadingSkeleton:  React.FC = () => (_<div className="container mx
 // LAZY LOADING UTILITIES
 // ============================================================================
 
-interface _LazyLoadOptions {
+interface LazyLoadOptions {
   fallback?) => Promise<{ default: T }>,
   options: LazyLoadOptions = {}
 ): ComponentType<React.ComponentProps<T>> {
@@ -222,7 +222,7 @@ export const DynamicSettings = createDynamicComponent(
 /**
  * Optimized image loading with progressive enhancement
  */
-export interface _OptimizedImageProps {
+export interface OptimizedImageProps {
   src, _alt, _width, _height, _priority =  false, _className =  '', _placeholder =  'blur', _blurDataURL
 }) => {
   // Dynamic import of Next.js Image component
@@ -247,7 +247,7 @@ export interface _OptimizedImageProps {
 /**
  * Progressive script loading with fallback
  */
-export function _loadScriptAsync(src:  string, options:  {
+export function loadScriptAsync(src:  string, options:  {
   onLoad?) => void
   onError?: (error:  Error) => void
   timeout?: number

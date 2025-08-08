@@ -1,5 +1,5 @@
 import '@testing-library/jest-dom';
-import React from 'react
+import React from 'react'
 import { render, screen, waitFor, act } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { validateJapaneseCompliance, measureAsyncPerformance } from '../test-utils'
@@ -556,7 +556,7 @@ const _MockServiceHistory = ({
     it('generates thumbnails and tags photos with date/service', async () => {
       const user = userEvent.setup()
       const _user = await user.setup()
-      interface _UploadedPhoto { id:  string; url) => {
+      interface UploadedPhoto { id:  string; url) => {
         uploadedPhoto = {
           ...photoData,
           thumbnail: 'thumbnail-url.jpg',

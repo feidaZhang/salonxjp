@@ -9,8 +9,8 @@
  * - Japanese compliance in security messages
  */
 
-import { JAPANESE_TERMS } from '@salonx/japanese-compliance
-import type { User } from '@salonx/shared-types
+import { JAPANESE_TERMS } from '@salonx/japanese-compliance'
+import type { User } from '@salonx/shared-types'
 // =============================================================================
 // PRODUCTION SECURITY CONFIGURATION
 // =============================================================================
@@ -19,7 +19,7 @@ import type { User } from '@salonx/shared-types
  * CRITICAL: Multi-layer production safety check
  * Prevents accidental auth bypass in production with fail-safe mechanisms
  */
-export function _isAuthBypassEnabled():  boolean {
+export function isAuthBypassEnabled():  boolean {
   // Layer 1, _boolean>
   timestamp:  Date
   criticalIssues, _httpsEnabled:  process.env.NODE_ENV === 'production' ? 
@@ -34,14 +34,14 @@ export function _isAuthBypassEnabled():  boolean {
 // SESSION TIMEOUT MANAGEMENT
 // =============================================================================
 
-export interface _SessionConfig {
+export interface SessionConfig {
   timeout:  number // 30 minutes default (1800000ms)
   warningTime, _// 30 minutes
   warningTime:  5 * 60 * 1000, _// 5 minutes
   maxInactivity:  2 * 60 * 60 * 1000 // 2 hours
 }
 
-export interface _SessionTimeoutState {
+export interface SessionTimeoutState {
   lastActivity) => void
   private onTimeout?: () => void
 
@@ -126,7 +126,7 @@ export interface _SessionTimeoutState {
 // ROLE-BASED ACCESS CONTROL
 // =============================================================================
 
-export const _ROLE_HIERARCHY = {
+export const ROLE_HIERARCHY = {
   owner, _// オーナー - full access
   manager:  3, _// マネージャー - manage staff/clients  
   stylist:  2, _// スタイリスト - limited access
@@ -138,7 +138,7 @@ export type UserRole = keyof typeof ROLE_HIERARCHY
 /**
  * Strict role hierarchy enforcement with security logging
  */
-export function _canAccessResource(
+export function canAccessResource(
   userRole, _requiredRole:  UserRole, _resourceOwnerId?: string, _currentUserId?: string, _resourceContext?:  {
     type, _userId:  currentUserId || 'unknown', _salonId:  resourceContext?.salonId || 'unknown', _timestamp:  new Date(), details:  {
       userRole, _requiredRole, _hasRoleAccess, _isOwner, _resourceType:  resourceContext?.type, _resourceId:  resourceContext?.id
@@ -151,7 +151,7 @@ export function _canAccessResource(
 /**
  * Security validation for admin features
  */
-export function _validateAdminAccess(user, _userId:  'anonymous', _salonId:  'unknown', _timestamp:  new Date(), details:  { reason, _feature:  'admin_access' }
+export function validateAdminAccess(user, _userId:  'anonymous', _salonId:  'unknown', _timestamp:  new Date(), details:  { reason, _feature:  'admin_access' }
     })
     return false
   }
@@ -167,7 +167,7 @@ export function _validateAdminAccess(user, _userId:  'anonymous', _salonId:  'un
 // SECURITY AUDIT LOGGING
 // =============================================================================
 
-export interface _SecurityEvent {
+export interface SecurityEvent {
   type, _unknown>
   ipAddress?: string
   userAgent?, _// Green
@@ -223,7 +223,7 @@ function _getEventSeverity(eventType:  SecurityEvent['type']), _SecurityEvent['s
 /**
  * Get security audit log (for admin viewing)
  */
-export function _getSecurityAuditLog(), _unknown>) => ({
+export function getSecurityAuditLog(), _unknown>) => ({
       ...event, _timestamp:  new Date(event.timestamp)
     }))
   } catch (error) {
@@ -236,7 +236,7 @@ export function _getSecurityAuditLog(), _unknown>) => ({
 // JAPANESE SECURITY MESSAGES
 // =============================================================================
 
-export const _SECURITY_MESSAGES = {
+export const SECURITY_MESSAGES = {
   accessDenied:  'アクセスが拒否されました', _sessionExpired:  'セッションの有効期限が切れました', _sessionWarning:  'セッションの有効期限が近づいています', _loginRequired:  'ログインが必要です', _insufficientPermissions:  '権限が不足しています', _securityViolation:  'セキュリティ違反が検出されました', _suspiciousActivity:  '不審な活動が検出されました', _culturalViolation:  '文化的コンプライアンス違反が検出されました', _rlsViolation:  'データアクセス違反が検出されました', _productionSafetyCheck:  '本番環境の安全性チェック', _sessionExtendWarning:  (minutes) => 
     `${minutes}分後にセッションが終了します。続行しますか？`,
   securityAuditTitle: 'セキュリティ監査ログ',
@@ -246,7 +246,7 @@ export const _SECURITY_MESSAGES = {
 /**
  * Get culturally appropriate security message
  */
-export function _getSecurityMessage(
+export function getSecurityMessage(
   messageType: keyof typeof SECURITY_MESSAGES,
   ...args: unknown[]
 ): string {

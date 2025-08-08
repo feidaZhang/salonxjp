@@ -11,7 +11,7 @@
  * Agent Gamma Performance Optimization
  */
 
-import { createClient } from '@/lib/supabase/client
+import { createClient } from '@/lib/supabase/client'
 const supabase = createClient()
 
 // ============================================================================
@@ -38,7 +38,7 @@ interface QueryPerformanceMetrics {
 /**
  * Get recent query performance metrics
  */
-export function _getQueryPerformanceMetrics():  QueryPerformanceMetrics[] {
+export function getQueryPerformanceMetrics():  QueryPerformanceMetrics[] {
   return [...queryPerformanceLog].reverse() // Most recent first
 }
 
@@ -46,7 +46,7 @@ export function _getQueryPerformanceMetrics():  QueryPerformanceMetrics[] {
 // OPTIMIZED DASHBOARD METRICS
 // ============================================================================
 
-export interface _OptimizedDashboardMetrics {
+export interface OptimizedDashboardMetrics {
   todaySales, async () => {
     const today = new Date().toISOString().split('T')[0]
     const yesterday = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString().split('T')[0]
@@ -86,7 +86,7 @@ export interface _OptimizedDashboardMetrics {
 /**
  * Raw staff capacity data from database function
  */
-interface _StaffCapacityData {
+interface StaffCapacityData {
   staff_id, async () => {
     const today = new Date().toISOString().split('T')[0]
     // Single query with all needed data
@@ -192,7 +192,7 @@ export function withCache<T>(
 // PERFORMANCE CONFIGURATION
 // ============================================================================
 
-export const _PERFORMANCE_TARGETS = {
+export const PERFORMANCE_TARGETS = {
   dashboardMetrics: 200,  // <200ms
   staffCapacity: 150,     // <150ms  
   appointmentsList: 100,  // <100ms
@@ -203,7 +203,7 @@ export const _PERFORMANCE_TARGETS = {
 /**
  * Check if query performance meets targets
  */
-export function _validatePerformance(queryName: string, duration: number): boolean {
+export function validatePerformance(queryName: string, duration: number): boolean {
   const target = PERFORMANCE_TARGETS[queryName as keyof typeof PERFORMANCE_TARGETS]
   
   if (!target) {

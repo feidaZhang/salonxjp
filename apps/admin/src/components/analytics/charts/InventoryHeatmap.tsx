@@ -9,14 +9,14 @@
  * - Responsive design optimized for business intelligence
  */
 
-'use client
-import React, { useState, useMemo } from 'react
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Badge } from '@/components/ui/badge
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select
-import { Package, AlertTriangle, AlertCircle, CheckCircle, TrendingUp, Download, BarChart3 } from 'lucide-react
-import { cn } from '@/lib/utils
+'use client'
+import React, { useState, useMemo } from 'react'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { Package, AlertTriangle, AlertCircle, CheckCircle, TrendingUp, Download, BarChart3 } from 'lucide-react'
+import { cn } from '@/lib/utils'
 export interface InventoryHeatmapData {
   productId: string
   productName: string
@@ -35,7 +35,7 @@ export interface InventoryHeatmapData {
   status: 'critical' | 'low' | 'optimal' | 'overstock'
 }
 
-interface _InventoryHeatmapProps {
+interface InventoryHeatmapProps {
   data: InventoryHeatmapData[]
   title?: string
   description?: string

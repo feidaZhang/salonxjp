@@ -34,7 +34,7 @@ export {
   type SecurityCheckResult,
   type SessionConfig,
   type UserRole
-} from './auth-security
+} from './auth-security'
 // Access Control Components
 export {
   ProtectedComponent,
@@ -49,7 +49,7 @@ export {
   type ProtectedComponentProps,
   type AdminOnlyProps,
   type ProtectedRouteProps
-} from './access-control
+} from './access-control'
 // Session Timeout Management
 export {
   SessionTimeoutProvider,
@@ -58,7 +58,7 @@ export {
   ActivityTracker,
   SessionTimeoutAlert,
   type SessionTimeoutProviderProps
-} from './session-timeout
+} from './session-timeout'
 // RLS Validation and Monitoring
 export {
   validateRLSPolicies,
@@ -66,7 +66,7 @@ export {
   quickRLSHealthCheck,
   type RLSValidationResult,
   type ComprehensiveRLSReport
-} from './rls-validation
+} from './rls-validation'
 // Production Configuration
 export {
   securityHeaders,
@@ -83,7 +83,7 @@ export {
   type EnvironmentValidation,
   type SecurityMiddlewareConfig,
   type SecurityDashboardData
-} from './production-config
+} from './production-config'
 // =============================================================================
 // SECURITY INITIALIZATION
 // =============================================================================
@@ -168,7 +168,7 @@ export async function _performSecurityHealthCheck(salonId, _unknown>
 /**
  * Security status hook for components
  */
-export function _useSecurityStatus() {
+export function useSecurityStatus() {
   // Import functions dynamically to avoid module resolution issues
   const { validateProductionSecurity, _validateEnvironment:  _validateEnvironment} = require('./production-config') as { validateProductionSecurity) => any; validateEnvironment: () => any }
   const prodValidation = validateProductionSecurity()
@@ -188,7 +188,7 @@ export function _useSecurityStatus() {
 // SECURITY CONSTANTS
 // =============================================================================
 
-export const _SECURITY_CONSTANTS = {
+export const SECURITY_CONSTANTS = {
   // Session timeout defaults (in milliseconds)
   DEFAULT_SESSION_TIMEOUT: 30 * 60 * 1000, // 30 minutes
   DEFAULT_WARNING_TIME: 5 * 60 * 1000,     // 5 minutes

@@ -9,18 +9,18 @@
  * - Accessibility compliant
  */
 
-'use client
-import React from 'react
-import { ChevronRight, Home, BarChart, ArrowLeft } from 'lucide-react
-import { Button } from '@/components/ui/button
-import { cn } from '@/lib/utils
+'use client'
+import React from 'react'
+import { ChevronRight, Home, BarChart, ArrowLeft } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 export interface BreadcrumbItem {
   label: string
   href?: string
   active?: boolean
 }
 
-interface _ReportNavigationProps {
+interface ReportNavigationProps {
   breadcrumbs: BreadcrumbItem[]
   onNavigate?: (href:  string) => void
   onBack?: () => void

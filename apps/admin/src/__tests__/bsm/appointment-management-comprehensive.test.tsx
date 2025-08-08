@@ -1,5 +1,5 @@
 import '@testing-library/jest-dom';
-import React from 'react
+import React from 'react'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { validateJapaneseCompliance, measureAsyncPerformance } from '../test-utils'
@@ -35,7 +35,7 @@ interface ServiceData {
   price: number
 }
 
-interface _TimeSlot {
+interface TimeSlot {
   start: Date
   end: Date
   available: boolean

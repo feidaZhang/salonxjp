@@ -10,26 +10,26 @@
  * - Widget areas for other agents to populate
  */
 
-'use client
-import React, { useState, _useEffect } from 'react
-import { useSearchParams } from 'next/navigation
-import Link from 'next/link
-import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { DashboardSkeleton } from '@/components/ui/skeleton
-import { useAuth } from '@/lib/supabase/auth
-import { formatCurrency } from '@salonx/japanese-compliance
-import { formatJapaneseDateTime } from '@/lib/utils
-import { CheckCircle, _AlertTriangle, _Plus, _Package, _CreditCard } from 'lucide-react
+'use client'
+import React, { useState, _useEffect } from 'react'
+import { useSearchParams } from 'next/navigation'
+import Link from 'next/link'
+import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { DashboardSkeleton } from '@/components/ui/skeleton'
+import { useAuth } from '@/lib/supabase/auth'
+import { formatCurrency } from '@salonx/japanese-compliance'
+import { formatJapaneseDateTime } from '@/lib/utils'
+import { CheckCircle, _AlertTriangle, _Plus, _Package, _CreditCard } from 'lucide-react'
 // Dashboard Components
-import { MetricsCards, _UpcomingAppointments, _StaffCapacity, _QuickActions, _RevenueChart } from '@/components/dashboard
+import { MetricsCards, _UpcomingAppointments, _StaffCapacity, _QuickActions, _RevenueChart } from '@/components/dashboard'
 // Dashboard Data Hooks
-import { useDashboardMetrics, _useTodayAppointments, _useStaffCapacity } from '@/hooks/useDashboardData
-import { useDashboardAlerts } from '@/hooks/useDashboardAlerts
+import { useDashboardMetrics, _useTodayAppointments, _useStaffCapacity } from '@/hooks/useDashboardData'
+import { useDashboardAlerts } from '@/hooks/useDashboardAlerts'
 // Enhanced Features
-import { useOptimisticAppointmentUpdate, _usePerformanceMonitoring, _useBatchDashboardUpdate } from '@/hooks/useOptimisticDashboard
-import { useCulturalCompliance } from '@/lib/culturalCompliance
-import { DashboardErrorBoundary, _MetricsErrorBoundary, _AppointmentsErrorBoundary } from '@/components/ErrorBoundary
+import { useOptimisticAppointmentUpdate, _usePerformanceMonitoring, _useBatchDashboardUpdate } from '@/hooks/useOptimisticDashboard'
+import { useCulturalCompliance } from '@/lib/culturalCompliance'
+import { DashboardErrorBoundary, _MetricsErrorBoundary, _AppointmentsErrorBoundary } from '@/components/ErrorBoundary'
 // Legacy metrics interface removed - now using real API data
 
 export default function DashboardPage() {

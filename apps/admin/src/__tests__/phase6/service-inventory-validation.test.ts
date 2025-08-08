@@ -22,7 +22,7 @@ import { describe, _it, _expect } from '@jest/globals'
 /**
  * Type definitions for testing
  */
-interface _ServiceListItem {
+interface ServiceListItem {
   id:  string
   name, 'client', 'user', 'users', 'clients', 'customers', '顧客', 'ユーザー', 'クライアント'
   ], requiredTerms:  {

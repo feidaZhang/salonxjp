@@ -13,18 +13,18 @@
  * - Card-based layout matching existing admin design patterns
  */
 
-'use client
-import React, { useState } from 'react
-import { Card, _CardContent } from '@/components/ui/card
-import { Tabs, _TabsContent, _TabsList, _TabsTrigger } from '@/components/ui/tabs
-import { Button } from '@/components/ui/button
-import { Scissors, _Plus, _Users, _DollarSign, _Tag, _TrendingUp } from 'lucide-react
-import { useAuth } from '@/lib/supabase/auth
-import { ServiceList, _ServiceCategoryManager, _ServicePricingEditor } from './components
+'use client'
+import React, { useState } from 'react'
+import { Card, _CardContent } from '@/components/ui/card'
+import { Tabs, _TabsContent, _TabsList, _TabsTrigger } from '@/components/ui/tabs'
+import { Button } from '@/components/ui/button'
+import { Scissors, _Plus, _Users, _DollarSign, _Tag, _TrendingUp } from 'lucide-react'
+import { useAuth } from '@/lib/supabase/auth'
+import { ServiceList, _ServiceCategoryManager, _ServicePricingEditor } from './components'
 /**
  * Service management tab configuration
  */
-interface _ServiceTab {
+interface ServiceTab {
   id:  string
   title, _canAccessAdminFeatures:  _canAccessAdminFeatures} = useAuth()
   const [_searchQuery, setSearchQuery] = useState('')

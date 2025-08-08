@@ -47,7 +47,7 @@ export interface LINEWebhookEvent {
   mode?: "active" | "standby";
 }
 
-export interface _LINEMessage {
+export interface LINEMessage {
   id: string;
   type: "text" | "image" | "video" | "audio" | "file" | "location" | "sticker";
   text?: string;
@@ -70,7 +70,7 @@ export interface _LINEMessage {
   longitude?: number;
 }
 
-export interface _LINEPostback {
+export interface LINEPostback {
   data: string;
   params?: {
     date?: string;
@@ -79,7 +79,7 @@ export interface _LINEPostback {
   };
 }
 
-export interface _LINEWebhookBody {
+export interface LINEWebhookBody {
   destination: string;
   events: LINEWebhookEvent[];
 }
@@ -607,7 +607,7 @@ export interface WebhookError {
   timestamp: Date;
 }
 
-export interface _WebhookProcessingResult {
+export interface WebhookProcessingResult {
   success: boolean;
   processedEvents: ProcessedEvent[];
   errors: WebhookError[];
@@ -616,7 +616,7 @@ export interface _WebhookProcessingResult {
   eventsSkipped: number;
 }
 
-export interface _WebhookAuditLog {
+export interface WebhookAuditLog {
   eventType: string;
   userId: string;
   salonId: string;
@@ -635,7 +635,7 @@ export interface _WebhookAuditLog {
 /**
  * Create webhook handler instance
  */
-export function _createLINEWebhookHandler(
+export function createLINEWebhookHandler(
   lineClient: LINEMessagingClient,
   salonId: string,
 ): LINEWebhookHandler {
@@ -645,7 +645,7 @@ export function _createLINEWebhookHandler(
 /**
  * Validate LINE webhook signature
  */
-export function _validateLINEWebhookSignature(
+export function validateLINEWebhookSignature(
   body: string,
   signature: string,
   channelSecret: string,
@@ -669,7 +669,7 @@ export function _validateLINEWebhookSignature(
 // CONSTANTS AND ERROR MESSAGES
 // ============================================================================
 
-export const _WEBHOOK_ERROR_MESSAGES = {
+export const WEBHOOK_ERROR_MESSAGES = {
   INVALID_SIGNATURE: "Webhook署名が無効です",
   INVALID_BODY: "Webhook本文が不正です",
   PROCESSING_FAILED: "Webhook処理に失敗しました",
@@ -679,7 +679,7 @@ export const _WEBHOOK_ERROR_MESSAGES = {
   REPLY_FAILED: "返信の送信に失敗しました",
 } as const;
 
-export const _WEBHOOK_INTEGRATION_TERMS = {
+export const WEBHOOK_INTEGRATION_TERMS = {
   webhookProcessing: "Webhook処理",
   eventHandling: "イベント処理",
   messageResponse: "メッセージ応答",

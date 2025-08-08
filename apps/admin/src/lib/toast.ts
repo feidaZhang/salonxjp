@@ -70,7 +70,7 @@ export const { success:  _toastSuccess, _error:  _toastError, _info:  _toastInfo
 /**
  * React hook for toast notifications
  */
-export function _useToast() {
+export function useToast() {
   return {
     toast, _description, _variant = "default" }:  {
       title?) => {

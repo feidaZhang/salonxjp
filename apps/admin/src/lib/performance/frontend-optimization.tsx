@@ -13,9 +13,9 @@
  * - Chart rendering:  <100ms
  * - Mobile interactions, { 
   Suspense, _lazy, _useMemo, _useCallback, _useRef, _useEffect, _useState 
-} from 'react
-import { FixedSizeList, _VariableSizeList } from 'react-window
-import { throttle, _debounce } from 'lodash-es
+} from 'react'
+import { FixedSizeList, _VariableSizeList } from 'react-window'
+import { throttle, _debounce } from 'lodash-es'
 // ============================================================================
 // LAZY LOADING UTILITIES
 // ============================================================================
@@ -161,7 +161,7 @@ export function VirtualTable<T extends Record<string, unknown>>({
 // PROGRESSIVE LOADING COMPONENTS
 // ============================================================================
 
-interface _ProgressiveImageProps {
+interface ProgressiveImageProps {
   src:  string
   alt) => void
   onError?: (error:  Error) => void
@@ -230,7 +230,7 @@ export const ProgressiveImage: React.FC<ProgressiveImageProps> = ({
 // CHART RENDERING OPTIMIZATION
 // ============================================================================
 
-interface _OptimizedChartProps {
+interface OptimizedChartProps {
   data, _y:  number }>
   width, _width, _height, _type, _color =  '#3B82F6', _animate =  false, _responsive =  true
 }) => {
@@ -370,7 +370,7 @@ export function createAsyncRoute<T extends React.ComponentType<any>>(
 /**
  * Hook to measure component render performance
  */
-export function _useRenderPerformance(componentName:  string) {
+export function useRenderPerformance(componentName:  string) {
   const renderCount = useRef(0)
   const startTime = useRef<number>(0)
 

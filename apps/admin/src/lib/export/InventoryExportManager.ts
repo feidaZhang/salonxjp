@@ -13,9 +13,9 @@
  * - Automatic data transformation and formatting
  */
 
-import { EnhancedProduct } from '@/components/inventory/EnhancedProductManager
-import { StockAlert } from '@/components/inventory/StockAlertNotificationSystem
-import { PurchaseOrder } from '@/components/inventory/PurchaseOrderManager
+import { EnhancedProduct } from '@/components/inventory/EnhancedProductManager'
+import { StockAlert } from '@/components/inventory/StockAlertNotificationSystem'
+import { PurchaseOrder } from '@/components/inventory/PurchaseOrderManager'
 // Export configuration types
 export interface ExportConfig {
   filename?: string
@@ -32,7 +32,7 @@ export interface ExportConfig {
   ]
 }
 
-export const _ALERT_EXPORT_COLUMNS = {
+export const ALERT_EXPORT_COLUMNS = {
   basic:  [
     'productName', 'productSku', 'priority', 'alertType', 'currentStock', 'minimumStock', 'message', 'status', 'createdAt'
   ], _detailed:  [
@@ -40,7 +40,7 @@ export const _ALERT_EXPORT_COLUMNS = {
   ]
 }
 
-export const _PURCHASE_ORDER_EXPORT_COLUMNS = {
+export const PURCHASE_ORDER_EXPORT_COLUMNS = {
   basic:  [
     'orderNumber', 'supplierName', 'status', 'orderDate', 'totalAmount', 'isUrgent'
   ], _detailed:  [

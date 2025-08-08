@@ -11,15 +11,15 @@
  * - Japanese service terminology and formatting
  */
 
-import { NextRequest, NextResponse } from 'next/server
-import { getUser } from '@/lib/supabase/server
-import { createClient } from '@/lib/supabase/server
+import { NextRequest, NextResponse } from 'next/server'
+import { getUser } from '@/lib/supabase/server'
+import { createClient } from '@/lib/supabase/server'
 import type { 
   ServiceAnalyticsRow,
   ServicePerformanceData,
   ReportApiResponse,
   PaginatedReportResponse
-} from '@salonx/shared-types
+} from '@salonx/shared-types'
 /**
  * GET /api/reports/service-analytics - Get service performance analytics
  * 

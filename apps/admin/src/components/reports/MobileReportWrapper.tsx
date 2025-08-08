@@ -9,14 +9,14 @@
  * - Optimized performance for mobile devices
  */
 
-'use client
-import React, { useState, useEffect } from 'react
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Badge } from '@/components/ui/badge
-import { Menu, X, ChevronLeft, ChevronRight, MoreVertical, Maximize2, Minimize2 } from 'lucide-react
-import { cn } from '@/lib/utils
-export interface _MobileReportWrapperProps {
+'use client'
+import React, { useState, useEffect } from 'react'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Menu, X, ChevronLeft, ChevronRight, MoreVertical, Maximize2, Minimize2 } from 'lucide-react'
+import { cn } from '@/lib/utils'
+export interface MobileReportWrapperProps {
   children: React.ReactNode
   title: string
   subtitle?: string

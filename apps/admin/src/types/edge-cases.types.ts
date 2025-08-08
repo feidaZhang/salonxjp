@@ -58,7 +58,7 @@ export interface BookingRequest {
   concurrentRequestNumber: number; // 1 or 2
 }
 
-export interface _TimeSlotSuggestion {
+export interface TimeSlotSuggestion {
   date: Date;
   startTime: string;
   endTime: string;
@@ -145,7 +145,7 @@ export interface TimeZoneTest {
   };
 }
 
-export interface _TimezoneScenario {
+export interface TimezoneScenario {
   scenarioId: string;
   description: string;
   inputTime: Date;
@@ -202,7 +202,7 @@ export interface CurrencyTest {
   };
 }
 
-export interface _CurrencyCalculationTest {
+export interface CurrencyCalculationTest {
   testId: string;
   operation:
     | "addition"
@@ -218,7 +218,7 @@ export interface _CurrencyCalculationTest {
   precisionError?: number;
 }
 
-export interface _CurrencyFormattingTest {
+export interface CurrencyFormattingTest {
   testId: string;
   inputAmount: number;
   expectedFormat: string;
@@ -275,7 +275,7 @@ export interface LongNamesTest {
   };
 }
 
-export interface _LongNameScenario {
+export interface LongNameScenario {
   scenarioId: string;
   testName: string;
   fullName: string;
@@ -352,7 +352,7 @@ export interface NetworkFailureTest {
 /**
  * Comprehensive Edge Cases Report
  */
-export interface _EdgeCasesAnalysisReport {
+export interface EdgeCasesAnalysisReport {
   id: string;
   reportType: "edge_cases_analysis";
   salonId: string;
@@ -429,7 +429,7 @@ export interface NetworkFailureTestResult {
   japaneseErrorsAppropriate: boolean;
 }
 
-export interface _EdgeCaseRecommendation {
+export interface EdgeCaseRecommendation {
   id: string;
   type: "performance" | "reliability" | "usability" | "cultural";
   priority: "高" | "中" | "低";
@@ -451,7 +451,7 @@ export interface _EdgeCaseRecommendation {
 /**
  * Edge Cases Service Operations
  */
-export interface _EdgeCasesOperation {
+export interface EdgeCasesOperation {
   operationType:
     | "concurrency_test"
     | "data_limits_test"
@@ -471,7 +471,7 @@ export interface _EdgeCasesOperation {
   japaneseErrorMessage?: string;
 }
 
-export interface _EdgeCaseIssue {
+export interface EdgeCaseIssue {
   id: string;
   type:
     | "concurrency"
@@ -545,7 +545,7 @@ export interface NetworkFailureTestResult {
 /**
  * Japanese cultural compliance for edge cases
  */
-export interface _EdgeCaseCulturalCompliance {
+export interface EdgeCaseCulturalCompliance {
   terminology: {
     concurrency: "同時実行";
     dataLimits: "データ制限";

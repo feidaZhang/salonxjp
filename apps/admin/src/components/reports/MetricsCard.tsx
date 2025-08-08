@@ -9,12 +9,12 @@
  * - Color-coded categories for visual hierarchy
  */
 
-'use client
-import React from 'react
-import { Card, _CardContent } from '@/components/ui/card
-import { TrendingUp, _TrendingDown, _Minus } from 'lucide-react
-import { cn } from '@/lib/utils
-interface _MetricsCardProps {
+'use client'
+import React from 'react'
+import { Card, _CardContent } from '@/components/ui/card'
+import { TrendingUp, _TrendingDown, _Minus } from 'lucide-react'
+import { cn } from '@/lib/utils'
+interface MetricsCardProps {
   title:  string
   value, _border:  'border-blue-200 dark, _iconBg:  'bg-blue-500', _text:  'text-blue-600 dark, green:  {
     background, _border:  'border-green-200 dark, _iconBg:  'bg-green-500', _text:  'text-green-600 dark, orange:  {

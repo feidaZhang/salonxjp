@@ -12,18 +12,18 @@
  * - Performance optimized for 60fps interactions
  */
 
-'use client
-import React, { useState, useCallback, useMemo, useRef, useEffect } from 'react
-import { ChevronLeft, ChevronRight, Plus, MoreHorizontal, CalendarCheck, CalendarX, CalendarClock, UserPlus } from 'lucide-react
-import { Card, CardContent } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Badge } from '@/components/ui/badge
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu
-import { formatCustomerName } from '@salonx/japanese-compliance
-import { cn } from '@/lib/utils
+'use client'
+import React, { useState, useCallback, useMemo, useRef, useEffect } from 'react'
+import { ChevronLeft, ChevronRight, Plus, MoreHorizontal, CalendarCheck, CalendarX, CalendarClock, UserPlus } from 'lucide-react'
+import { Card, CardContent } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { formatCustomerName } from '@salonx/japanese-compliance'
+import { cn } from '@/lib/utils'
 // Type definitions
-export interface _AppointmentCalendarProps {
+export interface AppointmentCalendarProps {
   viewMode: 'week' | 'day' | 'month'
   currentDate: Date
   appointments: AppointmentView[]
@@ -53,7 +53,7 @@ export interface AppointmentView {
   priceWithTax?: number
 }
 
-export interface _StaffMember {
+export interface StaffMember {
   id: string
   name: string
   role: string
@@ -61,7 +61,7 @@ export interface _StaffMember {
   color?: string
 }
 
-interface _TimeSlot {
+interface TimeSlot {
   time: string
   hour: number
   minute: number
@@ -105,7 +105,7 @@ const getStatusConfig = (status:  AppointmentView['status']) => {
   }
 }
 
-export function _EnhancedAppointmentCalendar({
+export function EnhancedAppointmentCalendar({
   viewMode, _currentDate, _appointments, _staffMembers, _onDateChange, _onAppointmentClick, _onAppointmentDrop, _onNewAppointment, _onAppointmentStatusChange, _className
 }:  AppointmentCalendarProps) {
   const [dragState, setDragState] = useState<DragState>({
@@ -298,7 +298,7 @@ export function _EnhancedAppointmentCalendar({
 }
 
 // Month view component
-interface _MonthViewProps {
+interface MonthViewProps {
   dates) => void
   onAppointmentClick: (appointment:  AppointmentView) => void
 }
@@ -379,7 +379,7 @@ function _MonthView({
 }
 
 // Week/Day view component
-interface _WeekDayViewProps {
+interface WeekDayViewProps {
   viewMode) => void
   onAppointmentMouseDown: (e:  React.MouseEvent, _appointment:  AppointmentView) => void
   onNewAppointment: (date?: Date, _staffId?: string) => void

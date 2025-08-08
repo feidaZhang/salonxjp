@@ -29,14 +29,14 @@ import { AttachmentData } from "@sendgrid/mail";
 // TYPES & INTERFACES
 // ============================================================================
 
-interface _SendEmailRequest {
+interface SendEmailRequest {
   templateId: string;
   recipientEmail: string;
   personalizations: EmailPersonalization;
   attachments?: AttachmentData[];
 }
 
-interface _BulkEmailRequest {
+interface BulkEmailRequest {
   templateId: string;
   recipients: Array<{
     email: string;
@@ -45,7 +45,7 @@ interface _BulkEmailRequest {
   attachments?: AttachmentData[];
 }
 
-interface _EmailAnalyticsRequest {
+interface EmailAnalyticsRequest {
   dateRange?: {
     from: string;
     to: string;

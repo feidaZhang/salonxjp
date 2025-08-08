@@ -9,13 +9,13 @@
  * - Trend indicators and color coding
  */
 
-'use client
-import React from 'react
-import { Card, _CardContent } from '@/components/ui/card
-import { Badge } from '@/components/ui/badge
-import { TrendingUp, _TrendingDown, _Zap, _DollarSign, _Users, _Calendar, _Package, _Clock, _BarChart3, _PieChart, _AlertTriangle, _CheckCircle } from 'lucide-react
-import { cn } from '@/lib/utils
-export interface _MetricData {
+'use client'
+import React from 'react'
+import { Card, _CardContent } from '@/components/ui/card'
+import { Badge } from '@/components/ui/badge'
+import { TrendingUp, _TrendingDown, _Zap, _DollarSign, _Users, _Calendar, _Package, _Clock, _BarChart3, _PieChart, _AlertTriangle, _CheckCircle } from 'lucide-react'
+import { cn } from '@/lib/utils'
+export interface MetricData {
   id:  string
   title, _customers:  <Users className="h-4 w-4" />, _appointments:  <Calendar className="h-4 w-4" />, _inventory:  <Package className="h-4 w-4" />, _time:  <Clock className="h-4 w-4" />, _performance:  <BarChart3 className="h-4 w-4" />, _analytics:  <PieChart className="h-4 w-4" />
 }

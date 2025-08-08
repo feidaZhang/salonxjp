@@ -40,9 +40,9 @@ export type ActionType =
   | "delete"
   | "export"
   | "import";
-export type _PermissionLevel = "full" | "limited" | "own_only" | "none";
+export type PermissionLevel = "full" | "limited" | "own_only" | "none";
 
-export interface _RolePermission {
+export interface RolePermission {
   role:  UserRole;
   resource, _boolean>;
   constraints?:  {
@@ -57,7 +57,7 @@ export interface SecurityContext {
   salonId, _PermissionCheckResult>;
 }
 
-export interface _AuditEvent {
+export interface AuditEvent {
   type: 
     | "permission_check"
     | "access_denied"
@@ -460,7 +460,7 @@ export const COLUMN_RESTRICTIONS:  Record<
 /**
  * Check if user can manage another user
  */
-export function _canManageRole(
+export function canManageRole(
   currentRole:  UserRole, _targetRole:  UserRole, ):  boolean {
   return ROLE_HIERARCHY[currentRole].canManage.includes(targetRole);
 }
@@ -468,7 +468,7 @@ export function _canManageRole(
 /**
  * Get restricted columns for a role and resource
  */
-export function _getRestrictedColumns(
+export function getRestrictedColumns(
   role, _resource:  ResourceType, ):  string[] {
   return COLUMN_RESTRICTIONS[role]?.[resource] || [];
 }
@@ -489,7 +489,7 @@ export function filterSensitiveFields<T extends Record<string, _any>>(
 /**
  * Validate security context before sensitive operations
  */
-export function _validateSecurityContext(): SecurityContext {
+export function validateSecurityContext(): SecurityContext {
   const rbac = getRBACManager();
   const context = rbac.getSecurityContext();
 
@@ -512,7 +512,7 @@ export function _validateSecurityContext(): SecurityContext {
 // JAPANESE SECURITY MESSAGES
 // =============================================================================
 
-export const _SECURITY_MESSAGES = {
+export const SECURITY_MESSAGES = {
   ACCESS_DENIED: "アクセスが拒否されました",
   INSUFFICIENT_PERMISSIONS: "権限が不足しています",
   INVALID_SESSION: "無効なセッションです",
@@ -522,8 +522,8 @@ export const _SECURITY_MESSAGES = {
   AUDIT_LOG_CREATED: "監査ログが作成されました",
 } as const;
 
-export type _SecurityMessage = keyof typeof SECURITY_MESSAGES;
+export type SecurityMessage = keyof typeof SECURITY_MESSAGES;
 
-export function _getSecurityMessage(key: SecurityMessage): string {
+export function getSecurityMessage(key: SecurityMessage): string {
   return SECURITY_MESSAGES[key];
 }

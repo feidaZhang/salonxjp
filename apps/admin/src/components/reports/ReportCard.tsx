@@ -9,13 +9,13 @@
  * - Responsive layout for mobile/tablet
  */
 
-'use client
-import React from 'react
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Badge } from '@/components/ui/badge
-import { ArrowRight, TrendingUp, TrendingDown, Clock, AlertCircle, CheckCircle } from 'lucide-react
-import { cn } from '@/lib/utils
+'use client'
+import React from 'react'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { ArrowRight, TrendingUp, TrendingDown, Clock, AlertCircle, CheckCircle } from 'lucide-react'
+import { cn } from '@/lib/utils'
 export interface ReportCardData {
   id: string
   title: string

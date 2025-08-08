@@ -12,8 +12,8 @@
  * Professional naming only - NO Marvel references
  */
 
-import { z } from 'zod
-import { JAPANESE_TERMS } from '@salonx/japanese-compliance
+import { z } from 'zod'
+import { JAPANESE_TERMS } from '@salonx/japanese-compliance'
 // ============================================
 // JAPANESE VALIDATION CONSTANTS & UTILITIES
 // ============================================
@@ -169,7 +169,7 @@ export const clientFormSchema = z.object({
     .optional(), _tags:  z.array(z.string().max(50)).optional(), _isWalkIn:  z.boolean().default(false)
 })
 
-export type _ClientFormData = z.infer<typeof clientFormSchema>
+export type ClientFormData = z.infer<typeof clientFormSchema>
 
 // ============================================
 // SERVICE FORM VALIDATION SCHEMA
@@ -190,7 +190,7 @@ export const serviceFormSchema = z.object({
     .optional()
 })
 
-export type _ServiceFormData = z.infer<typeof serviceFormSchema>
+export type ServiceFormData = z.infer<typeof serviceFormSchema>
 
 // ============================================
 // APPOINTMENT FORM VALIDATION SCHEMA
@@ -225,7 +225,7 @@ export const appointmentFormSchema = z.object({
   }
 )
 
-export type _AppointmentFormData = z.infer<typeof appointmentFormSchema>
+export type AppointmentFormData = z.infer<typeof appointmentFormSchema>
 
 // ============================================
 // USER/STAFF FORM VALIDATION SCHEMA
@@ -270,8 +270,8 @@ export const staffFormSchema = z.object({
     .optional(), _isActive:  z.boolean().default(true)
 })
 
-export type _UserFormData = z.infer<typeof userFormSchema>
-export type _StaffFormData = z.infer<typeof staffFormSchema>
+export type UserFormData = z.infer<typeof userFormSchema>
+export type StaffFormData = z.infer<typeof staffFormSchema>
 
 // ============================================
 // PRODUCT FORM VALIDATION SCHEMA
@@ -317,7 +317,7 @@ export const productFormSchema = z.object({
   }
 )
 
-export type _ProductFormData = z.infer<typeof productFormSchema>
+export type ProductFormData = z.infer<typeof productFormSchema>
 
 // ============================================
 // INVENTORY ADJUSTMENT FORM VALIDATION SCHEMA
@@ -346,7 +346,7 @@ export const inventoryAdjustmentFormSchema = z.object({
     .optional()
 })
 
-export type _InventoryAdjustmentFormData = z.infer<typeof inventoryAdjustmentFormSchema>
+export type InventoryAdjustmentFormData = z.infer<typeof inventoryAdjustmentFormSchema>
 
 // ============================================
 // TRANSACTION FORM VALIDATION SCHEMAS
@@ -389,8 +389,8 @@ export const transactionFormSchema = z.object({
   }
 )
 
-export type _TransactionFormData = z.infer<typeof transactionFormSchema>
-export type _TransactionItemFormData = z.infer<typeof transactionItemFormSchema>
+export type TransactionFormData = z.infer<typeof transactionFormSchema>
+export type TransactionItemFormData = z.infer<typeof transactionItemFormSchema>
 
 // ============================================
 // POS SESSION FORM VALIDATION SCHEMA
@@ -405,7 +405,7 @@ export const posSessionFormSchema = z.object({
     .optional()
 })
 
-export type _POSSessionFormData = z.infer<typeof posSessionFormSchema>
+export type POSSessionFormData = z.infer<typeof posSessionFormSchema>
 
 // ============================================
 // CASH RECONCILIATION FORM VALIDATION SCHEMA
@@ -448,8 +448,8 @@ export const cashReconciliationFormSchema = z.object({
   }
 )
 
-export type _CashReconciliationFormData = z.infer<typeof cashReconciliationFormSchema>
-export type _DenominationBreakdownFormData = z.infer<typeof denominationBreakdownFormSchema>
+export type CashReconciliationFormData = z.infer<typeof cashReconciliationFormSchema>
+export type DenominationBreakdownFormData = z.infer<typeof denominationBreakdownFormSchema>
 
 // ============================================
 // SEARCH FORM VALIDATION SCHEMA
@@ -474,7 +474,7 @@ export const searchFormSchema = z.object({
   }).optional()
 })
 
-export type _SearchFormData = z.infer<typeof searchFormSchema>
+export type SearchFormData = z.infer<typeof searchFormSchema>
 
 // ============================================
 // CUSTOM VALIDATION FUNCTIONS

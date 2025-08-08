@@ -12,19 +12,19 @@
  * - Cultural compliance with Japanese inventory terminology
  */
 
-'use client
-import React from 'react
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card
-import { Badge } from '@/components/ui/badge
-import { Button } from '@/components/ui/button
-import { Package, AlertTriangle, TrendingUp, TrendingDown, DollarSign, ShoppingCart, Clock, BarChart3, Activity, Plus } from 'lucide-react
-import { cn } from '@/lib/utils
-import { AlertSummary } from './LowStockAlert
-import { CircularStockIndicator } from './StockLevelIndicator
+'use client'
+import React from 'react'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Package, AlertTriangle, TrendingUp, TrendingDown, DollarSign, ShoppingCart, Clock, BarChart3, Activity, Plus } from 'lucide-react'
+import { cn } from '@/lib/utils'
+import { AlertSummary } from './LowStockAlert'
+import { CircularStockIndicator } from './StockLevelIndicator'
 /**
  * Dashboard metrics interface
  */
-export interface _InventoryDashboardProps {
+export interface InventoryDashboardProps {
   /**
    * Total number of products
    */

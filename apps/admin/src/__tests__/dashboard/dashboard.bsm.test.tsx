@@ -226,7 +226,7 @@ describe('Dashboard BSM Test Scenarios', () => {
     ]
 
     // Simulate capacity update
-    interface _MockSupabaseResponse { select:  jest.MockedFunction<() => unknown>; eq: jest.MockedFunction<() => unknown>; single: jest.MockedFunction<() => Promise<{ data: unknown; error: unknown }>> }
+    interface MockSupabaseResponse { select:  jest.MockedFunction<() => unknown>; eq: jest.MockedFunction<() => unknown>; single: jest.MockedFunction<() => Promise<{ data: unknown; error: unknown }>> }
     ;(mockSupabase.from as jest.MockedFunction<(table:  string) => MockSupabaseResponse>).mockImplementation(_(table:  string) => ({
       select:  () => ({
         eq:  () => Promise.resolve({
@@ -266,7 +266,7 @@ describe('Dashboard BSM Test Scenarios', () => {
     }
 
     // Transaction update should trigger metrics refresh
-    interface _MockFromResponse { select) => unknown>; eq: jest.MockedFunction<() => unknown>; gte: jest.MockedFunction<() => unknown>; lte: jest.MockedFunction<() => unknown> }
+    interface MockFromResponse { select) => unknown>; eq: jest.MockedFunction<() => unknown>; gte: jest.MockedFunction<() => unknown>; lte: jest.MockedFunction<() => unknown> }
     ;(mockSupabase.from as jest.MockedFunction<(table:  string) => MockFromResponse>).mockImplementation(_(table:  string) => {
       if (table === 'transactions') {
         return {

@@ -9,19 +9,19 @@
  * - Filter presets and saved filters
  */
 
-'use client
-import React, { useState } from 'react
-import { Button } from '@/components/ui/button
-import { Input } from '@/components/ui/input
-import { Badge } from '@/components/ui/badge
-import { Checkbox } from '@/components/ui/checkbox
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select
-import { Filter, X, ChevronDown, ChevronUp, Search, RotateCcw, Save, Bookmark } from 'lucide-react
-import { cn } from '@/lib/utils
-import { DateRangeSelector, type DateRange } from './DateRangeSelector
+'use client'
+import React, { useState } from 'react'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Badge } from '@/components/ui/badge'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { Filter, X, ChevronDown, ChevronUp, Search, RotateCcw, Save, Bookmark } from 'lucide-react'
+import { cn } from '@/lib/utils'
+import { DateRangeSelector, type DateRange } from './DateRangeSelector'
 export type FilterValueType = string | number | boolean | string[] | { start: Date; end: Date } | null
 
-export interface _FilterValue {
+export interface FilterValue {
   id: string
   label: string
   value: FilterValueType
@@ -39,7 +39,7 @@ export interface FilterOption {
   group?: string
 }
 
-export interface _FilterPanelProps {
+export interface FilterPanelProps {
   filters: FilterOption[]
   values: Record<string, FilterValueType>
   onChange: (filterId:  string, _value:  FilterValueType) => void

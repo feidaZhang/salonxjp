@@ -9,8 +9,8 @@
  * - Japanese error handling and logging
  */
 
-import { QueryClient } from '@tanstack/react-query
-import { createClient } from '@/lib/supabase/client
+import { QueryClient } from '@tanstack/react-query'
+import { createClient } from '@/lib/supabase/client'
 // ============================================================================
 // QUERY PERFORMANCE METRICS
 // ============================================================================
@@ -176,7 +176,7 @@ class QueryOptimizer {
 // SMART CACHING STRATEGIES
 // ============================================================================
 
-interface _CacheStrategy {
+interface CacheStrategy {
   staleTime:  number
   gcTime, _CacheStrategy> =  {
     // Real-time data - short cache, _frequent updates
@@ -218,7 +218,7 @@ interface _CacheStrategy {
 /**
  * Create optimized QueryClient with performance monitoring
  */
-export function _createOptimizedQueryClient(), _// 5 minutes
+export function createOptimizedQueryClient(), _// 5 minutes
         gcTime:  10 * 60 * 1000, _// 10 minutes
         refetchOnWindowFocus:  false, _refetchOnReconnect:  true, _retry:  (failureCount, error) => {
           // Don't retry on 4xx errors
@@ -258,7 +258,7 @@ export function _createOptimizedQueryClient(), _// 5 minutes
 /**
  * Create optimized query key with automatic prefixing
  */
-export function _createQueryKey(
+export function createQueryKey(
   category:  string, _identifier:  string | number, _params?: Record<string, _any>
 ):  string[] {
   const baseKey = [category, _identifier.toString()]
@@ -281,7 +281,7 @@ export function _createQueryKey(
 /**
  * Invalidate related queries intelligently
  */
-export function _invalidateRelatedQueries(
+export function invalidateRelatedQueries(
   queryClient: QueryClient,
   changedEntity: string,
   entityId?: string

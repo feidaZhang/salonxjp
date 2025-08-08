@@ -31,7 +31,7 @@ import { _supabase } from "@/lib/supabase";
 // TYPE DEFINITIONS
 // ============================================================================
 
-interface _OnboardingStep {
+interface OnboardingStep {
   key:  OnboardingStepKey;
   label) => void;
   variant?: "default" | "outline" | "secondary";
@@ -58,7 +58,7 @@ interface StaffOnboardingJourney {
   notes?: string;
 }
 
-interface _OnboardingAnalytics {
+interface OnboardingAnalytics {
   averageCompletionTime: number; // in minutes
   completionRate: number; // percentage
   dropOffPoints: Record<OnboardingStepKey, number>; // percentage of users who drop off at each step
@@ -69,7 +69,7 @@ interface _OnboardingAnalytics {
   stuck: number;
 }
 
-interface _JourneyVisualizerProps {
+interface JourneyVisualizerProps {
   className?: string;
   staffId?: string; // If provided, show only this staff member's journey
   compactView?: boolean; // Default: false

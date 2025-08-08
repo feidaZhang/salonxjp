@@ -91,7 +91,7 @@ export type {
 /**
  * Assert that a value is culturally compliant
  */
-export function _assertCulturalCompliance(value:  string)) => {
+export function assertCulturalCompliance(value:  string)) => {
     const _result = validateCulturalCompliance(value)
     if (!result.isCompliant) {
       throw new Error(`Cultural compliance violation:  ${result.violations.map((v) => v.term).join(', ')}`)
@@ -102,7 +102,7 @@ export function _assertCulturalCompliance(value:  string)) => {
 /**
  * Assert that customer terminology is correct
  */
-export function _assertCustomerTerminology(text: string): asserts text is string {
+export function assertCustomerTerminology(text: string): asserts text is string {
   // Simple inline check to avoid require() - お客様 compliance
   const _forbiddenTerms = ['customer', 'client', 'user', '顧客']
   if (forbiddenTerms.some(term => text.toLowerCase().includes(term.toLowerCase()))) {
@@ -115,7 +115,7 @@ export function _assertCustomerTerminology(text: string): asserts text is string
  * Note: For performance reasons, this function should be used sparingly
  * Prefer direct type transformations in application code
  */
-export function _createBusinessClient(dbClient: unknown): BusinessClient {
+export function createBusinessClient(dbClient: unknown): BusinessClient {
   if (!isValidDatabaseClient(dbClient)) {
     throw new Error('Invalid database client data')
   }
@@ -168,7 +168,7 @@ function _isValidDatabaseClient(value: unknown): value is DatabaseClient {
 /**
  * Type system performance metrics
  */
-export interface _TypeSystemMetrics {
+export interface TypeSystemMetrics {
   transformationTime: number
   validationTime: number
   culturalComplianceTime: number
@@ -180,7 +180,7 @@ export interface _TypeSystemMetrics {
 /**
  * Type system health check
  */
-export interface _TypeSystemHealth {
+export interface TypeSystemHealth {
   status: 'healthy' | 'degraded' | 'unhealthy'
   culturalCompliance: boolean
   transformationSuccess: boolean
@@ -196,7 +196,7 @@ export interface _TypeSystemHealth {
 /**
  * Debug information for type transformations
  */
-export interface _TypeTransformationDebug {
+export interface TypeTransformationDebug {
   input: unknown
   output: unknown
   transformationName: string
@@ -209,7 +209,7 @@ export interface _TypeTransformationDebug {
 /**
  * Type system configuration for development
  */
-export interface _TypeSystemDevConfig {
+export interface TypeSystemDevConfig {
   enableDebugLogging: boolean
   enablePerformanceMetrics: boolean
   enableCulturalValidation: boolean

@@ -10,13 +10,13 @@
  * - Mobile-responsive design
  */
 
-'use client
-import React from 'react
-import Link from 'next/link
-import { usePathname } from 'next/navigation
-import { Button } from '@/components/ui/button
-import { Plus, Users, ChevronRight, Home, type LucideIcon } from 'lucide-react
-import { cn } from '@/lib/utils
+'use client'
+import React from 'react'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { Button } from '@/components/ui/button'
+import { Plus, Users, ChevronRight, Home, type LucideIcon } from 'lucide-react'
+import { cn } from '@/lib/utils'
 interface StaffLayoutProps {
   children:  React.ReactNode
   pageTitle?: string
@@ -27,7 +27,8 @@ interface StaffLayoutProps {
 export default function StaffLayout({
   children,
   pageTitle,
-  showAddButton =  true, _actions 
+  showAddButton = true,
+  actions 
 }:  StaffLayoutProps) {
   const pathname = usePathname()
 
@@ -36,7 +37,6 @@ export default function StaffLayout({
     const paths = pathname.split('/').filter(Boolean)
     const breadcrumbs: Array<{ label: string; href: string; icon?: React.ComponentType<any> }> = [
       { label: 'ダッシュボード', href: '/dashboard', icon: Home }
-    ]
     ]
 
     if (paths.includes('staff')) {

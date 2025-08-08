@@ -11,19 +11,19 @@
  * - Complete audit trail integration
  */
 
-'use client
-import React, { useState, useEffect, useMemo } from 'react
-import { createClient } from '@/lib/supabase/client
-import { useAuth } from '@/lib/supabase/auth
-import { useAdminSettingsAccess } from '@/lib/permissions/settings
-import type { PendingChange, AuditLogEntry } from '@/lib/permissions/settings
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card
-import { Badge } from '@/components/ui/badge
-import { Button } from '@/components/ui/button
-import { Checkbox } from '@/components/ui/checkbox
-import { Alert } from '@/components/ui/alert
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs
-import { ClockIcon, CheckCircleIcon, XCircleIcon, AlertTriangleIcon, BellIcon, CalendarIcon, UserIcon, EyeIcon, FileTextIcon } from 'lucide-react
+'use client'
+import React, { useState, useEffect, useMemo } from 'react'
+import { createClient } from '@/lib/supabase/client'
+import { useAuth } from '@/lib/supabase/auth'
+import { useAdminSettingsAccess } from '@/lib/permissions/settings'
+import type { PendingChange, AuditLogEntry } from '@/lib/permissions/settings'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Alert } from '@/components/ui/alert'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { ClockIcon, CheckCircleIcon, XCircleIcon, AlertTriangleIcon, BellIcon, CalendarIcon, UserIcon, EyeIcon, FileTextIcon } from 'lucide-react'
 // ==============================================================================
 // INTERFACES & TYPES
 // ==============================================================================
@@ -38,13 +38,13 @@ interface PendingChangeWithDetails extends PendingChange {
   priority?: 'low' | 'medium' | 'high' | 'critical'
 }
 
-interface _ApprovalAction {
+interface ApprovalAction {
   changeId: string
   action: 'approve' | 'reject'
   reason?: string
 }
 
-interface _PendingApprovalsProps {
+interface PendingApprovalsProps {
   showNotificationBadge?: boolean
   maxItems?: number
   autoRefresh?: boolean
@@ -84,7 +84,7 @@ const _PRIORITY_LABELS = {
 // MAIN COMPONENT
 // ==============================================================================
 
-export function _PendingApprovals({
+export function PendingApprovals({
   showNotificationBadge =  true, _maxItems =  50, _autoRefresh =  true, _className = ''
 }:  PendingApprovalsProps) {
   const auth = useAuth()
@@ -305,7 +305,7 @@ export function _PendingApprovals({
 // PENDING CHANGES CONTENT COMPONENT
 // ==============================================================================
 
-interface _PendingChangesContentProps {
+interface PendingChangesContentProps {
   changes:  PendingChangeWithDetails[]
   selectedChanges) => void
   onSelectAll: () => void
@@ -366,7 +366,7 @@ function _PendingChangesContent({
 // PENDING CHANGE CARD COMPONENT
 // ==============================================================================
 
-interface _PendingChangeCardProps {
+interface PendingChangeCardProps {
   change:  PendingChangeWithDetails
   isSelected) => void
   onAction: (changeId:  string, _action:  'approve' | 'reject', _reason?: string) => Promise<void>

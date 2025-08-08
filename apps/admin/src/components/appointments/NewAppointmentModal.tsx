@@ -11,26 +11,26 @@
  * - Performance optimized form validation
  */
 
-'use client
-import React, { useState, useEffect, useCallback, useMemo } from 'react
-import { Calendar, Clock, User, Users, AlertTriangle, CheckCircle, Search, X, Plus, Calculator, DollarSign } from 'lucide-react
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog
-import { Button } from '@/components/ui/button
-import { Input } from '@/components/ui/input
-import { Label } from '@/components/ui/label
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select
-import { Textarea } from '@/components/ui/textarea
-import { Badge } from '@/components/ui/badge
-import { Card, CardContent } from '@/components/ui/card
-import { Checkbox } from '@/components/ui/checkbox
-import { Alert, AlertDescription } from '@/components/ui/alert
-import { Calendar } from '@/components/ui/calendar
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
-import { generateAppointmentEstimate, getAvailableTimeSlots, getStaffServiceCapabilities, formatAppointmentDuration, calculateEndTime, type AppointmentServiceEstimate AppointmentServiceEstimate, type CalendarTimeSlot CalendarTimeSlot, type StaffServiceCapability } from '@/lib/integrations/appointments-integration
-import { formatCustomerName, formatCurrency } from '@salonx/japanese-compliance
-import { cn } from '@/lib/utils
-import { toast } from '@/lib/toast
-export interface _NewAppointmentModalProps {
+'use client'
+import React, { useState, useEffect, useCallback, useMemo } from 'react'
+import { Calendar, Clock, User, Users, AlertTriangle, CheckCircle, Search, X, Plus, Calculator, DollarSign } from 'lucide-react'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { Textarea } from '@/components/ui/textarea'
+import { Badge } from '@/components/ui/badge'
+import { Card, CardContent } from '@/components/ui/card'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Alert, AlertDescription } from '@/components/ui/alert'
+import { Calendar } from '@/components/ui/calendar'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { generateAppointmentEstimate, getAvailableTimeSlots, getStaffServiceCapabilities, formatAppointmentDuration, calculateEndTime, type AppointmentServiceEstimate AppointmentServiceEstimate, type CalendarTimeSlot CalendarTimeSlot, type StaffServiceCapability } from '@/lib/integrations/appointments-integration'
+import { formatCustomerName, formatCurrency } from '@salonx/japanese-compliance'
+import { cn } from '@/lib/utils'
+import { toast } from '@/lib/toast'
+export interface NewAppointmentModalProps {
   isOpen: boolean
   onClose: () => void
   onSuccess: (appointment:  NewAppointmentData) => void
@@ -52,7 +52,7 @@ export interface NewAppointmentData {
   estimatedPrice?: number
 }
 
-export interface _StaffMember {
+export interface StaffMember {
   id: string
   name: string
   role: string
@@ -76,7 +76,7 @@ export interface Service {
   categoryName: string
 }
 
-interface _ConflictResult {
+interface ConflictResult {
   hasConflict: boolean
   conflicts: {
     type: 'appointment' | 'break' | 'unavailable'
@@ -120,7 +120,7 @@ const useServices =  () => {
   return { services, _isLoading:  false }
 }
 
-export function _NewAppointmentModal({
+export function NewAppointmentModal({
   isOpen, _onClose, _onSuccess, _initialDate =  new Date(), _initialStaffId, _staffMembers, _className
 }:  NewAppointmentModalProps) {
   // Form state

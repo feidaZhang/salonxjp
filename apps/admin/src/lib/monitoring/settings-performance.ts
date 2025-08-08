@@ -11,10 +11,10 @@
  * - Performance metrics collection and reporting
  */
 
-import { SettingsError, SettingsErrorFactory } from '@/lib/errors/settings-errors
-import type { SettingsCategory } from '@/types/settings
+import { SettingsError, SettingsErrorFactory } from '@/lib/errors/settings-errors'
+import type { SettingsCategory } from '@/types/settings'
 // Performance thresholds (in milliseconds)
-export const _PERFORMANCE_THRESHOLDS = {
+export const PERFORMANCE_THRESHOLDS = {
   API_RESPONSE:  200, _DATABASE_QUERY:  100, _VALIDATION:  50, _AUDIT_LOG:  100, _REAL_TIME_UPDATE:  500
 } as const
 
@@ -25,11 +25,11 @@ export type PerformanceOperation =
   | 'audit_query'
   | 'validation'
   | 'real_time_subscription'
-export interface _PerformanceMetric {
+export interface PerformanceMetric {
   operation, _unknown>
 }
 
-export interface _PerformanceReport {
+export interface PerformanceReport {
   timestamp:  string
   totalOperations, {
     count:  number
@@ -193,7 +193,7 @@ export function monitorPerformanceSync<T>(
 /**
  * React hook for performance monitoring
  */
-export function _usePerformanceMonitor() {
+export function usePerformanceMonitor() {
   const monitor = SettingsPerformanceMonitor.getInstance()
 
   return {
@@ -205,7 +205,7 @@ export function _usePerformanceMonitor() {
 /**
  * Performance middleware for API routes
  */
-export function _withPerformanceMonitoring(
+export function withPerformanceMonitoring(
   operation:  PerformanceOperation, _category?: SettingsCategory
 ) {
   return function <T extends (...args) => Promise<unknown>>(target:  unknown, _propertyName:  string, _descriptor:  TypedPropertyDescriptor<T>

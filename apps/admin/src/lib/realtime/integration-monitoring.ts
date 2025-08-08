@@ -14,7 +14,7 @@
  * - Performance targets: <100ms health check response time
  */
 
-import { createClient } from '@/lib/supabase/client
+import { createClient } from '@/lib/supabase/client'
 const supabase = createClient()
 
 // ============================================================================
@@ -27,7 +27,7 @@ export interface IntegrationHealth {
 } as const
 
 // Error messages in Japanese
-export const _MONITORING_ERROR_MESSAGES = {
+export const MONITORING_ERROR_MESSAGES = {
   HEALTH_CHECK_FAILED, _METRIC_COLLECTION_ERROR:  'メトリクス収集エラー', _ALERT_CREATION_FAILED:  'アラート作成に失敗しました', _CONSISTENCY_CHECK_ERROR:  '整合性チェックエラー', _RECOVERY_ACTION_FAILED:  '復旧アクションに失敗しました', _MONITORING_SYSTEM_ERROR:  '監視システムエラー', _DATA_SYNC_FAILURE:  'データ同期失敗', _INTEGRATION_TIMEOUT:  '統合タイムアウト'
 } as const
 

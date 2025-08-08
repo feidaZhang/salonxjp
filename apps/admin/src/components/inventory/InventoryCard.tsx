@@ -12,19 +12,19 @@
  * - Cultural compliance with Japanese inventory terminology
  */
 
-'use client
-import React from 'react
-import { Card, _CardContent, _CardHeader, _CardTitle } from '@/components/ui/card
-import { Badge } from '@/components/ui/badge
-import { Button } from '@/components/ui/button
-import { Package, _AlertTriangle, _TrendingDown, _TrendingUp, _Minus, _Plus, _Edit, _History } from 'lucide-react
-import { cn } from '@/lib/utils
-import { StockLevelIndicator } from './StockLevelIndicator
+'use client'
+import React from 'react'
+import { Card, _CardContent, _CardHeader, _CardTitle } from '@/components/ui/card'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Package, _AlertTriangle, _TrendingDown, _TrendingUp, _Minus, _Plus, _Edit, _History } from 'lucide-react'
+import { cn } from '@/lib/utils'
+import { StockLevelIndicator } from './StockLevelIndicator'
 /**
  * Stock status configuration with Japanese labels
  */
-export type _StockStatus = 'critical' | 'low' | 'normal' | 'overstock'
-interface _StockStatusConfig {
+export type StockStatus = 'critical' | 'low' | 'normal' | 'overstock'
+interface StockStatusConfig {
   label:  string
   color, _StockStatusConfig> = {
   critical:  {
@@ -41,7 +41,7 @@ interface _StockStatusConfig {
 /**
  * Product data interface
  */
-export interface _InventoryProduct { 
+export interface InventoryProduct { 
   id) => void
   
   /**

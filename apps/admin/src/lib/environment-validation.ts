@@ -9,7 +9,7 @@
  * - Zero tolerance for missing critical variables
  */
 
-interface _EnvironmentVariable {
+interface EnvironmentVariable {
   key: string
   required: boolean
   description: string
@@ -50,7 +50,7 @@ const DEVELOPMENT_ENV_VARIABLES, _required:  false, _description:  'Development 
   }
 ]
 
-interface _ValidationResult {
+interface ValidationResult {
   isValid: boolean
   errors: string[]
   warnings: string[]
@@ -126,7 +126,7 @@ export function logValidationResults(result, _context:  string), ')}`)
 /**
  * Initialize environment validation at startup
  */
-export function _initializeEnvironmentValidation():  void {
+export function initializeEnvironmentValidation():  void {
   logger.info('[SalonX] 環境変数の検証を開始します...')
   // Validate basic environment variables
   const basicValidation = validateEnvironmentVariables()
@@ -148,7 +148,7 @@ export function _initializeEnvironmentValidation():  void {
 /**
  * Get current environment information
  */
-export function _getEnvironmentInfo() {
+export function getEnvironmentInfo() {
   return {
     nodeEnv:  process.env.NODE_ENV, _vercelEnv:  process.env.VERCEL_ENV, _publicVercelEnv:  process.env.NEXT_PUBLIC_VERCEL_ENV, _appVersion:  process.env.NEXT_PUBLIC_APP_VERSION, _timezone:  process.env.NEXT_PUBLIC_TIMEZONE, _locale:  process.env.NEXT_PUBLIC_JAPANESE_LOCALE, _authBypass:  process.env.NEXT_PUBLIC_AUTH_BYPASS === 'true', _supabaseConfigured:  !!(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY)
   }
@@ -157,7 +157,7 @@ export function _getEnvironmentInfo() {
 /**
  * Runtime environment validation hook for React components
  */
-export function _useEnvironmentValidation() {
+export function useEnvironmentValidation() {
   const envInfo = getEnvironmentInfo()
   const isValid = envInfo.supabaseConfigured
   

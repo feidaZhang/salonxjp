@@ -9,13 +9,13 @@
  * - Action buttons with loading states
  */
 
-'use client
-import React, { useState } from 'react
-import { Button } from '@/components/ui/button
-import { Badge } from '@/components/ui/badge
-import { Download, RefreshCw, Filter, ChevronRight, ChevronDown, Calendar, FileText, Settings, Info } from 'lucide-react
-import { cn } from '@/lib/utils
-export interface _ReportHeaderProps {
+'use client'
+import React, { useState } from 'react'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Download, RefreshCw, Filter, ChevronRight, ChevronDown, Calendar, FileText, Settings, Info } from 'lucide-react'
+import { cn } from '@/lib/utils'
+export interface ReportHeaderProps {
   title: string
   description?: string
   subtitle?: string

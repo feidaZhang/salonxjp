@@ -9,14 +9,14 @@
  * - Responsive design for tablet and desktop
  */
 
-'use client
-import React, { useState, useEffect } from 'react
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Badge } from '@/components/ui/badge
-import { BarChart3, TrendingUp, TrendingDown, Package, Scissors, DollarSign, Users, Clock, AlertCircle, Activity, Target, PieChart, LineChart, RefreshCw, Zap } from 'lucide-react
-import { cn } from '@/lib/utils
-import Link from 'next/link
+'use client'
+import React, { useState, useEffect } from 'react'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { BarChart3, TrendingUp, TrendingDown, Package, Scissors, DollarSign, Users, Clock, AlertCircle, Activity, Target, PieChart, LineChart, RefreshCw, Zap } from 'lucide-react'
+import { cn } from '@/lib/utils'
+import Link from 'next/link'
 interface AnalyticsOverviewData {
   serviceMetrics: {
     totalServices: number

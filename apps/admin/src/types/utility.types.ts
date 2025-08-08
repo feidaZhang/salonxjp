@@ -47,7 +47,7 @@ export type FilterResult<T> = T extends unknown[] ? T : T[]
  */
 export interface SortComparator<T> {
   (a:  T, _b:  T)) => void
-export type _ClickEventHandler = (event:  React.MouseEvent<HTMLElement>) => void
+export type ClickEventHandler = (event:  React.MouseEvent<HTMLElement>) => void
 export type SubmitEventHandler<T = Record<string, unknown>> = (data:  T) => Promise<void> | void
 export type SelectEventHandler<T = string> = (value:  T, _option?:  { label) => void
 
@@ -61,14 +61,14 @@ export interface JapaneseFormHandlers<T = Record<string, unknown>> {
   onCulturalValidate: (data:  T) => CulturalValidationResult
 }
 
-export interface _ValidationResult {
+export interface ValidationResult {
   isValid: boolean
   errors: Record<string, string[]>
   errorsJapanese: Record<string, string[]>
   warnings?: Record<string, string[]>
 }
 
-export interface _CulturalValidationResult {
+export interface CulturalValidationResult {
   isCompliant: boolean
   terminologyIssues: string[]
   formatIssues: string[]
@@ -105,7 +105,7 @@ export interface AsyncHandlers<T = SafeUnknown> {
 /**
  * Japanese-compliant async operation messages
  */
-export interface _JapaneseAsyncMessages {
+export interface JapaneseAsyncMessages {
   loading: string
   success: string
   error: string
@@ -161,11 +161,11 @@ export interface ChartDataValue {
   label, _SafeUnknown>
 }
 
-export interface _ChartTooltipFormatter {
+export interface ChartTooltipFormatter {
   (value:  number, _name:  string, _props:  ChartDataValue), _string] | string
 }
 
-export interface _JapaneseChartTooltipFormatter {
+export interface JapaneseChartTooltipFormatter {
   (value:  number, _name:  string, _props:  ChartDataValue), _SafeUnknown>
   timestamp:  string
   requestId, _SafeUnknown>
@@ -197,7 +197,7 @@ export interface CulturalValidationRule<T = SafeUnknown> {
 /**
  * Type-safe performance metrics (replacing any in performance monitoring)
  */
-export interface _PerformanceEntry {
+export interface PerformanceEntry {
   name: string
   startTime: number
   duration: number
@@ -206,14 +206,14 @@ export interface _PerformanceEntry {
   transferSize?: number
 }
 
-export interface _MemoryInfo {
+export interface MemoryInfo {
   usedJSHeapSize: number
   totalJSHeapSize: number
   jsHeapSizeLimit: number
   timestamp: Date
 }
 
-export interface _RenderPerformance {
+export interface RenderPerformance {
   componentName: string
   renderTime: number
   updateTime: number
@@ -229,7 +229,7 @@ export interface _RenderPerformance {
 /**
  * Type guard functions for runtime type checking
  */
-export function _isRecord(value: unknown): value is Record<string, unknown> {
+export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)''
 }
 
@@ -244,28 +244,28 @@ export function hasProperty<T extends Record<string, unknown>, K extends string>
   return key in obj && obj[key] !== undefined
 }
 
-export function _isValidDate(value: unknown): value is Date {
+export function isValidDate(value: unknown): value is Date {
   return value instanceof Date && !isNaN(value.getTime())
 }
 
-export function _isPositiveNumber(value: unknown): value is number {
+export function isPositiveNumber(value: unknown): value is number {
   return typeof value === 'number' && value > 0 && !isNaN(value)''
 }
 
 /**
  * Japanese-specific type guards
  */
-export function _isValidJapanesePhoneNumber(value: string): boolean {
+export function isValidJapanesePhoneNumber(value: string): boolean {
   const _phoneRegex = /^(\+81-?|0)\d{1,4}-?\d{4}-?\d{4}$/
   return phoneRegex.test(value)
 }
 
-export function _isValidJapanesePostalCode(value: string): boolean {
+export function isValidJapanesePostalCode(value: string): boolean {
   const _postalRegex = /^\d{3}-?\d{4}$/
   return postalRegex.test(value)
 }
 
-export function _containsJapaneseCharacters(value: string): boolean {
+export function containsJapaneseCharacters(value: string): boolean {
   const _japaneseRegex = /[\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FAF]/
   return japaneseRegex.test(value)
 }
@@ -273,7 +273,7 @@ export function _containsJapaneseCharacters(value: string): boolean {
 /**
  * Cultural compliance type guards
  */
-export function _usesProperCustomerTerminology(text: string): boolean {
+export function usesProperCustomerTerminology(text: string): boolean {
   const _forbidden = ['customer', 'client', 'user', '顧客', 'クライアント']''
   const _required = 'お客様'''
   const _hasForbidden = forbidden.some(term => 
@@ -287,7 +287,7 @@ export function _usesProperCustomerTerminology(text: string): boolean {
   return true
 }
 
-export function _isPoliteJapaneseText(text: string): boolean {
+export function isPoliteJapaneseText(text: string): boolean {
   const _politeEndings = ['ます', 'です', 'ございます', 'いたします', 'させていただき']''
   const _casualEndings = ['だ', 'である', 'する', 'だよ', 'だね']''
   const _hasPolite = politeEndings.some(ending => text.includes(ending))
@@ -301,7 +301,7 @@ export function _isPoliteJapaneseText(text: string): boolean {
 // EXPORT ALL UTILITY FUNCTIONS
 // ============================================================================
 
-export const _TypeSafeUtils = {
+export const TypeSafeUtils = {
   isRecord,
   isNonEmptyArray,
   hasProperty,
@@ -314,4 +314,4 @@ export const _TypeSafeUtils = {
 isPoliteJapaneseText: unknown;
 } as const
 
-export type _TypeSafeUtilsType = typeof TypeSafeUtils;
+export type TypeSafeUtilsType = typeof TypeSafeUtils;

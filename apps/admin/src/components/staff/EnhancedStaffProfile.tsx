@@ -24,43 +24,43 @@
  * - Professional naming conventions
  */
 
-'use client
-import React, { useState } from 'react
-import Link from 'next/link
-import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Badge } from '@/components/ui/badge
-import { Tabs, _TabsContent, _TabsList, _TabsTrigger } from '@/components/ui/tabs
-import { Separator } from '@/components/ui/separator
-import { StaffAvatar } from './StaffAvatar
-import { StaffForm } from './StaffForm
-import { StaffPerformance } from './StaffPerformance
-import { CommissionHistory } from './CommissionHistory
-import { StaffSchedule } from './StaffSchedule
-import { BreakTimeManager } from './BreakTimeManager
-import { StaffStatusManager } from './StaffStatusManager
-import { RoleManager } from './RoleManager
-import { useStaff, _useCanEditStaff, _useCanViewSensitive, _getRoleDisplayName, _getStatusDisplayName, _useUpdateStaffStatus, _type StaffMember StaffMember, _type StaffStatus } from '@/hooks/useStaffManagement
-import { useAuth } from '@/lib/supabase/auth
-import { Edit, _Mail, _Phone, _User, _Calendar, _DollarSign, _Shield, _Activity, _Clock, _ArrowLeft, _Settings, _History, _TrendingUp, _Loader2, _AlertCircle, _Coffee, _UserCheck, _Home, _MapPin, _Building, _Star, _Award, _Target, _CheckCircle, _XCircle, _Download, _Upload, _RefreshCw, _Eye, _EyeOff, _Copy, _ExternalLink, _MoreVertical, _PlusCircle, _MinusCircle, _BarChart3, _PieChart, _Camera, _Pencil } from 'lucide-react
-import { cn } from '@/lib/utils
+'use client'
+import React, { useState } from 'react'
+import Link from 'next/link'
+import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Tabs, _TabsContent, _TabsList, _TabsTrigger } from '@/components/ui/tabs'
+import { Separator } from '@/components/ui/separator'
+import { StaffAvatar } from './StaffAvatar'
+import { StaffForm } from './StaffForm'
+import { StaffPerformance } from './StaffPerformance'
+import { CommissionHistory } from './CommissionHistory'
+import { StaffSchedule } from './StaffSchedule'
+import { BreakTimeManager } from './BreakTimeManager'
+import { StaffStatusManager } from './StaffStatusManager'
+import { RoleManager } from './RoleManager'
+import { useStaff, _useCanEditStaff, _useCanViewSensitive, _getRoleDisplayName, _getStatusDisplayName, _useUpdateStaffStatus, _type StaffMember StaffMember, _type StaffStatus } from '@/hooks/useStaffManagement'
+import { useAuth } from '@/lib/supabase/auth'
+import { Edit, _Mail, _Phone, _User, _Calendar, _DollarSign, _Shield, _Activity, _Clock, _ArrowLeft, _Settings, _History, _TrendingUp, _Loader2, _AlertCircle, _Coffee, _UserCheck, _Home, _MapPin, _Building, _Star, _Award, _Target, _CheckCircle, _XCircle, _Download, _Upload, _RefreshCw, _Eye, _EyeOff, _Copy, _ExternalLink, _MoreVertical, _PlusCircle, _MinusCircle, _BarChart3, _PieChart, _Camera, _Pencil } from 'lucide-react'
+import { cn } from '@/lib/utils'
 // ============================================================================
 // TYPE DEFINITIONS
 // ============================================================================
 
-interface _EnhancedStaffProfileProps {
+interface EnhancedStaffProfileProps {
   staffId:  string
   onBack?) => void
 }
 
-interface _ProfileState {
+interface ProfileState {
   isEditing: boolean
   activeTab: 'overview' | 'details' | 'performance' | 'commissions' | 'schedule' | 'activity' | 'settings'
   showSensitiveInfo: boolean
   isExporting: boolean
 }
 
-interface _StaffActivity {
+interface StaffActivity {
   id: string
   type: 'status_change' | 'commission_calculated' | 'schedule_updated' | 'profile_updated'
   message: string

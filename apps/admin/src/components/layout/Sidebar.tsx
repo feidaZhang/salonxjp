@@ -9,15 +9,15 @@
  * - Cultural compliance with お客様 terminology
  */
 
-'use client
-import React from 'react
-import Link from 'next/link
-import { usePathname } from 'next/navigation
-import { cn } from '@/lib/utils
-import { LayoutDashboard, _Calendar, _Users, _CreditCard, _UserCheck, _Settings, _LogOut, _Building, _BarChart3, _Scissors, _Package, _Activity } from 'lucide-react
-import { Button } from '@/components/ui/button
-import { useAuth } from '@/lib/supabase/auth
-interface _NavigationItem {
+'use client'
+import React from 'react'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { cn } from '@/lib/utils'
+import { LayoutDashboard, _Calendar, _Users, _CreditCard, _UserCheck, _Settings, _LogOut, _Building, _BarChart3, _Scissors, _Package, _Activity } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { useAuth } from '@/lib/supabase/auth'
+interface NavigationItem {
   name:  string
   href, _href:  '/dashboard', _icon:  LayoutDashboard, _description:  'メインダッシュボード'
   }, {
@@ -41,7 +41,7 @@ interface _NavigationItem {
   }
 ]
 
-interface _SidebarProps {
+interface SidebarProps {
   className?, _displayName:  _displayName, _signOut:  _signOut, _canAccessAdminFeatures:  _canAccessAdminFeatures} = useAuth()
 
   const handleSignOut = async () => {

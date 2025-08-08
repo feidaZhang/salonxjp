@@ -10,8 +10,8 @@
  * - Performance monitoring and security logging
  */
 
-import { createServerClient } from '@supabase/ssr
-import { NextResponse, type NextRequest } from 'next/server
+import { createServerClient } from '@supabase/ssr'
+import { NextResponse, type NextRequest } from 'next/server'
 /**
  * Protected routes that require authentication
  * All dashboard and admin routes are protected by default
@@ -318,7 +318,7 @@ export function isProtectedRoute(pathname: string): boolean {
  * @param pathname - Route pathname to check
  * @returns Boolean indicating if route requires admin access
  */
-export function _isAdminRoute(pathname: string): boolean {
+export function isAdminRoute(pathname: string): boolean {
   return ADMIN_ONLY_ROUTES.some(route => 
     pathname === route || pathname.startsWith(`${route}/`)
   )
@@ -331,7 +331,7 @@ export function _isAdminRoute(pathname: string): boolean {
  * @param pathname - Route pathname to check
  * @returns Boolean indicating if route is public
  */
-export function _isPublicRoute(pathname: string): boolean {
+export function isPublicRoute(pathname: string): boolean {
   return PUBLIC_ROUTES.some(route => 
     pathname === route || pathname.startsWith(`${route}/`)
   )

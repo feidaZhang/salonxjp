@@ -9,16 +9,16 @@
  * - Responsive design for tablet and desktop
  */
 
-'use client
-import React, { useState, useMemo } from 'react
-import { ComposedChart, Line, Bar, Area, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, BarChart, Brush } from 'recharts
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Badge } from '@/components/ui/badge
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select
-import { DollarSign, Filter, Download, Maximize2 } from 'lucide-react
-import { cn } from '@/lib/utils
-export interface _RevenueStreamData {
+'use client'
+import React, { useState, useMemo } from 'react'
+import { ComposedChart, Line, Bar, Area, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, BarChart, Brush } from 'recharts'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { DollarSign, Filter, Download, Maximize2 } from 'lucide-react'
+import { cn } from '@/lib/utils'
+export interface RevenueStreamData {
   period: string
   serviceRevenue: number
   productRevenue: number
@@ -30,7 +30,7 @@ export interface _RevenueStreamData {
   averageSpend: number
 }
 
-interface _RevenueStreamChartProps {
+interface RevenueStreamChartProps {
   data: RevenueStreamData[]
   title?: string
   description?: string
@@ -47,7 +47,7 @@ const formatCurrency = (value:  number), {
   }).format(value)
 }
 
-interface _TooltipPayload {
+interface TooltipPayload {
   payload, _payload, _label }:  CustomTooltipProps) => {
   if (active && payload && payload.length) {
     const data = payload[0].payload

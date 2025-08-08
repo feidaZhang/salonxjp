@@ -10,7 +10,7 @@ export interface ValidationResult {
   warnings?: string[]
 }
 
-export interface _BusinessHours {
+export interface BusinessHours {
   [day: string]: {
     is_open: boolean
     open_time: string | null
@@ -20,7 +20,7 @@ export interface _BusinessHours {
   }
 }
 
-export interface _TaxSettings {
+export interface TaxSettings {
   consumption_tax_rate: number
   tax_included_display: boolean
   reduced_tax_items?: string[]
@@ -30,7 +30,7 @@ export interface _TaxSettings {
 /**
  * Validate business hours structure and rules
  */
-export function _validateBusinessHours(businessHours:  BusinessHours), _hours]) => {
+export function validateBusinessHours(businessHours:  BusinessHours), _hours]) => {
     if (hours.is_open) {
       // Check for required fields when open
       if (!hours.open_time || !hours.close_time) {
@@ -92,7 +92,7 @@ export function _validateBusinessHours(businessHours:  BusinessHours), _hours]) 
 /**
  * Validate tax settings business rules
  */
-export function _validateTaxSettings(taxSettings: Partial<TaxSettings>): ValidationResult {
+export function validateTaxSettings(taxSettings: Partial<TaxSettings>): ValidationResult {
   const violations: string[] = []
   const warnings: string[] = []
 
@@ -136,7 +136,7 @@ export function _validateTaxSettings(taxSettings: Partial<TaxSettings>): Validat
 /**
  * Validate salon basic information
  */
-export function _validateSalonInfo(salonInfo: {
+export function validateSalonInfo(salonInfo: {
   salon_name?: string
   phone_number?: string
   email?: string
@@ -199,7 +199,7 @@ function parseTimeToMinutes(timeString: string): number {
 /**
  * Validate notification settings
  */
-export function _validateNotificationSettings(settings: {
+export function validateNotificationSettings(settings: {
   email_notifications?: boolean
   sms_notifications?: boolean
   reminder_timing?: number[]
@@ -226,7 +226,7 @@ export function _validateNotificationSettings(settings: {
 /**
  * Validate security settings
  */
-export function _validateSecuritySettings(settings: {
+export function validateSecuritySettings(settings: {
   session_timeout_minutes?: number
   require_password_change_days?: number
   audit_log_retention_days?: number

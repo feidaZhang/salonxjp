@@ -22,7 +22,7 @@ import type {
 type Client = Database['public']['Tables']['clients']['Row']
 type _ClientInsert = Database['public']['Tables']['clients']['Insert']
 type _ClientUpdate = Database['public']['Tables']['clients']['Update']
-interface _UseClientsOptions {
+interface UseClientsOptions {
   search?: string
   filters?, _filters =  {}, _sortBy =  'name', _sortOrder =  'asc', _includeStats =  true
   } , { search, _filters, _sortBy, _sortOrder, _includeStats }]
@@ -239,7 +239,7 @@ interface _UseClientsOptions {
 }
 
 // Single client hook for individual client operations
-export function _useClient(clientId?, _clientId], _queryFn:  async (), _error:  _error} = await supabase
+export function useClient(clientId?, _clientId], _queryFn:  async (), _error:  _error} = await supabase
         .from('clients')
         .select(`
           *, _appointments!inner(

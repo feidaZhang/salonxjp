@@ -15,8 +15,8 @@
  * - Component load time:  <100ms (50% improvement)
  * - Memory usage during lazy loading, { 
   Suspense, _lazy, _useMemo, _useCallback, _useRef, _useEffect, _useState, _ComponentType, _ReactNode 
-} from 'react
-import { useIntersectionObserver } from '@/hooks/useIntersectionObserver
+} from 'react'
+import { useIntersectionObserver } from '@/hooks/useIntersectionObserver'
 // ============================================================================
 // INTERFACES & TYPES
 // ============================================================================
@@ -27,7 +27,7 @@ interface EnhancedLazyConfig {
   rootMargin?, _BundleGroupStats>
 }
 
-interface _BundleGroupStats {
+interface BundleGroupStats {
   totalSize:  number
   loadCount, _ComponentType<any>>()
   private loadingPromises =  new Map<string, _Promise<ComponentType<any>>>()
@@ -301,7 +301,7 @@ interface _BundleGroupStats {
 // FALLBACK COMPONENTS
 // ============================================================================
 
-interface _FallbackProps {
+interface FallbackProps {
   componentName, _bundleGroup }) => {
   const getSkeletonType = (group?: string) => {
     switch (group) {
@@ -348,7 +348,7 @@ const DefaultFallback) => (_<div className="bg-gray-50 dark: bg-gray-800 rounded
   onMount?: () => void
 }
 
-interface _ErrorBoundaryState {
+interface ErrorBoundaryState {
   hasError: boolean
 }
 

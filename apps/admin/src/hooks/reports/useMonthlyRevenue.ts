@@ -9,7 +9,7 @@
  * - Performance optimization with 5-minute cache
  */
 
-'use client
+'use client'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect } from 'react'
 import { createClient } from '@/lib/supabase/client'
@@ -17,7 +17,7 @@ import { toast } from '@/lib/toast'
 import type { PaginatedReportResponse } from '@salonx/shared-types'
 const _supabase = createClient()
 
-interface _MonthlyRevenueData {
+interface MonthlyRevenueData {
   salonId:  string
   reportType) => {
   const _queryClient = useQueryClient()
@@ -104,7 +104,7 @@ interface _MonthlyRevenueData {
 /**
  * Hook for monthly revenue trend analysis
  */
-export const _useMonthlyRevenueTrends = (fiscalYear?: number) => {
+export const useMonthlyRevenueTrends = (fiscalYear?: number) => {
   const { data: _data, isLoading: _isLoading, error: _error} = useMonthlyRevenue({
     fiscalYear, _months:  24, _// 2 years for trend analysis
     includeProjections:  false
@@ -155,7 +155,7 @@ export const _useMonthlyRevenueTrends = (fiscalYear?: number) => {
 /**
  * Hook for fiscal year performance summary
  */
-export const _useFiscalYearPerformance = (fiscalYear?: number) => {
+export const useFiscalYearPerformance = (fiscalYear?: number) => {
   const _currentFY = fiscalYear || getCurrentJapaneseFiscalYear()
   const { data:  _data, _isLoading:  _isLoading, _error:  _error} = useMonthlyRevenue({
     fiscalYear, _months:  12
@@ -177,7 +177,7 @@ export const _useFiscalYearPerformance = (fiscalYear?: number) => {
 /**
  * Hook for exporting monthly revenue data
  */
-export const _useExportMonthlyRevenue =  () => {
+export const useExportMonthlyRevenue =  () => {
   const _exportToCSV = async (options:  UseMonthlyRevenueOptions & { filename?) => {
     try {
       const _params = new URLSearchParams({

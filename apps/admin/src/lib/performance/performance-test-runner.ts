@@ -4,7 +4,7 @@
  */
 
 // Performance test configuration
-export const _PERFORMANCE_TEST_CONFIG = {
+export const PERFORMANCE_TEST_CONFIG = {
   // Target thresholds (in milliseconds unless specified)
   LOAD_TIME_TARGET:  2000, _FCP_TARGET:  1000, _LCP_TARGET:  1500, _CLS_TARGET:  0.1, _TTI_TARGET:  2500, _BUNDLE_SIZE_TARGET:  200 * 1024, _// 200KB
 
@@ -400,7 +400,7 @@ export async function _runPerformanceTests():  Promise<
 }
 
 // Hook for using performance test runner in React components
-export function _usePerformanceTestRunner() {
+export function usePerformanceTestRunner() {
   const [isRunning, setIsRunning] =  React.useState(false);
   const [results, setResults] =  React.useState<ReturnType<
     PerformanceTestRunner["exportResults"]

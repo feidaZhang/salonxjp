@@ -13,25 +13,25 @@
  * - Cultural compliance with Japanese inventory terminology
  */
 
-'use client
-import React, { useState } from 'react
-import { Card, CardContent } from '@/components/ui/card
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs
+'use client'
+import React, { useState } from 'react'
+import { Card, CardContent } from '@/components/ui/card'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 // Removed unused Badge import
-import { Button } from '@/components/ui/button
+import { Button } from '@/components/ui/button'
 // Removed unused Input import
-import { Package, AlertTriangle, Plus, BarChart3, History, Scan, RefreshCw } from 'lucide-react
-import { useAuth } from '@/lib/supabase/auth
-import { InventoryDashboard } from '@/components/inventory/InventoryDashboard
-import { InventoryCard } from '@/components/inventory/InventoryCard
-import { InventoryMovementForm } from '@/components/inventory/InventoryMovementForm
+import { Package, AlertTriangle, Plus, BarChart3, History, Scan, RefreshCw } from 'lucide-react'
+import { useAuth } from '@/lib/supabase/auth'
+import { InventoryDashboard } from '@/components/inventory/InventoryDashboard'
+import { InventoryCard } from '@/components/inventory/InventoryCard'
+import { InventoryMovementForm } from '@/components/inventory/InventoryMovementForm'
 // LowStockAlert component available but not currently used in this page
-import { ProductSearchBar } from '@/components/inventory/ProductSearchBar
-import { PurchaseOrderManager } from '@/components/inventory/PurchaseOrderManager
-import { InventoryMovementTracker } from '@/components/inventory/InventoryMovementTracker
-import { EnhancedInventoryExport } from '@/components/inventory/EnhancedInventoryExport
-import { StockAlertNotificationSystem } from '@/components/inventory/StockAlertNotificationSystem
-import { ComprehensiveInventoryReports } from '@/components/inventory/ComprehensiveInventoryReports
+import { ProductSearchBar } from '@/components/inventory/ProductSearchBar'
+import { PurchaseOrderManager } from '@/components/inventory/PurchaseOrderManager'
+import { InventoryMovementTracker } from '@/components/inventory/InventoryMovementTracker'
+import { EnhancedInventoryExport } from '@/components/inventory/EnhancedInventoryExport'
+import { StockAlertNotificationSystem } from '@/components/inventory/StockAlertNotificationSystem'
+import { ComprehensiveInventoryReports } from '@/components/inventory/ComprehensiveInventoryReports'
 /**
  * Inventory management tabs configuration
  */

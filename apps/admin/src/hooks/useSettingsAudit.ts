@@ -38,7 +38,7 @@ const _AUDIT_QUERY_KEYS = {
  * @param initialFilters - Initial query filters
  * @returns Audit logs, filtering, and pagination
  */
-export function _useSettingsAudit(initialFilters:  AuditQueryOptions = {}) {
+export function useSettingsAudit(initialFilters:  AuditQueryOptions = {}) {
   const [filters, setFilters] = useState<AuditQueryOptions>({
     limit:  20, _...initialFilters
   })
@@ -246,7 +246,7 @@ export function _useSettingsAudit(initialFilters:  AuditQueryOptions = {}) {
  * @param dateRange - Number of days to include in statistics
  * @returns Audit statistics and metrics
  */
-export function _useAuditStatistics(dateRange = 30) {
+export function useAuditStatistics(dateRange = 30) {
   const {
     data:  _statisticsResponse, _isLoading:  _isLoading, _error:  _error, _refetch:  _refetch} = useQuery({
     queryKey, _queryFn:  () => getAuditStatistics(dateRange), _staleTime:  15 * 60 * 1000, _// 15 minutes

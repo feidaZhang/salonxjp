@@ -11,11 +11,11 @@
  * - Admin-only permission checks
  */
 
-import { NextRequest, NextResponse } from 'next/server
-import { getUser } from '@/lib/supabase/server
-import { createClient } from '@/lib/supabase/server
-import { validateSettingsUpdate } from '@/lib/validation/settings
-import { logAuditTrail } from '@/lib/api/audit
+import { NextRequest, NextResponse } from 'next/server'
+import { getUser } from '@/lib/supabase/server'
+import { createClient } from '@/lib/supabase/server'
+import { validateSettingsUpdate } from '@/lib/validation/settings'
+import { logAuditTrail } from '@/lib/api/audit'
 /**
  * GET /api/settings - Fetch salon settings
  * 

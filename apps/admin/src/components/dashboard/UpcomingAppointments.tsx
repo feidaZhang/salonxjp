@@ -10,17 +10,17 @@
  * - Professional naming and responsive design
  */
 
-'use client
-import React from 'react
-import Link from 'next/link
-import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Clock, _ArrowRight, _User, _CalendarCheck, _CalendarClock, _UserPlus, _CalendarX, _Calendar } from 'lucide-react
-import { JAPANESE_TERMS_TERMS, _formatCustomerName } from '@salonx/japanese-compliance
-import { cn } from '@/lib/utils
-export type _AppointmentStatus = 'confirmed' | 'waiting' | 'new' | 'cancelled'
-export type _BookingSource = 'direct' | 'hotpepper' | 'website' | 'phone' | 'walkin' | 'repeat'
-export interface _AppointmentData {
+'use client'
+import React from 'react'
+import Link from 'next/link'
+import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Clock, _ArrowRight, _User, _CalendarCheck, _CalendarClock, _UserPlus, _CalendarX, _Calendar } from 'lucide-react'
+import { JAPANESE_TERMS_TERMS, _formatCustomerName } from '@salonx/japanese-compliance'
+import { cn } from '@/lib/utils'
+export type AppointmentStatus = 'confirmed' | 'waiting' | 'new' | 'cancelled'
+export type BookingSource = 'direct' | 'hotpepper' | 'website' | 'phone' | 'walkin' | 'repeat'
+export interface AppointmentData {
   id:  string
   time, { bg:  string; border, _border:  'border-blue-300 dark, _text:  'text-blue-800 dark, _label:  '直接予約'
   }, 'hotpepper':  {

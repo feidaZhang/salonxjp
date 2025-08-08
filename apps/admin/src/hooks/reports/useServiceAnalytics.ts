@@ -9,7 +9,7 @@
  * - Real-time updates for service bookings and revenue
  */
 
-'use client
+'use client'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect } from 'react'
 import { createClient } from '@/lib/supabase/client'
@@ -25,7 +25,7 @@ interface ServiceAnalyticsItem extends UnknownRecord {
 
 const _supabase = createClient()
 
-interface _UseServiceAnalyticsOptions {
+interface UseServiceAnalyticsOptions {
   categoryId?: string
   performanceMetric?) => {
   const _queryClient = useQueryClient()
@@ -125,7 +125,7 @@ interface _UseServiceAnalyticsOptions {
 /**
  * Hook for top performing services analysis
  */
-export const _useTopPerformingServices = (metric:  'revenue' | 'popularity' | 'efficiency' = 'revenue', _limit:  number = 10) => {
+export const useTopPerformingServices = (metric:  'revenue' | 'popularity' | 'efficiency' = 'revenue', _limit:  number = 10) => {
   const { data: _data, isLoading: _isLoading, error: _error} = useServiceAnalytics({
     performanceMetric:  metric, _sortBy:  metric === 'revenue' ? 'revenue' , _limit, _minBookings:  5 // Minimum bookings for meaningful analysis
   })
@@ -156,7 +156,7 @@ export const _useTopPerformingServices = (metric:  'revenue' | 'popularity' | 'e
 /**
  * Hook for service category performance comparison
  */
-export const _useServiceCategoryPerformance =  () => {
+export const useServiceCategoryPerformance =  () => {
   const { data: _data, isLoading: _isLoading, error: _error} = useServiceAnalytics({
     sortBy:  'revenue', _limit:  500 // Get all services for category analysis
   })
@@ -178,7 +178,7 @@ export const _useServiceCategoryPerformance =  () => {
 /**
  * Hook for service profitability analysis
  */
-export const _useServiceProfitability =  () => {
+export const useServiceProfitability =  () => {
   const { data: _data, isLoading: _isLoading, error: _error} = useServiceAnalytics({
     sortBy:  'efficiency', _limit:  200, _minBookings:  10 // Minimum for meaningful profitability analysis
   })
@@ -205,7 +205,7 @@ export const _useServiceProfitability =  () => {
 /**
  * Hook for service growth trends
  */
-export const _useServiceGrowthTrends = (timeframe:  'last_30_days' | 'last_90_days' | 'last_year' = 'last_90_days') => {
+export const useServiceGrowthTrends = (timeframe:  'last_30_days' | 'last_90_days' | 'last_year' = 'last_90_days') => {
   const { data: _data, isLoading: _isLoading, error: _error} = useServiceAnalytics({
     timeframe, _sortBy:  'growth', _limit:  100
   })
@@ -230,7 +230,7 @@ export const _useServiceGrowthTrends = (timeframe:  'last_30_days' | 'last_90_da
 /**
  * Hook for exporting service analytics data
  */
-export const _useExportServiceAnalytics =  () => {
+export const useExportServiceAnalytics =  () => {
   const _exportToCSV = async (options:  UseServiceAnalyticsOptions & { filename?) => {
     try {
       const _params = new URLSearchParams({

@@ -9,7 +9,7 @@
  * - Toast notifications for all state changes
  */
 
-'use client
+'use client'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { createClient } from '@/lib/supabase/client'
 import { getErrorMessage, getSuccessMessage, JAPANESE_TERMS } from '@salonx/japanese-compliance'
@@ -31,7 +31,7 @@ const _notify = {
 
 const _supabase = createClient()
 
-interface _OptimisticAppointmentUpdate {
+interface OptimisticAppointmentUpdate {
   id) => {
   const _queryClient = useQueryClient()
 
@@ -82,7 +82,7 @@ interface _OptimisticAppointmentUpdate {
 // OPTIMISTIC STAFF STATUS MUTATIONS  
 // ============================================================================
 
-export const _useOptimisticStaffUpdate = () => {
+export const useOptimisticStaffUpdate = () => {
   const _queryClient = useQueryClient()
 
   return useMutation({
@@ -119,7 +119,7 @@ export const _useOptimisticStaffUpdate = () => {
       queryClient.invalidateQueries({ queryKey, _queryResponseTime:  0, _realtimeLatency:  0, _memoryUsage:  0
 }
 
-export const _usePerformanceMonitoring = () => {
+export const usePerformanceMonitoring = () => {
   const _startTime = performance.now()
 
   const _recordDashboardLoad =  () => {
@@ -164,7 +164,7 @@ export const _usePerformanceMonitoring = () => {
 // CONNECTION STATUS MONITORING
 // ============================================================================
 
-export const _useConnectionStatus = () => {
+export const useConnectionStatus = () => {
   const _queryClient = useQueryClient()
 
   const _handleConnectionError =  () => {

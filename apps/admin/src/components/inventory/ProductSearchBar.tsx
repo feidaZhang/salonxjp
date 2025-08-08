@@ -12,15 +12,15 @@
  * - Cultural compliance with Japanese search patterns
  */
 
-'use client
-import React, { useState, useCallback, useRef } from 'react
-import { Input } from '@/components/ui/input
-import { Button } from '@/components/ui/button
-import { Badge } from '@/components/ui/badge
+'use client'
+import React, { useState, useCallback, useRef } from 'react'
+import { Input } from '@/components/ui/input'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
 // Using simpler dropdown without Command component for now
 // TODO: Add shadcn/ui command and popover components
-import { Search, Scan, X, Package, Filter, ScanBarcode, Loader2 } from 'lucide-react
-import { cn } from '@/lib/utils
+import { Search, Scan, X, Package, Filter, ScanBarcode, Loader2 } from 'lucide-react'
+import { cn } from '@/lib/utils'
 /**
  * Search filter options
  */
@@ -45,7 +45,7 @@ export interface ProductSearchResult {
   barcode?: string
 }
 
-export interface _ProductSearchBarProps {
+export interface ProductSearchBarProps {
   /**
    * Search input value
    */

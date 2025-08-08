@@ -9,7 +9,7 @@
 /**
  * BSM REPORT-001: Daily sales reporting and performance review
  */
-export interface _DailySalesReport {
+export interface DailySalesReport {
   id: string;
   reportDate: Date;
   salonId: string;
@@ -46,7 +46,7 @@ export interface _DailySalesReport {
   taxSummary: TaxSummary;
 }
 
-export interface _SalesTotals {
+export interface SalesTotals {
   totalRevenue: number; // Total with tax
   totalRevenueExTax: number; // Total without tax
   serviceRevenue: number;
@@ -59,7 +59,7 @@ export interface _SalesTotals {
   taxIncludedRevenue: number;
 }
 
-export interface _ServiceSalesBreakdown {
+export interface ServiceSalesBreakdown {
   serviceId: string;
   serviceName: string;
   japaneseServiceName: string;
@@ -79,7 +79,7 @@ export type ServiceCategory =
   | "シャンプー"
   | "その他";
 
-export interface _ProductSalesBreakdown {
+export interface ProductSalesBreakdown {
   productId: string;
   productName: string;
   japaneseProductName: string;
@@ -90,7 +90,7 @@ export interface _ProductSalesBreakdown {
   profitMargin: number;
 }
 
-export interface _StaffPerformanceSummary {
+export interface StaffPerformanceSummary {
   staffId: string;
   staffName: string;
   japaneseStaffName: string;
@@ -114,7 +114,7 @@ export interface _StaffPerformanceSummary {
   utilizationRate: number; // percentage
 }
 
-export interface _PaymentMethodBreakdown {
+export interface PaymentMethodBreakdown {
   method:
     | "現金"
     | "クレジットカード"
@@ -126,7 +126,7 @@ export interface _PaymentMethodBreakdown {
   percentage: number;
 }
 
-export interface _HourlyBreakdown {
+export interface HourlyBreakdown {
   hour: number; // 0-23
   hourDisplay: string; // "09:00-10:00"
   transactionCount: number;
@@ -135,7 +135,7 @@ export interface _HourlyBreakdown {
   staffCount: number;
 }
 
-export interface _CustomerMetrics {
+export interface CustomerMetrics {
   uniqueCustomers: number;
   newCustomers: number;
   returningCustomers: number;
@@ -147,7 +147,7 @@ export interface _CustomerMetrics {
   honorificUsageCompliance: number; // percentage
 }
 
-export interface _TaxSummary {
+export interface TaxSummary {
   totalTaxCollected: number;
   consumptionTaxRate: number; // 10%
   taxableAmount: number;
@@ -161,7 +161,7 @@ export interface _TaxSummary {
 /**
  * BSM REPORT-002: Date range analysis and trend visualization
  */
-export interface _DateRangeReport {
+export interface DateRangeReport {
   id: string;
   reportType: "date_range_analysis";
   salonId: string;
@@ -192,7 +192,7 @@ export interface _DateRangeReport {
   exportOptions: ExportConfiguration;
 }
 
-export interface _DateRangeDataPoint {
+export interface DateRangeDataPoint {
   date: Date;
   dateDisplay: string; // "2024年1月15日"
 
@@ -212,7 +212,7 @@ export interface _DateRangeDataPoint {
   customerSatisfaction?: number;
 }
 
-export interface _TrendAnalysis {
+export interface TrendAnalysis {
   revenueGrowthRate: number; // percentage
   customerGrowthRate: number;
   seasonalPatterns: SeasonalPattern[];
@@ -220,14 +220,14 @@ export interface _TrendAnalysis {
   recommendations: string[];
 }
 
-export interface _SeasonalPattern {
+export interface SeasonalPattern {
   period: string; // "春季", "夏季", "秋季", "冬季"
   characteristics: string[];
   averageRevenue: number;
   peakServices: string[];
 }
 
-export interface _PeriodComparison {
+export interface PeriodComparison {
   comparisonType: "前日比" | "前週比" | "前月比" | "前年同期比";
   currentValue: number;
   previousValue: number;
@@ -236,7 +236,7 @@ export interface _PeriodComparison {
   trend: "上昇" | "下降" | "横ばい";
 }
 
-export interface _ChartConfiguration {
+export interface ChartConfiguration {
   type: "line" | "bar" | "pie" | "area";
   title: string;
   japaneseTitle: string;
@@ -254,21 +254,21 @@ export interface _ChartConfiguration {
   dateFormat: "YYYY年MM月DD日";
 }
 
-export interface _ChartDataSeries {
+export interface ChartDataSeries {
   name: string;
   japaneseName: string;
   data: ChartDataPoint[];
   color: string;
 }
 
-export interface _ChartDataPoint {
+export interface ChartDataPoint {
   x: Date | string;
   y: number;
   label?: string;
   japaneseLabel?: string;
 }
 
-export interface _ExportConfiguration {
+export interface ExportConfiguration {
   availableFormats: ExportFormat[];
   defaultFormat: ExportFormat;
   filename: string;
@@ -281,7 +281,7 @@ export type ExportFormat = "PDF" | "Excel" | "CSV" | "JSON";
 /**
  * BSM REPORT-003: Staff performance tracking and productivity analysis
  */
-export interface _StaffPerformanceReport {
+export interface StaffPerformanceReport {
   id: string;
   reportType: "staff_performance";
   salonId: string;
@@ -308,7 +308,7 @@ export interface _StaffPerformanceReport {
   culturalMetrics: JapaneseCulturalMetrics;
 }
 
-export interface _OverallStaffMetrics {
+export interface OverallStaffMetrics {
   totalStaff: number;
   activeStaff: number;
   totalHoursWorked: number;
@@ -321,7 +321,7 @@ export interface _OverallStaffMetrics {
   improvementNeeded: number;
 }
 
-export interface _DetailedStaffPerformance {
+export interface DetailedStaffPerformance {
   staffId: string;
   staffName: string;
   japaneseStaffName: string;
@@ -382,7 +382,7 @@ export interface _DetailedStaffPerformance {
   };
 }
 
-export interface _StaffRankings {
+export interface StaffRankings {
   byRevenue: StaffRanking[];
   byCustomerSatisfaction: StaffRanking[];
   byProductivity: StaffRanking[];
@@ -397,7 +397,7 @@ export interface StaffRanking {
   valueDisplay: string;
 }
 
-export interface _CommissionCalculation {
+export interface CommissionCalculation {
   staffId: string;
   staffName: string;
 
@@ -424,20 +424,20 @@ export interface _CommissionCalculation {
   };
 }
 
-export interface _PerformanceBonus {
+export interface PerformanceBonus {
   type: "売上目標達成" | "顧客満足度" | "新規顧客獲得" | "その他";
   description: string;
   amount: number;
   criteria: string;
 }
 
-export interface _CommissionDeduction {
+export interface CommissionDeduction {
   type: "製品代金" | "トレーニング費用" | "制服代" | "その他";
   description: string;
   amount: number;
 }
 
-export interface _JapaneseCulturalMetrics {
+export interface JapaneseCulturalMetrics {
   overallCulturalCompliance: number; // percentage
   honorificUsageRate: number;
   customerServiceScores: {
@@ -451,7 +451,7 @@ export interface _JapaneseCulturalMetrics {
 /**
  * BSM REPORT-004: Inventory reporting and stock management
  */
-export interface _InventoryReport {
+export interface InventoryReport {
   id: string;
   reportType: "inventory_analysis";
   salonId: string;
@@ -484,7 +484,7 @@ export interface _InventoryReport {
   categoryAnalysis: JapaneseProductCategoryAnalysis[];
 }
 
-export interface _InventoryLevel {
+export interface InventoryLevel {
   productId: string;
   productName: string;
   japaneseProductName: string;
@@ -509,7 +509,7 @@ export interface _InventoryLevel {
   supplier: string;
 }
 
-export interface _InventoryMovement {
+export interface InventoryMovement {
   movementId: string;
   productId: string;
   productName: string;
@@ -533,7 +533,7 @@ export interface _InventoryMovement {
   stockAfter: number;
 }
 
-export interface _LowStockAlert {
+export interface LowStockAlert {
   alertId: string;
   productId: string;
   productName: string;
@@ -559,7 +559,7 @@ export interface _LowStockAlert {
   averageLeadTime: number;
 }
 
-export interface _InventoryTurnover {
+export interface InventoryTurnover {
   productId: string;
   productName: string;
   japaneseProductName: string;
@@ -580,7 +580,7 @@ export interface _InventoryTurnover {
   recommendations: string[];
 }
 
-export interface _InventoryFinancialAnalysis {
+export interface InventoryFinancialAnalysis {
   // Total inventory value
   totalInventoryValue: number;
   totalCostOfGoodsSold: number;
@@ -600,21 +600,21 @@ export interface _InventoryFinancialAnalysis {
   culturalProductPerformance: CulturalProductPerformance[];
 }
 
-export interface _SeasonalInventoryAdjustment {
+export interface SeasonalInventoryAdjustment {
   season: "春" | "夏" | "秋" | "冬";
   adjustmentFactor: number;
   reasoningJapanese: string;
   recommendedProducts: string[];
 }
 
-export interface _CulturalProductPerformance {
+export interface CulturalProductPerformance {
   productCategory: string;
   japanesePreference: number; // 1-5 scale
   demographicAppeal: string;
   marketingRecommendations: string[];
 }
 
-export interface _DemandForecast {
+export interface DemandForecast {
   productId: string;
   productName: string;
 
@@ -639,7 +639,7 @@ export interface _DemandForecast {
   marketTrends: string[];
 }
 
-export interface _JapaneseProductCategoryAnalysis {
+export interface JapaneseProductCategoryAnalysis {
   category: string;
   japaneseCategoryName: string;
 
@@ -662,14 +662,14 @@ export interface _JapaneseProductCategoryAnalysis {
   recommendations: CategoryRecommendation[];
 }
 
-export interface _SeasonalDemandPattern {
+export interface SeasonalDemandPattern {
   season: string;
   demandLevel: "高" | "中" | "低";
   keyProducts: string[];
   culturalReasons: string[];
 }
 
-export interface _CategoryRecommendation {
+export interface CategoryRecommendation {
   type: "価格調整" | "在庫調整" | "マーケティング" | "商品追加" | "商品削除";
   description: string;
   expectedImpact: string;
@@ -680,7 +680,7 @@ export interface _CategoryRecommendation {
 /**
  * Shared reporting utilities and cultural compliance
  */
-export interface _ReportingOperation {
+export interface ReportingOperation {
   operationType:
     | "daily_sales"
     | "date_range"
@@ -696,7 +696,7 @@ export interface _ReportingOperation {
   japaneseErrorMessage?: string;
 }
 
-export interface _ReportCulturalCompliance {
+export interface ReportCulturalCompliance {
   terminology: {
     dailyReport: "日次レポート";
     salesReport: "売上レポート";

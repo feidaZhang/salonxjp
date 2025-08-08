@@ -12,13 +12,13 @@
  * - Performance monitoring integration
  */
 
-interface _RateLimitEntry {
+interface RateLimitEntry {
   count: number
   resetTime: number
   firstRequest: number
 }
 
-interface _RateLimitConfig {
+interface RateLimitConfig {
   windowMs: number // Time window in milliseconds
   maxRequests: number // Maximum requests per window
   skipSuccessfulRequests?: boolean
@@ -28,7 +28,7 @@ interface _RateLimitConfig {
 /**
  * Rate limit configurations for different endpoint types
  */
-export const _RATE_LIMIT_CONFIGS = {
+export const RATE_LIMIT_CONFIGS = {
   // Standard API endpoints
   api: {
     windowMs: 60 * 1000, // 1 minute
@@ -199,7 +199,7 @@ export function generateRateLimitKey(
 /**
  * Rate limiting middleware for Next.js API routes
  */
-export function _withRateLimit(
+export function withRateLimit(
   limiterType: keyof typeof rateLimiters = 'api'
 ) {
   return function _rateLimitMiddleware(
@@ -221,7 +221,7 @@ export function _withRateLimit(
 /**
  * Add rate limit headers to response
  */
-export function _addRateLimitHeaders(
+export function addRateLimitHeaders(
   response: Response,
   result: RateLimitResult
 ): Response {
@@ -244,7 +244,7 @@ export function _addRateLimitHeaders(
 /**
  * Japanese error messages for rate limiting
  */
-export const _RATE_LIMIT_MESSAGES = {
+export const RATE_LIMIT_MESSAGES = {
   EXCEEDED: 'リクエスト制限に達しました。しばらくお待ちください。',
   TOO_MANY_ATTEMPTS: 'アクセス回数が上限に達しました。時間をおいて再度お試しください。',
   SERVER_BUSY: 'サーバーが混雑しています。しばらくお待ちください。'
@@ -253,7 +253,7 @@ export const _RATE_LIMIT_MESSAGES = {
 /**
  * Utility to check if IP is from internal network (for bypass)
  */
-export function _isInternalIP(ip: string): boolean {
+export function isInternalIP(ip: string): boolean {
   // Common internal IP ranges
   const internalRanges = [
     /^127\./, // localhost

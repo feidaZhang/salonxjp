@@ -9,14 +9,14 @@
  * - Graceful session extension
  */
 
-'use client
-import React, { useEffect, useState, useCallback, createContext, useContext } from 'react
-import { useAuth } from '../supabase/auth
-import { SessionTimeoutManager, DEFAULT_SESSION_CONFIG_SESSION_CONFIG, SECURITY_MESSAGES_MESSAGES, logSecurityEvent } from './auth-security
-import { Alert, AlertDescription } from '@/components/ui/alert
-import { Button } from '@/components/ui/button
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog
-import { Clock, LogOut, RefreshCw } from 'lucide-react
+'use client'
+import React, { useEffect, useState, useCallback, createContext, useContext } from 'react'
+import { useAuth } from '../supabase/auth'
+import { SessionTimeoutManager, DEFAULT_SESSION_CONFIG_SESSION_CONFIG, SECURITY_MESSAGES_MESSAGES, logSecurityEvent } from './auth-security'
+import { Alert, AlertDescription } from '@/components/ui/alert'
+import { Button } from '@/components/ui/button'
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { Clock, LogOut, RefreshCw } from 'lucide-react'
 // =============================================================================
 // SESSION TIMEOUT CONTEXT
 // =============================================================================
@@ -35,7 +35,7 @@ const SessionTimeoutContext = createContext<SessionTimeoutContextType | undefine
 // SESSION TIMEOUT PROVIDER
 // =============================================================================
 
-interface _SessionTimeoutProviderProps {
+interface SessionTimeoutProviderProps {
   children:  React.ReactNode
   timeoutMinutes?, _timeoutMinutes =  30, _warningMinutes =  5, _maxSessionHours = 2
 }:  SessionTimeoutProviderProps) {
@@ -179,7 +179,7 @@ interface _SessionTimeoutProviderProps {
 // SESSION TIMEOUT WARNING DIALOG
 // =============================================================================
 
-interface _SessionTimeoutWarningDialogProps {
+interface SessionTimeoutWarningDialogProps {
   isOpen:  boolean
   timeRemaining) => void
   onLogout: () => void
@@ -266,7 +266,7 @@ export function useSessionTimeout() {
 // SESSION STATUS INDICATOR COMPONENT
 // =============================================================================
 
-export function _SessionStatusIndicator() {
+export function SessionStatusIndicator() {
   const { timeRemaining:  _timeRemaining, _sessionDuration:  _sessionDuration} = useSessionTimeout()
   const { isAuthenticated) => {
     if (timeRemaining <= 5) return 'text-red-600'
@@ -291,7 +291,7 @@ export function _SessionStatusIndicator() {
 // ACTIVITY TRACKER COMPONENT
 // =============================================================================
 
-export function _ActivityTracker() {
+export function ActivityTracker() {
   const { updateActivity) => {
     const trackFormInteraction = () => updateActivity()
     const trackNavigation =  () => updateActivity()
@@ -315,12 +315,12 @@ export function _ActivityTracker() {
 // SESSION TIMEOUT ALERT COMPONENT
 // =============================================================================
 
-interface _SessionTimeoutAlertProps {
+interface SessionTimeoutAlertProps {
   showTimeRemaining?: boolean
   className?: string
 }
 
-export function _SessionTimeoutAlert({ 
+export function SessionTimeoutAlert({ 
   showTimeRemaining = true, 
   className = "" 
 }: SessionTimeoutAlertProps) {

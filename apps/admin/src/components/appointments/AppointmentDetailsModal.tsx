@@ -12,30 +12,30 @@
  * - Action history tracking
  */
 
-'use client
-import React, { useState, useEffect } from 'react
-import { Calendar, Clock, User, Edit, Trash2, Phone, Mail, FileText, History, CheckCircle, XCircle, AlertTriangle, MoreHorizontal, Save, X, Scissors, Palette, Users } from 'lucide-react
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog
-import { Button } from '@/components/ui/button
-import { Input } from '@/components/ui/input
-import { Label } from '@/components/ui/label
-import { Badge } from '@/components/ui/badge
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs
-import { Separator } from '@/components/ui/separator
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu
-import { Alert, AlertDescription } from '@/components/ui/alert
-import { formatCurrency } from '@salonx/japanese-compliance
-import { cn } from '@/lib/utils
-import { toast } from '@/lib/toast
+'use client'
+import React, { useState, useEffect } from 'react'
+import { Calendar, Clock, User, Edit, Trash2, Phone, Mail, FileText, History, CheckCircle, XCircle, AlertTriangle, MoreHorizontal, Save, X, Scissors, Palette, Users } from 'lucide-react'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Badge } from '@/components/ui/badge'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Separator } from '@/components/ui/separator'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { Alert, AlertDescription } from '@/components/ui/alert'
+import { formatCurrency } from '@salonx/japanese-compliance'
+import { cn } from '@/lib/utils'
+import { toast } from '@/lib/toast'
 // Use centralized types from component.types.ts and business.types.ts
 import type {
   AppointmentDetailsModalProps
-} from '@/types/component.types
+} from '@/types/component.types'
 import type {
   BusinessAppointment,
   AppointmentStatus
-} from '@/types/business.types
+} from '@/types/business.types'
 // Enhanced interfaces for appointment modal specifics
 interface AppointmentEditableField<K extends keyof BusinessAppointment = keyof BusinessAppointment> {
   field: K
@@ -43,7 +43,7 @@ interface AppointmentEditableField<K extends keyof BusinessAppointment = keyof B
   tempValue: BusinessAppointment[K]
 }
 
-interface _AppointmentHistoryEntry {
+interface AppointmentHistoryEntry {
   id: string
   action: 'created' | 'updated' | 'status_changed' | 'rescheduled' | 'cancelled' | 'completed'
   timestamp: Date
@@ -126,7 +126,7 @@ const getMockHistory = (appointmentId:  string), _action:  'created', _timestamp
   ]
 }
 
-export function _AppointmentDetailsModal({
+export function AppointmentDetailsModal({
   isOpen, _onClose, _appointment, _onUpdate, _onDelete, _className
 }:  AppointmentDetailsModalProps) {
   // Type-safe state management

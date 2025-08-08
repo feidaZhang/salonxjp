@@ -462,7 +462,7 @@ export class UXPerformanceTester {
 // TYPE DEFINITIONS
 // ============================================================================
 
-interface _PerformanceTestConfig {
+interface PerformanceTestConfig {
   enableMemoryProfiling: boolean
   enableCulturalValidation: boolean
   enableRealTimeMonitoring: boolean
@@ -550,7 +550,7 @@ interface PerformanceRecommendation {
   culturalImpact: boolean
 }
 
-interface _CulturalPerformanceMetrics {
+interface CulturalPerformanceMetrics {
   terminologyValidationTime: number
   currencyFormattingTime: number
   dateFormattingTime: number
@@ -559,7 +559,7 @@ interface _CulturalPerformanceMetrics {
   overallCulturalAccuracy: number
 }
 
-interface _MemorySnapshot {
+interface MemorySnapshot {
   timestamp: Date
   heapUsed: number
   heapTotal: number
@@ -567,7 +567,7 @@ interface _MemorySnapshot {
   scenario: string
 }
 
-interface _PerformanceTestResult {
+interface PerformanceTestResult {
   testName: string
   category: BSMCategory
   startTime: Date
@@ -582,7 +582,7 @@ interface _PerformanceTestResult {
 // CONVENIENCE EXPORTS
 // ============================================================================
 
-export const _performanceTestSuite = new BSMPerformanceTestSuite(
+export const performanceTestSuite = new BSMPerformanceTestSuite(
   {
     enableMemoryProfiling: true,
     enableCulturalValidation: true,

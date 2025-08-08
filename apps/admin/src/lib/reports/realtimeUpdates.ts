@@ -10,9 +10,9 @@
  * - Performance-optimized update batching
  */
 
-import { createClient } from '@/lib/supabase/client
-import { toast } from '@/lib/toast
-import type { RealtimeChannel, RealtimePostgresChangesPayload } from '@supabase/supabase-js
+import { createClient } from '@/lib/supabase/client'
+import { toast } from '@/lib/toast'
+import type { RealtimeChannel, RealtimePostgresChangesPayload } from '@supabase/supabase-js'
 const supabase = createClient()
 
 /**
@@ -458,7 +458,7 @@ let realtimeManager: RealtimeReportsManager | null = null
 /**
  * Get or create the global realtime manager instance
  */
-export function _getRealtimeManager(): RealtimeReportsManager {
+export function getRealtimeManager(): RealtimeReportsManager {
   if (!realtimeManager) {
     realtimeManager = new RealtimeReportsManager()
   }
@@ -477,7 +477,7 @@ export async function _initializeRealtimeReports(): Promise<RealtimeReportsManag
 /**
  * Cleanup realtime system (call on app unmount)
  */
-export function _cleanupRealtimeReports(): void {
+export function cleanupRealtimeReports(): void {
   if (realtimeManager) {
     realtimeManager.cleanup()
     realtimeManager = null

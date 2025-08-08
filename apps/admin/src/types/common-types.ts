@@ -34,25 +34,25 @@ export interface ApiResponse<T = unknown> {
 /**
  * Error context for debugging
  */
-export interface _ErrorContext {
+export interface ErrorContext {
   userId?: string
   salonId?) => void
 
 /**
  * React form event handlers
  */
-export type _FormSubmitHandler = (event:  React.FormEvent<HTMLFormElement>) => void
-export type _InputChangeHandler = (event:  React.ChangeEvent<HTMLInputElement>) => void
-export type _TextAreaChangeHandler = (event:  React.ChangeEvent<HTMLTextAreaElement>) => void
-export type _SelectChangeHandler = (event:  React.ChangeEvent<HTMLSelectElement>) => void
+export type FormSubmitHandler = (event:  React.FormEvent<HTMLFormElement>) => void
+export type InputChangeHandler = (event:  React.ChangeEvent<HTMLInputElement>) => void
+export type TextAreaChangeHandler = (event:  React.ChangeEvent<HTMLTextAreaElement>) => void
+export type SelectChangeHandler = (event:  React.ChangeEvent<HTMLSelectElement>) => void
 
 /**
  * Custom event handlers with typed payloads
  */
 export type FilterChangeHandler<T = Record<string, unknown>> = (filters:  T) => void
-export type _SearchHandler = (query:  string) => void
-export type _PaginationHandler = (page:  number) => void
-export type _SortHandler = (field:  string, _direction:  'asc' | 'desc') => void
+export type SearchHandler = (query:  string) => void
+export type PaginationHandler = (page:  number) => void
+export type SortHandler = (field:  string, _direction:  'asc' | 'desc') => void
 /**
  * Button click handlers with context
  */
@@ -66,7 +66,7 @@ export type AsyncButtonClickHandler<TContext = unknown> = (context?: TContext) =
 /**
  * Base component props
  */
-export interface _BaseComponentProps {
+export interface BaseComponentProps {
   className?) => void
   showDetails?: boolean
 }
@@ -74,7 +74,7 @@ export interface _BaseComponentProps {
 /**
  * Pagination component props
  */
-export interface _PaginationProps {
+export interface PaginationProps {
   currentPage: number
   totalPages: number
   onPageChange: PaginationHandler
@@ -116,38 +116,38 @@ export interface DataTableProps<T = Record<string, unknown>> extends BaseCompone
 /**
  * Generic key-value pairs
  */
-export type _StringRecord = Record<string, _string>
-export type _NumberRecord =  Record<string, _number>
-export type _BooleanRecord =  Record<string, _boolean>
-export type _UnknownRecord =  Record<string, _unknown>
+export type StringRecord = Record<string, _string>
+export type NumberRecord =  Record<string, _number>
+export type BooleanRecord =  Record<string, _boolean>
+export type UnknownRecord =  Record<string, _unknown>
 
 /**
  * Form data types
  */
-export type _FormData =  Record<string, _string | number | boolean | Date | null | undefined>
-export type _FormErrors =  Record<string, _string | string[]>
+export type FormData =  Record<string, _string | number | boolean | Date | null | undefined>
+export type FormErrors =  Record<string, _string | string[]>
 
 /**
  * Filter objects
  */
-export type _FilterValue =  string | number | boolean | Date | null | undefined
+export type FilterValue =  string | number | boolean | Date | null | undefined
 export type FilterRecord , _FilterValue | FilterValue[]>
 
 /**
  * Configuration objects
  */
-export type _ConfigValue =  string | number | boolean | null
+export type ConfigValue =  string | number | boolean | null
 export type ConfigRecord , _ConfigValue>
 
 /**
  * Query parameters
  */
-export type _QueryParams =  Record<string, _string | string[] | undefined>
+export type QueryParams =  Record<string, _string | string[] | undefined>
 
 /**
  * JSON serializable data
  */
-export type _JsonValue = string | number | boolean | null | JsonObject | JsonArray
+export type JsonValue = string | number | boolean | null | JsonObject | JsonArray
 export interface JsonObject {
   [key:  string]) => void
   isLoading?: boolean
@@ -161,7 +161,7 @@ export interface JsonObject {
 /**
  * Japanese business formatting
  */
-export interface _JapaneseFormatting {
+export interface JapaneseFormatting {
   currency: (amount:  number) => string
   date: (date:  Date) => string
   time: (date:  Date) => string
@@ -173,7 +173,7 @@ export interface _JapaneseFormatting {
 /**
  * Search configuration
  */
-export interface _SearchConfig {
+export interface SearchConfig {
   fields: string[]
   caseSensitive?: boolean
   fuzzySearch?: boolean
@@ -184,7 +184,7 @@ export interface _SearchConfig {
 /**
  * Export options
  */
-export interface _ExportOptions {
+export interface ExportOptions {
   format: 'csv' | 'xlsx' | 'pdf'
   includeHeaders?: boolean
   includeTimestamp?: boolean
@@ -241,7 +241,7 @@ export type Awaited<T> = T extends Promise<infer U> ? U : T
 /**
  * Type guard for checking if value is an error
  */
-export function _isSalonError(value: unknown): value is SalonError {
+export function isSalonError(value: unknown): value is SalonError {
   return typeof value === 'object' && 
          value !== null && 
          'code' in value && 
@@ -269,7 +269,7 @@ export function isNotNull<T>(value: T | null | undefined): value is T {
 /**
  * Type guard for checking if value is a valid JSON object
  */
-export function _isJsonObject(value: unknown): value is JsonObject {
+export function isJsonObject(value: unknown): value is JsonObject {
   return typeof value === 'object' && 
          value !== null && 
          !Array.isArray(value) && 
@@ -283,7 +283,7 @@ export function _isJsonObject(value: unknown): value is JsonObject {
 /**
  * Common error codes
  */
-export const _ERROR_CODES = {
+export const ERROR_CODES = {
   VALIDATION_FAILED: 'VALIDATION_FAILED',
   UNAUTHORIZED: 'UNAUTHORIZED',
   FORBIDDEN: 'FORBIDDEN',
@@ -297,7 +297,7 @@ export const _ERROR_CODES = {
 /**
  * HTTP status codes
  */
-export const _HTTP_STATUS = {
+export const HTTP_STATUS = {
   OK: 200,
   CREATED: 201,
   NO_CONTENT: 204,
@@ -312,7 +312,7 @@ export const _HTTP_STATUS = {
 /**
  * Japanese error messages
  */
-export const _JAPANESE_ERROR_MESSAGES = {
+export const JAPANESE_ERROR_MESSAGES = {
   VALIDATION_FAILED: '入力内容に誤りがあります',
   UNAUTHORIZED: 'ログインが必要です',
   FORBIDDEN: 'アクセス権限がありません',
@@ -323,5 +323,5 @@ export const _JAPANESE_ERROR_MESSAGES = {
   TIMEOUT: 'タイムアウトしました'
 } as const
 
-export type _ErrorCode = keyof typeof ERROR_CODES
-export type _HttpStatus = typeof HTTP_STATUS[keyof typeof HTTP_STATUS]
+export type ErrorCode = keyof typeof ERROR_CODES
+export type HttpStatus = typeof HTTP_STATUS[keyof typeof HTTP_STATUS]

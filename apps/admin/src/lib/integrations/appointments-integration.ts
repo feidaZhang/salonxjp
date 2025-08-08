@@ -14,20 +14,20 @@
  * - Performance targets: <200ms response time
  */
 
-import { createClient } from '@/lib/supabase/client
+import { createClient } from '@/lib/supabase/client'
 const supabase = createClient()
 
 // ============================================================================
 // TYPE DEFINITIONS
 // ============================================================================
 
-export interface _ServiceBasedAppointment {
+export interface ServiceBasedAppointment {
   appointmentId?: string
   customerId, _serviceSelection:  'サービス選択', _staffAssignment:  'スタッフ割り当て', _durationCalculation:  '所要時間計算', _availabilityCheck:  '空き状況確認', _priceEstimate:  '料金見積もり', _commissionPreview:  '歩合プレビュー', _timeSlotBooking:  '時間枠予約', _calendarSync:  'カレンダー同期', _bufferTime:  'バッファ時間', _setupTime:  '準備時間', _cleanupTime:  '片付け時間'
 } as const
 
 // Error messages in Japanese
-export const _APPOINTMENTS_ERROR_MESSAGES = {
+export const APPOINTMENTS_ERROR_MESSAGES = {
   SERVICE_NOT_FOUND, _STAFF_NOT_AVAILABLE:  'スタッフが利用できません', _TIME_SLOT_UNAVAILABLE:  '指定時間は利用できません', _DURATION_CALCULATION_ERROR:  '所要時間の計算に失敗しました', _APPOINTMENT_CONFLICT:  '予約が重複しています', _INVALID_TIME_RANGE:  '無効な時間範囲です', _STAFF_SKILL_INSUFFICIENT:  'スタッフのスキルが不足しています', _CUSTOMER_NOT_FOUND:  'お客様が見つかりません', _CALENDAR_SYNC_ERROR:  'カレンダー同期に失敗しました'
 } as const
 

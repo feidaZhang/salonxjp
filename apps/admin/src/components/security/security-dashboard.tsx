@@ -9,23 +9,23 @@
  * - Japanese cultural compliance indicators
  */
 
-'use client
-import React, { useState, useEffect } from 'react
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card
-import { Badge } from '@/components/ui/badge
-import { Button } from '@/components/ui/button
-import { Alert, AlertDescription } from '@/components/ui/alert
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs
-import { Progress } from '@/components/ui/progress
-import { Shield, ShieldAlert, ShieldCheck, AlertTriangle, Clock, Users, Database, Eye, RefreshCw, TrendingUp, Activity } from 'lucide-react
-import { useSecurityStatus, performSecurityHealthCheck, getSecurityAuditLog, quickRLSHealthCheck, type SecurityEvent } from '@/lib/security
-import { useAuth } from '@/lib/supabase/auth
-import { AdminOnly } from '@/lib/security/access-control
+'use client'
+import React, { useState, useEffect } from 'react'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Alert, AlertDescription } from '@/components/ui/alert'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Progress } from '@/components/ui/progress'
+import { Shield, ShieldAlert, ShieldCheck, AlertTriangle, Clock, Users, Database, Eye, RefreshCw, TrendingUp, Activity } from 'lucide-react'
+import { useSecurityStatus, performSecurityHealthCheck, getSecurityAuditLog, quickRLSHealthCheck, type SecurityEvent } from '@/lib/security'
+import { useAuth } from '@/lib/supabase/auth'
+import { AdminOnly } from '@/lib/security/access-control'
 // =============================================================================
 // MAIN SECURITY DASHBOARD
 // =============================================================================
 
-export function _SecurityDashboard() {
+export function SecurityDashboard() {
   const { user: user } = useAuth()
   const [healthStatus, setHealthStatus] =  useState<unknown>(null)
   const [auditLog, setAuditLog] =  useState<SecurityEvent[]>([])

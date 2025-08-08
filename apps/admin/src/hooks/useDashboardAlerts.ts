@@ -9,10 +9,10 @@
  * - Multi-tenant data isolation
  */
 
-'use client
+'use client'
 import { useQuery } from '@tanstack/react-query'
 import { useAuth } from '@/lib/supabase/auth'
-interface _AlertsData {
+interface AlertsData {
   lowStockItems: number
   pendingPayouts: number
   lowStockDetails?: Array<{
@@ -30,7 +30,7 @@ interface _AlertsData {
   lastUpdated: string
 }
 
-interface _AlertsError {
+interface AlertsError {
   error: string
 }
 
@@ -64,7 +64,7 @@ export function useDashboardAlerts() {
 /**
  * Hook to get only low stock item count (lightweight)
  */
-export function _useLowStockCount() {
+export function useLowStockCount() {
   const { data:  _data, _isLoading:  _isLoading, _error:  _error} = useDashboardAlerts()
   
   return {
@@ -75,7 +75,7 @@ export function _useLowStockCount() {
 /**
  * Hook to get only pending payout count (lightweight)
  */
-export function _usePendingPayoutCount() {
+export function usePendingPayoutCount() {
   const { data:  _data, _isLoading:  _isLoading, _error:  _error} = useDashboardAlerts()
   
   return {
@@ -86,7 +86,7 @@ export function _usePendingPayoutCount() {
 /**
  * Hook to get total alert count for UI badges
  */
-export function _useTotalAlertCount() {
+export function useTotalAlertCount() {
   const { data:  _data, _isLoading:  _isLoading, _error:  _error} = useDashboardAlerts()
   
   const _totalAlerts = (data?.lowStockItems || 0) + (data?.pendingPayouts || 0)
@@ -101,7 +101,7 @@ export function _useTotalAlertCount() {
 /**
  * Hook with manual refetch capability for real-time updates
  */
-export function _useDashboardAlertsWithRefresh() {
+export function useDashboardAlertsWithRefresh() {
   const _query =  useDashboardAlerts()
   
   const _refreshAlerts ) => {

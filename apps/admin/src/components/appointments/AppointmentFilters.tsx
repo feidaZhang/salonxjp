@@ -11,21 +11,21 @@
  * - Japanese cultural compliance
  */
 
-'use client
-import React, { useState, _useCallback, _useMemo, _useEffect } from 'react
-import { Filter, _Search, _X, _Calendar, _Clock, _Users, _Tag, _RotateCcw, _Settings, _ChevronDown, _ChevronUp } from 'lucide-react
-import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Input } from '@/components/ui/input
-import { Label } from '@/components/ui/label
-import { Select, _SelectContent, _SelectItem, _SelectTrigger, _SelectValue } from '@/components/ui/select
-import { Badge } from '@/components/ui/badge
-import { Checkbox } from '@/components/ui/checkbox
-import { DatePickerWithRange } from '@/components/ui/date-picker-range
-import { Popover, _PopoverContent, _PopoverTrigger } from '@/components/ui/popover
-import { Collapsible, _CollapsibleContent } from '@/components/ui/collapsible
-import { Separator } from '@/components/ui/separator
-export interface _AppointmentFiltersProps {
+'use client'
+import React, { useState, _useCallback, _useMemo, _useEffect } from 'react'
+import { Filter, _Search, _X, _Calendar, _Clock, _Users, _Tag, _RotateCcw, _Settings, _ChevronDown, _ChevronUp } from 'lucide-react'
+import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Select, _SelectContent, _SelectItem, _SelectTrigger, _SelectValue } from '@/components/ui/select'
+import { Badge } from '@/components/ui/badge'
+import { Checkbox } from '@/components/ui/checkbox'
+import { DatePickerWithRange } from '@/components/ui/date-picker-range'
+import { Popover, _PopoverContent, _PopoverTrigger } from '@/components/ui/popover'
+import { Collapsible, _CollapsibleContent } from '@/components/ui/collapsible'
+import { Separator } from '@/components/ui/separator'
+export interface AppointmentFiltersProps {
   filters:  AppointmentFilters
   onFiltersChange) => void
   staffMembers: StaffMember[]
@@ -54,7 +54,7 @@ export interface AppointmentFilters {
   }
 }
 
-export interface _StaffMember {
+export interface StaffMember {
   id: string
   name: string
   role: string
@@ -70,8 +70,8 @@ export interface Service {
   categoryName: string
 }
 
-export type _AppointmentStatus = 'confirmed' | 'waiting' | 'new' | 'cancelled' | 'completed'
-export type _BookingSource = 'direct' | 'phone' | 'website' | 'hotpepper' | 'walkin' | 'repeat'
+export type AppointmentStatus = 'confirmed' | 'waiting' | 'new' | 'cancelled' | 'completed'
+export type BookingSource = 'direct' | 'phone' | 'website' | 'hotpepper' | 'walkin' | 'repeat'
 // Predefined filter presets
 const _FILTER_PRESETS = [
   {

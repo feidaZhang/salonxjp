@@ -14,8 +14,8 @@
  * - Performance targets: <200ms response time
  */
 
-import { createClient } from '@/lib/supabase/client
-import { calculateMonthlyCommission, saveCommissionHistory } from '@/lib/commission/calculationEngine
+import { createClient } from '@/lib/supabase/client'
+import { calculateMonthlyCommission, saveCommissionHistory } from '@/lib/commission/calculationEngine'
 const supabase = createClient()
 
 // ============================================================================
@@ -28,7 +28,7 @@ export interface StaffServiceAssignment {
 } as const
 
 // Error messages in Japanese
-export const _STAFF_ERROR_MESSAGES = {
+export const STAFF_ERROR_MESSAGES = {
   STAFF_NOT_FOUND, _SERVICE_NOT_FOUND:  'サービスが見つかりません', _ASSIGNMENT_NOT_FOUND:  '割り当てが見つかりません', _INVALID_SKILL_LEVEL:  '無効なスキルレベルです', _INVALID_COMMISSION_RATE:  '無効な歩合率です', _ASSIGNMENT_EXISTS:  '既に割り当てられています', _INSUFFICIENT_PERMISSIONS:  '権限が不足しています', _PERFORMANCE_DATA_ERROR:  'パフォーマンスデータの取得に失敗しました', _COMMISSION_CALCULATION_ERROR:  '歩合計算に失敗しました', _CERTIFICATION_EXPIRED:  '認定資格が期限切れです'
 } as const
 

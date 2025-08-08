@@ -15,8 +15,8 @@
  * - Subscription throughput: >1000 events/second without performance degradation
  */
 
-import { createClient } from '@/lib/supabase/client
-import { JAPANESE_STOCK_MESSAGES } from './stock-updates
+import { createClient } from '@/lib/supabase/client'
+import { JAPANESE_STOCK_MESSAGES } from './stock-updates'
 // ============================================================================
 // SUBSCRIPTION TYPES AND INTERFACES
 // ============================================================================

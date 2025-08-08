@@ -15,14 +15,14 @@
  * - Memory usage: <50MB for cache storage
  */
 
-import { useQuery, useMutation, useQueryClient, QueryKey, QueryClient, UseQueryOptions, UseMutationOptions, QueryFilters } from '@tanstack/react-query
-import { toast } from 'sonner
-import { createClient } from '@/lib/supabase/client
+import { useQuery, useMutation, useQueryClient, QueryKey, QueryClient, UseQueryOptions, UseMutationOptions, QueryFilters } from '@tanstack/react-query'
+import { toast } from 'sonner'
+import { createClient } from '@/lib/supabase/client'
 // ============================================================================
 // JAPANESE CACHE MESSAGES
 // ============================================================================
 
-export const _JAPANESE_CACHE_MESSAGES = {
+export const JAPANESE_CACHE_MESSAGES = {
   optimistic: {
     updating: '更新中...',
     saving: '保存中...',
@@ -52,7 +52,7 @@ export const _JAPANESE_CACHE_MESSAGES = {
 // CACHE CONFIGURATION
 // ============================================================================
 
-export const _CACHE_CONFIG = {
+export const CACHE_CONFIG = {
   // Cache times (in milliseconds)
   staleTime:  {
     immediate, _// Always fresh

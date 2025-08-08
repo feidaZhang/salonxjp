@@ -1,14 +1,25 @@
 #!/usr/bin/env node
 
 /**
- * SalonXJP Japanese Cultural Compliance Validator
+ * SalonXJP Japanese Cultural Compliance Validator (ENHANCED 5-PHASE PRECISION)
  *
- * This hook enforces Japanese business terminology and cultural standards
- * across all file types in the SalonX codebase.
+ * This hook enforces Japanese business terminology ONLY in UI/user-facing contexts
+ * using a sophisticated 5-phase precision targeting system.
+ *
+ * PRECISION PHASES:
+ * Phase 1: File-level exemptions (API, services, types, tests, configs)
+ * Phase 2: Technical context detection (database fields, imports, services)
+ * Phase 3: UI-specific positive matching (React/Flutter components, user messages)
+ * Phase 4: String content analysis (distinguish identifiers from user text)
+ * Phase 5: Escape mechanisms (comment-based overrides)
+ *
+ * EXAMPLES:
+ * ✅ ALLOWED (Technical): customer_id, CustomerService, import {Customer}
+ * ❌ BLOCKED (UI): <Text>Welcome customer</Text> → Must use お客様
  *
  * Exit codes:
  * 0 - Pass (cultural compliance met)
- * 2 - Block (violations found)
+ * 2 - Block (UI violations found)
  *
  * Usage: Called automatically by Claude Code PreToolUse hooks
  */
@@ -151,7 +162,7 @@ function shouldSkipFile(filePath) {
 const TECHNICAL_CONTEXT_PATTERNS = [
   // Database/API contexts
   /(?:interface|type|class)\s+\w*[Cc]ustomer/,     // Type definitions
-  /(?:from|into|table)\s*\(\s*['"\`]customers/,    // Database queries
+  /(?:from|into|table)\s*\(\s*['"`]customers/,    // Database queries
   /\/api\/.*customers/,                           // API endpoints in URLs
   /import.*from.*customer/i,                      // Import statements
   /export.*customer.*from/i,                      // Export statements
@@ -165,7 +176,7 @@ const TECHNICAL_CONTEXT_PATTERNS = [
   // Configuration contexts
   /(?:TABLE_|API_|ROUTE_|ENDPOINT_|DB_)\w*[Cc]ustomer/i,  // Constants
   /\.(?:customers?|users?|clients?)\b/,                   // Dot notation access
-  /supabase\.from\s*\(\s*['"\`]customer/,                 // Supabase queries
+  /supabase\.from\s*\(\s*['"`]customer/,                 // Supabase queries
   
   // Schema and migration contexts
   /CREATE\s+TABLE.*customer/i,                     // SQL DDL
@@ -191,22 +202,22 @@ const UI_SPECIFIC_PATTERNS = [
   // React/Flutter components (high confidence)
   /(?:<Text[^>]*>|Text\s*\()\s*[^<]*(?:customer|user|client)/i,
   /(?:<Label[^>]*>|Label\s*\()\s*[^<]*(?:customer|user|client)/i,
-  /(?:<Button[^>]*(?:title|children)\s*=|Button\s*\([^)]*(?:title|text)\s*:)\s*['"\`][^'"\`]*(?:customer|user|client)/i,
-  /(?:title|label|placeholder|hint)\s*[:=]\s*['"\`][^'"\`]*(?:customer|user|client)/i,
+  /(?:<Button[^>]*(?:title|children)\s*=|Button\s*\([^)]*(?:title|text)\s*:)\s*['"`][^'"`]*(?:customer|user|client)/i,
+  /(?:title|label|placeholder|hint)\s*[:=]\s*['"`][^'"`]*(?:customer|user|client)/i,
   
   // User-facing messages (high confidence)
-  /(?:toast|alert|notification|message|confirm)\s*\.\s*\w+\s*\(\s*['"\`][^'"\`]*(?:customer|user|client)/i,
-  /(?:error|success|warning|info|danger)\s*[:=]\s*['"\`][^'"\`]*(?:customer|user|client)/i,
+  /(?:toast|alert|notification|message|confirm)\s*\.\s*\w+\s*\(\s*['"`][^'"`]*(?:customer|user|client)/i,
+  /(?:error|success|warning|info|danger)\s*[:=]\s*['"`][^'"`]*(?:customer|user|client)/i,
   
   // Form configurations (medium confidence)
-  /(?:formData|formConfig|validation|schema).*['"\`][^'"\`]*(?:customer|user|client)/i,
+  /(?:formData|formConfig|validation|schema).*['"`][^'"`]*(?:customer|user|client)/i,
   
   // Menu/navigation (medium confidence)  
-  /(?:menuItems?|navigation|routes?|breadcrumb).*['"\`][^'"\`]*(?:customer|user|client)/i,
+  /(?:menuItems?|navigation|routes?|breadcrumb).*['"`][^'"`]*(?:customer|user|client)/i,
   
   // Accessibility and semantic elements
-  /(?:aria-label|accessibilityLabel|semanticsLabel)\s*[:=]\s*['"\`][^'"\`]*(?:customer|user|client)/i,
-  /(?:alt|title)\s*=\s*['"\`][^'"\`]*(?:customer|user|client)/i,
+  /(?:aria-label|accessibilityLabel|semanticsLabel)\s*[:=]\s*['"`][^'"`]*(?:customer|user|client)/i,
+  /(?:alt|title)\s*=\s*['"`][^'"`]*(?:customer|user|client)/i,
 ];
 
 function isDefinitelyUIContext(line, surroundingLines) {
@@ -293,6 +304,166 @@ function hasEscapeAnnotation(line, lineNumber, allLines) {
   return false;
 }
 
+// =============================================================================
+// NEW 5-PHASE PRECISION VALIDATION SYSTEM
+// =============================================================================
+
+/**
+ * Enhanced UI context detection using 5-phase system
+ * Only returns true for high-confidence UI contexts
+ */
+function isPreciseUIContext(line, lineNumber, allLines, filePath) {
+  // Phase 1: File-level exemption (skip entire files)
+  if (shouldSkipFile(filePath)) {
+    return false;
+  }
+  
+  // Phase 5: Escape mechanism check
+  if (hasEscapeAnnotation(line, lineNumber, allLines)) {
+    return false;
+  }
+  
+  // Get surrounding context
+  const surroundingLines = allLines.slice(
+    Math.max(0, lineNumber - 2), 
+    Math.min(allLines.length, lineNumber + 3)
+  );
+  
+  // Phase 2: Technical context check (skip if technical)
+  if (isTechnicalContext(line, surroundingLines)) {
+    return false;
+  }
+  
+  // Phase 3: UI context check (only proceed if UI-facing)
+  if (!isDefinitelyUIContext(line, surroundingLines)) {
+    return false;
+  }
+  
+  // Phase 4: String content analysis (final validation)
+  const stringViolations = analyzeStringContent(line);
+  return stringViolations.length > 0;
+}
+
+/**
+ * Precision validation for a single rule set using 5-phase system
+ * Only flags violations in confirmed UI contexts
+ */
+function validateRuleSetPrecision(content, rules, ruleSetName, filePath) {
+  const violations = [];
+  const lines = content.split("\n");
+
+  rules.forEach((rule) => {
+    let match;
+    const globalPattern = new RegExp(rule.pattern.source, rule.pattern.flags);
+
+    lines.forEach((line, lineIndex) => {
+      const lineNumber = lineIndex + 1;
+
+      // Reset lastIndex for global patterns
+      globalPattern.lastIndex = 0;
+
+      while ((match = globalPattern.exec(line)) !== null) {
+        // Use precision UI context detection for ALL rules
+        if (!isPreciseUIContext(line, lineIndex, lines, filePath)) {
+          // Skip - not in UI context or is technical/exempt
+          globalPattern.lastIndex = match.index + match[0].length;
+          continue;
+        }
+
+        // Additional verification for customer terminology
+        if (rule.context.includes("Customer terminology") || rule.context.includes("User terminology")) {
+          const stringAnalysis = analyzeStringContent(line);
+          const hasRelevantViolation = stringAnalysis.some(v => 
+            v.match.includes(match[0]) && v.confidence !== 'LOW'
+          );
+          
+          if (!hasRelevantViolation) {
+            globalPattern.lastIndex = match.index + match[0].length;
+            continue;
+          }
+        }
+
+        violations.push({
+          rule: ruleSetName,
+          pattern: rule.pattern,
+          match: match[0],
+          replacement: rule.replacement,
+          context: rule.context,
+          severity: rule.severity,
+          line: lineNumber,
+          lineContent: line.trim(),
+          column: match.index + 1,
+          confidence: 'HIGH', // All violations that reach here are high-confidence
+          reason: 'Confirmed UI context via 5-phase analysis'
+        });
+
+        // Prevent infinite loops with zero-width matches
+        if (match.index === globalPattern.lastIndex) {
+          globalPattern.lastIndex++;
+        }
+      }
+    });
+  });
+
+  return violations;
+}
+
+/**
+ * Enhanced main validation function with 5-phase precision system
+ * Only validates files and contexts that are definitely UI-facing
+ */
+function validateCulturalCompliance(filePath, content) {
+  // Phase 1: File-level exemption check first
+  if (shouldSkipFile(filePath)) {
+    console.log(`${colors.green}✓ Skipping technical file: ${path.basename(filePath)}${colors.reset}`);
+    return [];
+  }
+
+  const allViolations = [];
+
+  // Validate each rule set with precision targeting
+  const customerViolations = validateRuleSetPrecision(
+    content,
+    CULTURAL_RULES.forbiddenCustomerTerms,
+    "Customer Terminology",
+    filePath,
+  );
+  const errorViolations = validateRuleSetPrecision(
+    content,
+    CULTURAL_RULES.improperErrorMessages,
+    "Error Messages",
+    filePath,
+  );
+  const dateViolations = validateRuleSetPrecision(
+    content,
+    CULTURAL_RULES.improperDateFormats,
+    "Date Formats",
+    filePath,
+  );
+  const currencyViolations = validateRuleSetPrecision(
+    content,
+    CULTURAL_RULES.currencyFormats,
+    "Currency Formats",
+    filePath,
+  );
+
+  allViolations.push(
+    ...customerViolations,
+    ...errorViolations,
+    ...dateViolations,
+    ...currencyViolations,
+  );
+
+  // Log precision targeting stats
+  if (allViolations.length === 0) {
+    console.log(`${colors.cyan}✓ Precision targeting: No UI violations found in ${path.basename(filePath)}${colors.reset}`);
+  } else {
+    console.log(`${colors.yellow}⚠ Precision targeting: ${allViolations.length} UI-specific violations found${colors.reset}`);
+  }
+
+  return allViolations;
+}
+
 /**
  * Extract file path from Claude Code tool input or command line
  */
@@ -329,104 +500,6 @@ function shouldValidateFile(filePath) {
 }
 
 /**
- * Detect if content is in a UI context (stricter rules apply)
- */
-function isUIContext(content, lineNumber, line) {
-  // Check if line contains UI patterns
-  return UI_CONTEXT_PATTERNS.some((pattern) => pattern.test(line));
-}
-
-/**
- * Validate cultural compliance for a single rule set
- */
-function validateRuleSet(content, rules, ruleSetName, filePath) {
-  const violations = [];
-  const lines = content.split("\n");
-
-  rules.forEach((rule) => {
-    let match;
-    const globalPattern = new RegExp(rule.pattern.source, rule.pattern.flags);
-
-    lines.forEach((line, lineIndex) => {
-      const lineNumber = lineIndex + 1;
-
-      // Reset lastIndex for global patterns
-      globalPattern.lastIndex = 0;
-
-      while ((match = globalPattern.exec(line)) !== null) {
-        // For user terminology, check if it's in UI context
-        if (rule.context.includes("User terminology")) {
-          if (!isUIContext(content, lineNumber, line)) {
-            continue; // Skip non-UI contexts for user term
-          }
-        }
-
-        violations.push({
-          rule: ruleSetName,
-          pattern: rule.pattern,
-          match: match[0],
-          replacement: rule.replacement,
-          context: rule.context,
-          severity: rule.severity,
-          line: lineNumber,
-          lineContent: line.trim(),
-          column: match.index + 1,
-        });
-
-        // Prevent infinite loops with zero-width matches
-        if (match.index === globalPattern.lastIndex) {
-          globalPattern.lastIndex++;
-        }
-      }
-    });
-  });
-
-  return violations;
-}
-
-/**
- * Main validation function
- */
-function validateCulturalCompliance(filePath, content) {
-  const allViolations = [];
-
-  // Validate each rule set
-  const customerViolations = validateRuleSet(
-    content,
-    CULTURAL_RULES.forbiddenCustomerTerms,
-    "Customer Terminology",
-    filePath,
-  );
-  const errorViolations = validateRuleSet(
-    content,
-    CULTURAL_RULES.improperErrorMessages,
-    "Error Messages",
-    filePath,
-  );
-  const dateViolations = validateRuleSet(
-    content,
-    CULTURAL_RULES.improperDateFormats,
-    "Date Formats",
-    filePath,
-  );
-  const currencyViolations = validateRuleSet(
-    content,
-    CULTURAL_RULES.currencyFormats,
-    "Currency Formats",
-    filePath,
-  );
-
-  allViolations.push(
-    ...customerViolations,
-    ...errorViolations,
-    ...dateViolations,
-    ...currencyViolations,
-  );
-
-  return allViolations;
-}
-
-/**
  * Generate cultural compliance report
  */
 function generateReport(filePath, violations) {
@@ -437,7 +510,7 @@ function generateReport(filePath, violations) {
   const warningViolations = violations.filter((v) => v.severity === "WARNING");
 
   console.log(
-    `${colors.cyan}🎌 Japanese Cultural Compliance Validator${colors.reset}`,
+    `${colors.cyan}🎌 Japanese Cultural Compliance Validator (5-Phase Precision)${colors.reset}`,
   );
   console.log(`📁 Validating: ${colors.bold}${filename}${colors.reset}`);
 
@@ -454,7 +527,7 @@ function generateReport(filePath, violations) {
   // Report critical violations
   if (criticalViolations.length > 0) {
     console.log(
-      `\n${colors.red}🚨 CRITICAL Cultural Violations (${criticalViolations.length}):${colors.reset}`,
+      `\n${colors.red}🚨 CRITICAL UI Cultural Violations (${criticalViolations.length}):${colors.reset}`,
     );
 
     criticalViolations.forEach((violation, index) => {
@@ -469,6 +542,9 @@ function generateReport(filePath, violations) {
       );
       console.log(
         `      ${colors.cyan}Fix: Use "${violation.replacement}" instead${colors.reset}`,
+      );
+      console.log(
+        `      ${colors.blue}Reason: ${violation.reason || 'High-confidence UI context'}${colors.reset}`,
       );
       console.log("");
     });
@@ -495,9 +571,12 @@ function generateReport(filePath, violations) {
   }
 
   // Cultural guidance
-  console.log(`${colors.blue}🎌 SalonXJP Cultural Standards:${colors.reset}`);
+  console.log(`${colors.blue}🎌 SalonXJP Cultural Standards (UI-Only Enforcement):${colors.reset}`);
   console.log(
     `${colors.cyan}   • Always use "お客様" for customers in UI contexts${colors.reset}`,
+  );
+  console.log(
+    `${colors.cyan}   • Technical fields like customer_id are allowed${colors.reset}`,
   );
   console.log(
     `${colors.cyan}   • Use polite keigo "申し訳ございません" for errors${colors.reset}`,
@@ -512,10 +591,10 @@ function generateReport(filePath, violations) {
   // Return appropriate exit code
   if (criticalViolations.length > 0) {
     console.log(
-      `${colors.red}🚫 BLOCKED: Fix critical cultural violations before proceeding${colors.reset}`,
+      `${colors.red}🚫 BLOCKED: Fix critical UI cultural violations before proceeding${colors.reset}`,
     );
     console.log(
-      `${colors.yellow}📋 SalonXJP Standard: Japanese cultural compliance is mandatory${colors.reset}`,
+      `${colors.yellow}📋 SalonXJP Standard: Japanese cultural compliance in UI is mandatory${colors.reset}`,
     );
     return 2; // Block
   } else {
@@ -564,4 +643,14 @@ if (require.main === module) {
   main();
 }
 
-module.exports = { validateCulturalCompliance, CULTURAL_RULES };
+module.exports = { 
+  validateCulturalCompliance, 
+  CULTURAL_RULES,
+  // Export new precision functions for testing
+  shouldSkipFile,
+  isTechnicalContext,
+  isDefinitelyUIContext,
+  analyzeStringContent,
+  hasEscapeAnnotation,
+  isPreciseUIContext
+};

@@ -9,17 +9,17 @@
  * - Japanese cultural compliance in all health indicators
  */
 
-'use client
-import React, { useState, useEffect } from 'react
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card
-import { Badge } from '@/components/ui/badge
-import { Button } from '@/components/ui/button
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert
-import { Progress } from '@/components/ui/progress
-import { Heart, Shield, Zap, Memory, Cpu, HardDrive, Wifi, AlertTriangle, CheckCircle, XCircle, TrendingUp, TrendingDown, RefreshCw, Activity } from 'lucide-react
-import { getRealtimePerformanceStats } from '@/lib/performance/realtime-optimization
-import { useRealTimeStockUpdates } from '@/lib/realtime/stock-updates
-import { useSubscriptionManager } from '@/lib/realtime/subscription-manager
+'use client'
+import React, { useState, useEffect } from 'react'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
+import { Progress } from '@/components/ui/progress'
+import { Heart, Shield, Zap, Memory, Cpu, HardDrive, Wifi, AlertTriangle, CheckCircle, XCircle, TrendingUp, TrendingDown, RefreshCw, Activity } from 'lucide-react'
+import { getRealtimePerformanceStats } from '@/lib/performance/realtime-optimization'
+import { useRealTimeStockUpdates } from '@/lib/realtime/stock-updates'
+import { useSubscriptionManager } from '@/lib/realtime/subscription-manager'
 // ============================================================================
 // JAPANESE SYSTEM HEALTH MESSAGES
 // ============================================================================
@@ -69,7 +69,7 @@ const _JAPANESE_HEALTH_MESSAGES = {
 // SYSTEM HEALTH INTERFACES
 // ============================================================================
 
-interface _SystemHealthMetrics {
+interface SystemHealthMetrics {
   overallScore: number
   status: 'excellent' | 'good' | 'warning' | 'critical'
   memoryUsage: {

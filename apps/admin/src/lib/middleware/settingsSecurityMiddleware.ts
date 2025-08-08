@@ -11,14 +11,14 @@
  * - Real-time security event monitoring and alerting
  */
 
-import { NextRequest, _NextResponse } from 'next/server
-import { createClient } from '@/lib/supabase/server
-import { checkSettingsPermission, _logSettingsChange, _logSecurityEvent, _getApprovalRequirements, _type SettingCategory SettingCategory, _type PermissionOperation PermissionOperation, _type ChangeSeverity } from '@/lib/permissions/settings
+import { NextRequest, _NextResponse } from 'next/server'
+import { createClient } from '@/lib/supabase/server'
+import { checkSettingsPermission, _logSettingsChange, _logSecurityEvent, _getApprovalRequirements, _type SettingCategory SettingCategory, _type PermissionOperation PermissionOperation, _type ChangeSeverity } from '@/lib/permissions/settings'
 // ==============================================================================
 // TYPES & INTERFACES
 // ==============================================================================
 
-export interface _SecurityContext {
+export interface SecurityContext {
   userId:  string
   salonId) => string
 }
@@ -43,7 +43,7 @@ setInterval(() => {
 // SECURITY VALIDATION FUNCTIONS
 // ==============================================================================
 
-import type { UnknownRecord } from '@/types/common-types
+import type { UnknownRecord } from '@/types/common-types'
 /**
  * Validate and sanitize input data to prevent XSS and injection attacks
  */
@@ -339,7 +339,7 @@ function _applyRateLimit(
 /**
  * Wrapper for read operations
  */
-export function _withReadSecurity(
+export function withReadSecurity(
   category, _settingKey?: string
 ) {
   return (handler, _request:  NextRequest) => Promise<NextResponse>) =>
@@ -352,7 +352,7 @@ export function _withReadSecurity(
 /**
  * Wrapper for write operations  
  */
-export function _withWriteSecurity(
+export function withWriteSecurity(
   category:  SettingCategory, _settingKey?: string, _requiresApproval = false
 ) {
   return (handler:  (context, _request:  NextRequest) => Promise<NextResponse>) =>
@@ -365,7 +365,7 @@ export function _withWriteSecurity(
 /**
  * Wrapper for approval operations
  */
-export function _withApprovalSecurity(
+export function withApprovalSecurity(
   category:  SettingCategory, _settingKey?: string
 ) {
   return (handler, _request:  NextRequest) => Promise<NextResponse>) =>

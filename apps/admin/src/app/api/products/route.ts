@@ -13,10 +13,10 @@
  * - Cost vs retail price tracking
  */
 
-import { NextRequest, NextResponse } from 'next/server
-import { getUser } from '@/lib/supabase/server
-import { createClient } from '@/lib/supabase/server
-import { z } from 'zod
+import { NextRequest, NextResponse } from 'next/server'
+import { getUser } from '@/lib/supabase/server'
+import { createClient } from '@/lib/supabase/server'
+import { z } from 'zod'
 // Product validation schemas
 const CreateProductSchema = z.object({
   name: z.string().min(1, '商品名は必須です'),

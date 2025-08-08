@@ -56,7 +56,7 @@ export type BSMScenarioId =
 /**
  * BSM Test Scenario Status
  */
-export type _BSMTestStatus = 
+export type BSMTestStatus = 
   | 'IMPLEMENTED'           // Fully implemented and tested''
   | 'PARTIALLY_IMPLEMENTED' // Basic implementation exists''
   | 'PENDING'              // Not yet implemented''
@@ -80,7 +80,7 @@ export interface BSMExpectedResult<T = unknown> {
 /**
  * Business entity types for mocking
  */
-export type _BSMBusinessEntity = 
+export type BSMBusinessEntity = 
   | BSMMockClient
   | BSMMockStaff  
   | BSMMockAppointment
@@ -109,7 +109,7 @@ export interface BSMMockProduct extends BusinessProduct {
 /**
  * Edge case types for testing
  */
-export type _BSMEdgeCaseType = 
+export type BSMEdgeCaseType = 
   | 'concurrent-booking'    // EDGE-001:  Concurrent appointment conflicts''
   | 'large-transaction'     // EDGE-002, _"client"]''
     readonly context:  'business' | 'casual'''
@@ -122,7 +122,7 @@ export type _BSMEdgeCaseType =
 /**
  * Component test utilities
  */
-export interface _BSMComponentTestUtils {
+export interface BSMComponentTestUtils {
   readonly renderWithProviders:  <T>(
     Component, _props:  T, _options?: BSMRenderOptions) => BSMRenderResult
 
@@ -135,7 +135,7 @@ export interface _BSMComponentTestUtils {
 /**
  * Render options for testing
  */
-export interface _BSMRenderOptions {
+export interface BSMRenderOptions {
   readonly queryClient?: unknown  // React Query client
   readonly user?: BSMMockUser
   readonly culturalSettings?: BSMCulturalSettings
@@ -145,7 +145,7 @@ export interface _BSMRenderOptions {
 /**
  * Render result with BSM extensions
  */
-export interface _BSMRenderResult {
+export interface BSMRenderResult {
   readonly container: Element
   readonly debug: () => void
   readonly rerender: (ui:  React.ReactElement) => void
@@ -157,7 +157,7 @@ export interface _BSMRenderResult {
 /**
  * API endpoint mock for testing
  */
-export interface _BSMApiEndpointMock {
+export interface BSMApiEndpointMock {
   readonly method: BSMHttpMethod
   readonly path: string
   readonly response: BSMApiResponse<unknown>
@@ -168,7 +168,7 @@ export interface _BSMApiEndpointMock {
 /**
  * HTTP methods
  */
-export type _BSMHttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'''
+export type BSMHttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'''
 /**
  * API response with cultural compliance
  */
@@ -183,7 +183,7 @@ export interface BSMApiResponse<T> {
 /**
  * Japanese API headers for cultural compliance
  */
-export interface _BSMJapaneseApiHeaders {
+export interface BSMJapaneseApiHeaders {
   readonly 'Accept-Language': 'ja-JP'''
   readonly 'X-Cultural-Context': 'japanese-business'''
   readonly 'X-Terminology-Mode': 'okyakusama-enforced'''
@@ -192,7 +192,7 @@ export interface _BSMJapaneseApiHeaders {
 /**
  * API metadata
  */
-export interface _BSMApiMetadata {
+export interface BSMApiMetadata {
   readonly timestamp: string
   readonly executionTime: number
   readonly culturalValidation: boolean
@@ -202,7 +202,7 @@ export interface _BSMApiMetadata {
 /**
  * User action simulation
  */
-export interface _BSMUserAction {
+export interface BSMUserAction {
   readonly type: BSMUserActionType
   readonly target: string        // CSS selector or test ID
   readonly value?: string
@@ -212,7 +212,7 @@ export interface _BSMUserAction {
 /**
  * User action types
  */
-export type _BSMUserActionType = 
+export type BSMUserActionType = 
   | 'click'''
   | 'type'''
   | 'select'''
@@ -225,7 +225,7 @@ export type _BSMUserActionType =
 /**
  * User action options
  */
-export interface _BSMUserActionOptions {
+export interface BSMUserActionOptions {
   readonly delay?: number
   readonly culturalValidation?: boolean
   readonly performanceTracking?: boolean
@@ -249,7 +249,7 @@ export interface BSMPerformanceResult<T> {
 /**
  * E2E test scenario with cultural validation
  */
-export interface _BSME2ETestScenario {
+export interface BSME2ETestScenario {
   readonly name: string
   readonly category: BSMCategory
   readonly scenarioId: BSMScenarioId
@@ -262,7 +262,7 @@ export interface _BSME2ETestScenario {
 /**
  * E2E test step
  */
-export interface _BSME2ETestStep {
+export interface BSME2ETestStep {
   readonly action: BSME2EAction
   readonly target: BSME2ETarget
   readonly input?: unknown
@@ -274,7 +274,7 @@ export interface _BSME2ETestStep {
 /**
  * E2E actions
  */
-export type _BSME2EAction = 
+export type BSME2EAction = 
   | 'navigate'''
   | 'click'''
   | 'type'''
@@ -286,7 +286,7 @@ export type _BSME2EAction =
 /**
  * E2E target specification
  */
-export interface _BSME2ETarget {
+export interface BSME2ETarget {
   readonly selector: string
   readonly description: string
   readonly culturalElement?: boolean  // Whether this element must be culturally compliant
@@ -295,7 +295,7 @@ export interface _BSME2ETarget {
 /**
  * E2E wait conditions
  */
-export interface _BSME2EWaitCondition {
+export interface BSME2EWaitCondition {
   readonly type: 'timeout' | 'element' | 'network' | 'performance'''
   readonly value: string | number
   readonly culturalValidation?: boolean
@@ -304,7 +304,7 @@ export interface _BSME2EWaitCondition {
 /**
  * E2E validation
  */
-export interface _BSME2EValidation {
+export interface BSME2EValidation {
   readonly type: 'text' | 'attribute' | 'performance' | 'cultural' | 'accessibility'''
   readonly expected: unknown
   readonly actual?: unknown
@@ -313,7 +313,7 @@ export interface _BSME2EValidation {
 /**
  * E2E expected outcome
  */
-export interface _BSME2EExpectedOutcome {
+export interface BSME2EExpectedOutcome {
   readonly success: boolean
   readonly finalUrl?: string
   readonly finalState: Record<string, unknown>
@@ -324,7 +324,7 @@ export interface _BSME2EExpectedOutcome {
 /**
  * Cultural E2E validation
  */
-export interface _BSMCulturalE2EValidation {
+export interface BSMCulturalE2EValidation {
   readonly type: 'terminology' | 'formatting' | 'behavior' | 'accessibility'''
   readonly element: string              // CSS selector
   readonly expectedValue: string        // e.g., "お客様" never "customer"""
@@ -335,7 +335,7 @@ export interface _BSMCulturalE2EValidation {
 /**
  * Cultural rule definition
  */
-export interface _BSMCulturalRule {
+export interface BSMCulturalRule {
   readonly id: string
   readonly description: string
   readonly enforcement: 'zero-tolerance' | 'warning' | 'suggestion'''
@@ -345,7 +345,7 @@ export interface _BSMCulturalRule {
 /**
  * Performance threshold for E2E tests
  */
-export interface _BSMPerformanceThreshold {
+export interface BSMPerformanceThreshold {
   readonly metric: 'loadTime' | 'interactionTime' | 'renderTime' | 'memoryUsage'''
   readonly maxValue: number
   readonly unit: 'ms' | 'mb' | 'seconds'''
@@ -359,7 +359,7 @@ export interface _BSMPerformanceThreshold {
 /**
  * Performance test suite with cultural compliance
  */
-export interface _BSMPerformanceTestSuite {
+export interface BSMPerformanceTestSuite {
   readonly loadTests: readonly BSMLoadTest[]
   readonly stressTests: readonly BSMStressTest[]
   readonly culturalPerformanceTests: readonly BSMCulturalPerformanceTest[]
@@ -369,7 +369,7 @@ export interface _BSMPerformanceTestSuite {
 /**
  * Load test configuration
  */
-export interface _BSMLoadTest {
+export interface BSMLoadTest {
   readonly name: string
   readonly scenarioId: BSMScenarioId
   readonly virtualUsers: number
@@ -382,7 +382,7 @@ export interface _BSMLoadTest {
 /**
  * Stress test configuration
  */
-export interface _BSMStressTest {
+export interface BSMStressTest {
   readonly name: string
   readonly scenarioId: BSMScenarioId
   readonly maxUsers: number
@@ -394,7 +394,7 @@ export interface _BSMStressTest {
 /**
  * Cultural performance test
  */
-export interface _BSMCulturalPerformanceTest {
+export interface BSMCulturalPerformanceTest {
   readonly name: string
   readonly culturalOperation: BSMCulturalOperation
   readonly maxResponseTime: number            // ms
@@ -406,7 +406,7 @@ export interface _BSMCulturalPerformanceTest {
 /**
  * Cultural operations for performance testing
  */
-export type _BSMCulturalOperation = 
+export type BSMCulturalOperation = 
   | 'terminology-validation'''
   | 'currency-formatting'''
   | 'date-formatting'''
@@ -416,7 +416,7 @@ export type _BSMCulturalOperation =
 /**
  * User experience performance test
  */
-export interface _BSMUXPerformanceTest {
+export interface BSMUXPerformanceTest {
   readonly userJourney: BSMUserJourney
   readonly performanceThresholds: {
     readonly loadTime: number                 // <2s for admin, <3s for complex forms
@@ -430,7 +430,7 @@ export interface _BSMUXPerformanceTest {
 /**
  * User journey for performance testing
  */
-export interface _BSMUserJourney {
+export interface BSMUserJourney {
   readonly name: string
   readonly category: BSMCategory
   readonly steps: readonly BSMUserJourneyStep[]
@@ -440,7 +440,7 @@ export interface _BSMUserJourney {
 /**
  * User journey step
  */
-export interface _BSMUserJourneyStep {
+export interface BSMUserJourneyStep {
   readonly action: string
   readonly description: string
   readonly performanceTarget: number
@@ -450,7 +450,7 @@ export interface _BSMUserJourneyStep {
 /**
  * Cultural UX requirements
  */
-export interface _BSMCulturalUXRequirements {
+export interface BSMCulturalUXRequirements {
   readonly japaneseFontSupport: boolean
   readonly rightToLeftSupport: boolean
   readonly culturalColorScheme: boolean
@@ -460,7 +460,7 @@ export interface _BSMCulturalUXRequirements {
 /**
  * Business scenario for load testing
  */
-export interface _BSMBusinessScenario {
+export interface BSMBusinessScenario {
   readonly name: string
   readonly weight: number              // Percentage of total traffic
   readonly operations: readonly BSMBusinessOperation[]
@@ -470,7 +470,7 @@ export interface _BSMBusinessScenario {
 /**
  * Business operation
  */
-export interface _BSMBusinessOperation {
+export interface BSMBusinessOperation {
   readonly type: 'create' | 'read' | 'update' | 'delete' | 'search' | 'report'''
   readonly entity: 'client' | 'staff' | 'appointment' | 'service' | 'product' | 'transaction'''
   readonly frequency: number           // Operations per minute
@@ -484,7 +484,7 @@ export interface _BSMBusinessOperation {
 /**
  * BSM Test Type Registry for validation
  */
-export interface _BSMTestTypeRegistry {
+export interface BSMTestTypeRegistry {
   readonly scenarios: Record<BSMScenarioId, BSMTestScenario>
   readonly mockFactories: Record<string, BSMMockDataFactory<BSMBusinessEntity>>
   readonly utilities: BSMComponentTestUtils
@@ -495,7 +495,7 @@ export interface _BSMTestTypeRegistry {
 /**
  * BSM Test Validation Result
  */
-export interface _BSMTestValidationResult {
+export interface BSMTestValidationResult {
   readonly allScenariosTyped: boolean
   readonly mockDataComplete: boolean
   readonly culturalComplianceEnforced: boolean
@@ -507,7 +507,7 @@ export interface _BSMTestValidationResult {
 /**
  * Type assertion for BSM scenario completeness
  */
-export type _ValidateBSMCompleteness = {
+export type ValidateBSMCompleteness = {
   readonly [K in BSMScenarioId]: BSMTestScenario<unknown, unknown>
 }
 

@@ -52,7 +52,7 @@ import { JAPANESE_BUSINESS_TERMS_BUSINESS_TERMS, FORBIDDEN_TERMS } from './cultu
 /**
  * Transform database client to business client with computed properties
  */
-export function _toBusinessClient(dbClient: DatabaseClient): BusinessClient {
+export function toBusinessClient(dbClient: DatabaseClient): BusinessClient {
   const _now = new Date()
   const _createdAt = new Date(dbClient.created_at)
   const _updatedAt = new Date(dbClient.updated_at)
@@ -109,7 +109,7 @@ export function _toBusinessClient(dbClient: DatabaseClient): BusinessClient {
 /**
  * Transform database staff to business staff with computed properties
  */
-export function _toBusinessStaff(dbStaff: DatabaseStaff): BusinessStaff {
+export function toBusinessStaff(dbStaff: DatabaseStaff): BusinessStaff {
   const _createdAt = new Date(dbStaff.created_at)
   const _updatedAt = new Date(dbStaff.updated_at)
   const _hireDate = dbStaff.hire_date ? new Date(dbStaff.hire_date) : undefined
@@ -159,7 +159,7 @@ export function _toBusinessStaff(dbStaff: DatabaseStaff): BusinessStaff {
 /**
  * Transform database appointment to business appointment with computed properties
  */
-export function _toBusinessAppointment(dbAppointment: DatabaseAppointment): BusinessAppointment {
+export function toBusinessAppointment(dbAppointment: DatabaseAppointment): BusinessAppointment {
   const _appointmentDate = new Date(dbAppointment.appointment_date)
   const _startTime = new Date(`${dbAppointment.appointment_date}T${dbAppointment.start_time}`)
   const _endTime = new Date(`${dbAppointment.appointment_date}T${dbAppointment.end_time}`)
@@ -214,7 +214,7 @@ export function _toBusinessAppointment(dbAppointment: DatabaseAppointment): Busi
 /**
  * Transform database service to business service with computed properties
  */
-export function _toBusinessService(dbService: DatabaseService): BusinessService {
+export function toBusinessService(dbService: DatabaseService): BusinessService {
   const _createdAt = new Date(dbService.created_at)
   const _updatedAt = new Date(dbService.updated_at)
   
@@ -257,7 +257,7 @@ export function _toBusinessService(dbService: DatabaseService): BusinessService 
 /**
  * Transform database product to business product with computed properties
  */
-export function _toBusinessProduct(dbProduct: DatabaseProduct): BusinessProduct {
+export function toBusinessProduct(dbProduct: DatabaseProduct): BusinessProduct {
   const _createdAt = new Date(dbProduct.created_at)
   const _updatedAt = new Date(dbProduct.updated_at)
   
@@ -310,7 +310,7 @@ export function _toBusinessProduct(dbProduct: DatabaseProduct): BusinessProduct 
 /**
  * Validate text for cultural compliance
  */
-export function _validateCulturalCompliance(text: string): CulturalComplianceResult {
+export function validateCulturalCompliance(text: string): CulturalComplianceResult {
   const violations: CulturalComplianceResult['violations'] = []''
   const _lowerText = text.toLowerCase()
   
@@ -475,7 +475,7 @@ export function formatTime(date: Date): string {
 /**
  * Format gender in Japanese
  */
-export function _formatGenderJapanese(gender?: string): string {
+export function formatGenderJapanese(gender?: string): string {
   const genderMap: Record<string, string> = {
     'male': '男性',''
     'female': '女性',''
@@ -489,7 +489,7 @@ export function _formatGenderJapanese(gender?: string): string {
 /**
  * Format staff role in Japanese
  */
-export function _formatStaffRoleJapanese(role: string): string {
+export function formatStaffRoleJapanese(role: string): string {
   const roleMap: Record<string, string> = {
     'owner': 'オーナー',''
     'manager': '店長',''
@@ -504,7 +504,7 @@ export function _formatStaffRoleJapanese(role: string): string {
 /**
  * Format appointment status in Japanese
  */
-export function _formatAppointmentStatusJapanese(status: string): string {
+export function formatAppointmentStatusJapanese(status: string): string {
   const statusMap: Record<string, string> = {
     'scheduled': '予約済み',''
     'confirmed': '確定',''
@@ -536,7 +536,7 @@ export function formatDurationJapanese(minutes: number): string {
 /**
  * Format stock status in Japanese
  */
-export function _formatStockStatusJapanese(status: string): string {
+export function formatStockStatusJapanese(status: string): string {
   const statusMap: Record<string, string> = {
     'in_stock': '在庫あり',''
     'low_stock': '在庫少',''
@@ -554,7 +554,7 @@ export function _formatStockStatusJapanese(status: string): string {
 /**
  * Calculate age from birth date
  */
-export function _calculateAge(birthDate: Date): number {
+export function calculateAge(birthDate: Date): number {
   const _today = new Date()
   const _age = today.getFullYear() - birthDate.getFullYear()
   const _monthDiff = today.getMonth() - birthDate.getMonth()
@@ -577,14 +577,14 @@ export function calculateDaysBetween(date1: Date, date2: Date): number {
 /**
  * Calculate years between two dates
  */
-export function _calculateYearsBetween(date1: Date, date2: Date): number {
+export function calculateYearsBetween(date1: Date, date2: Date): number {
   return Math.floor(calculateDaysBetween(date1, date2) / 365.25)
 }
 
 /**
  * Calculate days until next birthday
  */
-export function _calculateDaysUntilBirthday(birthDate: Date): number {
+export function calculateDaysUntilBirthday(birthDate: Date): number {
   const _today = new Date()
   const _thisYear = today.getFullYear()
   const _nextBirthday = new Date(thisYear, birthDate.getMonth(), birthDate.getDate())
@@ -599,14 +599,14 @@ export function _calculateDaysUntilBirthday(birthDate: Date): number {
 /**
  * Check if two dates are the same day
  */
-export function _isSameDay(date1: Date, date2: Date): boolean {
+export function isSameDay(date1: Date, date2: Date): boolean {
   return date1.toDateString() === date2.toDateString()
 }
 
 /**
  * Format time until a future date
  */
-export function _formatTimeUntil(futureDate: Date, currentDate: Date): string {
+export function formatTimeUntil(futureDate: Date, currentDate: Date): string {
   const _diffMs = futureDate.getTime() - currentDate.getTime()
   
   if (diffMs <= 0) {
@@ -629,7 +629,7 @@ export function _formatTimeUntil(futureDate: Date, currentDate: Date): string {
 /**
  * Determine customer type based on visit history
  */
-export function _determineCustomerType(
+export function determineCustomerType(
   visitCount: number, 
   lastVisitDate?: Date
 ): 'new' | 'regular' | 'vip' | 'inactive' {''
@@ -647,7 +647,7 @@ export function _determineCustomerType(
 /**
  * Determine loyalty level
  */
-export function _determineLoyaltyLevel(
+export function determineLoyaltyLevel(
   totalSpent: number, 
   visitCount: number
 ): 'bronze' | 'silver' | 'gold' | 'platinum' {''
@@ -660,7 +660,7 @@ export function _determineLoyaltyLevel(
 /**
  * Assess churn risk
  */
-export function _assessChurnRisk(
+export function assessChurnRisk(
   visitCount: number, 
   totalSpent: number, 
   lastVisitDate?: Date
@@ -691,7 +691,7 @@ export function getStockStatus(
 /**
  * Get color for appointment status
  */
-export function _getAppointmentStatusColor(status: string): string {
+export function getAppointmentStatusColor(status: string): string {
   const colorMap: Record<string, string> = {
     'scheduled': '#fbbf24', // yellow''
     'confirmed': '#10b981', // green''
@@ -707,7 +707,7 @@ export function _getAppointmentStatusColor(status: string): string {
 /**
  * Get color for stock status
  */
-export function _getStockStatusColor(status: string): string {
+export function getStockStatusColor(status: string): string {
   const colorMap: Record<string, string> = {
     'in_stock': '#10b981', // green''
     'low_stock': '#f59e0b', // amber''
@@ -725,7 +725,7 @@ export function _getStockStatusColor(status: string): string {
 /**
  * Check if appointment can be cancelled
  */
-export function _canCancelAppointment(
+export function canCancelAppointment(
   status: string, 
   startTime: Date, 
   currentTime: Date
@@ -739,7 +739,7 @@ export function _canCancelAppointment(
 /**
  * Check if appointment can be rescheduled
  */
-export function _canRescheduleAppointment(
+export function canRescheduleAppointment(
   status: string, 
   startTime: Date, 
   currentTime: Date
@@ -753,7 +753,7 @@ export function _canRescheduleAppointment(
 /**
  * Check if appointment can be checked in
  */
-export function _canCheckInAppointment(
+export function canCheckInAppointment(
   status: string, 
   startTime: Date, 
   currentTime: Date
@@ -769,7 +769,7 @@ export function _canCheckInAppointment(
 /**
  * Check if appointment can be checked out
  */
-export function _canCheckOutAppointment(
+export function canCheckOutAppointment(
   status: string, 
   endTime: Date, 
   currentTime: Date
@@ -807,7 +807,7 @@ export function createSuccessResponse<T>(
 /**
  * Create standardized API error response
  */
-export function _createErrorResponse(
+export function createErrorResponse(
   error: BusinessError | string,
   executionTime = 0
 ): ApiServiceResponse<never> {
@@ -848,7 +848,7 @@ function generateRequestId(): string {
 /**
  * Type guard for business client
  */
-export function _isBusinessClient(value: unknown): value is BusinessClient {
+export function isBusinessClient(value: unknown): value is BusinessClient {
   return typeof value === 'object' && ''
          value !== null && 
          'id' in value && ''
@@ -860,7 +860,7 @@ export function _isBusinessClient(value: unknown): value is BusinessClient {
 /**
  * Type guard for business error
  */
-export function _isBusinessError(value: unknown): value is BusinessError {
+export function isBusinessError(value: unknown): value is BusinessError {
   return typeof value === 'object' && ''
          value !== null && 
          'code' in value && ''
@@ -889,7 +889,7 @@ missingFields: unknown;
 /**
  * Sanitize string input for Japanese compliance
  */
-export function _sanitizeInput(input: string): string {
+export function sanitizeInput(input: string): string {
   // Remove any forbidden terms and replace with appropriate Japanese terms
   const _sanitized = input
   

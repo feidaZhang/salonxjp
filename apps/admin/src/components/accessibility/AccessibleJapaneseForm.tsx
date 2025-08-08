@@ -14,16 +14,16 @@
  * - お客様 terminology throughout accessibility features
  */
 
-'use client
-import React, { useRef, _useEffect, _useState, _useCallback } from 'react
-import { Input } from '@/components/ui/input
-import { Label } from '@/components/ui/label
-import { Button } from '@/components/ui/button
-import { Select, _SelectContent, _SelectItem, _SelectTrigger, _SelectValue } from '@/components/ui/select
-import { Alert, _AlertDescription } from '@/components/ui/alert
-import { validateJapaneseCompliance, _formatJapanesePhoneNumber, _JAPANESE_TERMS } from '@/lib/culturalCompliance
-import { AlertTriangle, _CheckCircle, _Eye, _EyeOff } from 'lucide-react
-interface _AccessibleFieldProps {
+'use client'
+import React, { useRef, _useEffect, _useState, _useCallback } from 'react'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Button } from '@/components/ui/button'
+import { Select, _SelectContent, _SelectItem, _SelectTrigger, _SelectValue } from '@/components/ui/select'
+import { Alert, _AlertDescription } from '@/components/ui/alert'
+import { validateJapaneseCompliance, _formatJapanesePhoneNumber, _JAPANESE_TERMS } from '@/lib/culturalCompliance'
+import { AlertTriangle, _CheckCircle, _Eye, _EyeOff } from 'lucide-react'
+interface AccessibleFieldProps {
   id:  string
   label) => void
   onBlur?: () => void
@@ -37,7 +37,7 @@ interface _AccessibleFieldProps {
   autoComplete?: string
 }
 
-interface _AccessibleSelectProps {
+interface AccessibleSelectProps {
   id: string
   label: string
   value: string
@@ -50,7 +50,7 @@ interface _AccessibleSelectProps {
   ariaDescriptions?: string[]
 }
 
-interface _FormErrorSummaryProps {
+interface FormErrorSummaryProps {
   errors: Record<string, string>
   culturalContext?: string
 }
@@ -212,7 +212,7 @@ function announceToScreenReader(message:  string), 'polite')
 }
 
 // Hook for managing form accessibility
-export function _useAccessibleForm() {
+export function useAccessibleForm() {
   const [focusedField, setFocusedField] =  useState<string | null>(null)
   const [announcements, setAnnouncements] = useState<string[]>([])
 

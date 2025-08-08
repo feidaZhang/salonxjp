@@ -12,13 +12,13 @@ import type { SalonData } from '@/types';
  * - Comprehensive logging for security monitoring
  */
 
-import DOMPurify from 'isomorphic-dompurify
-import validator from 'validator
+import DOMPurify from 'isomorphic-dompurify'
+import validator from 'validator'
 // ==============================================================================
 // TYPES & INTERFACES
 // ==============================================================================
 
-export interface _ValidationRule {
+export interface ValidationRule {
   required?: boolean
   minLength?: number
   maxLength?: number
@@ -404,7 +404,7 @@ export function sanitizeInput(
 /**
  * Validate salon-specific business data
  */
-export function _validateSalonData(data: Record<string, unknown>): ValidationResult {
+export function validateSalonData(data: Record<string, unknown>): ValidationResult {
   const result: ValidationResult = {
     isValid: true,
     errors: [],
@@ -474,7 +474,7 @@ export function _validateSalonData(data: Record<string, unknown>): ValidationRes
 /**
  * Validate staff member data
  */
-export function _validateStaffData(data: Record<string, unknown>): ValidationResult {
+export function validateStaffData(data: Record<string, unknown>): ValidationResult {
   const result: ValidationResult = {
     isValid: true,
     errors: [],
@@ -519,7 +519,7 @@ export function _validateStaffData(data: Record<string, unknown>): ValidationRes
 /**
  * Validate financial settings (critical security)
  */
-export function _validateFinancialData(data: Record<string, unknown>): ValidationResult {
+export function validateFinancialData(data: Record<string, unknown>): ValidationResult {
   const result: ValidationResult = {
     isValid: true,
     errors: [],
@@ -566,7 +566,7 @@ export function _validateFinancialData(data: Record<string, unknown>): Validatio
 /**
  * Validate uploaded files for security
  */
-export function _validateFileUpload(
+export function validateFileUpload(
   file: File,
   options: {
     maxSize?: number // in bytes
@@ -653,7 +653,7 @@ export function prepareForDatabase(data: Record<string, unknown>): Record<string
 /**
  * Generate security report for validation results
  */
-export function _generateSecurityReport(results: ValidationResult[]): {
+export function generateSecurityReport(results: ValidationResult[]): {
   totalChecks: number
   passed: number
   failed: number

@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils"
 // TYPES
 // =============================================================================
 
-export interface _TimePickerProps {
+export interface TimePickerProps {
   value?: string // HH) => void
   placeholder?: string
   disabled?: boolean
@@ -108,7 +108,7 @@ export function timeToMinutes(time: string): number {
 /**
  * Convert minutes since midnight to time string
  */
-export function _minutesToTime(minutes: number): string {
+export function minutesToTime(minutes: number): string {
   const hours = Math.floor(minutes / 60)
   const mins = minutes % 60
   return `${hours.toString().padStart(2, '0')}:${mins.toString().padStart(2, '0')}`
@@ -117,7 +117,7 @@ export function _minutesToTime(minutes: number): string {
 /**
  * Validate that end time is after start time
  */
-export function _validateTimeRange(startTime: string, endTime: string): boolean {
+export function validateTimeRange(startTime: string, endTime: string): boolean {
   if (!isValidTimeFormat(startTime) || !isValidTimeFormat(endTime)) {
     return false
   }
@@ -128,7 +128,7 @@ export function _validateTimeRange(startTime: string, endTime: string): boolean 
 /**
  * Get next available time slot
  */
-export function _getNextTimeSlot(currentTime: string, interval: number = 30): string {
+export function getNextTimeSlot(currentTime: string, interval: number = 30): string {
   if (!isValidTimeFormat(currentTime)) return "09:00"
   
   const currentMinutes = timeToMinutes(currentTime)
@@ -145,7 +145,7 @@ export function _getNextTimeSlot(currentTime: string, interval: number = 30): st
 /**
  * Format time for Japanese display (already in 24-hour format)
  */
-export function _formatJapaneseTime(time: string): string {
+export function formatJapaneseTime(time: string): string {
   if (!isValidTimeFormat(time)) return time
   return time // Already in HH:MM format suitable for Japanese business
 }

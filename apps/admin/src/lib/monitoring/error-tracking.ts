@@ -10,7 +10,7 @@
  * - Multi-tenant error isolation
  */
 
-import { logger } from './production-logger
+import { logger } from './production-logger'
 // Error Categories
 export enum ErrorCategory {
   SYSTEM =  'system', _APPLICATION =  'application', _USER_INPUT =  'user_input', _NETWORK =  'network', _DATABASE =  'database', _AUTHENTICATION =  'authentication', _AUTHORIZATION =  'authorization', _BUSINESS_LOGIC =  'business_logic', _INTEGRATION =  'integration', _PERFORMANCE =  'performance'
@@ -273,7 +273,7 @@ export class ErrorTracker {
 /**
  * Create error boundary wrapper for React components
  */
-export function _createErrorBoundary(
+export function createErrorBoundary(
   componentName:  string, _fallbackComponent?: React.ComponentType
 ) {
   return {

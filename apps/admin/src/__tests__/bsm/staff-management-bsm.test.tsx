@@ -1,10 +1,10 @@
 import userEvent from '@testing-library/user-event';
 import '@testing-library/jest-dom';
-import React from 'react
+import React from 'react'
 import { screen, waitFor } from '@testing-library/react'
 import { renderWithProviders, mockSalonData , measureAsyncPerformance } from '../test-utils'
 // Type definitions for staff management testing
-interface _StaffMember {
+interface StaffMember {
   id: string
   familyName: string
   givenName: string
@@ -13,14 +13,14 @@ interface _StaffMember {
   salonId?: string
 }
 
-interface _StaffFormData {
+interface StaffFormData {
   familyName: string
   givenName: string
   role: string
   commissionRate: string
 }
 
-interface _Transaction {
+interface Transaction {
   serviceAmount: number
   productAmount?: number
 }

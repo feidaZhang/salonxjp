@@ -13,19 +13,19 @@
  * - Cultural compliance with Japanese terminology
  */
 
-'use client
-import React from 'react
-import { Card, _CardContent, _CardHeader, _CardTitle } from '@/components/ui/card
-import { Badge } from '@/components/ui/badge
-import { Button } from '@/components/ui/button
-import { Skeleton } from '@/components/ui/skeleton
-import { Check, _AlertCircle, _X, _Clock, _ChevronRight, _Loader2 } from 'lucide-react
-import { cn } from '@/lib/utils
+'use client'
+import React from 'react'
+import { Card, _CardContent, _CardHeader, _CardTitle } from '@/components/ui/card'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Skeleton } from '@/components/ui/skeleton'
+import { Check, _AlertCircle, _X, _Clock, _ChevronRight, _Loader2 } from 'lucide-react'
+import { cn } from '@/lib/utils'
 /**
  * Status configuration with Japanese labels and styling
  */
-export type _SettingsStatus = 'connected' | 'disconnected' | 'error' | 'pending'
-interface _StatusConfig {
+export type SettingsStatus = 'connected' | 'disconnected' | 'error' | 'pending'
+interface StatusConfig {
   label:  string
   variant, _StatusConfig> = {
   connected:  {

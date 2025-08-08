@@ -11,20 +11,20 @@
  * - Service preference analysis
  */
 
-'use client
-import React, { useState } from 'react
-import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Select, _SelectContent, _SelectItem, _SelectTrigger, _SelectValue } from '@/components/ui/select
-import { Users, _Crown, _Star, _UserCheck, _TrendingUp, _AlertTriangle, _Calendar, _Heart, _Target } from 'lucide-react
-import { DateRangeSelector } from '@/components/reports/DateRangeSelector
-import { ExportButton } from '@/components/reports/ExportButton
-import { RefreshButton } from '@/components/reports/RefreshButton
-import { LoadingStates } from '@/components/reports/LoadingStates
-import { ErrorBoundary } from '@/components/reports/ErrorBoundary
-import { MetricsCard } from '@/components/reports/MetricsCard
-import { useCustomerInsights } from '@/hooks/reports/useCustomerInsights
-interface _CustomerInsightsFilters {
+'use client'
+import React, { useState } from 'react'
+import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Select, _SelectContent, _SelectItem, _SelectTrigger, _SelectValue } from '@/components/ui/select'
+import { Users, _Crown, _Star, _UserCheck, _TrendingUp, _AlertTriangle, _Calendar, _Heart, _Target } from 'lucide-react'
+import { DateRangeSelector } from '@/components/reports/DateRangeSelector'
+import { ExportButton } from '@/components/reports/ExportButton'
+import { RefreshButton } from '@/components/reports/RefreshButton'
+import { LoadingStates } from '@/components/reports/LoadingStates'
+import { ErrorBoundary } from '@/components/reports/ErrorBoundary'
+import { MetricsCard } from '@/components/reports/MetricsCard'
+import { useCustomerInsights } from '@/hooks/reports/useCustomerInsights'
+interface CustomerInsightsFilters {
   startDate:  string
   endDate, _label:  '全てのお客様', _icon:  <Users className="h-4 w-4" />, _color:  'slate' }, { value:  'vip', _label:  'VIPお客様', _icon:  <Crown className="h-4 w-4" />, _color:  'yellow' }, { value:  'premium', _label:  'プレミアムお客様', _icon:  <Star className="h-4 w-4" />, _color:  'purple' }, { value:  'regular', _label:  '常連のお客様', _icon:  <UserCheck className="h-4 w-4" />, _color:  'blue' }, { value:  'occasional', _label:  '時々来店のお客様', _icon:  <Calendar className="h-4 w-4" />, _color:  'green' }, { value:  'at-risk', _label:  '離反リスクお客様', _icon:  <AlertTriangle className="h-4 w-4" />, _color:  'red' }
 ]

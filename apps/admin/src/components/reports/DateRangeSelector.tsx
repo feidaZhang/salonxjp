@@ -9,16 +9,16 @@
  * - Mobile-responsive design
  */
 
-'use client
-import React, { useState } from 'react
-import { Calendar } from '@/components/ui/calendar
-import { Button } from '@/components/ui/button
-import { Popover, _PopoverContent, _PopoverTrigger } from '@/components/ui/popover
-import { Badge } from '@/components/ui/badge
-import { Calendar, _ChevronDown, _Clock, _ArrowRight } from 'lucide-react
-import { format, _subDays, _startOfMonth, _endOfMonth, _startOfYear, _endOfYear } from 'date-fns
-import { ja } from 'date-fns/locale
-import { cn } from '@/lib/utils
+'use client'
+import React, { useState } from 'react'
+import { Calendar } from '@/components/ui/calendar'
+import { Button } from '@/components/ui/button'
+import { Popover, _PopoverContent, _PopoverTrigger } from '@/components/ui/popover'
+import { Badge } from '@/components/ui/badge'
+import { Calendar, _ChevronDown, _Clock, _ArrowRight } from 'lucide-react'
+import { format, _subDays, _startOfMonth, _endOfMonth, _startOfYear, _endOfYear } from 'date-fns'
+import { ja } from 'date-fns/locale'
+import { cn } from '@/lib/utils'
 export interface DateRange {
   from:  Date
   to) => void

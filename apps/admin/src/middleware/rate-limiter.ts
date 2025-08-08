@@ -326,7 +326,7 @@ export async function _isSystemUnderLoad(): Promise<boolean> {
 /**
  * Seasonal scaling adjustments for Japanese holidays
  */
-export function _getSeasonalMultiplier(): number {
+export function getSeasonalMultiplier(): number {
   const _now = new Date();
   const _month = now.getMonth() + 1;
   const _date = now.getDate();
@@ -352,7 +352,7 @@ export function _getSeasonalMultiplier(): number {
 /**
  * Export rate limiting utilities
  */
-export const _rateLimitUtils = {
+export const rateLimitUtils = {
   getJapaneseTimeInfo,
   calculateAdjustedLimits,
   checkAbusePatterns,

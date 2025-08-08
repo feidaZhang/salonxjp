@@ -9,7 +9,7 @@
  * - Zero 'any' types throughout
  */
 
-import { z } from 'zod
+import { z } from 'zod'
 // ============================================================================
 // INVENTORY REQUEST VALIDATION SCHEMAS
 // ============================================================================
@@ -258,7 +258,7 @@ export function validateQueryParams<T>(
 /**
  * Business rule validation for inventory operations
  */
-export function _validateInventoryBusinessRules(
+export function validateInventoryBusinessRules(
   data: z.infer<typeof StockUpdateRequestSchema>,
   currentStock?: number
 ): ValidationResult<z.infer<typeof StockUpdateRequestSchema>> {
@@ -323,7 +323,7 @@ export function _validateInventoryBusinessRules(
 /**
  * Business rule validation for service operations
  */
-export function _validateServiceBusinessRules(
+export function validateServiceBusinessRules(
   data: z.infer<typeof ServiceRequestSchema>
 ): ValidationResult<z.infer<typeof ServiceRequestSchema>> {
   const issues: Array<{ path: string[], message: string, code: string }> = []
@@ -384,11 +384,11 @@ export function _validateServiceBusinessRules(
 // TYPE EXPORTS
 // ============================================================================
 
-export type _StockUpdateRequest = z.infer<typeof StockUpdateRequestSchema>
-export type _BatchStockUpdateRequest = z.infer<typeof BatchStockUpdateRequestSchema>
-export type _InventoryMovementRequest = z.infer<typeof InventoryMovementRequestSchema>
-export type _ServiceRequest = z.infer<typeof ServiceRequestSchema>
-export type _ServiceCategoryRequest = z.infer<typeof ServiceCategoryRequestSchema>
-export type _ProductRequest = z.infer<typeof ProductRequestSchema>
-export type _InventoryQuery = z.infer<typeof InventoryQuerySchema>
-export type _ServiceQuery = z.infer<typeof ServiceQuerySchema>
+export type StockUpdateRequest = z.infer<typeof StockUpdateRequestSchema>
+export type BatchStockUpdateRequest = z.infer<typeof BatchStockUpdateRequestSchema>
+export type InventoryMovementRequest = z.infer<typeof InventoryMovementRequestSchema>
+export type ServiceRequest = z.infer<typeof ServiceRequestSchema>
+export type ServiceCategoryRequest = z.infer<typeof ServiceCategoryRequestSchema>
+export type ProductRequest = z.infer<typeof ProductRequestSchema>
+export type InventoryQuery = z.infer<typeof InventoryQuerySchema>
+export type ServiceQuery = z.infer<typeof ServiceQuerySchema>

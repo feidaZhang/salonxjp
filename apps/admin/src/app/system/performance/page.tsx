@@ -15,19 +15,19 @@
  * - Mobile responsive: Optimized for tablet salon administration
  */
 
-'use client
-import React, { useState, useEffect, useCallback } from 'react
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card
-import { Badge } from '@/components/ui/badge
-import { Button } from '@/components/ui/button
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert
-import { Skeleton } from '@/components/ui/skeleton
-import { Activity, Database, Zap, AlertTriangle, CheckCircle, XCircle, TrendingUp, TrendingDown, RefreshCw, Settings, BarChart3, Clock, Wifi, WifiOff } from 'lucide-react
-import { getPerformanceAnalytics } from '@/lib/performance/query-optimization
-import { getRealtimePerformanceStats } from '@/lib/performance/realtime-optimization
-import { useRealTimeStockUpdates } from '@/lib/realtime/stock-updates
-import { useSubscriptionManager } from '@/lib/realtime/subscription-manager
+'use client'
+import React, { useState, useEffect, useCallback } from 'react'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
+import { Skeleton } from '@/components/ui/skeleton'
+import { Activity, Database, Zap, AlertTriangle, CheckCircle, XCircle, TrendingUp, TrendingDown, RefreshCw, Settings, BarChart3, Clock, Wifi, WifiOff } from 'lucide-react'
+import { getPerformanceAnalytics } from '@/lib/performance/query-optimization'
+import { getRealtimePerformanceStats } from '@/lib/performance/realtime-optimization'
+import { useRealTimeStockUpdates } from '@/lib/realtime/stock-updates'
+import { useSubscriptionManager } from '@/lib/realtime/subscription-manager'
 // ============================================================================
 // JAPANESE PERFORMANCE MESSAGES
 // ============================================================================

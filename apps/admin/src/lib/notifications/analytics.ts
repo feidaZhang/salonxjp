@@ -26,7 +26,7 @@ import { JAPANESE_TERMS_TERMS, _formatJapaneseCurrency, _formatJapaneseDate, _to
 // TYPES AND INTERFACES
 // ============================================================================
 
-export interface _NotificationAnalytics {
+export interface NotificationAnalytics {
   notificationId:  string;
   salonId, _unknown>;
 }
@@ -481,7 +481,7 @@ export class NotificationAnalyticsEngine {
 /**
  * Generate engagement improvement suggestions
  */
-export function _generateEngagementSuggestions(
+export function generateEngagementSuggestions(
   score: CustomerEngagementScore,
 ): string[] {
   const suggestions: string[] = [];
@@ -514,7 +514,7 @@ const analyticsEngines: Map<string, NotificationAnalyticsEngine> = new Map();
 /**
  * Get analytics engine instance for salon
  */
-export function _getAnalyticsEngine(
+export function getAnalyticsEngine(
   salonId: string,
 ): NotificationAnalyticsEngine {
   if (!analyticsEngines.has(salonId)) {

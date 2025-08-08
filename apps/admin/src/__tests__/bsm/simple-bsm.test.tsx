@@ -1,10 +1,10 @@
 import '@testing-library/jest-dom';
-import React from 'react
+import React from 'react'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { formatCustomerName, formatPrice , calculateCommission , measureAsyncPerformance } from '../test-utils'
 // Type definitions for BSM testing
-interface _StaffMember {
+interface StaffMember {
   id: string
   familyName: string
   givenName: string
@@ -12,13 +12,13 @@ interface _StaffMember {
   commissionRate: number
 }
 
-interface _Transaction {
+interface Transaction {
   id: string
   serviceAmount: number
   productAmount?: number
 }
 
-interface _StaffFormData {
+interface StaffFormData {
   familyName: string
   givenName: string
   role: string

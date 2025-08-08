@@ -15,21 +15,21 @@
  * - Professional naming (no Marvel references)
  */
 
-'use client
-import React, { useState } from 'react
-import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Badge } from '@/components/ui/badge
-import { DollarSign, _Calendar, _TrendingUp, _Calculator, _Loader2, _AlertCircle, _RefreshCw, _Eye, _History, _CheckCircle, _Clock, _XCircle } from 'lucide-react
-import { useQuery, _useMutation, _useQueryClient } from '@tanstack/react-query
-import { getCommissionHistory, _getUnpaidCommission, _calculateMonthlyCommission, _saveCommissionHistory, _formatCommissionAmount, _formatCommissionRate, _getCurrentMonth, _COMMISSION_TERMS_TERMS, _type CommissionHistoryRecord CommissionHistoryRecord, _type MonthlyCommissionData } from '@/lib/commission/calculationEngine
-import { useAuth } from '@/lib/supabase/auth
-import { cn } from '@/lib/utils
+'use client'
+import React, { useState } from 'react'
+import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { DollarSign, _Calendar, _TrendingUp, _Calculator, _Loader2, _AlertCircle, _RefreshCw, _Eye, _History, _CheckCircle, _Clock, _XCircle } from 'lucide-react'
+import { useQuery, _useMutation, _useQueryClient } from '@tanstack/react-query'
+import { getCommissionHistory, _getUnpaidCommission, _calculateMonthlyCommission, _saveCommissionHistory, _formatCommissionAmount, _formatCommissionRate, _getCurrentMonth, _COMMISSION_TERMS_TERMS, _type CommissionHistoryRecord CommissionHistoryRecord, _type MonthlyCommissionData } from '@/lib/commission/calculationEngine'
+import { useAuth } from '@/lib/supabase/auth'
+import { cn } from '@/lib/utils'
 // ============================================================================
 // TYPE DEFINITIONS
 // ============================================================================
 
-interface _CommissionHistoryProps {
+interface CommissionHistoryProps {
   staffId:  string
   staffName?, _isLatest =  false 
 }) => {

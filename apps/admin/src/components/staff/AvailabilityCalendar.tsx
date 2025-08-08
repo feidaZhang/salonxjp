@@ -11,25 +11,25 @@
  * - Click-to-edit schedule functionality
  */
 
-'use client
-import React, { useState, useMemo } from 'react
-import { Clock, User, Coffee, AlertCircle, Edit } from 'lucide-react
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Badge } from '@/components/ui/badge
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog
-import { Input } from '@/components/ui/input
-import { Label } from '@/components/ui/label
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select
-import { useUpsertStaffSchedule, type DailyScheduleView DailyScheduleView, type ScheduleFormData ScheduleFormData, type StaffScheduleData StaffScheduleData, type StaffBreakData } from '@/hooks/useStaffSchedule
-import { generateTimeSlots, isTimeSlotBlocked, getBreakDisplayName, formatBreakDuration, SCHEDULE_TERMS } from '@/lib/holidays/japaneseHolidays
-import { cn } from '@/lib/utils
-import { toast } from '@/lib/toast
+'use client'
+import React, { useState, useMemo } from 'react'
+import { Clock, User, Coffee, AlertCircle, Edit } from 'lucide-react'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { useUpsertStaffSchedule, type DailyScheduleView DailyScheduleView, type ScheduleFormData ScheduleFormData, type StaffScheduleData StaffScheduleData, type StaffBreakData } from '@/hooks/useStaffSchedule'
+import { generateTimeSlots, isTimeSlotBlocked, getBreakDisplayName, formatBreakDuration, SCHEDULE_TERMS } from '@/lib/holidays/japaneseHolidays'
+import { cn } from '@/lib/utils'
+import { toast } from '@/lib/toast'
 // =============================================================================
 // TYPES
 // =============================================================================
 
-interface _AvailabilityCalendarProps {
+interface AvailabilityCalendarProps {
   date: Date
   dailyView: DailyScheduleView | undefined
   onStaffSelect?: (staffId:  string) => void
@@ -37,7 +37,7 @@ interface _AvailabilityCalendarProps {
   className?: string
 }
 
-interface _TimeSlotProps {
+interface TimeSlotProps {
   time: string
   staffId: string
   staffName: string
@@ -52,7 +52,7 @@ interface _TimeSlotProps {
   onClick: () => void
 }
 
-interface _ScheduleEditModalProps {
+interface ScheduleEditModalProps {
   isOpen: boolean
   onClose: () => void
   staffId: string
@@ -164,7 +164,7 @@ export function AvailabilityCalendar({
 // STAFF HEADER COMPONENT
 // =============================================================================
 
-interface _StaffHeaderProps {
+interface StaffHeaderProps {
   staff:  { id) => void
   onEdit: () => void
 }

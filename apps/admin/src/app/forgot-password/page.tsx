@@ -9,22 +9,22 @@
  * - Integration with Supabase auth
  */
 
-'use client
-import React, { useState } from 'react
-import Link from 'next/link
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Input } from '@/components/ui/input
-import { Label } from '@/components/ui/label
-import { useAuth } from '@/lib/supabase/auth
-import { JAPANESE_TERMS } from '@salonx/japanese-compliance
-import { cn } from '@/lib/utils
-import { AlertCircle, Loader2, Mail, ArrowLeft, CheckCircle } from 'lucide-react
-interface _ForgotPasswordFormData {
+'use client'
+import React, { useState } from 'react'
+import Link from 'next/link'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { useAuth } from '@/lib/supabase/auth'
+import { JAPANESE_TERMS } from '@salonx/japanese-compliance'
+import { cn } from '@/lib/utils'
+import { AlertCircle, Loader2, Mail, ArrowLeft, CheckCircle } from 'lucide-react'
+interface ForgotPasswordFormData {
   email: string
 }
 
-interface _ForgotPasswordFormErrors {
+interface ForgotPasswordFormErrors {
   email?: string
   general?: string
 }

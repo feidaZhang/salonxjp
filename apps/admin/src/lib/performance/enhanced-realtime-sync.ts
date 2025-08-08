@@ -19,8 +19,8 @@
  * - Connection reliability: >99.5% uptime with auto-recovery
  */
 
-import { createClient, SupabaseClient } from '@supabase/supabase-js
-import { multiLevelCacheManager } from './multi-level-caching
+import { createClient, SupabaseClient } from '@supabase/supabase-js'
+import { multiLevelCacheManager } from './multi-level-caching'
 // ============================================================================
 // INTERFACES & TYPES
 // ============================================================================
@@ -65,7 +65,7 @@ export interface OfflineOperation {
   status: 'pending' | 'processing' | 'completed' | 'failed'
 }
 
-export interface _ConnectionStats {
+export interface ConnectionStats {
   isConnected: boolean
   latency: number
   reconnectCount: number
@@ -497,7 +497,7 @@ export const enhancedRealtimeSyncManager = new EnhancedRealtimeSyncManager()
 // CONVENIENCE HOOKS
 // ============================================================================
 
-import { useEffect, _useRef, _useCallback } from 'react
+import { useEffect, _useRef, _useCallback } from 'react'
 /**
  * Hook for subscribing to realtime updates
  */
@@ -548,7 +548,7 @@ export function useRealtimeSubscription<T>(
 /**
  * Hook for monitoring realtime connection status
  */
-export function _useRealtimeConnectionStatus() {
+export function useRealtimeConnectionStatus() {
   const [stats, setStats] =  React.useState<ConnectionStats>(
     enhancedRealtimeSyncManager.getConnectionStats()
   )

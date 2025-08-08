@@ -11,10 +11,10 @@
  * - Immutable audit records with tamper detection
  */
 
-import { createClient } from '@/lib/supabase/client
-import { createServerClient } from '@/lib/supabase/server
+import { createClient } from '@/lib/supabase/client'
+import { createServerClient } from '@/lib/supabase/server'
 // Type definitions for audit system
-export interface _AuditLogEntry {
+export interface AuditLogEntry {
   salonId: string
   userId: string
   action: 'CREATE' | 'UPDATE' | 'DELETE' | 'BATCH_UPDATE' | 'VIEW' | 'EXPORT'
@@ -33,7 +33,7 @@ export interface _AuditLogEntry {
   }
 }
 
-export interface _AuditQueryOptions {
+export interface AuditQueryOptions {
   resource?: string
   resourceId?: string
   userId?: string

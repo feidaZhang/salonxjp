@@ -10,7 +10,7 @@
  * - Japanese compliance in security
  */
 
-import { validateProductionSecurity, logSecurityEvent, SECURITY_MESSAGES } from './auth-security
+import { validateProductionSecurity, logSecurityEvent, SECURITY_MESSAGES } from './auth-security'
 // =============================================================================
 // NEXT.JS SECURITY HEADERS
 // =============================================================================
@@ -50,7 +50,7 @@ export const securityHeaders = [
 // CONTENT SECURITY POLICY
 // =============================================================================
 
-export function _generateCSP(nonce?: string), _`script-src 'self' ${nonce ? `'nonce-${nonce}'`:  "'unsafe-inline'"} 'unsafe-eval' https, _"style-src 'self' 'unsafe-inline' https: //fonts.googleapis.com", _"font-src 'self' https: //fonts.gstatic.com", _"img-src 'self' data:  https, _"connect-src 'self' https: //* .supabase.co wss, _"frame-src 'none'", _"object-src 'none'", _"base-uri 'self'", _"form-action 'self'", _"upgrade-insecure-requests"
+export function generateCSP(nonce?: string), _`script-src 'self' ${nonce ? `'nonce-${nonce}'`:  "'unsafe-inline'"} 'unsafe-eval' https, _"style-src 'self' 'unsafe-inline' https: //fonts.googleapis.com", _"font-src 'self' https: //fonts.gstatic.com", _"img-src 'self' data:  https, _"connect-src 'self' https: //* .supabase.co wss, _"frame-src 'none'", _"object-src 'none'", _"base-uri 'self'", _"form-action 'self'", _"upgrade-insecure-requests"
   ]
   
   return csp.join('; ')
@@ -60,7 +60,7 @@ export function _generateCSP(nonce?: string), _`script-src 'self' ${nonce ? `'no
 // ENVIRONMENT VALIDATION
 // =============================================================================
 
-export interface _EnvironmentValidation {
+export interface EnvironmentValidation {
   isValid:  boolean
   environment, _boolean>
   securityScore:  number
@@ -121,7 +121,7 @@ export function validateEnvironment(), 'NEXT_PUBLIC_SUPABASE_ANON_KEY':  !!proce
 // RATE LIMITING CONFIGURATION
 // =============================================================================
 
-export interface _RateLimitConfig {
+export interface RateLimitConfig {
   windowMs: number
   maxRequests: number
   message: string
@@ -154,7 +154,7 @@ export const rateLimitConfigs = {
 // SECURITY MIDDLEWARE CONFIGURATION
 // =============================================================================
 
-export interface _SecurityMiddlewareConfig {
+export interface SecurityMiddlewareConfig {
   enableCSP: boolean
   enableHSTS: boolean
   enableXSSProtection: boolean
@@ -164,7 +164,7 @@ export interface _SecurityMiddlewareConfig {
   culturalComplianceStrict: boolean
 }
 
-export function _getSecurityMiddlewareConfig(): SecurityMiddlewareConfig {
+export function getSecurityMiddlewareConfig(): SecurityMiddlewareConfig {
   const isProduction = process.env.NODE_ENV === 'production'
   return {
     enableCSP: isProduction,
@@ -245,7 +245,7 @@ export async function _performSecurityStartupCheck(): Promise<{
 // CSRF PROTECTION UTILITIES
 // =============================================================================
 
-export function _generateCSRFToken(): string {
+export function generateCSRFToken(): string {
   // In production, use crypto.randomBytes or similar
   if (typeof crypto !== 'undefined' && crypto.getRandomValues) {
     const array = new Uint8Array(32)
@@ -257,7 +257,7 @@ export function _generateCSRFToken(): string {
   return Math.random().toString(36).substring(2) + Date.now().toString(36)
 }
 
-export function _validateCSRFToken(token: string, expectedToken: string): boolean {
+export function validateCSRFToken(token: string, expectedToken: string): boolean {
   if (!token || !expectedToken) return false
   return token === expectedToken
 }
@@ -266,7 +266,7 @@ export function _validateCSRFToken(token: string, expectedToken: string): boolea
 // SECURITY MONITORING DASHBOARD DATA
 // =============================================================================
 
-export interface _SecurityDashboardData {
+export interface SecurityDashboardData {
   securityScore: number
   environment: string
   lastValidation: Date
@@ -302,7 +302,7 @@ export async function _getSecurityDashboardData(): Promise<SecurityDashboardData
 // SECURITY HEADERS FOR NEXT.JS CONFIG
 // =============================================================================
 
-export function _getNextJSSecurityConfig() {
+export function getNextJSSecurityConfig() {
   return {
     async headers() {
       return [
@@ -339,7 +339,7 @@ export function _getNextJSSecurityConfig() {
 // EMERGENCY SECURITY SHUTDOWN
 // =============================================================================
 
-export function _emergencySecurityShutdown(reason: string): void {
+export function emergencySecurityShutdown(reason: string): void {
   logger.error(`[SalonX Security] EMERGENCY SHUTDOWN: ${reason}`)
   
   logSecurityEvent({

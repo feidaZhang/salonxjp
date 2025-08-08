@@ -11,8 +11,8 @@
  * - Automatic retry on network restoration
  */
 
-import { toast } from '@/lib/toast
-import { ApiErrorFactory, type ApiErrorDetails } from './api-error-handler
+import { toast } from '@/lib/toast'
+import { ApiErrorFactory, type ApiErrorDetails } from './api-error-handler'
 // ============================================================================
 // TYPES AND INTERFACES
 // ============================================================================
@@ -39,7 +39,7 @@ export interface OfflineState {
   connectionQuality: 'excellent' | 'good' | 'poor' | 'unknown'
 }
 
-export interface _SyncResult {
+export interface SyncResult {
   success: boolean
   processedCount: number
   failedCount: number
@@ -455,7 +455,7 @@ export class OfflineManager {
 /**
  * React hook for offline state management
  */
-export function _useOfflineManager() {
+export function useOfflineManager() {
   const offlineManager = OfflineManager.getInstance()
   
   return {

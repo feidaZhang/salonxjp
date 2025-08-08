@@ -68,7 +68,7 @@ export interface StaffProfileData {
   formalityLevel: "casual" | "polite" | "formal";
 }
 
-export interface _WorkSchedulePreferences {
+export interface WorkSchedulePreferences {
   availableDays: Array<"月" | "火" | "水" | "木" | "金" | "土" | "日">;
   startTime: string;
   endTime: string;
@@ -76,7 +76,7 @@ export interface _WorkSchedulePreferences {
   maxAppointmentsPerDay?: number;
 }
 
-export interface _NotificationPreferences {
+export interface NotificationPreferences {
   emailNotifications: boolean;
   pushNotifications: boolean;
   appointmentReminders: boolean;
@@ -119,14 +119,14 @@ export interface OnboardingValidationResult {
   canProceed: boolean;
 }
 
-export interface _OnboardingValidationError {
+export interface OnboardingValidationError {
   field: string;
   errorType: "required" | "invalid_format" | "too_weak" | "already_exists";
   japaneseMessage: string;
   severity: "error" | "warning";
 }
 
-export interface _OnboardingValidationWarning {
+export interface OnboardingValidationWarning {
   field: string;
   warningType:
     | "optional_recommended"
@@ -136,7 +136,7 @@ export interface _OnboardingValidationWarning {
   suggestion?: string;
 }
 
-export interface _OnboardingProgress {
+export interface OnboardingProgress {
   // Progress tracking
   totalSteps: 4;
   currentStep: number;
@@ -152,7 +152,7 @@ export interface _OnboardingProgress {
   mandatoryStepsCompleted: boolean;
 }
 
-export interface _OnboardingStep {
+export interface OnboardingStep {
   stepId: "welcome" | "password" | "profile" | "tutorial";
   stepName: string;
   japaneseTitle: string;
@@ -163,7 +163,7 @@ export interface _OnboardingStep {
   skipAllowed: boolean;
 }
 
-export interface _TutorialConfiguration {
+export interface TutorialConfiguration {
   // Tutorial modules
   modules: TutorialModule[];
   totalDuration: number; // minutes
@@ -180,7 +180,7 @@ export interface _TutorialConfiguration {
   japaneseContent: TutorialJapaneseContent;
 }
 
-export interface _TutorialModule {
+export interface TutorialModule {
   moduleId: string;
   title: string;
   japaneseTitle: string;
@@ -191,7 +191,7 @@ export interface _TutorialModule {
   content: TutorialContent[];
 }
 
-export interface _TutorialContent {
+export interface TutorialContent {
   contentType: "text" | "video" | "interactive" | "checklist";
   title: string;
   content: string;
@@ -199,7 +199,7 @@ export interface _TutorialContent {
   interactiveElements?: boolean;
 }
 
-export interface _TutorialJapaneseContent {
+export interface TutorialJapaneseContent {
   // Module titles in Japanese
   dashboardOverview: "ダッシュボードの概要";
   appointmentManagement: "予約管理";
@@ -244,7 +244,7 @@ export interface OnboardingAuditLog {
   honorificPreferenceSet: boolean;
 }
 
-export interface _OnboardingService {
+export interface OnboardingService {
   // Core onboarding flow
   initiateFirstTimeSetup(
     staffId: string,
@@ -308,7 +308,7 @@ export interface _OnboardingService {
   ): Promise<OnboardingMetrics>;
 }
 
-export interface _OnboardingMetrics {
+export interface OnboardingMetrics {
   // Summary statistics
   totalStaffOnboarded: number;
   averageOnboardingTime: number; // minutes
@@ -368,7 +368,7 @@ export interface OnboardingError extends Error {
   suggestions?: string[];
 }
 
-export interface _OnboardingCulturalCompliance {
+export interface OnboardingCulturalCompliance {
   // Terminology validation
   terminology: {
     staff: "スタッフ";

@@ -37,14 +37,14 @@ export type DatabaseUpdateData<T> = Partial<Omit<T, 'id' | 'salon_id' | 'created
 /**
  * Multi-tenant query constraints
  */
-export interface _TenantConstraint {
+export interface TenantConstraint {
   salon_id: string
 }
 
 /**
  * RLS (Row Level Security) context
  */
-export interface _RLSContext {
+export interface RLSContext {
   user_id: string
   salon_id: string
   role: string
@@ -113,7 +113,7 @@ export interface DatabaseProductWithStock extends DatabaseProduct {
 /**
  * Database table metadata
  */
-export interface _TableMetadata {
+export interface TableMetadata {
   table_name: string
   column_count: number
   row_count: number
@@ -126,7 +126,7 @@ export interface _TableMetadata {
 /**
  * Database performance metrics
  */
-export interface _DatabasePerformanceMetrics {
+export interface DatabasePerformanceMetrics {
   query_name: string
   execution_time_ms: number
   rows_scanned: number
@@ -139,7 +139,7 @@ export interface _DatabasePerformanceMetrics {
 /**
  * Database connection info
  */
-export interface _DatabaseConnectionInfo {
+export interface DatabaseConnectionInfo {
   host: string
   database: string
   user: string
@@ -156,7 +156,7 @@ export interface _DatabaseConnectionInfo {
 /**
  * All database entity types for easy import
  */
-export type _DatabaseEntity = 
+export type DatabaseEntity = 
   | DatabaseSalon
   | DatabaseStaff
   | DatabaseClient
@@ -174,7 +174,7 @@ export type _DatabaseEntity =
 /**
  * Database tables enum for type safety
  */
-export const _DATABASE_TABLES = {
+export const DATABASE_TABLES = {
   SALONS: 'salons',
   STAFF: 'staff',
   CLIENTS: 'clients', 
@@ -190,4 +190,4 @@ export const _DATABASE_TABLES = {
   STAFF_SCHEDULES: 'staff_schedules'
 } as const
 
-export type _DatabaseTableName = typeof DATABASE_TABLES[keyof typeof DATABASE_TABLES]
+export type DatabaseTableName = typeof DATABASE_TABLES[keyof typeof DATABASE_TABLES]

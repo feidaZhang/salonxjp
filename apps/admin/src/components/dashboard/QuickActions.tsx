@@ -9,22 +9,22 @@
  * - Responsive grid layout
  */
 
-'use client
-import React from 'react
-import Link from 'next/link
-import { Card, _CardContent, _CardHeader, _CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Calendar, _Users, _CreditCard, _UserCheck, _Plus } from 'lucide-react
-import { JAPANESE_TERMS } from '@salonx/japanese-compliance
-import { cn } from '@/lib/utils
-interface _QuickActionProps {
+'use client'
+import React from 'react'
+import Link from 'next/link'
+import { Card, _CardContent, _CardHeader, _CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Calendar, _Users, _CreditCard, _UserCheck, _Plus } from 'lucide-react'
+import { JAPANESE_TERMS } from '@salonx/japanese-compliance'
+import { cn } from '@/lib/utils'
+interface QuickActionProps {
   icon:  React.ReactNode
   label) => void
   disabled?: boolean
   className?: string
 }
 
-interface _QuickActionsProps {
+interface QuickActionsProps {
   onNewAppointment?: () => void
   onNewCustomer?: () => void
   onSalesEntry?: () => void

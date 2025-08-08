@@ -13,34 +13,34 @@
  * - Form state management with optimistic updates
  */
 
-'use client
-import React, { useState, _useEffect } from 'react
-import { useForm, _Controller } from 'react-hook-form
-import { zodResolver } from '@hookform/resolvers/zod
-import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card
-import { Button } from '@/components/ui/button
-import { Input } from '@/components/ui/input
-import { Label } from '@/components/ui/label
-import { Select, _SelectContent, _SelectItem, _SelectTrigger, _SelectValue } from '@/components/ui/select
-import { StaffAvatar } from './StaffAvatar
-import { staffFormSchema, _type StaffFormData } from '@/lib/validations
-import { useCreateStaff, _useUpdateStaff, _useAvailableRoles, _type StaffMember } from '@/hooks/useStaffManagement
-import { User, _Mail, _Phone, _Badge, _Percent, _Save, _X, _Loader2, _AlertCircle, _CheckCircle, _UserPlus, _Edit } from 'lucide-react
-import { cn } from '@/lib/utils
-interface _StaffFormProps {
+'use client'
+import React, { useState, _useEffect } from 'react'
+import { useForm, _Controller } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Select, _SelectContent, _SelectItem, _SelectTrigger, _SelectValue } from '@/components/ui/select'
+import { StaffAvatar } from './StaffAvatar'
+import { staffFormSchema, _type StaffFormData } from '@/lib/validations'
+import { useCreateStaff, _useUpdateStaff, _useAvailableRoles, _type StaffMember } from '@/hooks/useStaffManagement'
+import { User, _Mail, _Phone, _Badge, _Percent, _Save, _X, _Loader2, _AlertCircle, _CheckCircle, _UserPlus, _Edit } from 'lucide-react'
+import { cn } from '@/lib/utils'
+interface StaffFormProps {
   staff?: StaffMember | null
   mode) => void
   onCancel?: () => void
   className?: string
 }
 
-interface _FormState {
+interface FormState {
   isSubmitting: boolean
   error: string | null
   success: boolean
 }
 
-export function _StaffForm({ 
+export function StaffForm({ 
   staff =  null, _mode =  'create', _onSuccess, _onCancel, _className 
 }:  StaffFormProps) {
   const [formState, setFormState] = useState<FormState>({
