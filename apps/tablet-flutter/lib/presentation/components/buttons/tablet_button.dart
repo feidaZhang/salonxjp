@@ -249,7 +249,7 @@ class _TabletButtonState extends State<TabletButton>
       case TabletButtonType.secondary:
         return TabletButtonTheme(
           backgroundColor: AppColors.white,
-          pressedColor: AppColors.lightGray,
+          pressedColor: AppColors.surfaceVariant,
           textColor: AppColors.primary,
           disabledColor: AppColors.disabled,
           borderColor: AppColors.primary,
@@ -289,7 +289,7 @@ class _TabletButtonState extends State<TabletButton>
       case TabletButtonType.ghost:
         return TabletButtonTheme(
           backgroundColor: Colors.transparent,
-          pressedColor: AppColors.lightGray.withOpacity(0.5),
+          pressedColor: AppColors.surfaceVariant.withOpacity(0.5),
           textColor: AppColors.textPrimary,
           disabledColor: AppColors.disabled.withOpacity(0.3),
           shadowColor: Colors.transparent,
@@ -322,7 +322,7 @@ class _TabletButtonState extends State<TabletButton>
           height: 44,
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           borderRadius: 8,
-          textStyle: AppTypography.bodySmall.copyWith(fontWeight: FontWeight.w600),
+          textStyle: AppTextStyles.bodySmall.copyWith(fontWeight: FontWeight.w600),
           iconSize: 16,
           iconSpacing: 6,
         );
@@ -333,7 +333,7 @@ class _TabletButtonState extends State<TabletButton>
           height: 56,
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
           borderRadius: 12,
-          textStyle: AppTypography.bodyMedium.copyWith(fontWeight: FontWeight.w600),
+          textStyle: AppTextStyles.bodyMedium.copyWith(fontWeight: FontWeight.w600),
           iconSize: 20,
           iconSpacing: 8,
         );
@@ -344,7 +344,7 @@ class _TabletButtonState extends State<TabletButton>
           height: 64,
           padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
           borderRadius: 16,
-          textStyle: AppTypography.bodyLarge.copyWith(fontWeight: FontWeight.w600),
+          textStyle: AppTextStyles.bodyLarge.copyWith(fontWeight: FontWeight.w600),
           iconSize: 24,
           iconSpacing: 10,
         );
@@ -355,7 +355,7 @@ class _TabletButtonState extends State<TabletButton>
           height: 72,
           padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 20),
           borderRadius: 20,
-          textStyle: AppTypography.headlineSmall.copyWith(fontWeight: FontWeight.w600),
+          textStyle: AppTextStyles.headlineSmall.copyWith(fontWeight: FontWeight.w600),
           iconSize: 28,
           iconSpacing: 12,
         );

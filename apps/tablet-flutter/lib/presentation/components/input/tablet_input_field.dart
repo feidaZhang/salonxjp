@@ -147,7 +147,7 @@ class _TabletInputFieldState extends State<TabletInputField> {
       child: RichText(
         text: TextSpan(
           text: widget.label,
-          style: AppTypography.bodyMedium.copyWith(
+          style: AppTextStyles.bodyMedium.copyWith(
             color: AppColors.textPrimary,
             fontWeight: FontWeight.w600,
           ),
@@ -192,7 +192,7 @@ class _TabletInputFieldState extends State<TabletInputField> {
       padding: const EdgeInsets.only(top: 8, left: 12),
       child: Text(
         _errorText ?? widget.helperText!,
-        style: AppTypography.bodySmall.copyWith(
+        style: AppTextStyles.bodySmall.copyWith(
           color: _errorText != null ? AppColors.error : AppColors.textSecondary,
         ),
       ),
@@ -215,7 +215,7 @@ class _TabletInputFieldState extends State<TabletInputField> {
         return BoxDecoration(
           borderRadius: BorderRadius.circular(12),
           color: widget.enabled 
-              ? AppColors.lightGray.withOpacity(0.5)
+              ? AppColors.surfaceVariant.withOpacity(0.5)
               : AppColors.disabled.withOpacity(0.1),
           border: _focusNode.hasFocus
               ? Border.all(color: AppColors.primary, width: 2)
@@ -237,7 +237,7 @@ class _TabletInputFieldState extends State<TabletInputField> {
   InputDecoration _getInputDecoration() {
     return InputDecoration(
       hintText: widget.hintText,
-      hintStyle: AppTypography.bodyMedium.copyWith(
+      hintStyle: AppTextStyles.bodyMedium.copyWith(
         color: AppColors.textSecondary,
       ),
       border: InputBorder.none,
@@ -295,7 +295,7 @@ class _TabletInputFieldState extends State<TabletInputField> {
     if (_errorText != null) return AppColors.error;
     if (_focusNode.hasFocus) return AppColors.primary;
     if (!widget.enabled) return AppColors.disabled;
-    return AppColors.borderColor;
+    return AppColors.outline;
   }
 
   Color _getIconColor() {
@@ -306,7 +306,7 @@ class _TabletInputFieldState extends State<TabletInputField> {
   }
 
   TextStyle _getTextStyle() {
-    return AppTypography.bodyMedium.copyWith(
+    return AppTextStyles.bodyMedium.copyWith(
       color: widget.enabled ? AppColors.textPrimary : AppColors.disabled,
       height: 1.4, // Better line height for Japanese text
     );

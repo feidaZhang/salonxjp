@@ -224,9 +224,42 @@ export type UserRole = keyof typeof ROLE_HIERARCHY
  * Strict role hierarchy enforcement with security logging
  */
 export function canAccessResource(
-  userRole, _requiredRole:  UserRole, _resourceOwnerId?: string, _currentUserId?: string, _resourceContext?:  {
-    type, _userId:  currentUserId || 'unknown', _salonId:  resourceContext?.salonId || 'unknown', _timestamp:  new Date(), details:  {
-      userRole, _requiredRole, _hasRoleAccess, _isOwner, _resourceType:  resourceContext?.type, _resourceId:  resourceContext?.id
+  userRole: UserRole,
+  requiredRole: UserRole,
+  resourceOwnerId?: string,
+  currentUserId?: string,
+  resourceContext?: {
+    type?: string
+    id?: string
+    salonId?: string
+  }
+): boolean {
+  // Check role hierarchy
+  const hasRoleAccess = ROLE_HIERARCHY[userRole] >= ROLE_HIERARCHY[requiredRole]
+  
+  // Check ownership if applicable
+  const isOwner = resourceOwnerId && currentUserId && resourceOwnerId === currentUserId
+  
+  // Allow access if user has sufficient role or owns the resource
+  const hasAccess = hasRoleAccess || Boolean(isOwner)
+  
+  // Security logging for audit trail
+  console.log('[SalonX Security]', {
+    userRole,
+    requiredRole,
+    hasRoleAccess,
+    isOwner: Boolean(isOwner),
+    hasAccess,
+    userId: currentUserId || 'anonymous',
+    salonId: resourceContext?.salonId || 'unknown',
+    timestamp: new Date(),
+    details: {
+      userRole,
+      requiredRole,
+      hasRoleAccess,
+      isOwner: Boolean(isOwner),
+      resourceType: resourceContext?.type,
+      resourceId: resourceContext?.id
     }
   })
   
@@ -236,13 +269,39 @@ export function canAccessResource(
 /**
  * Security validation for admin features
  */
-export function validateAdminAccess(user, _userId:  'anonymous', _salonId:  'unknown', _timestamp:  new Date(), details:  { reason, _feature:  'admin_access' }
+export function validateAdminAccess(user: { role: UserRole } | null, feature?: string): boolean {
+  if (!user) {
+    console.log('[SalonX Security]', {
+      userId: 'anonymous',
+      salonId: 'unknown',
+      timestamp: new Date(),
+      details: { reason: 'No user provided', feature: feature || 'admin_access' }
     })
     return false
   }
   
+  const hasAccess = canAccessResource(user.role, 'owner')
+  
+  console.log('[SalonX Security]', {
+    userId: user.role,
+    feature: feature || 'admin_access',
+    hasAccess,
+    timestamp: new Date()
+  })
+  
+  return hasAccess
+}
+
+/**
+ * Check if user has admin access
+ */
+export function isUserAdmin(user: { role: UserRole; id?: string; salonId?: string } | null): boolean {
+  if (!user) {
+    return false
+  }
+  
   const isAdmin = canAccessResource(
-    user.role as UserRole, 'manager', _undefined, _user.id, { type:  'admin_feature', _id:  'general', _salonId:  user.salonId }
+    user.role as UserRole, 'manager', undefined, user.id, { type: 'admin_feature', id: 'general', salonId: user.salonId }
   )
   
   return isAdmin

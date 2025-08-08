@@ -244,10 +244,42 @@ export default function StaffDashboard({ className }: StaffDashboardProps) {
             <h3 className="text-lg font-medium text-slate-900 dark: text-slate-100 mb-2">
               エラーが発生しました
             </h3>
-            <p className="text-slate-600 dark) => refetch()} variant = "outline">
-              <RefreshCw className, className)}>
-      {/* Header */}
-      <div className="flex flex-col sm: flex-row sm) => refetch()} variant = "outline" size) => setActiveTab(value as DashboardTab)}>
+            <p className="text-slate-600 dark:text-slate-400 mb-4">
+              データの読み込み中にエラーが発生しました
+            </p>
+            <Button onClick={() => refetch()} variant="outline">
+              <RefreshCw className="mr-2 h-4 w-4" />
+              再読み込み
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  )
+}
+
+return (
+  <div className={cn("space-y-6", className)}>
+    {/* Header */}
+    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">
+          スタッフ管理
+        </h1>
+        <p className="text-slate-600 dark:text-slate-400">
+          スタッフの管理とパフォーマンス監視
+        </p>
+      </div>
+      
+      <div className="flex gap-2">
+        <Button onClick={() => refetch()} variant="outline" size="sm">
+          <RefreshCw className="mr-2 h-4 w-4" />
+          更新
+        </Button>
+      </div>
+    </div>
+    
+    <Tabs value={activeTab} onValueChange={(value) => setActiveTab(value as DashboardTab)}>
         <TabsList className="grid w-full grid-cols-3 lg: grid-cols-6">
           <TabsTrigger value="overview" className="text-xs">
             <BarChart3 className="mr-1 h-3 w-3" />

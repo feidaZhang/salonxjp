@@ -215,7 +215,7 @@ class _TabletCardState extends State<TabletCard>
                 if (widget.title != null)
                   Text(
                     widget.title!,
-                    style: AppTypography.headlineSmall.copyWith(
+                    style: AppTextStyles.headlineSmall.copyWith(
                       color: AppColors.textPrimary,
                       fontWeight: FontWeight.w600,
                     ),
@@ -226,7 +226,7 @@ class _TabletCardState extends State<TabletCard>
                   const SizedBox(height: 4),
                   Text(
                     widget.subtitle!,
-                    style: AppTypography.bodyMedium.copyWith(
+                    style: AppTextStyles.bodyMedium.copyWith(
                       color: AppColors.textSecondary,
                     ),
                     overflow: TextOverflow.ellipsis,
@@ -273,7 +273,7 @@ class _TabletCardState extends State<TabletCard>
       case TabletCardStyle.flat:
         return Colors.transparent;
       case TabletCardStyle.filled:
-        return AppColors.lightGray;
+        return AppColors.surfaceVariant;
     }
   }
 
@@ -286,7 +286,7 @@ class _TabletCardState extends State<TabletCard>
 
     switch (widget.style) {
       case TabletCardStyle.outlined:
-        return Border.all(color: AppColors.borderColor, width: 1);
+        return Border.all(color: AppColors.outline, width: 1);
       case TabletCardStyle.elevated:
       case TabletCardStyle.flat:
       case TabletCardStyle.filled:
@@ -348,7 +348,7 @@ class ClientCard extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               '前回来店: ${_formatDate(lastVisit!)}',
-              style: AppTypography.bodySmall.copyWith(
+              style: AppTextStyles.bodySmall.copyWith(
                 color: AppColors.textSecondary,
               ),
             ),
@@ -364,14 +364,14 @@ class ClientCard extends StatelessWidget {
       children: [
         Text(
           label,
-          style: AppTypography.bodySmall.copyWith(
+          style: AppTextStyles.bodySmall.copyWith(
             color: AppColors.textSecondary,
           ),
         ),
         const SizedBox(height: 2),
         Text(
           value,
-          style: AppTypography.bodyMedium.copyWith(
+          style: AppTextStyles.bodyMedium.copyWith(
             color: AppColors.textPrimary,
             fontWeight: FontWeight.w600,
           ),
@@ -506,7 +506,7 @@ class AppointmentCard extends StatelessWidget {
       ),
       child: Text(
         text,
-        style: AppTypography.bodySmall.copyWith(
+        style: AppTextStyles.bodySmall.copyWith(
           color: color,
           fontWeight: FontWeight.w600,
         ),
@@ -520,14 +520,14 @@ class AppointmentCard extends StatelessWidget {
       children: [
         Text(
           label,
-          style: AppTypography.bodySmall.copyWith(
+          style: AppTextStyles.bodySmall.copyWith(
             color: AppColors.textSecondary,
           ),
         ),
         const SizedBox(height: 2),
         Text(
           value,
-          style: AppTypography.bodyMedium.copyWith(
+          style: AppTextStyles.bodyMedium.copyWith(
             color: AppColors.textPrimary,
             fontWeight: FontWeight.w600,
           ),

@@ -9,6 +9,8 @@ import '../../domain/auth/entities/secure_user.dart';
 import '../../infrastructure/auth/secure_storage.dart';
 import '../../presentation/auth/screens/tablet_login_screen.dart';
 import '../../presentation/auth/screens/password_recovery_screen.dart';
+import '../../presentation/dashboard/app_shell.dart';
+import '../../presentation/dashboard/screens/dashboard_screen.dart';
 import 'auth_guard.dart';
 
 class SecureRouter {
@@ -147,7 +149,7 @@ class SecureRouter {
         ShellRoute(
           navigatorKey: _shellNavigatorKey,
           builder: (context, state, child) {
-            return _AppShell(child: child);
+            return AppShell(child: child);
           },
           routes: [
             // Dashboard
@@ -157,7 +159,7 @@ class SecureRouter {
               pageBuilder: (context, state) {
                 return NoTransitionPage(
                   key: state.pageKey,
-                  child: _PlaceholderScreen(title: 'Dashboard'),
+                  child: const DashboardScreen(),
                 );
               },
             ),
@@ -256,30 +258,6 @@ class SecureRouter {
 }
 
 // Placeholder screens for navigation structure
-class _AppShell extends StatelessWidget {
-  const _AppShell({required this.child});
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Row(
-        children: [
-          // Navigation sidebar would go here
-          Container(
-            width: 200,
-            color: Colors.grey[100],
-            child: const Center(
-              child: Text('Navigation'),
-            ),
-          ),
-          // Main content
-          Expanded(child: child),
-        ],
-      ),
-    );
-  }
-}
 
 class _PlaceholderScreen extends StatelessWidget {
   const _PlaceholderScreen({required this.title});

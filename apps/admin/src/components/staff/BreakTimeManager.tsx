@@ -19,11 +19,11 @@ import { Button } from '@/components/ui/button'
 import { Card, _CardContent, _CardHeader, _CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { Select, _SelectContent, _SelectItem, _SelectTrigger, _SelectValue } from '@/components/ui/select'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Badge } from '@/components/ui/badge'
-import { Alert, _AlertDescription } from '@/components/ui/alert'
-import { useCreateStaffBreak, _useDeleteStaffBreak, _useStaffBreaks, _type BreakFormData } from '@/hooks/useStaffSchedule'
-import { getBreakDisplayName, _formatBreakDuration, _BREAK_TYPE_LABELS_TYPE_LABELS, _SCHEDULE_TERMS } from '@/lib/holidays/japaneseHolidays'
+import { Alert, AlertDescription } from '@/components/ui/alert'
+import { useCreateStaffBreak, useDeleteStaffBreak, useStaffBreaks, type BreakFormData } from '@/hooks/useStaffSchedule'
+import { getBreakDisplayName, formatBreakDuration, BREAK_TYPE_LABELS, SCHEDULE_TERMS } from '@/lib/holidays/japaneseHolidays'
 import { formatJapaneseDateVariants } from '@salonx/japanese-compliance'
 import { cn } from '@/lib/utils'
 import { toast } from '@/lib/toast'
@@ -32,8 +32,9 @@ import { toast } from '@/lib/toast'
 // =============================================================================
 
 interface BreakTimeManagerProps {
-  date:  Date
-  staffList) => void
+  date: Date
+  staffList: Array<{ id: string; name: string }>
+  onBreakAdded?: (breakData: BreakFormData) => void
   initialStaffId?: string
 }
 

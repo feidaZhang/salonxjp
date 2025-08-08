@@ -277,7 +277,7 @@ class _HybridCardState extends ConsumerState<HybridCard>
                 if (widget.title != null)
                   Text(
                     widget.title!,
-                    style: AppTypography.titleMedium.copyWith(
+                    style: AppTextStyles.titleMedium.copyWith(
                       color: AppColors.textPrimary,
                       fontWeight: FontWeight.w600,
                     ),
@@ -288,7 +288,7 @@ class _HybridCardState extends ConsumerState<HybridCard>
                   const SizedBox(height: 4),
                   Text(
                     widget.subtitle!,
-                    style: AppTypography.bodyMedium.copyWith(
+                    style: AppTextStyles.bodyMedium.copyWith(
                       color: AppColors.textSecondary,
                     ),
                     overflow: TextOverflow.ellipsis,
@@ -412,7 +412,7 @@ class JapaneseClientCard extends HybridCard {
           const SizedBox(height: 8),
           Text(
             '前回来店: ${_formatJapaneseDate(lastVisit)}', // Last visit in Japanese
-            style: AppTypography.bodySmall.copyWith(
+            style: AppTextStyles.bodySmall.copyWith(
               color: AppColors.textSecondary,
             ),
           ),
@@ -516,14 +516,14 @@ class _ClientStatItem extends StatelessWidget {
       children: [
         Text(
           label,
-          style: AppTypography.bodySmall.copyWith(
+          style: AppTextStyles.bodySmall.copyWith(
             color: AppColors.textSecondary,
           ),
         ),
         const SizedBox(height: 2),
         Text(
           value,
-          style: AppTypography.bodyMedium.copyWith(
+          style: AppTextStyles.bodyMedium.copyWith(
             color: AppColors.textPrimary,
             fontWeight: FontWeight.w600,
           ),
@@ -546,14 +546,14 @@ class _AppointmentInfoItem extends StatelessWidget {
       children: [
         Text(
           label,
-          style: AppTypography.bodySmall.copyWith(
+          style: AppTextStyles.bodySmall.copyWith(
             color: AppColors.textSecondary,
           ),
         ),
         const SizedBox(height: 2),
         Text(
           value,
-          style: AppTypography.bodyMedium.copyWith(
+          style: AppTextStyles.bodyMedium.copyWith(
             color: AppColors.textPrimary,
             fontWeight: FontWeight.w600,
           ),
@@ -581,7 +581,7 @@ class _JapaneseStatusBadge extends StatelessWidget {
       ),
       child: Text(
         statusInfo.text,
-        style: AppTypography.bodySmall.copyWith(
+        style: AppTextStyles.bodySmall.copyWith(
           color: statusInfo.color,
           fontWeight: FontWeight.w600,
         ),

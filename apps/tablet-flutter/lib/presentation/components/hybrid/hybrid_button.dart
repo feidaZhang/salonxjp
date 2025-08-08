@@ -345,10 +345,10 @@ class HybridButton extends ConsumerWidget {
 
   TextStyle _getTextStyle() {
     final baseStyle = switch (size) {
-      HybridButtonSize.small => AppTypography.bodySmall,
-      HybridButtonSize.medium => AppTypography.bodyMedium,
-      HybridButtonSize.large => AppTypography.bodyLarge,
-      HybridButtonSize.extraLarge => AppTypography.titleMedium,
+      HybridButtonSize.small => AppTextStyles.bodySmall,
+      HybridButtonSize.medium => AppTextStyles.bodyMedium,
+      HybridButtonSize.large => AppTextStyles.bodyLarge,
+      HybridButtonSize.extraLarge => AppTextStyles.titleMedium,
     };
 
     return baseStyle.copyWith(

@@ -49,7 +49,7 @@ const startTime = Date.now()
 /**
  * Perform database health check
  */
-async function _checkDatabaseHealth(): Promise<HealthCheckResponse['checks']['database']> {
+async function checkDatabaseHealth(): Promise<HealthCheckResponse['checks']['database']> {
   try {
     const supabase = createClient()
     const startTime = performance.now()
@@ -87,7 +87,7 @@ async function _checkDatabaseHealth(): Promise<HealthCheckResponse['checks']['da
 /**
  * Perform environment validation health check
  */
-function _checkEnvironmentHealth(): HealthCheckResponse['checks']['environment'] {
+function checkEnvironmentHealth(): HealthCheckResponse['checks']['environment'] {
   try {
     const validation = validateEnvironmentVariables()
     
@@ -120,7 +120,7 @@ function _checkEnvironmentHealth(): HealthCheckResponse['checks']['environment']
 /**
  * Check Supabase configuration health
  */
-function _checkSupabaseHealth(): HealthCheckResponse['checks']['supabase'] {
+function checkSupabaseHealth(): HealthCheckResponse['checks']['supabase'] {
   try {
     const envInfo = getEnvironmentInfo()
     
@@ -148,7 +148,7 @@ function _checkSupabaseHealth(): HealthCheckResponse['checks']['supabase'] {
 /**
  * Main health check endpoint
  */
-export async function _GET(request: NextRequest) {
+export async function GET(request: NextRequest) {
   try {
     const startTime = performance.now()
     
@@ -206,7 +206,7 @@ export async function _GET(request: NextRequest) {
     })
     
   } catch (error) {
-    logger.error('[SalonX] Health check error:', _error)
+    console.error('[SalonX] Health check error:', error)
     const errorResponse: HealthCheckResponse = {
       status: 'unhealthy',
       timestamp: new Date().toISOString(),
@@ -242,7 +242,7 @@ export async function _GET(request: NextRequest) {
 /**
  * HEAD request for simple alive check
  */
-export async function _HEAD(request: NextRequest) {
+export async function HEAD(request: NextRequest) {
   const headers = new Headers()
   headers.set('X-Health-Status', 'alive')
   headers.set('X-Timestamp', new Date().toISOString())

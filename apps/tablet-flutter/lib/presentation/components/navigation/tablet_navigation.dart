@@ -3,7 +3,7 @@
 
 import 'package:flutter/material.dart';
 import '../../../core/constants/app_colors.dart';
-import '../../../core/constants/app_typography.dart';
+import '../../../core/constants/app_text_styles.dart';
 import '../../../core/constants/app_spacing.dart';
 import '../../../infrastructure/performance/performance_monitor.dart';
 
@@ -157,7 +157,7 @@ class _TabletNavigationDrawerState extends State<TabletNavigationDrawer>
                     color: isSelected 
                         ? AppColors.primary.withOpacity(0.1)
                         : animation.value > 0 
-                            ? AppColors.lightGray.withOpacity(0.5)
+                            ? AppColors.surfaceVariant.withOpacity(0.5)
                             : Colors.transparent,
                     borderRadius: BorderRadius.circular(12),
                     border: isSelected
@@ -179,7 +179,7 @@ class _TabletNavigationDrawerState extends State<TabletNavigationDrawer>
                         Expanded(
                           child: Text(
                             item.label,
-                            style: AppTypography.bodyMedium.copyWith(
+                            style: AppTextStyles.bodyMedium.copyWith(
                               color: isSelected 
                                   ? AppColors.primary
                                   : AppColors.textPrimary,
@@ -204,7 +204,7 @@ class _TabletNavigationDrawerState extends State<TabletNavigationDrawer>
                           ),
                           child: Text(
                             item.badge!,
-                            style: AppTypography.bodySmall.copyWith(
+                            style: AppTextStyles.bodySmall.copyWith(
                               color: AppColors.white,
                               fontWeight: FontWeight.w600,
                             ),
@@ -315,7 +315,7 @@ class TabletBottomNavigation extends StatelessWidget {
                           ),
                           child: Text(
                             item.badge!,
-                            style: AppTypography.bodySmall.copyWith(
+                            style: AppTextStyles.bodySmall.copyWith(
                               color: AppColors.white,
                               fontSize: 10,
                               fontWeight: FontWeight.w600,
@@ -331,7 +331,7 @@ class TabletBottomNavigation extends StatelessWidget {
                 
                 Text(
                   item.label,
-                  style: AppTypography.bodySmall.copyWith(
+                  style: AppTextStyles.bodySmall.copyWith(
                     color: isSelected 
                         ? AppColors.primary
                         : AppColors.textSecondary,
@@ -400,7 +400,7 @@ class TabletBreadcrumb extends StatelessWidget {
             ),
             child: Text(
               item.label,
-              style: AppTypography.bodyMedium.copyWith(
+              style: AppTextStyles.bodyMedium.copyWith(
                 color: isLast 
                     ? textColor ?? AppColors.textPrimary
                     : AppColors.primary,
@@ -499,7 +499,7 @@ class _TabletTabBarState extends State<TabletTabBar>
         color: widget.backgroundColor ?? AppColors.white,
         border: Border(
           bottom: BorderSide(
-            color: AppColors.borderColor,
+            color: AppColors.outline,
             width: 1,
           ),
         ),
@@ -550,7 +550,7 @@ class _TabletTabBarState extends State<TabletTabBar>
               
               Text(
                 tab.label,
-                style: AppTypography.bodyMedium.copyWith(
+                style: AppTextStyles.bodyMedium.copyWith(
                   color: isSelected 
                       ? AppColors.primary
                       : AppColors.textSecondary,
@@ -575,7 +575,7 @@ class _TabletTabBarState extends State<TabletTabBar>
                   ),
                   child: Text(
                     tab.badge!,
-                    style: AppTypography.bodySmall.copyWith(
+                    style: AppTextStyles.bodySmall.copyWith(
                       color: AppColors.white,
                       fontWeight: FontWeight.w600,
                       fontSize: 10,

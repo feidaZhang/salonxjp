@@ -8,12 +8,7 @@ services:
   salonx-admin:
     # Use node image directly for development-like persistent server
     image: node:20-alpine
-    working_dir: /app
-    volumes:
-      - .:/app
-      - /app/node_modules
-      - salonx_cache:/app/.next/cache
-    
+    working_dir: /workspace/apps/admin
     container_name: salonx-admin-server
     
     # Restart policy for persistence across system restarts
@@ -22,8 +17,8 @@ services:
     ports:
       - "3000:3000"
     
-    # Command to install dependencies and start dev server
-    command: sh -c "apk add --no-cache curl && corepack enable pnpm && pnpm install && pnpm run dev"
+    # Command to install workspace dependencies and start dev server
+    command: sh -c "apk add --no-cache curl && corepack enable pnpm && cd /workspace && pnpm install && cd apps/admin && pnpm run dev"
     
     # Environment variables for development server
     environment:
@@ -43,14 +38,12 @@ services:
       - NEXT_PUBLIC_PERFORMANCE_TARGET=2000
       - NEXT_PUBLIC_API_TIMEOUT=5000
     
-    # Persistent volumes for cache and data
+    # Mount entire project for workspace access
     volumes:
-      - salonx_cache:/app/.next/cache
-      - salonx_static:/app/.next/static
-      - type: bind
-        source: ./public
-        target: /app/public
-        read_only: true
+      - ../..:/workspace
+      - /workspace/apps/admin/node_modules
+      - salonx_cache:/workspace/apps/admin/.next/cache
+      - salonx_static:/workspace/apps/admin/.next/static
     
     # Health check for monitoring
     healthcheck:

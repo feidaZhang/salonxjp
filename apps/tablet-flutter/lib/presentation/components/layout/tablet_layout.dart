@@ -144,7 +144,7 @@ class _TabletSplitLayoutState extends State<TabletSplitLayout>
           if (widget.showDivider)
             Container(
               width: 1,
-              color: widget.dividerColor ?? AppColors.borderColor,
+              color: widget.dividerColor ?? AppColors.outline,
             ),
           
           Expanded(
@@ -326,7 +326,7 @@ class TabletDashboardLayout extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: AppColors.white,
                       border: Border(
-                        right: BorderSide(color: AppColors.borderColor),
+                        right: BorderSide(color: AppColors.outline),
                       ),
                     ),
                     child: sidebar,

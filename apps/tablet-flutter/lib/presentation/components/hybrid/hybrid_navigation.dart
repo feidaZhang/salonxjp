@@ -103,7 +103,7 @@ class _HybridNavigationDrawerState extends ConsumerState<HybridNavigationDrawer>
           ? fluent.NavigationAppBar(
               title: Text(
                 widget.title!,
-                style: AppTypography.headlineSmall.copyWith(
+                style: AppTextStyles.headlineSmall.copyWith(
                   color: AppColors.textPrimary,
                 ),
               ),
@@ -178,7 +178,7 @@ class _HybridNavigationDrawerState extends ConsumerState<HybridNavigationDrawer>
                     )
                   : Text(
                       widget.title ?? 'SalonX POS',
-                      style: AppTypography.titleLarge.copyWith(
+                      style: AppTextStyles.titleLarge.copyWith(
                         color: AppColors.primary,
                         fontWeight: FontWeight.bold,
                       ),
@@ -199,7 +199,7 @@ class _HybridNavigationDrawerState extends ConsumerState<HybridNavigationDrawer>
                     color: AppColors.textSecondary,
                   ),
                   style: IconButton.styleFrom(
-                    backgroundColor: AppColors.lightGray.withOpacity(0.5),
+                    backgroundColor: AppColors.surfaceVariant.withOpacity(0.5),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8),
                     ),
@@ -263,7 +263,7 @@ class _HybridNavigationDrawerState extends ConsumerState<HybridNavigationDrawer>
                     color: isSelected 
                         ? AppColors.primary.withOpacity(0.15)
                         : animation.value > 0 
-                            ? AppColors.lightGray.withOpacity(0.5)
+                            ? AppColors.surfaceVariant.withOpacity(0.5)
                             : Colors.transparent,
                     borderRadius: BorderRadius.circular(12),
                     border: isSelected
@@ -300,7 +300,7 @@ class _HybridNavigationDrawerState extends ConsumerState<HybridNavigationDrawer>
                               Expanded(
                                 child: Text(
                                   item.label,
-                                  style: AppTypography.bodyMedium.copyWith(
+                                  style: AppTextStyles.bodyMedium.copyWith(
                                     color: isSelected 
                                         ? AppColors.primary
                                         : AppColors.textPrimary,
@@ -325,7 +325,7 @@ class _HybridNavigationDrawerState extends ConsumerState<HybridNavigationDrawer>
                                   ),
                                   child: Text(
                                     item.badge!,
-                                    style: AppTypography.bodySmall.copyWith(
+                                    style: AppTextStyles.bodySmall.copyWith(
                                       color: AppColors.white,
                                       fontWeight: FontWeight.w600,
                                       fontSize: 10,
@@ -486,7 +486,7 @@ class JapaneseBreadcrumb extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               child: Text(
                 item.label,
-                style: AppTypography.bodyMedium.copyWith(
+                style: AppTextStyles.bodyMedium.copyWith(
                   color: isLast 
                       ? AppColors.textPrimary
                       : AppColors.primary,

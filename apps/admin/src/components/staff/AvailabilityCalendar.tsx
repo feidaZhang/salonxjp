@@ -21,7 +21,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { useUpsertStaffSchedule, type DailyScheduleView DailyScheduleView, type ScheduleFormData ScheduleFormData, type StaffScheduleData StaffScheduleData, type StaffBreakData } from '@/hooks/useStaffSchedule'
+import { useUpsertStaffSchedule, type DailyScheduleView, type ScheduleFormData, type StaffScheduleData, type StaffBreakData } from '@/hooks/useStaffSchedule'
 import { generateTimeSlots, isTimeSlotBlocked, getBreakDisplayName, formatBreakDuration, SCHEDULE_TERMS } from '@/lib/holidays/japaneseHolidays'
 import { cn } from '@/lib/utils'
 import { toast } from '@/lib/toast'
@@ -71,11 +71,18 @@ interface ScheduleEditModalProps {
 // =============================================================================
 
 export function AvailabilityCalendar({
-  date, _dailyView, _onStaffSelect, _selectedStaffId, _className
-}:  AvailabilityCalendarProps) {
+  date,
+  dailyView,
+  onStaffSelect,
+  selectedStaffId,
+  className
+}: AvailabilityCalendarProps) {
   const [editingStaff, setEditingStaff] = useState<{
-    staffId:  string
-    staffName) => generateTimeSlots(_9, _21), _[])
+    staffId: string
+    staffName: string
+  } | null>(null)
+  
+  const timeSlots = useMemo(() => generateTimeSlots(9, 21), [])
 
   // Handle staff header click for selection
   const handleStaffHeaderClick = (staffId:  string) => {

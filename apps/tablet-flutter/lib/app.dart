@@ -11,7 +11,7 @@ import 'core/constants/app_colors.dart';
 import 'core/constants/app_text_styles.dart';
 import 'core/router/app_router.dart';
 import 'core/utils/japanese_utils.dart';
-import 'features/auth/presentation/providers/auth_provider.dart';
+import 'presentation/auth/providers/auth_provider.dart';
 
 class SalonXPOSApp extends ConsumerWidget {
   const SalonXPOSApp({super.key});

@@ -1,5 +1,5 @@
 /**
- * Staff Profile Component - SalonX Admin Portal (_Updated with Performance & Commission Integration)
+ * Staff Profile Component - SalonX Admin Portal
  * 
  * Features: 
  * - Complete staff profile with large photo display
@@ -14,7 +14,7 @@
 'use client'
 import React, { useState } from 'react'
 import Link from 'next/link'
-import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { StaffAvatar, StaffForm, RoleManager, StaffStatusManager, StaffSchedule } from './index'
 import StaffPerformance from './StaffPerformance'
@@ -23,8 +23,9 @@ import { useStaff, useCanEditStaff, useCanViewSensitive, getRoleDisplayName, get
 import { Edit, Calendar, Phone, Mail, TrendingUp, DollarSign, UserCheck, Settings, Loader2, ArrowLeft, AlertCircle, BarChart3, History, Download } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { exportStaffData, getExportPresets } from '@/lib/export/staffExport'
+
 interface StaffProfileProps {
-  staffId:  string
+  staffId: string
 }
 
 interface ProfileState {
@@ -43,23 +44,23 @@ export default function StaffProfile({ staffId }: StaffProfileProps) {
   const canEdit = useCanEditStaff(staff?.role || 'staff')
   const canViewSensitive = useCanViewSensitive()
 
-  const updateState = (updates) => {
+  const updateState = (updates: Partial<ProfileState>) => {
     setState(prev => ({ ...prev, ...updates }))
   }
 
   // Handle form success
-  const handleFormSuccess = (updatedStaff:  StaffMember) => {
-    updateState({ isEditing:  false })
+  const handleFormSuccess = (updatedStaff: StaffMember) => {
+    updateState({ isEditing: false })
     refetch() // Refresh the profile data
   }
 
   // Handle form cancel
   const handleFormCancel = () => {
-    updateState({ isEditing:  false })
+    updateState({ isEditing: false })
   }
 
   // Handle status update
-  const handleStatusUpdate = (staffId, _newStatus:  StaffMember['status']) => {
+  const handleStatusUpdate = (staffId: string, newStatus: StaffMember['status']) => {
     refetch() // Refresh to get updated status
   }
 
@@ -69,13 +70,14 @@ export default function StaffProfile({ staffId }: StaffProfileProps) {
     
     setIsExporting(true)
     try {
-      const exportOptions =  {
-        ...getExportPresets().comprehensive, _staffIds:  [staff.id]
+      const exportOptions = {
+        ...getExportPresets().comprehensive,
+        staffIds: [staff.id]
       }
       await exportStaffData(exportOptions)
     } catch (error) {
       console.error('Export failed', error)
-      // In a real app, _show toast notification
+      // In a real app, show toast notification
     } finally {
       setIsExporting(false)
     }
@@ -100,7 +102,7 @@ export default function StaffProfile({ staffId }: StaffProfileProps) {
         <div className="flex justify-center items-center py-12">
           <div className="text-center">
             <Loader2 className="h-8 w-8 animate-spin mx-auto mb-4 text-blue-600" />
-            <p className="text-slate-600 dark: text-slate-400">
+            <p className="text-slate-600 dark:text-slate-400">
               スタッフ情報を読み込み中...
             </p>
           </div>
@@ -113,15 +115,62 @@ export default function StaffProfile({ staffId }: StaffProfileProps) {
   if (error || !staff) {
     return (
       <div className="space-y-6">
+        <div className="flex items-center gap-4">
+          <Link href="/staff" className="flex items-center gap-2 text-blue-600 hover:text-blue-700">
+            <ArrowLeft className="h-4 w-4" />
+            スタッフ一覧に戻る
+          </Link>
+        </div>
+        
         <Card>
           <CardContent className="flex flex-col items-center justify-center py-12">
-            <AlertCircle className="h-12 w-12 text-slate-400 mb-4" />
+            <AlertCircle className="h-12 w-12 text-red-400 mb-4" />
             <h3 className="text-lg font-medium text-slate-900 dark:text-slate-100 mb-2">
               スタッフが見つかりません
             </h3>
             <p className="text-slate-600 dark:text-slate-400">
               指定されたスタッフ情報を読み込めませんでした
             </p>
+          </CardContent>
+        </Card>
+      </div>
+    )
+  }
+
+  return (
+    <div className="space-y-6">
+      {/* Header with Back Button */}
+      <div className="flex items-center gap-4">
+        <Link href="/staff" className="flex items-center gap-2 text-blue-600 hover:text-blue-700">
+          <ArrowLeft className="h-4 w-4" />
+          スタッフ一覧に戻る
+        </Link>
+      </div>
+
+      {/* Staff Profile Card */}
+      <Card>
+        <CardHeader>
+          <div className="flex flex-col sm:flex-row sm:items-start gap-4">
+            {/* Profile Photo */}
+            <div className="flex-shrink-0">
+              <StaffAvatar
+                staff={staff}
+                size="xl"
+                showStatus={true}
+                className="border-2 border-white shadow-lg"
+              />
+            </div>
+            
+            {/* Basic Info */}
+            <div className="flex-1 space-y-3">
+              <div>
+                <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">
+                  {staff.name}
+                </h1>
+                <p className="text-slate-600 dark:text-slate-400">
+                  {getRoleDisplayName(staff.role)} · {getStatusDisplayName(staff.status)}
+                </p>
+              </div>
               
               {/* Contact Info */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -141,7 +190,7 @@ export default function StaffProfile({ staffId }: StaffProfileProps) {
               {/* Action Buttons */}
               <div className="flex flex-wrap gap-3 pt-4">
                 {canEdit && (
-                  <Button onClick={() => updateState({ isEditing:  true })}>
+                  <Button onClick={() => updateState({ isEditing: true })}>
                     <Edit className="mr-2 h-4 w-4" />
                     編集
                   </Button>
@@ -149,7 +198,7 @@ export default function StaffProfile({ staffId }: StaffProfileProps) {
                 
                 <Button 
                   variant="outline"
-                  onClick={() => updateState({ activeTab:  'schedule' })}
+                  onClick={() => updateState({ activeTab: 'schedule' })}
                 >
                   <Calendar className="mr-2 h-4 w-4" />
                   スケジュール
@@ -177,40 +226,40 @@ export default function StaffProfile({ staffId }: StaffProfileProps) {
                   </Button>
                 )}
               </div>
-            </CardContent>
-          </Card>
-        )}
+            </div>
+          </div>
+        </CardHeader>
+      </Card>
 
-        {/* Navigation Tabs */}
-        <nav className="flex space-x-6 border-b">
-          {[
-            { id: 'overview', label: '概要', icon: UserCheck },
-            { id: 'performance', label: 'パフォーマンス', icon: BarChart3 },
-            { id: 'commissions', label: '歩合履歴', icon: History },
-            { id: 'schedule', label: 'スケジュール', icon: Calendar },
-            { id: 'settings', label: '設定', icon: Settings }
-          ].map((tab) => {
-            const Icon = tab.icon
-            const isActive = state.activeTab === tab.id
-            
-            return (
-              <button
-                key={tab.id}
-                onClick={() => updateState({ activeTab: tab.id })}
-                className={cn(
-                  "flex items-center gap-2 py-2 border-b-2 text-sm font-medium transition-colors",
-                  isActive 
-                    ? "border-blue-500 text-blue-600" 
-                    : "border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300"
-                )}
-              >
-                <Icon className="h-4 w-4" />
-                {tab.label}
-              </button>
-            )
-          })}
-        </nav>
-      </div>
+      {/* Navigation Tabs */}
+      <nav className="flex space-x-6 border-b">
+        {[
+          { id: 'overview', label: '概要', icon: UserCheck },
+          { id: 'performance', label: 'パフォーマンス', icon: BarChart3 },
+          { id: 'commissions', label: '歩合履歴', icon: History },
+          { id: 'schedule', label: 'スケジュール', icon: Calendar },
+          { id: 'settings', label: '設定', icon: Settings }
+        ].map((tab) => {
+          const Icon = tab.icon
+          const isActive = state.activeTab === tab.id
+          
+          return (
+            <button
+              key={tab.id}
+              onClick={() => updateState({ activeTab: tab.id })}
+              className={cn(
+                "flex items-center gap-2 py-2 border-b-2 text-sm font-medium transition-colors",
+                isActive 
+                  ? "border-blue-500 text-blue-600" 
+                  : "border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300"
+              )}
+            >
+              <Icon className="h-4 w-4" />
+              {tab.label}
+            </button>
+          )
+        })}
+      </nav>
 
       {/* Tab Content */}
       {state.activeTab === 'overview' && (
