@@ -64,8 +64,8 @@ export default function StaffProfile({ staffId }: StaffProfileProps) {
   }
 
   // Handle staff data export
-  const handleExportStaff =  async () => {
-    if (_!staff) return
+  const handleExportStaff = async () => {
+    if (!staff) return
     
     setIsExporting(true)
     try {
@@ -74,7 +74,7 @@ export default function StaffProfile({ staffId }: StaffProfileProps) {
       }
       await exportStaffData(exportOptions)
     } catch (error) {
-      logger.error('Export failed, _error)
+      console.error('Export failed', error)
       // In a real app, _show toast notification
     } finally {
       setIsExporting(false)
@@ -116,17 +116,15 @@ export default function StaffProfile({ staffId }: StaffProfileProps) {
         <Card>
           <CardContent className="flex flex-col items-center justify-center py-12">
             <AlertCircle className="h-12 w-12 text-slate-400 mb-4" />
-            <h3 className="text-lg font-medium text-slate-900 dark, _staff.status = , _staff.status = , _staff.status = , _staff.status === 'holiday' && "bg-purple-500"
-                    )} />
-                    <span className="text-sm font-medium">
-                      {getStatusDisplayName(staff.status)}
-                    </span>
-                  </div>
-                </div>
-              </div>
+            <h3 className="text-lg font-medium text-slate-900 dark:text-slate-100 mb-2">
+              スタッフが見つかりません
+            </h3>
+            <p className="text-slate-600 dark:text-slate-400">
+              指定されたスタッフ情報を読み込めませんでした
+            </p>
               
               {/* Contact Info */}
-              <div className="grid grid-cols-1 sm: grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="flex items-center gap-2">
                   <Mail className="h-4 w-4 text-slate-400" />
                   <span className="text-sm">{staff.email}</span>

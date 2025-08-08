@@ -62,7 +62,8 @@ export default function StaffLayout({
   return (
     <div className="space-y-6">
       {/* Breadcrumb Navigation */}
-      <nav className="flex items-center space-x-2 text-sm text-slate-600 dark, index) => {
+      <nav className="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-400">
+        {breadcrumbs.map((crumb, index) => {
           const isLast = index === breadcrumbs.length - 1
           const Icon = crumb.icon
           

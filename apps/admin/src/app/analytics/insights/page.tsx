@@ -409,11 +409,19 @@ export default function BusinessIntelligence() {
             ]
           }
         }, {
-                pattern:  '新規お客様のリピート行動': '午後の予約集中パターン',
-            frequency:  65, impact:  31.2, trend:  'stable', description:  '初回来店から2週間以内の再来店率が高いお客様の特徴を特定', recommendedAction:  '2週間後フォローアップキャンペーン
+                pattern: '新規お客様のリピート行動',
+                frequency: 65,
+                impact: 31.2,
+                trend: 'stable',
+                description: '初回来店から2週間以内の再来店率が高いお客様の特徴を特定',
+                recommendedAction: '2週間後フォローアップキャンペーン'
               }, {
-                pattern:  '季節別サービス選択傾向': '午後の予約集中パターン',
-            frequency:  89, impact:  28.7, trend:  'increasing', description:  '季節によるサービス選択に明確なパターンが存在', recommendedAction:  '季節限定メニューの充実
+                pattern: '季節別サービス選択傾向',
+                frequency: 89,
+                impact: 28.7,
+                trend: 'increasing',
+                description: '季節によるサービス選択に明確なパターンが存在',
+                recommendedAction: '季節限定メニューの充実'
               }
             ], operationalPatterns:  [
               {

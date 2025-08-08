@@ -86,7 +86,7 @@ interface FinancialAnalyticsData {
     }
     healthScore: number
     alerts: Array<{
-      type: 'positive' | 'warning' | 'critical
+      type: 'positive' | 'warning' | 'critical'
       metric: string
       message: string
       impact: string
@@ -137,7 +137,7 @@ interface MetricCardProps {
   color: string
   trend?: { value: number; direction: 'up' | 'down' | 'neutral' }
   description?: string
-  status?: 'excellent' | 'good' | 'average' | 'poor
+  status?: 'excellent' | 'good' | 'average' | 'poor'
 }
 
 const MetricCard: React.FC<MetricCardProps> = ({ title, value, icon, color, trend, description, status }) => (
@@ -276,7 +276,7 @@ interface FinancialAnalyticsData {
     }
     healthScore: number
     alerts: Array<{
-      type: 'positive' | 'warning' | 'critical
+      type: 'positive' | 'warning' | 'critical'
       metric: string
       message: string
       impact: string
@@ -294,12 +294,34 @@ const formatCurrency = (value: number) => {
 }
 
 const formatPercentage = (value: number) => {
+  return `${(value * 100).toFixed(1)}%`
+}
+
+const CustomTooltip = ({ active, payload }: any) => {
   if (active && payload && payload.length) {
     return (
-      <div className="bg-white dark: bg-slate-800 p-4 border rounded-lg shadow-lg">
-        <p className="font-medium text-slate-900 dark, index:  number) => (<div key={index} className="flex justify-between gap-4 text-sm">
-            <span style={{ color:  entry.color }}>{entry.name}, value, icon, color, trend, description, status }) => (<Card className={cn(
-    status === 'excellent' && "border-green-200 dark: border-green-800", status === 'good' && "border-blue-200 dark: border-blue-800", status === 'average' && "border-yellow-200 dark: border-yellow-800", status === 'poor' && "border-red-200 dark: border-red-800"
+      <div className="bg-white dark:bg-slate-800 p-4 border rounded-lg shadow-lg">
+        <p className="font-medium text-slate-900 dark:text-slate-100">
+          {payload[0].payload.name}
+        </p>
+        {payload.map((entry: any, index: number) => (
+          <div key={index} className="flex justify-between gap-4 text-sm">
+            <span style={{ color: entry.color }}>{entry.name}:</span>
+            <span className="font-medium">{formatCurrency(entry.value)}</span>
+          </div>
+        ))}
+      </div>
+    )
+  }
+  return null
+}
+
+const FinancialMetricCard = ({ value, icon, color, trend, description, status }: any) => (
+  <Card className={cn(
+    status === 'excellent' && "border-green-200 dark:border-green-800",
+    status === 'good' && "border-blue-200 dark:border-blue-800",
+    status === 'average' && "border-yellow-200 dark:border-yellow-800",
+    status === 'poor' && "border-red-200 dark:border-red-800"
   )}>
     <CardContent className="p-6">
       <div className="flex items-center justify-between mb-4">
@@ -309,20 +331,44 @@ const formatPercentage = (value: number) => {
         <div className="flex items-center gap-2">
           {status && (
             <Badge 
-              variant={status === 'excellent' ? 'default':  
-                     status === 'good' ? 'secondary' , trend.direction = , trend.direction = , trend.direction === 'neutral' && "text-slate-600"
+              variant={status === 'excellent' ? 'default' :  
+                     status === 'good' ? 'secondary' :
+                     status === 'average' ? 'outline' : 'destructive'}
+            >
+              {status}
+            </Badge>
+          )}
+          {trend && (
+            <div className={cn(
+              "flex items-center gap-1 text-sm font-medium",
+              trend.direction === 'up' && "text-green-600",
+              trend.direction === 'down' && "text-red-600",
+              trend.direction === 'neutral' && "text-slate-600"
             )}>
               {trend.direction === 'up' && <TrendingUp className="h-3 w-3" />}
               {trend.direction === 'down' && <TrendingDown className="h-3 w-3" />}
-              {trend.direction !== 'neutral' && `${trend.value >= 0 ? :  '}${trend.value}%`}
+              {trend.direction !== 'neutral' && `${trend.value >= 0 ? '+' : ''}${trend.value}%`}
             </div>
           )}
         </div>
       </div>
-      <div className="text-2xl font-bold text-slate-900 dark, setData] =  useState<FinancialAnalyticsData | null>(null)
-  const [loading, setLoading] =  useState(true)
-  const [error, setError] =  useState<string | null>(null)
-  const [timeRange, setTimeRange] =  useState<'last_30_days' | 'last_90_days' | 'last_year'>('last_90_days')
+      <div className="text-2xl font-bold text-slate-900 dark:text-slate-100">
+        {formatCurrency(value)}
+      </div>
+      {description && (
+        <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+          {description}
+        </p>
+      )}
+    </CardContent>
+  </Card>
+)
+
+export default function FinancialAnalytics() {
+  const [data, setData] = useState<FinancialAnalyticsData | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+  const [timeRange, setTimeRange] = useState<'last_30_days' | 'last_90_days' | 'last_year'>('last_90_days')
   // Mock data - in production this would come from API
   useEffect(() => {
     const loadData = async () => {
@@ -330,11 +376,24 @@ const formatPercentage = (value: number) => {
       try {
         await new Promise(resolve => setTimeout(resolve, 1000))
         
-        const mockData:  FinancialAnalyticsData = {
-          profitMarginAnalysis, totalCost:  2845000, grossProfit:  1722000, grossProfitMargin:  37.7, netProfit:  1234000, netProfitMargin:  27.0
-            }, byCategory:  [
+        const mockData: FinancialAnalyticsData = {
+          profitMarginAnalysis: {
+            current: {
+              revenue: 4567000,
+              totalCost: 2845000,
+              grossProfit: 1722000,
+              grossProfitMargin: 37.7,
+              netProfit: 1234000,
+              netProfitMargin: 27.0
+            },
+            byCategory: [
               {
-                category, revenue:  1825000, cost:  912500, profit:  912500, margin:  50.0, trend:  5.2
+                category: 'カット',
+                revenue: 1825000,
+                cost: 912500,
+                profit: 912500,
+                margin: 50.0,
+                trend: 5.2
               }, {
                 category:  'カラーリング', revenue:  1456000, cost:  874000, profit:  582000, margin:  40.0, trend:  -2.1
               }, {
@@ -345,16 +404,41 @@ const formatPercentage = (value: number) => {
             ], trends:  [
               { month, revenue:  4123000, cost:  2680000, grossMargin:  35.0, netMargin:  24.8 }, { month:  '10月', revenue:  4289000, cost:  2732000, grossMargin:  36.3, netMargin:  25.9 }, { month:  '11月', revenue:  4456000, cost:  2789000, grossMargin:  37.4, netMargin:  26.7 }, { month:  '12月', revenue:  4623000, cost:  2834000, grossMargin:  38.7, netMargin:  27.8 }, { month:  '1月', revenue:  4567000, cost:  2845000, grossMargin:  37.7, netMargin:  27.0 }
             ]
-          }, costBreakdown:  {
-            fixedCosts, amount:  450000, percentage:  28.5 }, { category:  '人件費', amount:  650000, percentage:  41.2 }, { category:  '光熱費', amount:  85000, percentage:  5.4 }, { category:  '保険料', amount:  95000, percentage:  6.0 }, { category:  'その他固定費', amount:  298000, percentage:  18.9 }
-            ], variableCosts:  [
-              { category, amount:  340000, percentage:  42.3, unitCost:  28.5 }, { category:  '材料費', amount:  185000, percentage:  23.0, unitCost:  15.5 }, { category:  '委託費', amount:  125000, percentage:  15.5, unitCost:  10.5 }, { category:  '広告宣伝費', amount:  95000, percentage:  11.8, unitCost:  8.0 }, { category:  'その他変動費', amount:  59000, percentage:  7.4, unitCost:  4.9 }
-            ], totalFixed:  1578000, totalVariable:  804000
+          },
+          costBreakdown: {
+            fixedCosts: [
+              { category: '家賃', amount: 450000, percentage: 28.5 },
+              { category: '人件費', amount: 650000, percentage: 41.2 },
+              { category: '光熱費', amount: 85000, percentage: 5.4 },
+              { category: '保険料', amount: 95000, percentage: 6.0 },
+              { category: 'その他固定費', amount: 298000, percentage: 18.9 }
+            ],
+            variableCosts: [
+              { category: '仕入れ', amount: 340000, percentage: 42.3, unitCost: 28.5 },
+              { category: '材料費', amount: 185000, percentage: 23.0, unitCost: 15.5 },
+              { category: '委託費', amount: 125000, percentage: 15.5, unitCost: 10.5 },
+              { category: '広告宣伝費', amount: 95000, percentage: 11.8, unitCost: 8.0 },
+              { category: 'その他変動費', amount: 59000, percentage: 7.4, unitCost: 4.9 }
+            ],
+            totalFixed: 1578000,
+            totalVariable: 804000
           }, roiAnalysis:  [
             {
-              investmentCategory, initialInvestment:  850000, monthlyReturn:  125000, totalReturn:  375000, roi:  44.1, paybackPeriod:  6.8, status:  'good
+              investmentCategory: 'マーケティング',
+              initialInvestment: 850000,
+              monthlyReturn: 125000,
+              totalReturn: 375000,
+              roi: 44.1,
+              paybackPeriod: 6.8,
+              status: 'good'
             }, {
-              investmentCategory:  'スタッフ教育', initialInvestment:  280000, monthlyReturn:  65000, totalReturn:  195000, roi:  69.6, paybackPeriod:  4.3, status:  'excellent
+              investmentCategory: 'スタッフ教育',
+              initialInvestment: 280000,
+              monthlyReturn: 65000,
+              totalReturn: 195000,
+              roi: 69.6,
+              paybackPeriod: 4.3,
+              status: 'excellent'
             }, {
               investmentCategory:  'マーケティング施策', initialInvestment:  420000, monthlyReturn:  78000, totalReturn:  234000, roi:  55.7, paybackPeriod:  5.4, status:  'good
             }, {

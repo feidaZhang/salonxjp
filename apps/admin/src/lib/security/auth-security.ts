@@ -19,15 +19,23 @@ import type { User } from '@salonx/shared-types'
  * CRITICAL: Multi-layer production safety check
  * Prevents accidental auth bypass in production with fail-safe mechanisms
  */
-export function isAuthBypassEnabled():  boolean {
-  // Layer 1, _boolean>
-  timestamp:  Date
-  criticalIssues, _httpsEnabled:  process.env.NODE_ENV === 'production' ? 
-      (process.env.NEXT_PUBLIC_APP_URL?.startsWith('https, _secretsConfigured:  !!(process.env.SUPABASE_SERVICE_ROLE_KEY && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY), _nodeEnvProduction:  process.env.NODE_ENV === 'production', _buildEnvProduction:  process.env.BUILD_ENV === 'production', _culturalValidationEnabled:  process.env.NEXT_PUBLIC_CULTURAL_VALIDATION === 'strict'
+export function isAuthBypassEnabled(): boolean {
+  // Layer 1: Environment check - explicit opt-in required
+  const isDevelopment = process.env.NODE_ENV === 'development'
+  const isExplicitlyEnabled = process.env.NEXT_PUBLIC_AUTH_BYPASS === 'true'
+  
+  // Layer 2: Security checks prevent accidental production bypass
+  const productionSafetyChecks = {
+    httpsEnabled: process.env.NODE_ENV === 'production' ? 
+      (process.env.NEXT_PUBLIC_APP_URL?.startsWith('https')) : true,
+    secretsConfigured: !!(process.env.SUPABASE_SERVICE_ROLE_KEY && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY),
+    nodeEnvProduction: process.env.NODE_ENV === 'production',
+    buildEnvProduction: process.env.BUILD_ENV === 'production',
+    culturalValidationEnabled: process.env.NEXT_PUBLIC_CULTURAL_VALIDATION === 'strict'
   }
   
-  const criticalIssues, _checks, _timestamp:  new Date(), _criticalIssues, _warnings
-  }
+  // Return true only if all conditions are met
+  return isDevelopment && isExplicitlyEnabled && !productionSafetyChecks.nodeEnvProduction
 }
 
 // =============================================================================
@@ -35,15 +43,15 @@ export function isAuthBypassEnabled():  boolean {
 // =============================================================================
 
 export interface SessionConfig {
-  timeout:  number // 30 minutes default (1800000ms)
-  warningTime, _// 30 minutes
-  warningTime:  5 * 60 * 1000, _// 5 minutes
-  maxInactivity:  2 * 60 * 60 * 1000 // 2 hours
+  timeout: number // 30 minutes default (1800000ms)
+  warningTime: number // 5 minutes before timeout (300000ms)
+  maxInactivity: number // 2 hours (7200000ms)
 }
 
 export interface SessionTimeoutState {
-  lastActivity) => void
-  private onTimeout?: () => void
+  lastActivity: Date
+  isTimedOut: boolean
+  warningShown: boolean
 
   constructor(config:  SessionConfig = DEFAULT_SESSION_CONFIG, _callbacks?:  {
       onWarning?) => void

@@ -11,12 +11,12 @@
  */
 
 'use client'
-import React, { createContext, _useContext, _useEffect, _useState, _useCallback } from 'react'
+import React, { createContext, useContext, useEffect, useState, useCallback } from 'react'
 import { createClient } from './client'
-import { JAPANESE_TERMS_TERMS, _validateJapaneseCompliance, _getErrorMessage } from '@salonx/japanese-compliance'
-import { isAuthBypassEnabled, _logSecurityEvent, _canAccessResource, _validateAdminAccess, _SECURITY_MESSAGES } from '../security/auth-security'
-import type { User, _AuthState } from '@salonx/shared-types'
-import type { AuthError, _Session, _User as SupabaseUser } from '@supabase/supabase-js'
+import { JAPANESE_TERMS, validateJapaneseCompliance, getErrorMessage } from '@salonx/japanese-compliance'
+import { isAuthBypassEnabled, logSecurityEvent, canAccessResource, validateAdminAccess, SECURITY_MESSAGES } from '../security/auth-security'
+import type { User, AuthState } from '@salonx/shared-types'
+import type { AuthError, Session, User as SupabaseUser } from '@supabase/supabase-js'
 /**
  * Create a proper AuthError object
  */
@@ -42,9 +42,9 @@ interface AuthContextType extends AuthState {
     salonId: string;
     role: string;
   }) => Promise<{ error: AuthError | null }>
-  resetPassword: (email:  string) => Promise<{ error: AuthError | null }>
+  resetPassword: (email: string) => Promise<{ error: AuthError | null }>
   refreshSession: () => Promise<void>
-  hasRole: (role:  string | string[]) => boolean
+  hasRole: (role: string | string[]) => boolean
   canAccessAdminFeatures: boolean
   displayName: string
   formalGreeting: string
@@ -56,8 +56,17 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined)
  * Japanese mock user data for development
  * Saves 30+ seconds per page refresh during development
  */
-const MOCK_USER_DATA:  User = {
-  id, _salonId:  process.env.NEXT_PUBLIC_DEFAULT_SALON_ID || 'salon_dev001', email:  process.env.NEXT_PUBLIC_MOCK_USER_EMAIL || 'admin@salonx.dev', _role:  (process.env.NEXT_PUBLIC_MOCK_USER_ROLE as 'admin' | 'staff' | 'manager') || 'admin', _familyName:  '管理者', _givenName:  '太郎', _displayName:  '管理者 太郎', _isActive:  true, _createdAt:  new Date().toISOString(), _updatedAt:  new Date().toISOString()
+const MOCK_USER_DATA: User = {
+  id: 'mock_user_001',
+  salonId: process.env.NEXT_PUBLIC_DEFAULT_SALON_ID || 'salon_dev001',
+  email: process.env.NEXT_PUBLIC_MOCK_USER_EMAIL || 'admin@salonx.dev',
+  role: (process.env.NEXT_PUBLIC_MOCK_USER_ROLE as 'admin' | 'staff' | 'manager') || 'admin',
+  familyName: '管理者',
+  givenName: '太郎',
+  displayName: '管理者 太郎',
+  isActive: true,
+  createdAt: new Date().toISOString(),
+  updatedAt: new Date().toISOString()
 }
 
 /**
@@ -90,8 +99,12 @@ function transformSupabaseUser(
  * Authentication Provider Component
  * Manages authentication state and provides auth methods to the app
  */
-export function AuthProvider({ children }, _setAuthState] = useState<AuthState>({
-    user:  null, _isAuthenticated:  false, _salonId:  null, _isLoading:  true
+export function AuthProvider({ children }: { children: React.ReactNode }) {
+  const [authState, setAuthState] = useState<AuthState>({
+    user: null,
+    isAuthenticated: false,
+    salonId: null,
+    isLoading: true
   })
 
   const supabase = createClient()
@@ -100,45 +113,56 @@ export function AuthProvider({ children }, _setAuthState] = useState<AuthState>(
    * Load user session and profile data
    * Handles both real authentication and development bypass
    */
-  const loadUser = useCallback(async (session) => {
+  const loadUser = useCallback(async (session: Session | null) => {
     try {
-      if (_!session?.user) {
+      if (!session?.user) {
         // Check for development auth bypass with security validation
         if (isAuthBypassEnabled()) {
-          logger.warn(
+          console.warn(
             '[SalonX] Using development auth bypass - mock user loaded. This saves 30+ seconds per page refresh during development.'
           )
 
           // Log auth bypass usage for security audit
           logSecurityEvent({
-            type:  'login', _userId:  MOCK_USER_DATA.id, _salonId:  MOCK_USER_DATA.salonId, _timestamp:  new Date(), details:  { authMethod, _mockUser:  true }, _severity:  'medium'
+            type: 'login',
+            userId: MOCK_USER_DATA.id,
+            salonId: MOCK_USER_DATA.salonId,
+            timestamp: new Date(),
+            details: { authMethod: 'development_bypass', mockUser: true },
+            severity: 'medium'
           })
 
           setAuthState({
-            user, _isAuthenticated:  true, _salonId:  MOCK_USER_DATA.salonId, _isLoading:  false
+            user: MOCK_USER_DATA,
+            isAuthenticated: true,
+            salonId: MOCK_USER_DATA.salonId,
+            isLoading: false
           })
           return
         }
 
         setAuthState({
-          user, _isAuthenticated:  false, _salonId:  null, _isLoading:  false
+          user: null,
+          isAuthenticated: false,
+          salonId: null,
+          isLoading: false
         })
         return
       }
 
       // Load user profile from database
-      const { data, _error:  _error} = await supabase
+      const { data: profile, error } = await supabase
         .from('user_profiles')
-        .select('salon_id, _role, _family_name, _given_name, _display_name, _is_active')
-        .eq('user_id', _session.user.id)
+        .select('salon_id, role, family_name, given_name, display_name, is_active')
+        .eq('user_id', session.user.id)
         .single()
 
       if (error) {
-        logger.error('[SalonX] Failed to load user profile: ', _error.message)
+        console.error('[SalonX] Failed to load user profile: ', error.message)
         throw error
       }
 
-      const user =  transformSupabaseUser(session.user, _profile)
+      const user = transformSupabaseUser(session.user, profile)
 
       // Validate Japanese cultural compliance in user data
       if (process.env.NEXT_PUBLIC_CULTURAL_VALIDATION === 'strict') {
@@ -158,34 +182,50 @@ export function AuthProvider({ children }, _setAuthState] = useState<AuthState>(
       }
 
       setAuthState({
-        user, _isAuthenticated:  true, _salonId:  user.salonId, _isLoading:  false
+        user,
+        isAuthenticated: true,
+        salonId: user.salonId,
+        isLoading: false
       })
 
       // Log successful authentication
       logSecurityEvent({
-        type, _userId:  user.id, _salonId:  user.salonId, _timestamp:  new Date(), details:  {
-          authMethod, _userRole:  user.role, _displayName:  user.displayName
-        }, _severity:  'low'
+        type: 'login',
+        userId: user.id,
+        salonId: user.salonId,
+        timestamp: new Date(),
+        details: {
+          authMethod: 'supabase',
+          userRole: user.role,
+          displayName: user.displayName
+        },
+        severity: 'low'
       })
 
-      logger.info(
-        `[SalonX] User authenticated, _Salon:  ${user.salonId})`
+      console.info(
+        `[SalonX] User authenticated, Salon: ${user.salonId}`
       )
 
     } catch (error) {
-      logger.error('[SalonX] User loading error, _error)
+      console.error('[SalonX] User loading error', error)
       // Log authentication failure
       logSecurityEvent({
-        type:  'login', _userId:  'unknown', _salonId:  'unknown', _timestamp:  new Date(), details:  {
-          error, _authMethod:  'supabase_session_load'
-        }, _severity:  'high'
+        type: 'login',
+        userId: 'unknown',
+        salonId: 'unknown',
+        timestamp: new Date(),
+        details: {
+          error: error instanceof Error ? error.message : 'Unknown error',
+          authMethod: 'supabase_session_load'
+        },
+        severity: 'high'
       })
       
       setAuthState({
         user, _isAuthenticated:  false, _salonId:  null, _isLoading:  false
       })
     }
-  }, _[supabase])
+  }, [supabase])
 
   /**
    * Initialize auth state and set up session listener
@@ -197,13 +237,13 @@ export function AuthProvider({ children }, _setAuthState] = useState<AuthState>(
         const { data: { session }, error } = await supabase.auth.getSession()
         
         if (error) {
-          logger.error('[SalonX] Session initialization error: ', _error.message)
+          console.error('[SalonX] Session initialization error: ', error.message)
         }
         
         await loadUser(session)
       } catch (error) {
-        logger.error('[SalonX] Auth initialization error: ', _error)
-        setAuthState(prev => ({ ...prev, _isLoading:  false }))
+        console.error('[SalonX] Auth initialization error: ', error)
+        setAuthState(prev => ({ ...prev, isLoading: false }))
       }
     }
 
@@ -211,17 +251,26 @@ export function AuthProvider({ children }, _setAuthState] = useState<AuthState>(
 
     // Listen for auth changes
     const {
-      data, _} =  supabase.auth.onAuthStateChange(async (event, session) => {
-      logger.info(_`[SalonX] Auth state changed:  ${event}`)
+      data: { subscription }
+    } = supabase.auth.onAuthStateChange(async (event, session) => {
+      console.info(`[SalonX] Auth state changed: ${event}`)
       
       if (event === 'SIGNED_OUT') {
         // Log sign out event
         logSecurityEvent({
-          type, _userId:  authState.user?.id || 'unknown', _salonId:  authState.user?.salonId || 'unknown', _timestamp:  new Date(), details:  { signOutEvent, _severity:  'low'
+          type: 'logout',
+          userId: authState.user?.id || 'unknown',
+          salonId: authState.user?.salonId || 'unknown',
+          timestamp: new Date(),
+          details: { signOutEvent: event },
+          severity: 'low'
         })
         
         setAuthState({
-          user, _isAuthenticated:  false, _salonId:  null, _isLoading:  false
+          user: null,
+          isAuthenticated: false,
+          salonId: null,
+          isLoading: false
         })
       } else {
         await loadUser(session)
@@ -231,39 +280,44 @@ export function AuthProvider({ children }, _setAuthState] = useState<AuthState>(
     return () => {
       subscription.unsubscribe()
     }
-  }, _[loadUser, _supabase.auth])
+  }, [loadUser, supabase.auth, authState.user])
 
   /**
    * Sign in with email and password
    * Includes Japanese error messages
    */
-  const signIn = async (email:  string, _password:  string) => {
+  const signIn = async (email: string, password: string) => {
     try {
-      const { error: error } = await supabase.auth.signInWithPassword({
-        email, _password
+      const { error } = await supabase.auth.signInWithPassword({
+        email,
+        password
       })
 
       if (error) {
-        logger.error('[SalonX] Sign in error: ', _error.message)
+        console.error('[SalonX] Sign in error: ', error.message)
         // Provide Japanese error messages
         if (error.message.includes('Invalid login credentials')) {
           return { 
             error:  createAuthError(
-              'メールアドレスまたはパスワードが正しくありません', _error.name, _error.status
+              'メールアドレスまたはパスワードが正しくありません',
+              error.name || 'AuthError',
+              (error as any).status || 401
             )
           }
         }
         
         return { 
           error:  createAuthError(
-            `ログインに失敗しました, _error.name, _error.status
+            `ログインに失敗しました`,
+            error.name || 'AuthError',
+            (error as any).status || 500
           )
         }
       }
 
       return { error:  null }
     } catch (error) {
-      logger.error('[SalonX] Sign in exception, _error)
+      console.error('[SalonX] Sign in exception', error)
       return { 
         error:  createAuthError(JAPANESE_TERMS.ui.error, 'SignInError')
       }
@@ -273,22 +327,24 @@ export function AuthProvider({ children }, _setAuthState] = useState<AuthState>(
   /**
    * Sign out user and clear session
    */
-  const signOut =  async () => {
+  const signOut = async () => {
     try {
-      const { error: error } = await supabase.auth.signOut()
+      const { error } = await supabase.auth.signOut()
       
       if (error) {
-        logger.error('[SalonX] Sign out error: ', _error.message)
+        console.error('[SalonX] Sign out error: ', error.message)
         return { 
           error:  createAuthError(
-            `ログアウトに失敗しました, _error.name, _error.status
+            `ログアウトに失敗しました`,
+            error.name || 'AuthError',
+            (error as any).status || 500
           )
         }
       }
 
       return { error:  null }
     } catch (error) {
-      logger.error('[SalonX] Sign out exception, _error)
+      console.error('[SalonX] Sign out exception', error)
       return { 
         error:  createAuthError(JAPANESE_TERMS.ui.error, 'SignOutError')
       }
@@ -300,8 +356,14 @@ export function AuthProvider({ children }, _setAuthState] = useState<AuthState>(
    * Enforces multi-tenant setup and Japanese cultural compliance
    */
   const signUp = async (
-    email:  string, _password:  string, userData:  {
-      familyName) => {
+    email: string,
+    password: string,
+    userData: {
+      familyName: string;
+      givenName: string;
+      salonId: string;
+      role: string;
+    }) => {
     try {
       // Validate Japanese cultural compliance
       if (process.env.NEXT_PUBLIC_CULTURAL_VALIDATION === 'strict') {
@@ -315,24 +377,35 @@ export function AuthProvider({ children }, _setAuthState] = useState<AuthState>(
         if (violation) {
           return {
             error:  createAuthError(
-              `文化的コンプライアンス違反, 'CulturalComplianceError', _400
+              `文化的コンプライアンス違反`,
+              'CulturalComplianceError',
+              400
             )
           }
         }
       }
 
-      const { data:  _data, _error:  _error} = await supabase.auth.signUp({
-        email, _password, options:  {
-          data, _role:  userData.role, _family_name:  userData.familyName, _given_name:  userData.givenName, _display_name:  `${userData.familyName} ${userData.givenName}`
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            salon_id: userData.salonId,
+            role: userData.role,
+            family_name: userData.familyName,
+            given_name: userData.givenName,
+            display_name: `${userData.familyName} ${userData.givenName}`
           }
         }
       })
 
       if (error) {
-        logger.error('[SalonX] Sign up error, _error.message)
+        console.error('[SalonX] Sign up error', error.message)
         return { 
           error:  createAuthError(
-            `アカウント作成に失敗しました, _error.name, _error.status
+            `アカウント作成に失敗しました`,
+            error.name || 'AuthError',
+            (error as any).status || 500
           )
         }
       }
@@ -342,14 +415,22 @@ export function AuthProvider({ children }, _setAuthState] = useState<AuthState>(
         const { error: profileError } = await supabase
           .from('user_profiles')
           .insert({
-            user_id, _salon_id:  userData.salonId, _role:  userData.role, _family_name:  userData.familyName, _given_name:  userData.givenName, _display_name:  `${userData.familyName} ${userData.givenName}`, _email:  email, _is_active:  true
+            user_id: data.user.id,
+            salon_id: userData.salonId,
+            role: userData.role,
+            family_name: userData.familyName,
+            given_name: userData.givenName,
+            display_name: `${userData.familyName} ${userData.givenName}`,
+            email: email,
+            is_active: true
           })
 
         if (profileError) {
-          logger.error('[SalonX] Profile creation error, _profileError.message)
+          console.error('[SalonX] Profile creation error', profileError.message)
           return { 
             error:  createAuthError(
-              `プロフィール作成に失敗しました, 'ProfileCreationError'
+              `プロフィール作成に失敗しました`,
+              'ProfileCreationError'
             )
           }
         }
@@ -357,7 +438,7 @@ export function AuthProvider({ children }, _setAuthState] = useState<AuthState>(
 
       return { error:  null }
     } catch (error) {
-      logger.error('[SalonX] Sign up exception, _error)
+      console.error('[SalonX] Sign up exception', error)
       return { 
         error:  createAuthError(JAPANESE_TERMS.ui.error, 'SignUpError')
       }
@@ -367,24 +448,26 @@ export function AuthProvider({ children }, _setAuthState] = useState<AuthState>(
   /**
    * Reset user password
    */
-  const resetPassword = async (email:  string) => {
+  const resetPassword = async (email: string) => {
     try {
-      const { error: error } = await supabase.auth.resetPasswordForEmail(email, {
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
         redirectTo:  `${window.location.origin}/reset-password`
       })
 
       if (error) {
-        logger.error('[SalonX] Password reset error, _error.message)
+        console.error('[SalonX] Password reset error', error.message)
         return { 
           error:  createAuthError(
-            `パスワードリセットに失敗しました, _error.name, _error.status
+            `パスワードリセットに失敗しました`,
+            error.name || 'AuthError',
+            (error as any).status || 500
           )
         }
       }
 
       return { error:  null }
     } catch (error) {
-      logger.error('[SalonX] Password reset exception, _error)
+      console.error('[SalonX] Password reset exception', error)
       return { 
         error:  createAuthError(JAPANESE_TERMS.ui.error, 'PasswordResetError')
       }
@@ -394,25 +477,31 @@ export function AuthProvider({ children }, _setAuthState] = useState<AuthState>(
   /**
    * Refresh current session
    */
-  const refreshSession =  async () => {
+  const refreshSession = async () => {
     try {
       const { data: { session }, error } = await supabase.auth.refreshSession()
       
       if (error) {
-        logger.error('[SalonX] Session refresh error: ', _error.message)
+        console.error('[SalonX] Session refresh error: ', error.message)
         return
       }
 
       await loadUser(session)
     } catch (error) {
-      logger.error('[SalonX] Session refresh exception: ', _error)
+      console.error('[SalonX] Session refresh exception: ', error)
     }
   }
 
   /**
    * Check if user has specific role(s)
    */
-  const hasRole = (role:  string | string[]), 'manager'])
+  const hasRole = (role: string | string[]): boolean => {
+    if (!authState.user) return false
+    const roles = Array.isArray(role) ? role : [role]
+    return roles.includes(authState.user.role)
+  }
+
+  const canAccessAdminFeatures = hasRole(['admin', 'manager'])
   /**
    * Get user's display name for UI
    */
@@ -422,11 +511,21 @@ export function AuthProvider({ children }, _setAuthState] = useState<AuthState>(
    */
   const formalGreeting = authState.user 
     ? `${authState.user.familyName} ${authState.user.givenName} 様`:  ''
-  const contextValue, _signIn, _signOut, _signUp, _resetPassword, _refreshSession, _hasRole, _canAccessAdminFeatures, _displayName, _formalGreeting
+  const contextValue: AuthContextType = {
+    ...authState,
+    signIn,
+    signOut,
+    signUp,
+    resetPassword,
+    refreshSession,
+    hasRole,
+    canAccessAdminFeatures,
+    displayName,
+    formalGreeting
   }
 
   return (
-    <AuthContext.Provider value = {contextValue}>
+    <AuthContext.Provider value={contextValue}>
       {children}
     </AuthContext.Provider>
   )
@@ -437,7 +536,23 @@ export function AuthProvider({ children }, _setAuthState] = useState<AuthState>(
  * Provides type-safe access to auth state and methods
  */
 export function useAuth() {
-  const _context ) => {
+  const context = useContext(AuthContext)
+  
+  if (!context) {
+    throw new Error('useAuth must be used within an AuthProvider')
+  }
+  
+  return context
+}
+
+/**
+ * Hook to ensure authentication is required
+ * Redirects to login if not authenticated
+ */
+export function useRequireAuth() {
+  const auth = useAuth()
+  
+  useEffect(() => {
     if (!auth.isLoading && !auth.isAuthenticated) {
       // Redirect to login page
       window.location.href = '/login?reason=auth_required'

@@ -173,20 +173,35 @@ export function createTenantQuery<T extends keyof Database['public']['Tables']>(
  * @param data - Data object to validate
  * @returns Validated data with Japanese compliance
  */
-export function validateJapaneseData<T extends Record<string, _unknown>>(
-  data:  T
-), ')}`
+export function validateJapaneseData<T extends Record<string, unknown>>(
+  data: T
+): T {
+  // Helper function to validate a single value
+  const validateValue = (value: unknown): unknown => {
+    if (typeof value === 'string') {
+      const violations = JAPANESE_TERMS.forbiddenCustomerTerms.filter(
+        term => value.toLowerCase().includes(term.toLowerCase())
       )
-      throw new Error(`Cultural compliance violation in data:  ${value}`)
+      
+      if (violations.length > 0) {
+        console.error(
+          `[SalonX] Cultural compliance violation: "${violations.join(', ')}". ` +
+          `Use "${JAPANESE_TERMS.customer}" instead.`
+        )
+        throw new Error(`Cultural compliance violation in data: ${value}`)
+      }
     }
     
     return value
   }
 
   // Recursively validate object properties
-  const validated = { ...data } as Record<string, _unknown>
+  const validated = { ...data } as Record<string, unknown>
   Object.keys(validated).forEach(key => {
-    const _value , _unknown>)
+    const value = validated[key]
+    
+    if (typeof value === 'object' && value !== null && !Array.isArray(value)) {
+      validated[key] = validateJapaneseData(value as Record<string, unknown>)
     }
   })
 
@@ -204,24 +219,39 @@ export function validateJapaneseData<T extends Record<string, _unknown>>(
  */
 // Type definition for real-time payload
 interface RealtimePayload<T> {
-  eventType:  'INSERT' | 'UPDATE' | 'DELETE'
-  new, _event:  'INSERT' | 'UPDATE' | 'DELETE' | '*', _callback:  (payload) => void
+  eventType: 'INSERT' | 'UPDATE' | 'DELETE'
+  new: T | null
+  old: T | null
+}
+
+export function subscribeToTableChanges<T>(
+  table: string,
+  event: 'INSERT' | 'UPDATE' | 'DELETE' | '*',
+  callback: (payload: RealtimePayload<T>) => void
 ) {
   // Note: The Supabase real-time types have compatibility issues with TypeScript strict mode.
   // This is a known limitation in the current version of @supabase/supabase-js.
   // We're using a workaround that maintains type safety for the callback.
-  const channel = supabase.channel(_`${table}-changes`)
+  const channel = supabase.channel(`${table}-changes`)
   
   // Type-safe workaround for Supabase realtime API limitations
   const channelWithOn = channel as unknown as {
-    on:  (
-      type, filter:  { event, _callback:  (payload) => void
+    on: (
+      type: string,
+      filter: { event: string; schema?: string; table?: string },
+      callback: (payload: unknown) => void
     ) => unknown;
     subscribe: () => unknown;
   };
   
-  channelWithOn.on('postgres_changes', {
-      event, _schema:  'public', _table:  table as string, _}, _(payload:  unknown) => {
+  channelWithOn.on(
+    'postgres_changes',
+    {
+      event,
+      schema: 'public',
+      table: table as string
+    },
+    (payload: unknown) => {
       callback(payload as RealtimePayload<Database['public']['Tables'][T]['Row']>)
     }
   )
