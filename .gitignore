@@ -273,3 +273,35 @@ build/
 # Backup files
 *.backup
 *.bak
+
+# Claude Code local settings and cache
+.claude/
+
+# pnpm local store
+.pnpm-store/
+
+# Test and temporary files
+hook-test.txt
+untitled folder/
+
+# Additional log files
+dev.log
+dev-server.log
+
+# TypeScript build info
+tsconfig.tsbuildinfo
+
+# Temporary fix scripts (development only)
+fix-*.js
+comprehensive-*.js
+final-*.js
+targeted-*.js
+validate-*.js
+
+# Docker volumes (local development)
+docker-volumes/
+
+# Additional environment files
+.env.docker
+.env.*.example
+.env.*.template
