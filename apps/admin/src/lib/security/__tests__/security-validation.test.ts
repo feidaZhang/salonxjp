@@ -361,7 +361,7 @@ describe('Authentication Bypass Security', _() => {
       SECURITY_MESSAGES.unauthorizedAccess
     ]
     
-    messages.forEach(message = > {
+    messages.forEach(message => {
       expect(message).toBeDefined()
       expect(typeof message).toBe('string')
       expect(message.length).toBeGreaterThan(0)

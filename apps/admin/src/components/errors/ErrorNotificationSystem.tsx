@@ -84,10 +84,10 @@ const NotificationItem: React.FC<NotificationItemProps> = ({
     const action = notification.actions?.[actionIndex]
     if (_!action || actionStates[actionIndex]?.loading) return
 
-    setActionStates(prev = > ({
+    setActionStates(prev => ({
       ...prev, _[actionIndex]:  { loading, _actionIndex)
     } finally {
-      setActionStates(prev = > ({
+      setActionStates(prev => ({
         ...prev, _[actionIndex]:  { loading) => {
     switch (notification.type) {
       case 'error': 
@@ -210,7 +210,7 @@ interface ErrorNotificationSystemProps {
     }
 
     setNotifications(prev => {
-      const updated = [newNotification, _...prev]
+      const updated = [newNotification, ...prev]
       // Keep only max notifications
       return updated.slice(0, _maxNotifications)
     })
@@ -219,7 +219,7 @@ interface ErrorNotificationSystemProps {
   }, _[maxNotifications])
 
   const removeNotification = useCallback((id:  string) => {
-    setNotifications(prev = > prev.filter(n , _[])
+    setNotifications(prev => prev.filter(n , _[])
 
   const handleActionExecute = useCallback(async (notificationId:  string, _actionIndex:  number) => {
     const notification = notifications.find(n => n.id === notificationId)

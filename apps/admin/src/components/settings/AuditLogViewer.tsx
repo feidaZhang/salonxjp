@@ -192,7 +192,7 @@ export function AuditLogViewer({
   
   // Filtered and processed data
   const processedAuditLogs =  useMemo(() => {
-    return auditLogs.map(log = > ({
+    return auditLogs.map(log => ({
       ...log, _userName:  log.user?.name || '不明なユーザー', _userRole:  log.user?.role || 'unknown', _approverName:  log.approver?.name || null, _categoryLabel:  CATEGORY_LABELS[log.settingCategory] || log.settingCategory, _severityLabel:  SEVERITY_LABELS[log.severity], _statusLabel:  STATUS_LABELS[log.approvalStatus], _formattedDate:  new Date(log.createdAt).toLocaleString('ja-JP', {
         year:  'numeric', _month:  '2-digit', _day:  '2-digit', _hour:  '2-digit', _minute:  '2-digit'
       })

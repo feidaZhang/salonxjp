@@ -94,13 +94,13 @@ export const EnhancedProductManager: React.FC<EnhancedProductManagerProps> = ({
         case 'stock', _[currentProducts, _filters])
   // Handle filter changes
   const handleFilterChange = (key:  keyof ProductFilters, _value:  string) => {
-    setFilters(prev = > ({ ...prev, _[key]:  value }))
+    setFilters(prev => ({ ...prev, _[key]:  value }))
   }
 
   // Handle product selection
   const handleProductSelect = (productId, _selected:  boolean) => {
     if (selected) {
-      setSelectedProducts(prev = > [...prev, _productId])
+      setSelectedProducts(prev => [...prev, _productId])
     } else {
       setSelectedProducts(prev => prev.filter(id => id !== productId))
     }
@@ -200,21 +200,21 @@ export const EnhancedProductManager: React.FC<EnhancedProductManagerProps> = ({
           {/* Basic Information */}
           <div className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-slate-700 dark) => setFormData(prev = > ({ ...prev, _name:  e.target.value }))}
+              <label className="block text-sm font-medium text-slate-700 dark) => setFormData(prev => ({ ...prev, _name:  e.target.value }))}
                 placeholder="商品名を入力してください"
                 required
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 dark) => setFormData(prev = > ({ ...prev, _sku:  e.target.value }))}
+              <label className="block text-sm font-medium text-slate-700 dark) => setFormData(prev => ({ ...prev, _sku:  e.target.value }))}
                 placeholder="SKU-001"
                 required
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 dark) => setFormData(prev = > ({ ...prev, _barcode:  e.target.value }))}
+              <label className="block text-sm font-medium text-slate-700 dark) => setFormData(prev => ({ ...prev, _barcode:  e.target.value }))}
                   placeholder="4901234567890"
                 />
                 <Button type="button" variant="outline">
@@ -224,7 +224,7 @@ export const EnhancedProductManager: React.FC<EnhancedProductManagerProps> = ({
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 dark) => setFormData(prev = > ({ ...prev, _category:  value }))}
+              <label className="block text-sm font-medium text-slate-700 dark) => setFormData(prev => ({ ...prev, _category:  value }))}
               >
                 <SelectTrigger>
                   <SelectValue placeholder="カテゴリを選択" />
@@ -244,7 +244,7 @@ export const EnhancedProductManager: React.FC<EnhancedProductManagerProps> = ({
               </label>
               <Textarea
                 value={formData.description || ''}
-                onChange={(e) => setFormData(prev = > ({ ...prev, _description:  e.target.value }))}
+                onChange={(e) => setFormData(prev => ({ ...prev, _description:  e.target.value }))}
                 placeholder="商品の詳細説明..."
                 rows={3}
               />
@@ -255,7 +255,7 @@ export const EnhancedProductManager: React.FC<EnhancedProductManagerProps> = ({
           <div className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-slate-700 dark) => setFormData(prev = > ({ ...prev, _costPrice:  parseInt(e.target.value) || 0 }))}
+                <label className="block text-sm font-medium text-slate-700 dark) => setFormData(prev => ({ ...prev, _costPrice:  parseInt(e.target.value) || 0 }))}
                     className="pl-8"
                     required
                   />
@@ -264,7 +264,7 @@ export const EnhancedProductManager: React.FC<EnhancedProductManagerProps> = ({
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-700 dark) => setFormData(prev = > ({ ...prev, _retailPrice:  parseInt(e.target.value) || 0 }))}
+                <label className="block text-sm font-medium text-slate-700 dark) => setFormData(prev => ({ ...prev, _retailPrice:  parseInt(e.target.value) || 0 }))}
                     className="pl-8"
                     required
                   />
@@ -275,7 +275,7 @@ export const EnhancedProductManager: React.FC<EnhancedProductManagerProps> = ({
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-slate-700 dark) => setFormData(prev = > ({ ...prev, _unit:  value }))}
+                <label className="block text-sm font-medium text-slate-700 dark) => setFormData(prev => ({ ...prev, _unit:  value }))}
                 >
                   <SelectTrigger>
                     <SelectValue />
@@ -291,7 +291,7 @@ export const EnhancedProductManager: React.FC<EnhancedProductManagerProps> = ({
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-700 dark) => setFormData(prev = > ({ ...prev, _size:  e.target.value }))}
+                <label className="block text-sm font-medium text-slate-700 dark) => setFormData(prev => ({ ...prev, _size:  e.target.value }))}
                   placeholder="500ml"
                 />
               </div>
@@ -299,34 +299,34 @@ export const EnhancedProductManager: React.FC<EnhancedProductManagerProps> = ({
 
             <div className="grid grid-cols-3 gap-4">
               <div>
-                <label className="block text-sm font-medium text-slate-700 dark) => setFormData(prev = > ({ ...prev, _currentStock:  parseInt(e.target.value) || 0 }))}
+                <label className="block text-sm font-medium text-slate-700 dark) => setFormData(prev => ({ ...prev, _currentStock:  parseInt(e.target.value) || 0 }))}
                   min="0"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-700 dark) => setFormData(prev = > ({ ...prev, _minimumStock:  parseInt(e.target.value) || 0 }))}
+                <label className="block text-sm font-medium text-slate-700 dark) => setFormData(prev => ({ ...prev, _minimumStock:  parseInt(e.target.value) || 0 }))}
                   min="0"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-700 dark) => setFormData(prev = > ({ ...prev, _maximumStock:  parseInt(e.target.value) || 0 }))}
+                <label className="block text-sm font-medium text-slate-700 dark) => setFormData(prev => ({ ...prev, _maximumStock:  parseInt(e.target.value) || 0 }))}
                   min="0"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 dark) => setFormData(prev = > ({ ...prev, _location:  e.target.value }))}
+              <label className="block text-sm font-medium text-slate-700 dark) => setFormData(prev => ({ ...prev, _location:  e.target.value }))}
                 placeholder="A-1-3"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 dark) => setFormData(prev = > ({ ...prev, _notes:  e.target.value }))}
+              <label className="block text-sm font-medium text-slate-700 dark) => setFormData(prev => ({ ...prev, _notes:  e.target.value }))}
                 placeholder="商品に関する追加情報..."
                 rows={2}
               />

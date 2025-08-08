@@ -77,7 +77,7 @@ interface LoginFormData {
   }
 
   const handleInputChange = (field) => (e:  React.ChangeEvent<HTMLInputElement>) => {
-    setFormData(prev = > ({
+    setFormData(prev => ({
       ...prev, _[field]:  e.target.value
     }))
     

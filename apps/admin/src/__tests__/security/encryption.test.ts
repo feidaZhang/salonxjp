@@ -117,7 +117,7 @@ class MockEncryptionService {
         expect(typeof data.created_at).toBe("string");
 
         return Promise.resolve({
-          data:  { id, _...data }, _error:  null, _});
+          data:  { id, ...data }, _error:  null, _});
       }), _select:  jest.fn().mockReturnThis(), _});
 
     const { req: req } = createMocks({
@@ -212,7 +212,7 @@ class MockEncryptionService {
         expect(data.salon_id).toBe("salon-a-uuid");
 
         return Promise.resolve({
-          data:  { id, _...data }, _error:  null, _});
+          data:  { id, ...data }, _error:  null, _});
       }), _select:  jest.fn().mockReturnThis(), _});
 
     const { req: req } = createMocks({
@@ -268,7 +268,7 @@ describe("Payment Data Encryption (PCI DSS Compliance)", () => {
         expect(data.card_token).toBe("tok_1234567890abcdef");
 
         return Promise.resolve({
-          data:  { id, _...data }, _error:  null, _});
+          data:  { id, ...data }, _error:  null, _});
       }), _});
 
     const { req: req } = createMocks({
@@ -306,7 +306,7 @@ describe("Payment Data Encryption (PCI DSS Compliance)", () => {
         expect(data.salon_id).toBe("salon-a-uuid");
 
         return Promise.resolve({
-          data:  { id, _...data }, _error:  null, _});
+          data:  { id, ...data }, _error:  null, _});
       }), _});
 
     const { req: req } = createMocks({
@@ -450,7 +450,7 @@ describe("Key Management and Rotation", () => {
         expect(data.salon_id).toBe("salon-a-uuid");
 
         return Promise.resolve({
-          data:  { id, _...data }, _error:  null, _});
+          data:  { id, ...data }, _error:  null, _});
       }), _});
 
     // Simulate audit logging
@@ -579,7 +579,7 @@ describe("Compliance and Data Protection", () => {
 
     mockSupabase.from.mockReturnValue({
       insert:  jest.fn().mockResolvedValue({
-        data, _...clientData }, _error:  null, _}), _select:  jest.fn().mockReturnThis(), _});
+        data, ...clientData }, _error:  null, _}), _select:  jest.fn().mockReturnThis(), _});
 
     const { req: req } = createMocks({
       method, _url:  "/api/clients", _body:  clientData, _});
@@ -587,7 +587,7 @@ describe("Compliance and Data Protection", () => {
     await CreateClientHandler(req as unknown as Request);
 
     // Check all console outputs for PII
-    const _allLogs =  [...consoleSpy.mock.calls, _...consoleErrorSpy.mock.calls]
+    const _allLogs =  [...consoleSpy.mock.calls, ...consoleErrorSpy.mock.calls]
       .flat()
       .join(" ");
 
@@ -717,7 +717,7 @@ describe("Cryptographic Strength Validation", () => {
 
     // Times should be relatively consistent (within 50% variance)
     const _avgTime , _b) => a + b) / encryptionTimes.length;
-    const _maxDeviation = Math.max(_...encryptionTimes.map((t) => Math.abs(t - avgTime)), );
+    const _maxDeviation = Math.max(...encryptionTimes.map((t) => Math.abs(t - avgTime)), );
 
     expect(maxDeviation).toBeLessThan(avgTime * 0.5);
   });

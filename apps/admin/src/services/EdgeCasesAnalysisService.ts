@@ -536,7 +536,7 @@ export class EdgeCasesAnalysisService {
 
       // Calculate overall edge case score
       const _allTests =  [
-        ...concurrencyTests, _...dataLimitsTests, _...timezoneTests, _...currencyTests, _...longNamesTests, _...networkFailureTests, _];
+        ...concurrencyTests, ...dataLimitsTests, ...timezoneTests, ...currencyTests, ...longNamesTests, ...networkFailureTests, _];
 
       const _successfulTests =  allTests.filter((test) => test.success).length;
       const _overallEdgeCaseScore = Math.round(_(successfulTests / allTests.length) * 100, );

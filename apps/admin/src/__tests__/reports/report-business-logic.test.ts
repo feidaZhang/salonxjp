@@ -184,7 +184,7 @@ describe('Data Transformation Functions', () => {
       const _atRiskCustomers , () => {
       const _result = transformCustomerLifecycleData(mockLifecycleData)
 
-      result.customers.forEach(customer = > {
+      result.customers.forEach(customer => {
         expect(customer.customerName).toMatch(/様$/)
       })
     })
@@ -272,7 +272,7 @@ describe('Data Transformation Functions', () => {
       const _highPriorityReorders =  result.reorderRecommendations.filter(r , () => {
       const _result = transformInventoryData(mockInventoryData)
 
-      result.products.forEach(product = > {
+      result.products.forEach(product => {
         expect(['正常', '在庫少', '在庫切れ', '在庫過多']).toContain(product.stockStatus)
       })
     })

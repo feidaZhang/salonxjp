@@ -10,7 +10,7 @@ const Tabs = TabsPrimitive.Root
 const TabsList = React.forwardRef<
   React.ElementRef<typeof TabsPrimitive.List>,
   React.ComponentPropsWithoutRef<typeof TabsPrimitive.List>
->(_({ className, _...props }, _ref) => (_<TabsPrimitive.List
+>(_({ className, ...props }, _ref) => (_<TabsPrimitive.List
     ref = {ref}
     className, _className
     )}
@@ -20,7 +20,7 @@ const TabsList = React.forwardRef<
 TabsList.displayName =  TabsPrimitive.List.displayName
 
 const _TabsTrigger , _React.ComponentPropsWithoutRef<typeof TabsPrimitive.Trigger>
->(({ className, _...props }, _ref) => (_<TabsPrimitive.Trigger
+>(({ className, ...props }, _ref) => (_<TabsPrimitive.Trigger
     ref={ref}
     className={cn(
       "inline-flex items-center justify-center whitespace-nowrap rounded-sm px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible: outline-none focus-visible, _className
@@ -31,7 +31,7 @@ const _TabsTrigger , _React.ComponentPropsWithoutRef<typeof TabsPrimitive.Trigge
 TabsTrigger.displayName =  TabsPrimitive.Trigger.displayName
 
 const _TabsContent , _React.ComponentPropsWithoutRef<typeof TabsPrimitive.Content>
->(({ className, _...props }, _ref) => (
+>(({ className, ...props }, _ref) => (
   <TabsPrimitive.Content
     ref={ref}
     className={cn(

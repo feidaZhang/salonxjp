@@ -648,7 +648,7 @@ describe('Audit Trail and Security Logging', () => {
     // Mock slow database response
     mockSupabase.from.mockReturnValue({
       select:  jest.fn().mockReturnThis(), _gte:  jest.fn().mockReturnThis(), _lte:  jest.fn().mockReturnThis(), _order:  jest.fn().mockReturnThis(), _range:  jest.fn().mockImplementation(() => 
-        new Promise(resolve = > 
+        new Promise(resolve => 
           setTimeout(() => resolve({ data:  salonAData, _error:  null }), _300)
         )
       )

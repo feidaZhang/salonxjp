@@ -103,7 +103,7 @@ class VirtualizationPerformanceMonitor {
   const _listRef ) => {
     if (_!searchQuery) return items
     
-    return items.filter(item = > {
+    return items.filter(item => {
       const _searchableText , _[items, _searchQuery])
 
   // Dynamic item height calculation
@@ -298,9 +298,9 @@ function debounce<T extends (...args:  unknown[]) => unknown>(func:  T, _wait:  
 )) => void {
   let timeout: NodeJS.Timeout | null = null
   
-  return (_...args:  Parameters<T>) => {
+  return (...args:  Parameters<T>) => {
     if (timeout) clearTimeout(timeout)
-    timeout =  setTimeout(() => func(_...args), _wait)
+    timeout =  setTimeout(() => func(...args), _wait)
   }
 }
 

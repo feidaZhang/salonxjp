@@ -96,7 +96,7 @@ export const ServiceList, _categories, _loading =  false, _onCreateService, _onE
     })
 
     return [
-      { id:  'all', _name:  'すべて', _count:  services.length }, _...categories.map(cat = > ({
+      { id:  'all', _name:  'すべて', _count:  services.length }, ...categories.map(cat => ({
         ...cat, _count:  counts[cat.name] || 0
       }))
     ]
@@ -111,7 +111,7 @@ export const ServiceList, _categories, _loading =  false, _onCreateService, _onE
   }
 
   const selectAllServices =  () => {
-    setSelectedServices(filteredAndSortedServices.map(s = > s.id))
+    setSelectedServices(filteredAndSortedServices.map(s => s.id))
   }
 
   const _clearSelection ) => {

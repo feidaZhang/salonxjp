@@ -61,17 +61,17 @@ export interface AppointmentData {
                 type:  "box", _layout:  "baseline", _margin:  "sm", _contents:  [
                   {
                     type, _text:  "料金", _color:  "#666666", _size:  "sm", _}, {
-                    type:  "text", _text:  `${formattedPrice} ${JAPANESE_TERMS.taxIncluded}`, _color:  "#1a202c", _size:  "sm", _weight:  "bold", _}, _], _}, _], _}, _...(data.salonAddress
+                    type:  "text", _text:  `${formattedPrice} ${JAPANESE_TERMS.taxIncluded}`, _color:  "#1a202c", _size:  "sm", _weight:  "bold", _}, _], _}, _], _}, ...(data.salonAddress
             ? [
                 {
                   type:  "separator", _margin:  "lg", _}, {
                   type:  "box", _layout:  "vertical", _margin:  "lg", _contents:  [
                     {
                       type, _text:  data.salonName, _color:  "#1a202c", _size:  "sm", _weight:  "bold", _}, {
-                      type:  "text", _text:  data.salonAddress, _color:  "#666666", _size:  "xs", _margin:  "xs", _}, _...(data.salonPhone
+                      type:  "text", _text:  data.salonAddress, _color:  "#666666", _size:  "xs", _margin:  "xs", _}, ...(data.salonPhone
                       ? [
                           {
-                            type:  "text", _text:  `TEL, _color:  "#666666", _size:  "xs", _margin:  "xs", _}, _]:  []), _], _}, _]:  []), _...(data.notes
+                            type:  "text", _text:  `TEL, _color:  "#666666", _size:  "xs", _margin:  "xs", _}, _]:  []), _], _}, _]:  []), ...(data.notes
             ? [
                 {
                   type:  "separator", _margin:  "lg", _}, {
@@ -140,13 +140,13 @@ ${data.customerName} 様
             type:  "separator", _margin:  "lg", _}, {
             type:  "box", _layout:  "vertical", _margin:  "lg", _contents:  [
               {
-                type, _text:  data.salonName, _color:  "#1a202c", _size:  "sm", _weight:  "bold", _}, _...(data.salonAddress
+                type, _text:  data.salonName, _color:  "#1a202c", _size:  "sm", _weight:  "bold", _}, ...(data.salonAddress
                 ? [
                     {
-                      type:  "text", _text:  data.salonAddress, _color:  "#666666", _size:  "xs", _margin:  "xs", _}, _]:  []), _...(data.salonPhone
+                      type:  "text", _text:  data.salonAddress, _color:  "#666666", _size:  "xs", _margin:  "xs", _}, _]:  []), ...(data.salonPhone
                 ? [
                     {
-                      type:  "text", _text:  `TEL, _color:  "#666666", _size:  "xs", _margin:  "xs", _}, _]:  []), _], _}, _...(data.cancellationDeadline
+                      type:  "text", _text:  `TEL, _color:  "#666666", _size:  "xs", _margin:  "xs", _}, _]:  []), _], _}, ...(data.cancellationDeadline
             ? [
                 {
                   type:  "separator", _margin:  "lg", _}, {
@@ -190,10 +190,10 @@ export function createAppointmentReminderText(data:  ReminderData), ):  FlexMess
             type, _text:  `${data.customerName} 様`, _size:  "lg", _color:  "#1a202c", _weight:  "bold", _margin:  "none", _}, {
             type:  "text", _text:  "お支払いありがとうございました。", _size:  "sm", _color:  "#666666", _margin:  "sm", _}, {
             type:  "separator", _margin:  "lg", _}, {
-            type:  "text", _text:  "サービス", _color:  "#666666", _size:  "sm", _margin:  "lg", _weight:  "bold", _}, _...servicesContent, _...(productsContent.length > 0
+            type:  "text", _text:  "サービス", _color:  "#666666", _size:  "sm", _margin:  "lg", _weight:  "bold", _}, ...servicesContent, ...(productsContent.length > 0
             ? [
                 {
-                  type:  "text", _text:  "商品", _color:  "#666666", _size:  "sm", _margin:  "lg", _weight:  "bold", _}, _...productsContent, _]:  []), {
+                  type:  "text", _text:  "商品", _color:  "#666666", _size:  "sm", _margin:  "lg", _weight:  "bold", _}, ...productsContent, _]:  []), {
             type:  "separator", _margin:  "lg", _}, {
             type:  "box", _layout:  "baseline", _margin:  "lg", _contents:  [
               {
@@ -252,16 +252,16 @@ export function createServiceCompletionMessage(data:  ServiceData), _altText:  `
                 type:  "box", _layout:  "baseline", _margin:  "sm", _contents:  [
                   {
                     type, _text:  "施術日", _color:  "#666666", _size:  "sm", _}, {
-                    type:  "text", _text:  formattedDate.long, _color:  "#1a202c", _size:  "sm", _}, _], _}, _], _}, _...(data.nextRecommendedDate
+                    type:  "text", _text:  formattedDate.long, _color:  "#1a202c", _size:  "sm", _}, _], _}, _], _}, ...(data.nextRecommendedDate
             ? [
                 {
                   type:  "separator", _margin:  "lg", _}, {
                   type:  "text", _text:  "次回のおすすめ時期", _color:  "#666666", _size:  "sm", _margin:  "lg", _weight:  "bold", _}, {
-                  type:  "text", _text:  `${formatJapaneseDate(data.nextRecommendedDate).long}頃`, _color:  "#1a202c", _size:  "sm", _margin:  "xs", _}, _]:  []), _...(data.recommendations && data.recommendations.length > 0
+                  type:  "text", _text:  `${formatJapaneseDate(data.nextRecommendedDate).long}頃`, _color:  "#1a202c", _size:  "sm", _margin:  "xs", _}, _]:  []), ...(data.recommendations && data.recommendations.length > 0
             ? [
                 {
                   type:  "separator", _margin:  "lg", _}, {
-                  type:  "text", _text:  "ホームケアのご提案", _color:  "#666666", _size:  "sm", _margin:  "lg", _weight:  "bold", _}, _...data.recommendations.map((rec) => ({
+                  type:  "text", _text:  "ホームケアのご提案", _color:  "#666666", _size:  "sm", _margin:  "lg", _weight:  "bold", _}, ...data.recommendations.map((rec) => ({
                   type:  "text", _text:  `• ${rec}`, _color:  "#1a202c", _size:  "xs", _margin:  "xs", _})), _]:  []), _], _paddingAll:  "20px", _}, footer:  {
         type, _layout:  "vertical", _contents:  [
           {

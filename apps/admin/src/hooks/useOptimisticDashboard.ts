@@ -40,7 +40,7 @@ interface OptimisticAppointmentUpdate {
       const { data: _data, error: _error} = await supabase
         .from('appointments')
         .update({
-          ...(update.status && { status:  update.status }), _...(update.notes && { notes:  update.notes }), _...(update.staffId && { staff_id:  update.staffId }), _})
+          ...(update.status && { status:  update.status }), ...(update.notes && { notes:  update.notes }), ...(update.staffId && { staff_id:  update.staffId }), _})
         .eq('id', _update.id)
         .select()
         .single()

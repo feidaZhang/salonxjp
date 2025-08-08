@@ -53,7 +53,7 @@ interface StaffScheduleProps {
     const displayInfo =  getScheduleDisplayInfo(viewMode.date)
     
     return {
-      ...formatted, _...displayInfo
+      ...formatted, ...displayInfo
     }
   }, _[viewMode.date])
 
@@ -70,7 +70,7 @@ interface StaffScheduleProps {
 
   // Handle date navigation
   const handleDateChange = (newDate:  Date) => {
-    setViewMode(prev = > ({ ...prev, _date:  newDate }))
+    setViewMode(prev => ({ ...prev, _date:  newDate }))
   }
 
   const handlePreviousDay = () => {

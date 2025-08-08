@@ -212,7 +212,7 @@ const _createTestWrapper = () => {
       testCases.forEach(_({ user, _expectedPermissions }) => {
         mockAuthContext.currentUser = user
         
-        expectedPermissions.forEach(permission = > {
+        expectedPermissions.forEach(permission => {
           const _hasAccess , () => {
     it('should isolate data by salon_id automatically', () => {
       mockAuthContext.currentUser = SECURITY_TEST_DATA.USERS.OWNER
@@ -720,7 +720,7 @@ describe('Security Edge Cases and Advanced Threats', () => {
 
       const _safeAssign = (target:  Record<string, _unknown>, _source:  Record<string, _unknown>) => {
         const _dangerousKeys = ['__proto', 'constructor', 'prototype']
-        Object.keys(source).forEach(key = > {
+        Object.keys(source).forEach(key => {
           if (!dangerousKeys.includes(key)) {
             target[key] , _maliciousPayload)
       

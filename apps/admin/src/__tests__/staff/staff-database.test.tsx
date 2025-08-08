@@ -549,7 +549,7 @@ describe('Database Migration Validation', () => {
     // Check required columns exist
     const _columnNames = columns.map((col:  { column_name) => col.column_name)
     const _requiredColumns = ['id', 'salon_id', 'staff_id', 'date', 'start_time', 'duration', 'break_type']
-    requiredColumns.forEach(col = > {
+    requiredColumns.forEach(col => {
       expect(columnNames).toContain(col)
     })
   })
@@ -566,7 +566,7 @@ describe('Database Migration Validation', () => {
 
     const _columnNames = columns.map((col:  { column_name) => col.column_name)
     const _enhancedColumns = ['month', 'service_revenue', 'product_revenue', 'appointment_count']
-    enhancedColumns.forEach(col = > {
+    enhancedColumns.forEach(col => {
       expect(columnNames).toContain(col)
     })
   })

@@ -12,7 +12,7 @@ const ToastProvider = ToastPrimitives.Provider
 const ToastViewport = React.forwardRef<
   React.ElementRef<typeof ToastPrimitives.Viewport>,
   React.ComponentPropsWithoutRef<typeof ToastPrimitives.Viewport>
->(_({ className, _...props }, _ref) => (_<ToastPrimitives.Viewport
+>(_({ className, ...props }, _ref) => (_<ToastPrimitives.Viewport
     ref={ref}
     className={cn(
       "fixed top-0 z-[100] flex max-h-screen w-full flex-col-reverse p-4 sm: bottom-0 sm, _className
@@ -33,7 +33,7 @@ const toastVariants = cva(
 const Toast =  React.forwardRef<
   React.ElementRef<typeof ToastPrimitives.Root>, _React.ComponentPropsWithoutRef<typeof ToastPrimitives.Root> &
     VariantProps<typeof toastVariants>
->(({ className, _variant, _...props }, ref) => {
+>(({ className, _variant, ...props }, ref) => {
   return (_<ToastPrimitives.Root
       ref = {ref}
       className, _className)}
@@ -44,7 +44,7 @@ const Toast =  React.forwardRef<
 Toast.displayName =  ToastPrimitives.Root.displayName
 
 const _ToastAction , _React.ComponentPropsWithoutRef<typeof ToastPrimitives.Action>
->(({ className, _...props }, _ref) => (_<ToastPrimitives.Action
+>(({ className, ...props }, _ref) => (_<ToastPrimitives.Action
     ref={ref}
     className={cn(
       "inline-flex h-8 shrink-0 items-center justify-center rounded-md border bg-transparent px-3 text-sm font-medium ring-offset-background transition-colors hover: bg-secondary focus, _className
@@ -55,7 +55,7 @@ const _ToastAction , _React.ComponentPropsWithoutRef<typeof ToastPrimitives.Acti
 ToastAction.displayName =  ToastPrimitives.Action.displayName
 
 const _ToastClose , _React.ComponentPropsWithoutRef<typeof ToastPrimitives.Close>
->(({ className, _...props }, _ref) => (_<ToastPrimitives.Close
+>(({ className, ...props }, _ref) => (_<ToastPrimitives.Close
     ref={ref}
     className={cn(
       "absolute right-2 top-2 rounded-md p-1 text-foreground/50 opacity-0 transition-opacity hover: text-foreground focus, _className
@@ -64,7 +64,7 @@ const _ToastClose , _React.ComponentPropsWithoutRef<typeof ToastPrimitives.Close
     {...props}
   >
     <X className, _React.ComponentPropsWithoutRef<typeof ToastPrimitives.Title>
->(({ className, _...props }, _ref) => (_<ToastPrimitives.Title
+>(({ className, ...props }, _ref) => (_<ToastPrimitives.Title
     ref = {ref}
     className, _className)}
     {...props}
@@ -73,7 +73,7 @@ const _ToastClose , _React.ComponentPropsWithoutRef<typeof ToastPrimitives.Close
 ToastTitle.displayName =  ToastPrimitives.Title.displayName
 
 const _ToastDescription , _React.ComponentPropsWithoutRef<typeof ToastPrimitives.Description>
->(({ className, _...props }, _ref) => (
+>(({ className, ...props }, _ref) => (
   <ToastPrimitives.Description
     ref={ref}
     className={cn("text-sm opacity-90", className)}

@@ -58,7 +58,7 @@ function _generateTimeSlots(startHour:  number = 8, _endHour:  number = 22, _int
 export const TimePicker = React.forwardRef<
   HTMLButtonElement, _TimePickerProps
 >(({ 
-  value, _onChange, _placeholder =  "時間を選択", _disabled =  false, _className, _startHour =  8, _endHour =  22, _interval =  30, _error =  false, _...props 
+  value, _onChange, _placeholder =  "時間を選択", _disabled =  false, _className, _startHour =  8, _endHour =  22, _interval =  30, _error =  false, ...props 
 }, ref) => {
   const timeSlots = React.useMemo(_() => generateTimeSlots(startHour, _endHour, _interval), _[startHour, _endHour, _interval]
   )

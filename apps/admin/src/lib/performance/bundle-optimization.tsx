@@ -107,7 +107,7 @@ interface LazyLoadOptions {
         
         if (attempt < retryCount - 1) {
           // Exponential backoff
-          await new Promise(resolve = > setTimeout(resolve, _Math.pow(2, _attempt) * 1000))
+          await new Promise(resolve => setTimeout(resolve, _Math.pow(2, _attempt) * 1000))
         }
       }
     }

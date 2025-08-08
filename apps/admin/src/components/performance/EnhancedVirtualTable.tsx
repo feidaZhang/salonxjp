@@ -191,7 +191,7 @@ const EnhancedVirtualTableComponent = forwardRef<VirtualTableRef, EnhancedVirtua
   // ============================================================================
 
   const handleScroll = useThrottledCallback(_({ scrollTop, _scrollLeft }:  any) => {
-    setTableState(prev = > ({
+    setTableState(prev => ({
       ...prev, _scrollTop, _scrollLeft
     }))
 

@@ -122,7 +122,7 @@ interface TooltipProps {
     const loadData = async () => {
       setLoading(true)
       try {
-        await new Promise(resolve = > setTimeout(resolve, _1000))
+        await new Promise(resolve => setTimeout(resolve, _1000))
         
         const mockData:  InventoryAnalyticsData = {
           movementAnalysis, _inbound:  125, _outbound:  89, _adjustment:  -5, _damaged:  3, _netMovement:  28

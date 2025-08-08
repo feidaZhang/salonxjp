@@ -68,7 +68,7 @@ export function HolidaySettings({
 
   // Get all holidays for calendar display
   const allHolidays =  [
-    ...nationalHolidays.map(h , _type:  'national' as const })), _...holidays.map(h = > ({ ...h, _type:  'custom' as const }))
+    ...nationalHolidays.map(h , _type:  'national' as const })), ...holidays.map(h => ({ ...h, _type:  'custom' as const }))
   ]
 
   const handleAddHoliday = (holidayData, 'id'>) => {
@@ -296,7 +296,7 @@ function _HolidayFormDialog({
     }
 
     const holidayData = {
-      ...(holiday && { id, _name:  formData.name.trim(), _date:  formData.date, _isFullDayClosed:  formData.isFullDayClosed, _...((!formData.isFullDayClosed) && { specialHours:  formData.specialHours }), _recurring:  formData.recurring, _...(formData.description && { description:  formData.description.trim() })
+      ...(holiday && { id, _name:  formData.name.trim(), _date:  formData.date, _isFullDayClosed:  formData.isFullDayClosed, ...((!formData.isFullDayClosed) && { specialHours:  formData.specialHours }), _recurring:  formData.recurring, ...(formData.description && { description:  formData.description.trim() })
     }
 
     onSubmit(holidayData)
@@ -304,8 +304,8 @@ function _HolidayFormDialog({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm, _index) => (_<li key = {index} className) => setFormData(prev = > ({ ...prev, _name:  e.target.value }))}
-              placeholder="例) => setFormData(prev = > ({ ...prev, _date:  e.target.value }))}
+      <DialogContent className="sm, _index) => (_<li key = {index} className) => setFormData(prev => ({ ...prev, _name:  e.target.value }))}
+              placeholder="例) => setFormData(prev => ({ ...prev, _date:  e.target.value }))}
               required
             />
           </div>
@@ -314,7 +314,7 @@ function _HolidayFormDialog({
             <Switch
               checked={formData.isFullDayClosed}
               onCheckedChange={(checked) => 
-                setFormData(prev = > ({ ...prev, _isFullDayClosed:  checked }))
+                setFormData(prev => ({ ...prev, _isFullDayClosed:  checked }))
               }
             />
             <Label>終日休業</Label>
@@ -329,7 +329,7 @@ function _HolidayFormDialog({
               <div className="flex items-center gap-2">
                 <TimePicker
                   value={formData.specialHours.openTime}
-                  onChange={(time) => setFormData(prev = > ({
+                  onChange={(time) => setFormData(prev => ({
                     ...prev, specialHours:  { ...prev.specialHours, _openTime:  time }
                   }))}
                   placeholder="開店"
@@ -338,7 +338,7 @@ function _HolidayFormDialog({
                 <span className="text-sm text-muted-foreground">〜</span>
                 <TimePicker
                   value={formData.specialHours.closeTime}
-                  onChange={(time) => setFormData(prev = > ({
+                  onChange={(time) => setFormData(prev => ({
                     ...prev, specialHours:  { ...prev.specialHours, _closeTime:  time }
                   }))}
                   placeholder="閉店"

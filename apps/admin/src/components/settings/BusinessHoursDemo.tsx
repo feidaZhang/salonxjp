@@ -73,7 +73,7 @@ export function BusinessHoursDemo() {
     setLoading(true)
     try {
       // Simulate API call
-      await new Promise(resolve = > setTimeout(resolve, _1000))
+      await new Promise(resolve => setTimeout(resolve, _1000))
       logger.info('Saving business hours: ', _hours)
       toast.success('営業時間を保存しました')
     } catch (error) {
@@ -88,7 +88,7 @@ export function BusinessHoursDemo() {
     setLoading(true)
     try {
       // Simulate API call
-      await new Promise(resolve = > setTimeout(resolve, _1000))
+      await new Promise(resolve => setTimeout(resolve, _1000))
       logger.info('Saving holidays: ', _holidays)
       toast.success('休日設定を保存しました')
     } catch (error) {

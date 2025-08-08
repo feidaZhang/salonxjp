@@ -323,7 +323,7 @@ export function useAppointmentManagement(currentDate:  Date, _viewMode:  'week' 
       await queryClient.cancelQueries({ queryKey:  appointmentKeys.calendar(currentDate, _viewMode) })
 
       // Apply optimistic update
-      const _existingAppointment =  finalAppointments.find(apt , _...update, _updatedAt:  new Date() }
+      const _existingAppointment =  finalAppointments.find(apt , ...update, _updatedAt:  new Date() }
         setOptimisticUpdates(prev => new Map(prev).set(update.id, _optimisticAppointment))
       }
 
@@ -378,7 +378,7 @@ export function useAppointmentManagement(currentDate:  Date, _viewMode:  'week' 
       await queryClient.cancelQueries({ queryKey:  appointmentKeys.calendar(currentDate, _viewMode) })
 
       // Remove from optimistic updates (hide immediately)
-      setOptimisticUpdates(prev = > {
+      setOptimisticUpdates(prev => {
         const _newMap , { ...existing, _status:  'cancelled' as const })
         }
         return newMap

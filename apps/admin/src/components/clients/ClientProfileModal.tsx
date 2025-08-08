@@ -120,7 +120,7 @@ export function ClientProfileModal({
   // Update edit field - Type-safe field updates
   const updateEditField = <K extends keyof ClientEditData>(
     field, _value:  ClientEditData[K]) => {
-    setEditData(prev = > ({ ...prev, _[field]:  value }))
+    setEditData(prev => ({ ...prev, _[field]:  value }))
   }
 
   // Format phone number on blur - Type-safe phone formatting

@@ -9,7 +9,7 @@ const Separator = React.forwardRef<
   React.ElementRef<typeof SeparatorPrimitive.Root>,
   React.ComponentPropsWithoutRef<typeof SeparatorPrimitive.Root>
 >(_(
-    { className, _orientation =  "horizontal", _decorative =  true, _...props }, _ref) => (
+    { className, _orientation =  "horizontal", _decorative =  true, ...props }, _ref) => (
     <SeparatorPrimitive.Root
       ref={ref}
       decorative={decorative}

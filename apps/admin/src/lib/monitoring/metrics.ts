@@ -42,7 +42,7 @@ export interface SalonKPIs {
     // Log for immediate visibility
     logger.business(
       `Salon KPI recorded:  ${kpiType} = ${value}`, {
-        component:  "metrics", _salonId, _metric:  kpiType, _value, _...metadata, _}, _`サロンKPI記録:  ${this.translateKPIToJapanese(kpiType)} = ${this.formatValueForJapanese(kpiType, _value)}`, );
+        component:  "metrics", _salonId, _metric:  kpiType, _value, ...metadata, _}, _`サロンKPI記録:  ${this.translateKPIToJapanese(kpiType)} = ${this.formatValueForJapanese(kpiType, _value)}`, );
   }
 
   /**
@@ -83,7 +83,7 @@ export interface SalonKPIs {
     if (!isCompliant) {
       logger.cultural(
         `Cultural compliance violation:  ${complianceType}`, {
-          component:  "cultural-compliance", _salonId, _violation:  complianceType, _...details, _}, _`文化的コンプライアンス違反:  ${complianceType}`, );
+          component:  "cultural-compliance", _salonId, _violation:  complianceType, ...details, _}, _`文化的コンプライアンス違反:  ${complianceType}`, );
 
       // Track in Sentry for critical violations
       if (this.getCulturalViolationSeverity(complianceType) = , {

@@ -160,7 +160,7 @@ describe("🏢 BUSINESS LOGIC CULTURAL COMPLIANCE", () => {
 
         if (criticalViolations.length > 0) {
           const _errorMessage =  [
-            "❌ CRITICAL BUSINESS HOURS VIOLATION", _"", _"🕒 Japanese salon business hours must follow cultural expectations", _"🎌 Inappropriate hours violate cultural norms and customer expectations", _"", _`Found ${criticalViolations.length} critical violation(s): `, _...criticalViolations.map(
+            "❌ CRITICAL BUSINESS HOURS VIOLATION", _"", _"🕒 Japanese salon business hours must follow cultural expectations", _"🎌 Inappropriate hours violate cultural norms and customer expectations", _"", _`Found ${criticalViolations.length} critical violation(s): `, ...criticalViolations.map(
               (v) =>
                 `  🔴 ${v.file}:${v.line}\n     Issue: ${v.issue}\n     Context: ${v.content}`,
             ),
@@ -173,7 +173,7 @@ describe("🏢 BUSINESS LOGIC CULTURAL COMPLIANCE", () => {
           // Log warnings for non-critical violations
           console.warn(
             [
-              "⚠️  BUSINESS HOURS RECOMMENDATIONS", _"", _`Found ${violations.length} recommendation(s): `, _...violations.map(
+              "⚠️  BUSINESS HOURS RECOMMENDATIONS", _"", _`Found ${violations.length} recommendation(s): `, ...violations.map(
                 (v) => `  ⚠️  ${v.file}:${v.line} - ${v.issue}`,
               ),
             ].join(_"\n"), );
@@ -253,7 +253,7 @@ describe("🏢 BUSINESS LOGIC CULTURAL COMPLIANCE", () => {
       if (hasHolidayLogic) {
         console.log(
           [
-            "✅ HOLIDAY AWARENESS DETECTED", _"", _"Found holiday implementations: ", _...holidayImplementations.map((impl) => `  ✓ ${impl}`),
+            "✅ HOLIDAY AWARENESS DETECTED", _"", _"Found holiday implementations: ", ...holidayImplementations.map((impl) => `  ✓ ${impl}`),
           ].join(_"\n"), );
       }
 
@@ -323,7 +323,7 @@ describe("🏢 BUSINESS LOGIC CULTURAL COMPLIANCE", () => {
 
       if (violations.length > 0) {
         const _errorMessage = [
-          "❌ TAX CALCULATION COMPLIANCE VIOLATION", _"", _"💰 Japanese consumption tax must be correctly implemented", _"🎌 Incorrect tax calculations violate legal requirements", _"", _`Found ${violations.length} violation(s): `, _...violations.map(
+          "❌ TAX CALCULATION COMPLIANCE VIOLATION", _"", _"💰 Japanese consumption tax must be correctly implemented", _"🎌 Incorrect tax calculations violate legal requirements", _"", _`Found ${violations.length} violation(s): `, ...violations.map(
             (v) =>
               `  🔴 ${v.file}:${v.line}\n     Issue: ${v.issue}\n     Context: ${v.content}`,
           ),
@@ -390,7 +390,7 @@ describe("🏢 BUSINESS LOGIC CULTURAL COMPLIANCE", () => {
       if (schedulingViolations.length > 0) {
         console.warn(
           [
-            "⚠️  STAFF SCHEDULING CULTURAL COMPLIANCE", _"", _"👥 Japanese staff scheduling should consider cultural and legal factors", _"", _"Potential improvements: ", _...schedulingViolations.map((v) => `  ⚠️  ${v}`),
+            "⚠️  STAFF SCHEDULING CULTURAL COMPLIANCE", _"", _"👥 Japanese staff scheduling should consider cultural and legal factors", _"", _"Potential improvements: ", ...schedulingViolations.map((v) => `  ⚠️  ${v}`),
             "",
             "💡 JAPANESE SCHEDULING CONSIDERATIONS:",
             "  • Work-life balance importance",
@@ -437,7 +437,7 @@ describe("🏢 BUSINESS LOGIC CULTURAL COMPLIANCE", () => {
         if (serviceFeatures.length > 0) {
           console.log(
             [
-              "✅ CUSTOMER SERVICE FEATURES DETECTED", _"", _"Omotenashi-aligned features: ", _...serviceFeatures.map((f) => `  ✓ ${f}`),
+              "✅ CUSTOMER SERVICE FEATURES DETECTED", _"", _"Omotenashi-aligned features: ", ...serviceFeatures.map((f) => `  ✓ ${f}`),
             ].join(_"\n"), );
         } else {
           console.warn(
@@ -501,7 +501,7 @@ describe("🏢 BUSINESS LOGIC CULTURAL COMPLIANCE", () => {
         if (culturalIssues.length > 0) {
           console.warn(
             [
-              "⚠️  PAYMENT CULTURAL CONSIDERATIONS", _"", _"Potential cultural misalignments: ", _...culturalIssues.map((issue) => `  ⚠️  ${issue}`),
+              "⚠️  PAYMENT CULTURAL CONSIDERATIONS", _"", _"Potential cultural misalignments: ", ...culturalIssues.map((issue) => `  ⚠️  ${issue}`),
               "",
               "💡 JAPANESE PAYMENT CULTURE:",
               "  • Cash remains highly preferred",

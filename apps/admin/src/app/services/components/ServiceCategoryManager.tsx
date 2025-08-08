@@ -236,15 +236,15 @@ export const ServiceCategoryManager:  React.FC<ServiceCategoryManagerProps> = ({
         <Card>
           <CardContent className="p-8 text-center">
             <Tag className="h-16 w-16 text-slate-400 mx-auto mb-4" />
-            <h3 className="text-lg font-semibold text-slate-900 dark) => setFormData(prev = > ({ ...prev, _name:  e.target.value }))}
-                placeholder="例) => setFormData(prev = > ({ ...prev, _nameKana:  e.target.value }))}
+            <h3 className="text-lg font-semibold text-slate-900 dark) => setFormData(prev => ({ ...prev, _name:  e.target.value }))}
+                placeholder="例) => setFormData(prev => ({ ...prev, _nameKana:  e.target.value }))}
                 placeholder="例) => (_<button
                     key = {color}
-                    type) => setFormData(prev = > ({ ...prev, _color }))}
+                    type) => setFormData(prev => ({ ...prev, _color }))}
                     className = {cn(
                       "w-8 h-8 rounded-full border-2 transition-all", _formData.color === color 
                         ? "border-slate-900 dark: border-slate-100 scale-110" 
-                        ) => setFormData(prev = > ({ ...prev, _isActive:  checked }))}
+                        ) => setFormData(prev => ({ ...prev, _isActive:  checked }))}
               />
             </div>
 

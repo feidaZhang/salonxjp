@@ -57,7 +57,7 @@ describe('🎌 Japanese Cultural Compliance (ZERO TOLERANCE)', () => {
       
       if (violations.length > 0) {
         const _errorMessage = [
-          '❌ CULTURAL COMPLIANCE VIOLATION:  Forbidden customer terminology found!', '', _`Must use "${requiredCustomerTerm}" instead of forbidden terms.`, 'ZERO TOLERANCE POLICY - All violations must be fixed.', '', 'Violations: ', _...violations.map(v => `  📁 ${v.file}: ${v.line} - "${v.term}" in, '', '🔧 Fix:  Replace all instances with "お客様"'
+          '❌ CULTURAL COMPLIANCE VIOLATION:  Forbidden customer terminology found!', '', _`Must use "${requiredCustomerTerm}" instead of forbidden terms.`, 'ZERO TOLERANCE POLICY - All violations must be fixed.', '', 'Violations: ', ...violations.map(v => `  📁 ${v.file}: ${v.line} - "${v.term}" in, '', '🔧 Fix:  Replace all instances with "お客様"'
         ].join('\n')
         throw new Error(errorMessage)
       }
@@ -109,7 +109,7 @@ describe('🎌 Japanese Cultural Compliance (ZERO TOLERANCE)', () => {
       
       if (violations.length > 0) {
         const _errorMessage = [
-          '❌ KEIGO COMPLIANCE VIOLATION, '', 'All error messages must use proper keigo:  "申し訳ございません、[action]に失敗いたしました"', '', 'Violations: ', _...violations.map(v => `  📁 ${v.file}: ${v.line} - ${v.content}`), '', '🔧 Fix:  Add "申し訳ございません" prefix and use "いたしました" suffix'
+          '❌ KEIGO COMPLIANCE VIOLATION, '', 'All error messages must use proper keigo:  "申し訳ございません、[action]に失敗いたしました"', '', 'Violations: ', ...violations.map(v => `  📁 ${v.file}: ${v.line} - ${v.content}`), '', '🔧 Fix:  Add "申し訳ございません" prefix and use "いたしました" suffix'
         ].join('\n')
         throw new Error(errorMessage)
       }
@@ -148,7 +148,7 @@ describe('🎌 Japanese Cultural Compliance (ZERO TOLERANCE)', () => {
       
       if (violations.length > 0) {
         const _errorMessage = [
-          '❌ DATE FORMAT VIOLATION, '', 'Must use Japanese format:  YYYY年MM月DD日', '', 'Violations: ', _...violations.map(v => `  📁 ${v.file}: ${v.line} - ${v.content}`), '', '🔧 Fix:  Convert to YYYY年MM月DD日 format for display'
+          '❌ DATE FORMAT VIOLATION, '', 'Must use Japanese format:  YYYY年MM月DD日', '', 'Violations: ', ...violations.map(v => `  📁 ${v.file}: ${v.line} - ${v.content}`), '', '🔧 Fix:  Convert to YYYY年MM月DD日 format for display'
         ].join('\n')
         throw new Error(errorMessage)
       }
@@ -178,7 +178,7 @@ describe('🎌 Japanese Cultural Compliance (ZERO TOLERANCE)', () => {
       
       if (violations.length > 0) {
         const _errorMessage = [
-          '❌ CURRENCY FORMAT VIOLATION, '', 'Must use:  ¥1, _000 (税込) for prices', '', 'Violations: ', _...violations.map(v => `  📁 ${v.file}: ${v.line} - ${v.content}`), '', '🔧 Fix:  Use ¥ symbol with (税込) notation for all prices'
+          '❌ CURRENCY FORMAT VIOLATION, '', 'Must use:  ¥1, _000 (税込) for prices', '', 'Violations: ', ...violations.map(v => `  📁 ${v.file}: ${v.line} - ${v.content}`), '', '🔧 Fix:  Use ¥ symbol with (税込) notation for all prices'
         ].join('\n')
         throw new Error(errorMessage)
       }
@@ -212,7 +212,7 @@ describe('🎌 Japanese Cultural Compliance (ZERO TOLERANCE)', () => {
       
       if (violations.length > 0) {
         const _errorMessage = [
-          '❌ PROFESSIONAL NAMING VIOLATION, '', 'All code must use professional, _business-appropriate naming.', '', 'Violations: ', _...violations.map(v => `  📁 ${v.file}: ${v.line} - "${v.term}" in, '', '🔧 Fix:  Replace with professional business terminology'
+          '❌ PROFESSIONAL NAMING VIOLATION, '', 'All code must use professional, _business-appropriate naming.', '', 'Violations: ', ...violations.map(v => `  📁 ${v.file}: ${v.line} - "${v.term}" in, '', '🔧 Fix:  Replace with professional business terminology'
         ].join('\n')
         throw new Error(errorMessage)
       }

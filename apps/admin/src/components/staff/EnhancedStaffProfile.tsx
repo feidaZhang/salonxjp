@@ -238,7 +238,7 @@ export const EnhancedStaffProfile, _onBack
   const canEdit = useCanEditStaff(staff?.role || 'staff')
   const canViewSensitive = useCanViewSensitive()
   const { user) => {
-    setState(prev = > ({ ...prev, _...updates }))
+    setState(prev => ({ ...prev, ...updates }))
   }
 
   // Handle form success

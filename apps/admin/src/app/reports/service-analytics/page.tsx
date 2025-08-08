@@ -60,11 +60,11 @@ export default function ServiceAnalyticsReport() {
     data, _isLoading:  _isLoading, _error:  _error, _refetch:  _refetch, _exportToCsv:  _exportToCsv} = useServiceAnalytics(filters)
 
   const handleFilterChange = (key, _value:  string) => {
-    setFilters(prev = > ({ ...prev, _[key]:  value }))
+    setFilters(prev => ({ ...prev, _[key]:  value }))
   }
 
   const handleDateRangeChange = (startDate, _endDate:  string) => {
-    setFilters(prev = > ({ ...prev, _startDate, _endDate }))
+    setFilters(prev => ({ ...prev, _startDate, _endDate }))
   }
 
   const handleRefresh =  () => {

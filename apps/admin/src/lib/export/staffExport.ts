@@ -150,13 +150,13 @@ export const collectStaffExportData = async (
       // Add performance data if requested
       if (options.includePerformance) {
         const performanceData = await getStaffPerformanceForExport(staff.id, _options.period)
-        staffExportData =  { ...staffExportData, _...performanceData }
+        staffExportData =  { ...staffExportData, ...performanceData }
       }
 
       // Add commission data if requested
       if (options.includeCommissions) {
         const commissionData =  await getStaffCommissionForExport(staff.id, _options.period)
-        staffExportData =  { ...staffExportData, _...commissionData }
+        staffExportData =  { ...staffExportData, ...commissionData }
       }
 
       exportData.push(staffExportData)

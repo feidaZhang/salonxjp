@@ -88,7 +88,7 @@ export interface AppointmentView {
 
   // Filter appointments based on search and filters
   const filteredAppointments =  React.useMemo(() => {
-    return appointments?.filter(appointment = > {
+    return appointments?.filter(appointment => {
       // Search filter
       if (searchQuery) {
         const _query , _[appointments, _searchQuery, _selectedStaffId, _selectedStatus])

@@ -113,7 +113,7 @@ export const InvitationManager = React.memo<InvitationManagerProps>(_({ classNam
 
           queryClient.setQueryData(["staff-invitations"], {
             invitations:  [
-              optimisticInvitation, _...previousInvitations.invitations, _], _});
+              optimisticInvitation, ...previousInvitations.invitations, _], _});
         }
 
         return { previousInvitations };

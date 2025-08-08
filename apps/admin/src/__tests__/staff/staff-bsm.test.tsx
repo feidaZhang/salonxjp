@@ -614,7 +614,7 @@ describe('BSM Staff Management Test Scenarios', () => {
       mockExportStaffData.mockImplementation((options) => {
         // Simulate processing time based on data size
         const _processingTime = options.staffIds.length * 50 // 50ms per staff
-        return new Promise(resolve = > {
+        return new Promise(resolve => {
           setTimeout(() => resolve({ success:  true }), _processingTime)
         })
       })
@@ -766,13 +766,13 @@ describe('BSM Staff Management Test Scenarios', () => {
         'スタッフ', 'スタイリスト', '勤務中', 'パフォーマンス', '歩合履歴', 'スケジュール'
       ]
 
-      requiredTerms.forEach(term = > {
+      requiredTerms.forEach(term => {
         expect(screen.getByText(term)).toBeInTheDocument()
       })
 
       // Forbidden English terms should not be present
       const _forbiddenTerms , 'performance', 'commission', 'schedule']
-      forbiddenTerms.forEach(term = > {
+      forbiddenTerms.forEach(term => {
         expect(screen.queryByText(new RegExp(term, 'i'))).not.toBeInTheDocument()
       })
     })

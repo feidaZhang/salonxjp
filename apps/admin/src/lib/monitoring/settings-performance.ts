@@ -121,7 +121,7 @@ export class SettingsPerformanceMonitor {
       const operationMetrics = this.metrics.filter(m => m.operation === operation)
       operationBreakdown[operation] = {
         count:  operationMetrics.length, _averageDuration:  operationMetrics.reduce((sum, _m) => sum + m.duration, 0) / operationMetrics.length,
-        slowCount: operationMetrics.filter(m = > m.duration > m.threshold).length, _errorCount:  operationMetrics.filter(m => !m.success).length
+        slowCount: operationMetrics.filter(m => m.duration > m.threshold).length, _errorCount:  operationMetrics.filter(m => !m.success).length
       }
     }
 
@@ -212,7 +212,7 @@ export function withPerformanceMonitoring(
   ) {
     const method = descriptor.value!
 
-    descriptor.value = async function (this, _...args:  unknown[]) {
+    descriptor.value = async function (this, ...args:  unknown[]) {
       return monitorPerformance(
         operation, _() => method.apply(this, args),
         category,

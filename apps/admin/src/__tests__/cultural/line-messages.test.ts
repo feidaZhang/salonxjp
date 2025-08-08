@@ -162,7 +162,7 @@ describe(_"💬 LINE MESSAGES CULTURAL COMPLIANCE", () => {
 
       if (violations.length > 0) {
         const _errorMessage = [
-          "❌ CRITICAL LINE MESSAGE KEIGO VIOLATION", _"", _"💬 LINE business messages must follow Japanese business etiquette", _"🎌 Casual language in business communications violates professional standards", _"", _`Found ${violations.length} violation(s): `, _...violations.map(
+          "❌ CRITICAL LINE MESSAGE KEIGO VIOLATION", _"", _"💬 LINE business messages must follow Japanese business etiquette", _"🎌 Casual language in business communications violates professional standards", _"", _`Found ${violations.length} violation(s): `, ...violations.map(
             (v) =>
               `  🔴 ${v.file}:${v.line}\n     Issue: ${v.issue}\n     Context: ${v.content}`,
           ),
@@ -243,7 +243,7 @@ describe(_"💬 LINE MESSAGES CULTURAL COMPLIANCE", () => {
 
       if (violations.length > 0) {
         const _errorMessage = [
-          "❌ CRITICAL MESSAGE TIMING VIOLATION", _"", _"⏰ Japanese business etiquette requires respectful messaging hours", _"🎌 Messaging outside business hours is considered rude and unprofessional", _"", _`Found ${violations.length} violation(s): `, _...violations.map(
+          "❌ CRITICAL MESSAGE TIMING VIOLATION", _"", _"⏰ Japanese business etiquette requires respectful messaging hours", _"🎌 Messaging outside business hours is considered rude and unprofessional", _"", _`Found ${violations.length} violation(s): `, ...violations.map(
             (v) =>
               `  🔴 ${v.file}:${v.line} - ${v.time}\n     Issue: ${v.issue}\n     Context: ${v.content}`,
           ),
@@ -357,7 +357,7 @@ describe(_"💬 LINE MESSAGES CULTURAL COMPLIANCE", () => {
 
       if (violations.length > 0) {
         const _errorMessage = [
-          "❌ CUSTOMER INTERACTION FLOW VIOLATION", _"", _"🎯 LINE messages must follow Japanese business communication patterns", _"🎌 Abrupt or direct communication violates Japanese business etiquette", _"", _`Found ${violations.length} violation(s): `, _...violations.map(
+          "❌ CUSTOMER INTERACTION FLOW VIOLATION", _"", _"🎯 LINE messages must follow Japanese business communication patterns", _"🎌 Abrupt or direct communication violates Japanese business etiquette", _"", _`Found ${violations.length} violation(s): `, ...violations.map(
             (v) =>
               `  🔴 ${v.file}:${v.line}\n     Issue: ${v.issue}\n     Context: ${v.content}`,
           ),
@@ -441,7 +441,7 @@ describe(_"💬 LINE MESSAGES CULTURAL COMPLIANCE", () => {
       if (violations.length > 0) {
         console.warn(
           [
-            "⚠️  RICH MESSAGE CULTURAL APPROPRIATENESS WARNING", _"", _`Found ${violations.length} potential issue(s): `, _...violations.map(
+            "⚠️  RICH MESSAGE CULTURAL APPROPRIATENESS WARNING", _"", _`Found ${violations.length} potential issue(s): `, ...violations.map(
               (v) =>
                 `  ⚠️  ${v.file}:${v.line}\n     Issue: ${v.issue}\n     Context: ${v.content}`,
             ),

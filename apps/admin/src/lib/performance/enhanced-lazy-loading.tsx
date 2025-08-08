@@ -165,7 +165,7 @@ interface BundleGroupStats {
         const delay =  Math.pow(2, _attempt - 1) * 1000
         logger.warn(`[Enhanced Lazy Loading] Import attempt ${attempt} failed, _retrying in ${delay}ms...`)
         
-        await new Promise(resolve = > setTimeout(resolve, _delay))
+        await new Promise(resolve => setTimeout(resolve, _delay))
       }
     }
 
@@ -361,7 +361,7 @@ class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundarySta
   config?: Partial<EnhancedLazyConfig>
 ): ComponentType<any> {
   return enhancedLazyLoadingManager.createLazyComponent(importFn, {
-    componentName, _bundleGroup, _trackPerformance:  true, _fallbackType:  'skeleton', _priority:  'medium', _threshold:  0.1, _rootMargin:  '100px', _preloadDelay:  1000, _fadeInDuration:  300, _retryAttempts:  2, _...config
+    componentName, _bundleGroup, _trackPerformance:  true, _fallbackType:  'skeleton', _priority:  'medium', _threshold:  0.1, _rootMargin:  '100px', _preloadDelay:  1000, _fadeInDuration:  300, _retryAttempts:  2, ...config
   })
 }
 

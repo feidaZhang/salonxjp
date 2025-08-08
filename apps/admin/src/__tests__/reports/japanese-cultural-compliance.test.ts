@@ -40,7 +40,7 @@ describe('Customer Terminology Compliance - 100% お客様 Usage', () => {
 
   test('should reject all forbidden customer terms', () => {
     const _forbiddenTerms = ['顧客', 'customer', 'client', 'user', 'クライアント']
-    forbiddenTerms.forEach(term = > {
+    forbiddenTerms.forEach(term => {
       const _content , () => {
     const mockCustomerData: CustomerLifecycleRow[] = [
       {
@@ -62,7 +62,7 @@ describe('Customer Terminology Compliance - 100% お客様 Usage', () => {
 
     const _result = transformCustomerLifecycleData(mockCustomerData)
     
-    result.guests.forEach(guest = > {
+    result.guests.forEach(guest => {
       expect(guest.guestName).toMatch(/様$/)
       expect(guest.guestName).not.toMatch(/(さん|君|ちゃん)$/)
     })
@@ -155,7 +155,7 @@ describe('Currency Formatting Compliance', () => {
     expect(result.revenue.formattedService).toBe('¥50, _000')
     expect(result.revenue.formattedProduct).toBe('¥5, _000')
     expect(result.transactions.formattedAverageValue).toBe('¥11, _000')
-    result.staffPerformance.forEach(staff = > {
+    result.staffPerformance.forEach(staff => {
       expect(staff.formattedRevenue).toMatch(/^¥[\d, _]+$/)
     })
   })
@@ -291,7 +291,7 @@ describe('Error Messages in Proper Keigo', () => {
       exportFailed: 'エクスポートに失敗しました。再試行してください'
     }
 
-    Object.values(errorMessages).forEach(message = > {
+    Object.values(errorMessages).forEach(message => {
       // Should not contain casual language (excluding polite forms)
       expect(message).not.toMatch(/(だ$|である$)/)
       // Allow "する" when it's part of "してください" polite form
@@ -317,7 +317,7 @@ describe('Error Messages in Proper Keigo', () => {
       calculating: '計算中...'
     }
 
-    Object.values(statusMessages).forEach(message = > {
+    Object.values(statusMessages).forEach(message => {
       // Should be in Japanese
       expect(message).toMatch(/[\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FAF]/)
       
@@ -414,7 +414,7 @@ describe('Status Labels and Categories in Japanese', () => {
       low: '低'
     }
 
-    Object.values(priorityLabels).forEach(label = > {
+    Object.values(priorityLabels).forEach(label => {
       expect(label).toMatch(/[\u4E00-\u9FAF]/)
       expect(label).not.toMatch(/[a-zA-Z]/)
     })
@@ -427,7 +427,7 @@ describe('Status Labels and Categories in Japanese', () => {
       low: '低リスク'
     }
 
-    Object.values(churnRiskLabels).forEach(label = > {
+    Object.values(churnRiskLabels).forEach(label => {
       expect(label).toContain('リスク')
       expect(label).toMatch(/[高中低]リスク/)
     })
@@ -502,7 +502,7 @@ describe('Complete Cultural Compliance Validation', () => {
     expect(result.revenue.formattedProduct).toMatch(/^¥[\d, _]+$/)
     
     // Validate staff names are in Japanese
-    result.staffPerformance.forEach(staff = > {
+    result.staffPerformance.forEach(staff => {
       expect(staff.staffName).toMatch(/[\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FAF]/)
       expect(staff.formattedRevenue).toMatch(/^¥[\d, _]+$/)
     })

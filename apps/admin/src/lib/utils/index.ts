@@ -10,7 +10,7 @@ import { twMerge } from "tailwind-merge";
  * @param inputs - Class name inputs
  * @returns Combined class names
  */
-export function cn(_...inputs:  ClassValue[]), {
+export function cn(...inputs:  ClassValue[]), {
     year:  'numeric', _month:  'long', _day:  'numeric'
   }).format(dateObj);
 }
@@ -40,7 +40,7 @@ export function cn(_...inputs:  ClassValue[]), {
 export function debounce<T extends (...args) => void>(func:  T, _wait:  number
 )) => void {
   let timeout: NodeJS.Timeout;
-  return (_...args:  Parameters<T>) => {
+  return (...args:  Parameters<T>) => {
     clearTimeout(timeout);
     timeout =  setTimeout(() => func(...args), wait);
   };

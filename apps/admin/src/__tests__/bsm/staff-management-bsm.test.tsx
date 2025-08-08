@@ -35,7 +35,7 @@ const _MockStaffForm = ({ onSubmit }:  { onSubmit?) => void }) => {
   }
 
   return (
-    <form onSubmit = {handleSubmit} data-testid) => setFormData(prev = > ({ ...prev, _familyName:  e.target.value }))}
+    <form onSubmit = {handleSubmit} data-testid) => setFormData(prev => ({ ...prev, _familyName:  e.target.value }))}
         data-testid="family-name-input"
       />
       
@@ -43,7 +43,7 @@ const _MockStaffForm = ({ onSubmit }:  { onSubmit?) => void }) => {
       <input
         id="givenName"
         value={formData.givenName}
-        onChange={(e) => setFormData(prev = > ({ ...prev, _givenName:  e.target.value }))}
+        onChange={(e) => setFormData(prev => ({ ...prev, _givenName:  e.target.value }))}
         data-testid="given-name-input"
       />
       
@@ -51,7 +51,7 @@ const _MockStaffForm = ({ onSubmit }:  { onSubmit?) => void }) => {
       <select
         id="role"
         value={formData.role}
-        onChange={(e) => setFormData(prev = > ({ ...prev, _role:  e.target.value }))}
+        onChange={(e) => setFormData(prev => ({ ...prev, _role:  e.target.value }))}
         data-testid="role-select"
       >
         <option value="">選択してください</option>
@@ -66,7 +66,7 @@ const _MockStaffForm = ({ onSubmit }:  { onSubmit?) => void }) => {
         id="commissionRate"
         type="number"
         value={formData.commissionRate}
-        onChange={(e) => setFormData(prev = > ({ ...prev, _commissionRate:  e.target.value }))}
+        onChange={(e) => setFormData(prev => ({ ...prev, _commissionRate:  e.target.value }))}
         data-testid="commission-input"
       />
       
@@ -87,8 +87,8 @@ const _MockStaffList = ({ staff }) => (_<div data-testid="staff-list">
 
   const _handleAddStaff = (newStaff:  StaffFormData) => {
     const _staffMember = {
-      id: `staff-${Date.now()}`, _...newStaff, _salonId:  'salon-1', _}
-    setStaff(prev = > [...prev, _staffMember])
+      id: `staff-${Date.now()}`, ...newStaff, _salonId:  'salon-1', _}
+    setStaff(prev => [...prev, _staffMember])
     setShowForm(false)
   }
 

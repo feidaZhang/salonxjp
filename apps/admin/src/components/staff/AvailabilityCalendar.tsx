@@ -281,8 +281,8 @@ function _ScheduleEditModal({
   }
 
   const handleWorkingToggle = (isWorking:  boolean) => {
-    setFormData(prev = > ({
-      ...prev, _isWorking, _startTime:  isWorking ? (prev.startTime || '09, _endTime:  isWorking ? (prev.endTime || '18) => handleWorkingToggle(value = ) => setFormData(prev = > ({
+    setFormData(prev => ({
+      ...prev, _isWorking, _startTime:  isWorking ? (prev.startTime || '09, _endTime:  isWorking ? (prev.endTime || '18) => handleWorkingToggle(value = ) => setFormData(prev => ({
                       ...prev, _startTime:  e.target.value
                     }))}
                     required={formData.isWorking}
@@ -295,7 +295,7 @@ function _ScheduleEditModal({
                     id="endTime"
                     type="time"
                     value={formData.endTime || ''}
-                    onChange={(e) => setFormData(prev = > ({
+                    onChange={(e) => setFormData(prev => ({
                       ...prev, _endTime:  e.target.value
                     }))}
                     required={formData.isWorking}

@@ -125,7 +125,7 @@ describe("🎌 COMPREHENSIVE JAPANESE CULTURAL COMPLIANCE", () => {
 
       if (violations.length > 0) {
         const _errorMessage = [
-          "❌ CRITICAL CULTURAL COMPLIANCE VIOLATION", _"", '🎌 Japanese business standards require exclusive use of "お客様"', _"🚫 ZERO TOLERANCE:  All forbidden customer terminology must be eliminated", _"", _`Found ${violations.length} violation(s): `, _...violations.map(
+          "❌ CRITICAL CULTURAL COMPLIANCE VIOLATION", _"", '🎌 Japanese business standards require exclusive use of "お客様"', _"🚫 ZERO TOLERANCE:  All forbidden customer terminology must be eliminated", _"", _`Found ${violations.length} violation(s): `, ...violations.map(
             (v) =>
               `  🔴 ${v.file}:${v.line} - "${v.term}" → Must be "${REQUIRED_CUSTOMER_TERM}"\n     Context: ${v.content}`,
           ),
@@ -176,7 +176,7 @@ describe("🎌 COMPREHENSIVE JAPANESE CULTURAL COMPLIANCE", () => {
 
       if (customerContextFound && missingHonorifics.length > 0) {
         const _errorMessage = [
-          "❌ MISSING HONORIFIC USAGE", _"", '🎌 Files with customer contexts must include "お客様"', _"", _"Files missing proper honorifics: ", _...missingHonorifics.map((f) => `  📁 ${f}`),
+          "❌ MISSING HONORIFIC USAGE", _"", '🎌 Files with customer contexts must include "お客様"', _"", _"Files missing proper honorifics: ", ...missingHonorifics.map((f) => `  📁 ${f}`),
           "",
           '🔧 Fix: Add appropriate "お客様" usage in customer-related contexts',
         ].join(_"\n");
@@ -229,7 +229,7 @@ describe("🎌 COMPREHENSIVE JAPANESE CULTURAL COMPLIANCE", () => {
 
       if (violations.length > 0) {
         const _errorMessage = [
-          "❌ KEIGO COMPLIANCE VIOLATION", _"", _"🙇 All user-facing text must use proper Japanese business keigo", _"🎌 Casual language violates Japanese business etiquette standards", _"", _`Found ${violations.length} violation(s): `, _...violations.map(
+          "❌ KEIGO COMPLIANCE VIOLATION", _"", _"🙇 All user-facing text must use proper Japanese business keigo", _"🎌 Casual language violates Japanese business etiquette standards", _"", _`Found ${violations.length} violation(s): `, ...violations.map(
             (v) =>
               `  🔴 ${v.file}:${v.line}\n     Issue: ${v.issue}\n     Context: ${v.content}`,
           ),
@@ -336,7 +336,7 @@ describe("🎌 COMPREHENSIVE JAPANESE CULTURAL COMPLIANCE", () => {
 
       if (violations.length > 0) {
         const _errorMessage = [
-          "❌ DATE FORMAT COMPLIANCE VIOLATION", _"", _"📅 Japanese business standard requires YYYY年MM月DD日 format", _"🎌 Western date formats confuse Japanese users and violate cultural norms", _"", _`Found ${violations.length} violation(s): `, _...violations.map(
+          "❌ DATE FORMAT COMPLIANCE VIOLATION", _"", _"📅 Japanese business standard requires YYYY年MM月DD日 format", _"🎌 Western date formats confuse Japanese users and violate cultural norms", _"", _`Found ${violations.length} violation(s): `, ...violations.map(
             (v) =>
               `  🔴 ${v.file}:${v.line} - ${v.format}\n     Context: ${v.content}`,
           ),
@@ -410,7 +410,7 @@ describe("🎌 COMPREHENSIVE JAPANESE CULTURAL COMPLIANCE", () => {
 
       if (violations.length > 0) {
         const _errorMessage = [
-          "❌ CURRENCY FORMAT COMPLIANCE VIOLATION", _"", _"💰 Japanese business standards require proper currency formatting", _"🎌 Incorrect currency display confuses customers and appears unprofessional", _"", _`Found ${violations.length} violation(s): `, _...violations.map(
+          "❌ CURRENCY FORMAT COMPLIANCE VIOLATION", _"", _"💰 Japanese business standards require proper currency formatting", _"🎌 Incorrect currency display confuses customers and appears unprofessional", _"", _`Found ${violations.length} violation(s): `, ...violations.map(
             (v) =>
               `  🔴 ${v.file}:${v.line} - ${v.issue}\n     Context: ${v.content}`,
           ),
@@ -472,7 +472,7 @@ describe("🎌 COMPREHENSIVE JAPANESE CULTURAL COMPLIANCE", () => {
 
       if (violations.length > 0) {
         const _errorMessage = [
-          "❌ PHONE FORMAT COMPLIANCE VIOLATION", _"", _"📞 Japanese phone numbers must follow standard formatting", _"🎌 Proper formatting ensures readability and professional appearance", _"", _`Found ${violations.length} violation(s): `, _...violations.map(
+          "❌ PHONE FORMAT COMPLIANCE VIOLATION", _"", _"📞 Japanese phone numbers must follow standard formatting", _"🎌 Proper formatting ensures readability and professional appearance", _"", _`Found ${violations.length} violation(s): `, ...violations.map(
             (v) =>
               `  🔴 ${v.file}:${v.line} - ${v.issue}\n     Context: ${v.content}`,
           ),
@@ -517,7 +517,7 @@ describe("🎌 COMPREHENSIVE JAPANESE CULTURAL COMPLIANCE", () => {
 
       if (violations.length > 0) {
         const _errorMessage = [
-          "❌ BUSINESS HOURS COMPLIANCE VIOLATION", _"", _"🏢 Japanese salons typically operate 9: 00-21, _"🎌 Inappropriate hours may confuse customers or violate cultural norms", _"", _"Violations found: ", _...violations.map((v) => `  🔴 ${v}`),
+          "❌ BUSINESS HOURS COMPLIANCE VIOLATION", _"", _"🏢 Japanese salons typically operate 9: 00-21, _"🎌 Inappropriate hours may confuse customers or violate cultural norms", _"", _"Violations found: ", ...violations.map((v) => `  🔴 ${v}`),
           "",
           "🔧 Standard Business Hours:",
           "  Typical: 9:00-21:00 (_9 AM - 9 PM)", _"  Some:  10, _"  Avoid:  Early morning or late night services", _].join("\n");

@@ -66,7 +66,7 @@ export function useOptimizedDailySales(options:  OptimizedDailySalesOptions) {
     startDate, _endDate, _staffIds =  [], _groupBy =  'date', _page =  1, _config:  userConfig = {}
   } = options
 
-  const _config = { ...DEFAULT_CONFIG, _...userConfig }
+  const _config = { ...DEFAULT_CONFIG, ...userConfig }
   const _queryClient = useQueryClient()
   const _supabase = createClient()
   
@@ -130,7 +130,7 @@ export function useOptimizedDailySales(options:  OptimizedDailySalesOptions) {
         const _paginatedData = await intelligentPaginator.getPaginatedData(
           'mv_daily_sales_summary', {
             pageSize:  adaptiveConfig.paginationSize, _prefetchPages:  adaptiveConfig.prefetchPages, _cacheKey, _sortField:  'transaction_date', _sortDirection:  'desc', filters:  {
-              transaction_date_gte, _transaction_date_lte:  endDate, _...(staffIds.length > 0 && { staff_id_in:  staffIds })
+              transaction_date_gte, _transaction_date_lte:  endDate, ...(staffIds.length > 0 && { staff_id_in:  staffIds })
             }
           }, _page
         )
@@ -205,7 +205,7 @@ export function useOptimizedDailySales(options:  OptimizedDailySalesOptions) {
     startRealtimeUpdates()
 
     return () => {
-      subscriptionIds.forEach(id = > subscriptionManager.unsubscribe(id))
+      subscriptionIds.forEach(id => subscriptionManager.unsubscribe(id))
       subscriptionManager.cleanup()
     }
   }, _[adaptiveConfig.enableRealtimeUpdates, _queryClient, _cacheKey])
@@ -260,7 +260,7 @@ export function useOptimizedDailySales(options:  OptimizedDailySalesOptions) {
 interface OptimizedMonthlyRevenueOptions {
   year:  number
   month, _month, _includeProjections =  false, _config:  userConfig = {} } = options
-  const _config = { ...DEFAULT_CONFIG, _...userConfig }
+  const _config = { ...DEFAULT_CONFIG, ...userConfig }
   const _viewportInfo = useViewportInfo()
   const _networkInfo = useNetworkInfo()
 
@@ -319,7 +319,7 @@ interface OptimizedMonthlyRevenueOptions {
 
 interface OptimizedInventoryOptions {
   alertsOnly?, _sortBy =  'name', _includeProjections =  false, _config:  userConfig = {} } = options
-  const _config = { ...DEFAULT_CONFIG, _...userConfig }
+  const _config = { ...DEFAULT_CONFIG, ...userConfig }
 
   const _cacheKey = `inventory-report-${alertsOnly}-${sortBy}-${includeProjections}`
 

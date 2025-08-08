@@ -409,7 +409,7 @@ export class StaffManagementService {
     switch (role) {
       case "owner": 
         return {
-          ...basePermissions, _...Object.fromEntries(
+          ...basePermissions, ...Object.fromEntries(
             Object.keys(basePermissions).map((key) => [key, true]),
           ),
         };

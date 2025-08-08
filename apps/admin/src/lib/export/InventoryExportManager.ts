@@ -78,7 +78,7 @@ export class InventoryExportManager {
    */
   static async exportProducts(
     products, _config:  Partial<ExportConfig> = {}
-  ), _format:  'csv', _includeHeaders:  true, _dateFormat:  'japanese', _currencyFormat:  'yen', _columns:  PRODUCT_EXPORT_COLUMNS.detailed, _sortOrder:  'asc', _...config
+  ), _format:  'csv', _includeHeaders:  true, _dateFormat:  'japanese', _currencyFormat:  'yen', _columns:  PRODUCT_EXPORT_COLUMNS.detailed, _sortOrder:  'asc', ...config
       }
 
       // Apply filters if specified
@@ -113,7 +113,7 @@ export class InventoryExportManager {
     } catch (error) {
       return {
         success, _filename:  '', _recordCount:  0, _fileSize:  0, _error:  error instanceof Error ? error.message , _config:  Partial<ExportConfig> = {}
-  ), _format:  'csv', _includeHeaders:  true, _dateFormat:  'japanese', _currencyFormat:  'yen', _columns:  ALERT_EXPORT_COLUMNS.detailed, _sortOrder:  'desc', _sortBy:  'createdAt', _...config
+  ), _format:  'csv', _includeHeaders:  true, _dateFormat:  'japanese', _currencyFormat:  'yen', _columns:  ALERT_EXPORT_COLUMNS.detailed, _sortOrder:  'desc', _sortBy:  'createdAt', ...config
       }
 
       // Apply filters and sorting
@@ -146,7 +146,7 @@ export class InventoryExportManager {
     } catch (error) {
       return {
         success, _filename:  '', _recordCount:  0, _fileSize:  0, _error:  error instanceof Error ? error.message , _config:  Partial<ExportConfig> = {}
-  ), _format:  'csv', _includeHeaders:  true, _dateFormat:  'japanese', _currencyFormat:  'yen', _columns:  PURCHASE_ORDER_EXPORT_COLUMNS.detailed, _sortOrder:  'desc', _sortBy:  'orderDate', _...config
+  ), _format:  'csv', _includeHeaders:  true, _dateFormat:  'japanese', _currencyFormat:  'yen', _columns:  PURCHASE_ORDER_EXPORT_COLUMNS.detailed, _sortOrder:  'desc', _sortBy:  'orderDate', ...config
       }
 
       // Apply filters and sorting
@@ -199,7 +199,7 @@ export class InventoryExportManager {
       const totalSize = results.reduce(_(sum, _result) => sum + result.fileSize, 0)
 
       return {
-        success: results.every(r = > r.success), _filename:  `inventory-combined-report-${timestamp}`, _recordCount:  totalRecords, _fileSize:  totalSize, _error:  results.some(r => !r.success) 
+        success: results.every(r => r.success), _filename:  `inventory-combined-report-${timestamp}`, _recordCount:  totalRecords, _fileSize:  totalSize, _error:  results.some(r => !r.success) 
           ? '一部のエクスポートが失敗しました' 
           , _filename:  '', _recordCount:  0, _fileSize:  0, _error:  error instanceof Error ? error.message , _config:  ExportConfig
   ), _any> {
@@ -280,7 +280,7 @@ export class InventoryExportManager {
       csvLines.push(headers.join(', '))
     }
     
-    rows.forEach(row = > {
+    rows.forEach(row => {
       csvLines.push(row.join(', '))
     })
 

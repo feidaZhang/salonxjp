@@ -94,12 +94,12 @@ const HeatmapCell) => void
   const [selectedProduct, setSelectedProduct] =  useState<InventoryHeatmapData | null>(null)
 
   const _filteredData ) => {
-    return data.filter(product = > {
+    return data.filter(product => {
       const _categoryMatch , _[data, _selectedCategory, _selectedStatus])
 
   const categories =  useMemo(() => {
     const uniqueCategories = [...new Set(data.map(item => item.category))]
-    return [{ value:  'all', _label:  '全カテゴリー' }, _...uniqueCategories.map(cat => ({ value:  cat, _label:  cat }))]
+    return [{ value:  'all', _label:  '全カテゴリー' }, ...uniqueCategories.map(cat => ({ value:  cat, _label:  cat }))]
   }, _[data])
 
   const statusCounts =  useMemo(() => {

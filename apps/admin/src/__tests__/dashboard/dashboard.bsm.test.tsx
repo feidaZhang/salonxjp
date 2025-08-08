@@ -303,7 +303,7 @@ describe('Dashboard BSM Test Scenarios', () => {
       '平均客単価', 'スタッフ稼働状況', '最終更新'
     ]
 
-    requiredJapaneseTerms.forEach(term = > {
+    requiredJapaneseTerms.forEach(term => {
       expect(screen.getByText(new RegExp(term))).toBeInTheDocument()
     })
 
@@ -439,7 +439,7 @@ describe('Dashboard BSM Test Scenarios', () => {
     mockSupabase.channel.mockReturnValue(mockChannel)
 
     // Wait for reconnection logic to complete
-    await new Promise(resolve = > setTimeout(resolve, _300))
+    await new Promise(resolve => setTimeout(resolve, _300))
 
     // Verify subscription was re-established
     expect(mockChannel.subscribe).toHaveBeenCalled()

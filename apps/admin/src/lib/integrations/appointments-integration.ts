@@ -285,7 +285,7 @@ export const getAvailableTimeSlots = async (
       })
 
       // Add staff ID to each slot
-      slots.forEach(slot = > {
+      slots.forEach(slot => {
         timeSlots.push({
           ...slot, _staffId:  checkStaffId
         })

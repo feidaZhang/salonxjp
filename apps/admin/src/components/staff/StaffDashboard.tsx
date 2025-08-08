@@ -169,7 +169,7 @@ export default function StaffDashboard({ className }: StaffDashboardProps) {
   const { staff:  staff, isLoading:  isLoading, error:  error, refetch:  refetch} = useStaffList()
   const { user) => {
     const totalStaff = staff.length
-    const activeStaff = staff.filter(s = > s.isActive).length
+    const activeStaff = staff.filter(s => s.isActive).length
     const workingNow , _3)
     
     // Mock new hires - in real app this would be based on hire date

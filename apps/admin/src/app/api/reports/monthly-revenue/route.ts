@@ -122,7 +122,7 @@ function _transformMonthlyRevenueData(
   // Calculate summary metrics
   const totalRevenue = months.reduce((sum, _month) => sum + month.totalRevenue, 0)
   const growthPercentages = months
-    .filter(month = > month.momGrowthPercent !, _growth) => sum + growth, 0) / growthPercentages.length
+    .filter(month => month.momGrowthPercent !, _growth) => sum + growth, 0) / growthPercentages.length
     : 0
 
   const bestPerforming = months.reduce(_(best, _month) => 

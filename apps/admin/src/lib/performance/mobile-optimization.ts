@@ -77,7 +77,7 @@ interface TouchOptimizationConfig {
 }
 
 export function useOptimizedTouch(
-  config, _...config }
+  config, ...config }
   const [touchState, setTouchState] = useState({
     isPressed:  false, _lastTap:  0, _doubleTapEnabled:  false
   })
@@ -130,7 +130,7 @@ export function useOptimizedTouch(
         const deltaY = touch.clientY - touchStartPosition.current.y
         const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY)
 
-        setTouchState(prev = > ({ ...prev, _isPressed:  false }))
+        setTouchState(prev => ({ ...prev, _isPressed:  false }))
 
         if (distance > mergedConfig.swipeThreshold) {
           const angle = Math.atan2(deltaY, _deltaX) * 180 / Math.PI
@@ -157,12 +157,12 @@ interface ResponsiveImageConfig {
 export function useResponsiveImage(
   src, _config:  Partial<ResponsiveImageConfig> = {}
 ) {
-  const mergedConfig = { ...DEFAULT_IMAGE_CONFIG, _...config }
+  const mergedConfig = { ...DEFAULT_IMAGE_CONFIG, ...config }
   const [loadingState, setLoadingState] =  useState<'loading' | 'loaded' | 'error'>('loading')
   const [currentSrc, setCurrentSrc] =  useState<string>('')
   const _viewportInfo ) => {
     const { width: width } = viewportInfo
-    const sizeConfig = mergedConfig.sizes.find(size = > width <, _[viewportInfo, _mergedConfig.sizes])
+    const sizeConfig = mergedConfig.sizes.find(size => width <, _[viewportInfo, _mergedConfig.sizes])
 
   // Generate responsive image sources
   const generateSources = useCallback((baseSrc:  string) => {
@@ -349,7 +349,7 @@ interface BundleOptimizationConfig {
 }
 
 export class MobileBundleOptimizer {
-  private config, _...config }
+  private config, ...config }
   }
 
   /**

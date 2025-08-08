@@ -142,7 +142,7 @@ const FilterInput) => void
           </div>
           {value && value.length > 0 && (_<div className="flex flex-wrap gap-1">
               {(value as string[]).map((selectedValue:  string) => {
-                const option = filter.options?.find(opt = > opt.value ) => {
+                const option = filter.options?.find(opt => opt.value ) => {
                         onChange(_(value as string[]).filter((v:  string) => v !== selectedValue))
                       }}
                       className="ml-1 hover:text-red-500"

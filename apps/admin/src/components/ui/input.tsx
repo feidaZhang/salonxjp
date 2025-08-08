@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils"
 export interface InputProps
   extends React.InputHTMLAttributes<HTMLInputElement> {}
 
-const Input = React.forwardRef<HTMLInputElement, InputProps>(_({ className, _type, _...props }, ref) => {
+const Input = React.forwardRef<HTMLInputElement, InputProps>(_({ className, _type, ...props }, ref) => {
     return (
       <input
         type={type}

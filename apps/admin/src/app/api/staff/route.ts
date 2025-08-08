@@ -353,7 +353,7 @@ export async function _PATCH(request: NextRequest) {
     }
 
     const body = await request.json();
-    const { id: _id, ...updates: _...updates} = body;
+    const { id: _id, ...updates: ...updates} = body;
 
     if (!id) {
       return NextResponse.json(

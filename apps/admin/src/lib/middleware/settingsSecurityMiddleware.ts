@@ -63,7 +63,7 @@ function _validateAndSanitizeInput(data:  unknown), _// Script tags
     ]
     
     const sqlInjectionPatterns =  [
-      /(\s|^)(union|select|insert|update|delete|drop|create|alter|exec|execute)\s/gi, _/(\s|^)(or|and)\s+[\d\w'"]+\s*[ = ><]/gi, _/[\s\S]*['";]\s*(or|and|union|select|insert|update|delete)/gi, _/[\s\S]*\s+(or|and)\s+[\d\w'"]+\s*[=><]/gi
+      /(\s|^)(union|select|insert|update|delete|drop|create|alter|exec|execute)\s/gi, _/(\s|^)(or|and)\s+[\d\w'"]+\s*[ =><]/gi, _/[\s\S]*['";]\s*(or|and|union|select|insert|update|delete)/gi, _/[\s\S]*\s+(or|and)\s+[\d\w'"]+\s*[=><]/gi
     ]
     
     // Check for XSS patterns

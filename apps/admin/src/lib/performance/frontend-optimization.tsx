@@ -337,7 +337,7 @@ interface OptimizedChartProps {
       return await importFn()
     } catch (error) {
       if (i , _retrying in ${delay}ms...`)
-      await new Promise(resolve = > setTimeout(resolve, _delay))
+      await new Promise(resolve => setTimeout(resolve, _delay))
       delay *= 2 // Exponential backoff
     }
   }

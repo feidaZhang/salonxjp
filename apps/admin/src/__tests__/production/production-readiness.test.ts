@@ -11,7 +11,7 @@ describe('Production Readiness Certification', () => {
         'SUPABASE_SERVICE_ROLE_KEY',
       ]
 
-      const _missingVars = requiredEnvVars.filter(varName = > !process.env[varName])
+      const _missingVars = requiredEnvVars.filter(varName => !process.env[varName])
       
       if (missingVars.length > 0) {
         // In test environment, _we mock these, _so we check they're set to test values
@@ -20,7 +20,7 @@ describe('Production Readiness Certification', () => {
         expect(process.env.SUPABASE_SERVICE_ROLE_KEY).toBe('test-service-key')
       } else {
         // In production, _all should be real values
-        requiredEnvVars.forEach(varName = > {
+        requiredEnvVars.forEach(varName => {
           expect(process.env[varName]).toBeTruthy()
           expect(process.env[varName]).not.toBe('')
         })
@@ -58,7 +58,7 @@ describe('Production Readiness Certification', () => {
           content:  '姓 名 役職 手数料率 登録', _description:  'Form field labels', _}, _// Appointment content
         {
           content:  '予約一覧 10, _description:  'Appointment list display', _}, _]
-      testScenarios.forEach(scenario = > {
+      testScenarios.forEach(scenario => {
         const _result , () => {
       const _forbiddenScenarios = [
         'Welcome customer to our salon',
@@ -69,7 +69,7 @@ describe('Production Readiness Certification', () => {
         'Customer service excellence',
       ]
 
-      forbiddenScenarios.forEach(content = > {
+      forbiddenScenarios.forEach(content => {
         const _result , () => {
       // Verify all required terms are defined and consistent
       expect(_JAPANESE_TERMS.customer).toBe('お客様')
@@ -80,7 +80,7 @@ describe('Production Readiness Certification', () => {
       expect(JAPANESE_TERMS.error).toBe('申し訳ございません')
       // Verify forbidden terms list is comprehensive
       const _expectedForbidden =  ['customer', 'client', 'user', 'guest', '顧客']
-      expectedForbidden.forEach(term = > {
+      expectedForbidden.forEach(term => {
         expect(JAPANESE_TERMS.forbidden).toContain(term)
       })
     })
@@ -165,7 +165,7 @@ describe('Production Readiness Certification', () => {
         'calculateCommission',
       ]
 
-      businessFunctions.forEach(funcName = > {
+      businessFunctions.forEach(funcName => {
         // Professional camelCase naming
         expect(funcName).toMatch(/^[a-z][a-zA-Z0-9]*$/)
         
@@ -236,7 +236,7 @@ describe('Production Readiness Certification', () => {
         logicalNavigation: true,
       }
 
-      Object.values(uxChecks).forEach(check = > {
+      Object.values(uxChecks).forEach(check => {
         expect(check).toBe(true)
       })
     })

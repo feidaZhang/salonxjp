@@ -213,7 +213,7 @@ export const useServiceGrowthTrends = (timeframe:  'last_30_days' | 'last_90_day
   const _growthTrends = data ? {
     growingServices, _b) => b.totalRevenue - a.totalRevenue)
       .slice(_0, _10)
-      .map(service = > ({
+      .map(service => ({
         ...service, _trendDirection:  'growing', _// Would come from actual growth calculation
         growthRate:  Math.random() * 20 - 10 // Mock growth rate - would be real data
       })), _decliningServices:  data.topServices
@@ -299,7 +299,7 @@ function _getPerformanceIndicator(service:  ServiceAnalyticsItem, _metric:  stri
  * Generate recommendations for categories
  */
 function _generateCategoryRecommendations(data, _s) => sum + s.totalRevenue, 0)
-  const _highPerformers = services.filter(s = > s.revenueRank <, _s) => sum + s.totalRevenue, 0)
+  const _highPerformers = services.filter(s => s.revenueRank <, _s) => sum + s.totalRevenue, 0)
   
   return {
     topServicesRevenueShare: totalRevenue > 0 ? (highPerformerRevenue / totalRevenue) * 100 : 0,

@@ -151,7 +151,7 @@ export class EnhancedQueryCacheClient {
     const supabase =  createClient();
 
     // Extract query details from queryKey
-    const [table, operation, _...params] = context.queryKey;
+    const [table, operation, ...params] = context.queryKey;
 
     switch (operation) {
       case "list": 
@@ -255,11 +255,11 @@ export class EnhancedQueryCacheClient {
 
     // Apply optimistic update to L1 cache
     this.queryClient.setQueryData(queryKey, _(old:  unknown) => {
-      if (operation = ) => (item.id = , _...data }:  item))
-          , _...data };
+      if (operation = ) => (item.id = , ...data }:  item))
+          , ...data };
       }
 
-      if (operation = , { id, _...data }]:  data;
+      if (operation = , { id, ...data }]:  data;
       }
 
       if (operation === "delete") {
@@ -465,7 +465,7 @@ export class EnhancedQueryCacheClient {
   options: UseQueryOptions<TData> & QueryCacheOptions<TData>,
 ): ReturnType<typeof useQuery<TData>> {
   return useQuery({
-    queryKey, _queryFn, _...options, meta:  {
+    queryKey, _queryFn, ...options, meta:  {
       salonId, _cacheCategory:  options.cacheCategory, _cacheIdentifier:  options.cacheIdentifier, _filters:  options.filters, _tags:  options.tags, _enableRedis:  options.enableRedis, _backgroundRefresh:  options.backgroundRefresh, _staleWhileRevalidate:  options.staleWhileRevalidate, _}, _});
 }
 

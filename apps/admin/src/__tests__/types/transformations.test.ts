@@ -330,7 +330,7 @@ const MOCK_DATABASE_USER, _salon_id:  'salon_tokyo01', email:  'yamada.hanako@sa
         'クライアント'
       ]
       
-      forbiddenTerms.forEach(term = > {
+      forbiddenTerms.forEach(term => {
         const _result , _"user" when looking for "users")
         expect(result.violations[0]).toContain('Forbidden term found: ')
         expect(result.message).toContain('Cultural compliance violations')
@@ -360,7 +360,7 @@ const MOCK_DATABASE_USER, _salon_id:  'salon_tokyo01', email:  'yamada.hanako@sa
         'カットとカラーのサービスを提供します'
       ]
       
-      compliantTexts.forEach(text = > {
+      compliantTexts.forEach(text => {
         const _result , () => {
       const _result = _validateJapaneseCompliance('This CUSTOMER text should fail')
       expect(result.isValid).toBe(false)
@@ -443,7 +443,7 @@ const MOCK_DATABASE_USER, _salon_id:  'salon_tokyo01', email:  'yamada.hanako@sa
         ''
       ]
       
-      malformedNumbers.forEach(input = > {
+      malformedNumbers.forEach(input => {
         const _result , () => {
       expect(formatJapanesePhone('090-1234-5678')).toBe('090-1234-5678')
       expect(formatJapanesePhone('090 1234 5678')).toBe('090-1234-5678')

@@ -243,7 +243,7 @@ export class OptimisticUpdateManager {
 
       // Store previous data
       const previousDataMap = new Map<QueryKey, _TData | undefined>()
-      updates.forEach(update = > {
+      updates.forEach(update => {
         const _previousData , _previousData)
 
         // Apply optimistic update
@@ -270,7 +270,7 @@ export class OptimisticUpdateManager {
       toast.dismiss()
       toast.error('一括更新に失敗しました')
       // Restore previous data
-      updates.forEach(update = > {
+      updates.forEach(update => {
         const _previousData , _previousData)
         }
       })
@@ -329,7 +329,7 @@ export class ServiceCacheManager {
         await this.optimisticManager.performOptimisticUpdate(queryKeys.services.detail(id), async () => data,
           data,
           {
-            updater: (oldData, _variables) => ({ ...oldData, _...variables }), _successMessage:  'サービスを更新しました', _errorMessage:  'サービスの更新に失敗しました'
+            updater: (oldData, _variables) => ({ ...oldData, ...variables }), _successMessage:  'サービスを更新しました', _errorMessage:  'サービスの更新に失敗しました'
           }
         )
       }, _onSuccess:  () => {
@@ -382,7 +382,7 @@ export class InventoryCacheManager {
         this.queryClient.setQueryData(inventoryKey, _(old:  unknown[]) => {
           if (_!old) return old
           
-          return old.map(item = > {
+          return old.map(item => {
             if (item.product_id , _current_stock:  newStock, _stock_status:  newStock <= 0 ? '在庫切れ' , _onError:  (err, _variables, context) => {
         // Rollback on error
         if (context?.previousData) {

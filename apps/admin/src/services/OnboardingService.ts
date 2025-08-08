@@ -122,7 +122,7 @@ export class OnboardingService implements IOnboardingService {
       staffRole, _japaneseContent, );
 
     return {
-      modules:  [...baseModules, _...roleSpecificModules], _totalDuration: 
+      modules:  [...baseModules, ...roleSpecificModules], _totalDuration: 
         baseModules.reduce((sum, _module) => sum + module.duration, 0) +
         roleSpecificModules.reduce(_(sum, _module) => sum + module.duration, 0),
       roleSpecific: true,

@@ -210,7 +210,7 @@ const _setupUserEvent =  () => await user.setup()
     renderWithWrapper(_<BusinessHoursSettings />)
     
     const _japaneseWeekdays =  ['月曜日', '火曜日', '水曜日', '木曜日', '金曜日', '土曜日', '日曜日']
-    japaneseWeekdays.forEach(day = > {
+    japaneseWeekdays.forEach(day => {
       expect(screen.getByText(day)).toBeInTheDocument()
     })
   })
@@ -289,7 +289,7 @@ const _setupUserEvent =  () => await user.setup()
     
     const _container =  screen.getByTestId('business-hours-settings')
     const _content , 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday']
-    englishDays.forEach(day = > {
+    englishDays.forEach(day => {
       expect(content.toLowerCase()).not.toContain(day)
     })
     
@@ -362,7 +362,7 @@ const _setupUserEvent =  () => await user.setup()
     const _currencyElements =  screen.getAllByText(/¥[\d, _]+/)
     expect(currencyElements.length).toBeGreaterThan(0)
     
-    currencyElements.forEach(element = > {
+    currencyElements.forEach(element => {
       expect(element.textContent).toMatch(/¥[\d, _]+/)
     })
   })

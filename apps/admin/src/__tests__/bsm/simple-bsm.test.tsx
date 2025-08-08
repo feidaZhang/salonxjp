@@ -44,7 +44,7 @@ const _MockStaffForm = ({ onSubmit }:  { onSubmit?) => void }) => {
   }
 
   return (
-    <form onSubmit) => setFormData(prev = > ({ ...prev, _familyName:  e.target.value }))}
+    <form onSubmit) => setFormData(prev => ({ ...prev, _familyName:  e.target.value }))}
         data-testid="family-name-input"
       />
       
@@ -52,7 +52,7 @@ const _MockStaffForm = ({ onSubmit }:  { onSubmit?) => void }) => {
       <input
         id="givenName"
         value={formData.givenName}
-        onChange={(e) => setFormData(prev = > ({ ...prev, _givenName:  e.target.value }))}
+        onChange={(e) => setFormData(prev => ({ ...prev, _givenName:  e.target.value }))}
         data-testid="given-name-input"
       />
       
@@ -60,7 +60,7 @@ const _MockStaffForm = ({ onSubmit }:  { onSubmit?) => void }) => {
       <select
         id="role"
         value={formData.role}
-        onChange={(e) => setFormData(prev = > ({ ...prev, _role:  e.target.value }))}
+        onChange={(e) => setFormData(prev => ({ ...prev, _role:  e.target.value }))}
         data-testid="role-select"
       >
         <option value="">選択してください</option>
@@ -75,7 +75,7 @@ const _MockStaffForm = ({ onSubmit }:  { onSubmit?) => void }) => {
         id="commissionRate"
         type="number"
         value={formData.commissionRate}
-        onChange={(e) => setFormData(prev = > ({ ...prev, _commissionRate:  parseInt(e.target.value) || 0 }))}
+        onChange={(e) => setFormData(prev => ({ ...prev, _commissionRate:  parseInt(e.target.value) || 0 }))}
         data-testid="commission-input"
       />
       

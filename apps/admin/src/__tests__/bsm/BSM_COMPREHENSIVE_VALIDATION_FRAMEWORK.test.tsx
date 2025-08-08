@@ -355,7 +355,7 @@ describe('BSM Comprehensive Validation Framework', () => {
           // Simulate user actions: search, view, interact
           const _mockUser = { id: `user-${i}`, salonId: `salon-${i % 5}` }
           
-          await new Promise(resolve = > setTimeout(resolve, _Math.random() * 100)) // Random delay
+          await new Promise(resolve => setTimeout(resolve, _Math.random() * 100)) // Random delay
           
           return { userId:  mockUser.id, _completed:  true }
         })

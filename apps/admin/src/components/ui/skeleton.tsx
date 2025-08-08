@@ -8,7 +8,7 @@
 import { cn } from "@/lib/utils"
 
 function Skeleton({
-  className, _...props
+  className, ...props
 }:  React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div

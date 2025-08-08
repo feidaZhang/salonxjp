@@ -471,7 +471,7 @@ class PerformanceAlertSystem {
   }
 
   private createAlert(alertData:  Omit<PerformanceAlert, 'id' | 'timestamp' | 'acknowledged'>):  void {
-    const alert, _9)}`, _timestamp:  Date.now(), _acknowledged:  false, _...alertData
+    const alert, _9)}`, _timestamp:  Date.now(), _acknowledged:  false, ...alertData
     }
 
     this.alerts.push(alert)
@@ -482,7 +482,7 @@ class PerformanceAlertSystem {
     }
 
     // Notify callbacks
-    this.callbacks.forEach(callback = > callback(alert))
+    this.callbacks.forEach(callback => callback(alert))
 
     // Show browser notification for critical alerts
     if (alert.severity , {
@@ -508,7 +508,7 @@ class PerformanceAlertSystem {
     return [...this.alerts]
   }
 
-  getActiveAlerts(), _...newThresholds }
+  getActiveAlerts(), ...newThresholds }
   }
 }
 

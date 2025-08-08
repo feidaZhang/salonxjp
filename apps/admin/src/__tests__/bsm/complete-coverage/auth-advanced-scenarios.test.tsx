@@ -309,7 +309,7 @@ describe("BSM AUTH-009:  Audit Trail & Security Logging", () => {
 
     // When:  Login attempt is logged
     const _logEntry = {
-      event, _...loginAttempt, _severity:  loginAttempt.success ? "info" , _};
+      event, ...loginAttempt, _severity:  loginAttempt.success ? "info" , _};
 
     // Then:  Comprehensive audit trail created
     expect(logEntry.salon_id).toBe("salon-abc");

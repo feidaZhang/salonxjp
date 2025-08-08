@@ -300,7 +300,7 @@ interface OptimizedImageState {
     // This would normally be async, _but for demo purposes we'll return immediately
     return imageOptimizationManager.getOptimalImage(src, {
       width, _height, _quality, _compression
-    }).then(url = > url).catch__(() => src)
+    }).then(url => url).catch__(() => src)
   }, [src, width, height, quality, compression, isInView])
 
   // Handle image loading
@@ -316,7 +316,7 @@ interface OptimizedImageState {
     const handleLoad = () => {
       const loadTime = performance.now() - loadStartTime.current
       
-      setState(prev = > ({ 
+      setState(prev => ({ 
         ...prev, _isLoaded:  true, _isLoading:  false, _currentSrc:  img.src
       }))
       
@@ -339,7 +339,7 @@ interface OptimizedImageState {
       if (fallback && img.src ! = , _handleLoad)
     img.addEventListener('error', _handleError)
     // Set src to trigger loading
-    Promise.resolve(optimizedSrc).then(url = > {
+    Promise.resolve(optimizedSrc).then(url => {
       if (url && img) {
         img.src ) => {
       img.removeEventListener('load', _handleLoad)

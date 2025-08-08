@@ -229,7 +229,7 @@ export default function NotificationPreferences({
   const updatePreferences = (updates:  Partial<CustomerPreferences>) => {
     if (_!preferences) return;
 
-    const newPreferences =  { ...preferences, _...updates };
+    const newPreferences =  { ...preferences, ...updates };
     setPreferences(newPreferences);
     setHasChanges(true);
 

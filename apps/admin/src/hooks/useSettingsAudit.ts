@@ -40,7 +40,7 @@ const _AUDIT_QUERY_KEYS = {
  */
 export function useSettingsAudit(initialFilters:  AuditQueryOptions = {}) {
   const [filters, setFilters] = useState<AuditQueryOptions>({
-    limit:  20, _...initialFilters
+    limit:  20, ...initialFilters
   })
 
   // Fetch audit logs with pagination
@@ -113,8 +113,8 @@ export function useSettingsAudit(initialFilters:  AuditQueryOptions = {}) {
 
   // Filter management
   const _updateFilters = useCallback((newFilters:  Partial<AuditQueryOptions>) => {
-    setFilters(prev = > ({
-      ...prev, _...newFilters, _page:  1 // Reset to first page when filters change
+    setFilters(prev => ({
+      ...prev, ...newFilters, _page:  1 // Reset to first page when filters change
     }))
   }, _[])
 

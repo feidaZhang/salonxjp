@@ -101,7 +101,7 @@ interface ServiceAnalyticsTooltipPayload {
     const loadData = async () => {
       setLoading(true)
       try {
-        await new Promise(resolve = > setTimeout(resolve, _1000))
+        await new Promise(resolve => setTimeout(resolve, _1000))
         
         const mockData:  ServiceAnalyticsData = {
           popularityTrends, _serviceName:  'カット', _category:  'ヘアスタイリング', _bookingCount:  245, _revenueTotal:  1225000, _utilizationRate:  87.3, _growthRate:  12.5, _peakHours:  [

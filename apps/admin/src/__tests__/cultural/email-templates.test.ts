@@ -168,7 +168,7 @@ describe(_"📧 EMAIL TEMPLATES CULTURAL COMPLIANCE", () => {
 
       if (violations.length > 0) {
         const _errorMessage = [
-          "❌ CRITICAL EMAIL KEIGO VIOLATION", _"", _"📧 Business emails must follow Japanese professional communication standards", _"🎌 Casual language in business emails violates professional etiquette", _"", _`Found ${violations.length} violation(s): `, _...violations.map(
+          "❌ CRITICAL EMAIL KEIGO VIOLATION", _"", _"📧 Business emails must follow Japanese professional communication standards", _"🎌 Casual language in business emails violates professional etiquette", _"", _`Found ${violations.length} violation(s): `, ...violations.map(
             (v) =>
               `  🔴 ${v.file}:${v.line}\n     Issue: ${v.issue}\n     Context: ${v.content}`,
           ),
@@ -261,7 +261,7 @@ describe(_"📧 EMAIL TEMPLATES CULTURAL COMPLIANCE", () => {
 
       if (violations.length > 0) {
         const _errorMessage = [
-          "❌ EMAIL SUBJECT LINE COMPLIANCE VIOLATION", _"", _"📋 Email subject lines must follow Japanese business formatting standards", _"🎌 Improper subject formatting creates poor first impression", _"", _`Found ${violations.length} violation(s): `, _...violations.map(
+          "❌ EMAIL SUBJECT LINE COMPLIANCE VIOLATION", _"", _"📋 Email subject lines must follow Japanese business formatting standards", _"🎌 Improper subject formatting creates poor first impression", _"", _`Found ${violations.length} violation(s): `, ...violations.map(
             (v) =>
               `  🔴 ${v.file}:${v.line}\n     Issue: ${v.issue}\n     Context: ${v.content}`,
           ),
@@ -355,7 +355,7 @@ describe(_"📧 EMAIL TEMPLATES CULTURAL COMPLIANCE", () => {
 
       if (violations.length > 0) {
         const _errorMessage = [
-          "❌ HTML EMAIL JAPANESE TEXT RENDERING VIOLATION", _"", _"🎨 HTML emails with Japanese text require proper rendering configuration", _"🎌 Incorrect rendering causes text display issues for Japanese users", _"", _`Found ${violations.length} violation(s): `, _...violations.map(
+          "❌ HTML EMAIL JAPANESE TEXT RENDERING VIOLATION", _"", _"🎨 HTML emails with Japanese text require proper rendering configuration", _"🎌 Incorrect rendering causes text display issues for Japanese users", _"", _`Found ${violations.length} violation(s): `, ...violations.map(
             (v) =>
               `  🔴 ${v.file}:${v.line}\n     Issue: ${v.issue}\n     Context: ${v.content}`,
           ),
@@ -433,7 +433,7 @@ describe(_"📧 EMAIL TEMPLATES CULTURAL COMPLIANCE", () => {
 
       if (violations.length > 0) {
         const _errorMessage = [
-          "❌ UNSUBSCRIBE CULTURAL COMPLIANCE VIOLATION", _"", _"📤 Unsubscribe messaging must follow Japanese cultural sensitivity", _"🎌 Abrupt or English-only unsubscribe text appears disrespectful", _"", _`Found ${violations.length} violation(s): `, _...violations.map(
+          "❌ UNSUBSCRIBE CULTURAL COMPLIANCE VIOLATION", _"", _"📤 Unsubscribe messaging must follow Japanese cultural sensitivity", _"🎌 Abrupt or English-only unsubscribe text appears disrespectful", _"", _`Found ${violations.length} violation(s): `, ...violations.map(
             (v) =>
               `  🔴 ${v.file}:${v.line}\n     Issue: ${v.issue}\n     Context: ${v.content}`,
           ),
@@ -521,7 +521,7 @@ describe(_"📧 EMAIL TEMPLATES CULTURAL COMPLIANCE", () => {
 
       if (violations.length > 0) {
         const _errorMessage = [
-          "❌ PRIVACY NOTICE TRANSLATION VIOLATION", _"", _"🔒 Privacy notices and legal text must be culturally appropriate", _"🎌 English-only legal text creates compliance and trust issues", _"", _`Found ${violations.length} violation(s): `, _...violations.map(
+          "❌ PRIVACY NOTICE TRANSLATION VIOLATION", _"", _"🔒 Privacy notices and legal text must be culturally appropriate", _"🎌 English-only legal text creates compliance and trust issues", _"", _`Found ${violations.length} violation(s): `, ...violations.map(
             (v) =>
               `  🔴 ${v.file}:${v.line}\n     Issue: ${v.issue}\n     Context: ${v.content}`,
           ),

@@ -511,7 +511,7 @@ describe("Security Analysis Service - BSM Validation", () => {
       const _report =  result.data as SecurityAnalysisReport;
 
       // All tests should pass for a properly secured system
-      const _allTests , _...report.xssPreventionTests, _...report.authBypassTests, _...report.dataIsolationTests, _];
+      const _allTests , ...report.xssPreventionTests, ...report.authBypassTests, ...report.dataIsolationTests, _];
 
       const _passedTests =  allTests.filter((test) => test.passed).length;
       const _expectedScore = Math.round(_(passedTests / allTests.length) * 100);

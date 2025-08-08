@@ -27,7 +27,7 @@ export default function EnvironmentValidator({ children }:  EnvironmentValidator
   })
 
   const performValidation = async () => {
-    setValidationState(prev = > ({ ...prev, _isLoading:  true }))
+    setValidationState(prev => ({ ...prev, _isLoading:  true }))
     
     try {
       // Validate environment variables
@@ -37,8 +37,8 @@ export default function EnvironmentValidator({ children }:  EnvironmentValidator
       const productionValidation =  validateProductionSafety()
       logValidationResults(productionValidation, 'クライアント本番安全性')
       const isValid =  basicValidation.isValid && productionValidation.isValid
-      const _allErrors , _...productionValidation.errors]
-      const allWarnings =  [...basicValidation.warnings, _...productionValidation.warnings]
+      const _allErrors , ...productionValidation.errors]
+      const allWarnings =  [...basicValidation.warnings, ...productionValidation.warnings]
       
       setValidationState({
         isValid, _isLoading:  false, _errors:  allErrors, _warnings:  allWarnings, _envInfo:  getEnvironmentInfo()

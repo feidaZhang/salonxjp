@@ -85,7 +85,7 @@ export function useOptimizedRealtime<T>(table:  string, _filter?: string, _optio
   // Throttled update handler for performance
   const throttledUpdate = useThrottle((updates, _payload:  RealtimePayload }>) => {
     return trackQueryPerformance(_`realtime-${table}`, async () => {
-      setData(prevData = > {
+      setData(prevData => {
         let _newData , _payload }) => {
           switch (type) {
             case 'INSERT': 
@@ -481,7 +481,7 @@ interface DataReconciliationConfig {
 }
 
 export class SmartDataReconciler {
-  private config, fieldMergeStrategy:  {}, _timestampField:  'updated_at', _...config
+  private config, fieldMergeStrategy:  {}, _timestampField:  'updated_at', ...config
     }
   }
 
@@ -601,7 +601,7 @@ export const REALTIME_PERFORMANCE_CONFIG = {
  */
 export function useAdvancedRealtime<T>(
   table:  string, _options:  OptimizedRealtimeOptions & {
-    reconciliationConfig?, _reconciliationConfig =  {}, _...baseOptions
+    reconciliationConfig?, _reconciliationConfig =  {}, ...baseOptions
   } = options
 
   const reconciler = enableSmartReconciliation 

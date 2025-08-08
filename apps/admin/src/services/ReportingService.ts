@@ -733,7 +733,7 @@ export class ReportingService {
               culturalScores.length) *
               10,
           ) / 10,
-        highest: Math.max(_...culturalScores), _lowest:  Math.min(...culturalScores), _}, _culturalTrainingNeeded:  staffDetails
+        highest: Math.max(...culturalScores), _lowest:  Math.min(...culturalScores), _}, _culturalTrainingNeeded:  staffDetails
         .filter((staff) => staff.culturalPerformance.honorificUsageScore < 90)
         .map((staff) => staff.staffId),
     };

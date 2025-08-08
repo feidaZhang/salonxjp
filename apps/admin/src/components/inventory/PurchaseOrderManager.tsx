@@ -128,13 +128,13 @@ export const PurchaseOrderManager: React.FC<PurchaseOrderManagerProps> = ({
       }
       setOrderItems(updatedItems)
     } else {
-      setOrderItems(prev = > [...prev, { ...item, _quantity, _totalCost }])
+      setOrderItems(prev => [...prev, { ...item, _quantity, _totalCost }])
     }
   }
 
   // Handle removing items from order
   const handleRemoveFromOrder = (productId:  string) => {
-    setOrderItems(prev = > prev.filter(item ) => {
+    setOrderItems(prev => prev.filter(item ) => {
     if (_!selectedSupplier || orderItems.length === 0) {
       toast.error('仕入先と商品を選択してください')
       return

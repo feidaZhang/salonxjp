@@ -39,7 +39,7 @@ class QueryPerformanceMonitor {
     const key = Array.isArray(queryKey) ? queryKey.join('-'):  queryKey
     const existingMetrics = this.metrics.get(key) || []
     
-    existingMetrics.push({ queryKey, _...metrics })
+    existingMetrics.push({ queryKey, ...metrics })
     
     // Keep only recent metrics
     if (existingMetrics.length > this.maxMetricsPerQuery) {

@@ -119,7 +119,7 @@ import { validateJapaneseCompliance, measureAsyncPerformance } from '../test-uti
   }
 
   return (
-    <div data-testid) => setFormData(prev = > ({ ...prev, _familyName:  e.target.value }))}
+    <div data-testid) => setFormData(prev => ({ ...prev, _familyName:  e.target.value }))}
             data-testid="family-name-input"
             required
           />
@@ -130,7 +130,7 @@ import { validateJapaneseCompliance, measureAsyncPerformance } from '../test-uti
           <input
             id="givenName"
             value={formData.givenName}
-            onChange={(e) => setFormData(prev = > ({ ...prev, _givenName:  e.target.value }))}
+            onChange={(e) => setFormData(prev => ({ ...prev, _givenName:  e.target.value }))}
             data-testid="given-name-input"
             required
           />
@@ -141,7 +141,7 @@ import { validateJapaneseCompliance, measureAsyncPerformance } from '../test-uti
           <input
             id="phone"
             value={formData.phone}
-            onChange={(e) => setFormData(prev = > ({ ...prev, _phone:  e.target.value }))}
+            onChange={(e) => setFormData(prev => ({ ...prev, _phone:  e.target.value }))}
             data-testid="phone-input"
             placeholder="090-1234-5678"
             required
@@ -154,7 +154,7 @@ import { validateJapaneseCompliance, measureAsyncPerformance } from '../test-uti
             id="email"
             type="email"
             value={formData.email}
-            onChange={(e) => setFormData(prev = > ({ ...prev, _email:  e.target.value }))}
+            onChange={(e) => setFormData(prev => ({ ...prev, _email:  e.target.value }))}
             data-testid="email-input"
             placeholder="example@email.com"
           />
@@ -193,10 +193,10 @@ import { validateJapaneseCompliance, measureAsyncPerformance } from '../test-uti
       
       // Simulate compression progress
       const _progressInterval ) => {
-        setUploadProgress(prev = > Math.min(prev + 10, _90))
+        setUploadProgress(prev => Math.min(prev + 10, _90))
       }, _100)
 
-      await new Promise(resolve = > setTimeout(resolve, _1000)) // Simulate processing
+      await new Promise(resolve => setTimeout(resolve, _1000)) // Simulate processing
 
       clearInterval(progressInterval)
       setUploadProgress(100)
@@ -275,7 +275,7 @@ const _MockServiceHistory = ({
     setCurrentPage(page)
     
     // Simulate loading delay
-    await new Promise(resolve = > setTimeout(resolve, _200))
+    await new Promise(resolve => setTimeout(resolve, _200))
     setIsLoading(false)
   }
 
@@ -283,7 +283,7 @@ const _MockServiceHistory = ({
     <div data-testid="service-history">
       <h3>施術履歴</h3>
       <p>お客様ID:  {clientId}</p>
-      <p>総来店回数, _(_, _i) => i + 1).map(page = > (
+      <p>総来店回数, _(_, _i) => i + 1).map(page => (
             <button
               key) => handlePageChange(page)}
               disabled = {page , _initialNotes =  [], _onSaveNote 
@@ -318,7 +318,7 @@ const _MockServiceHistory = ({
       id:  `note-${Date.now()}`, _content:  newNote, _author:  'current-user', _timestamp:  new Date()
     }
 
-    setNotes(prev => [note, _...prev])
+    setNotes(prev => [note, ...prev])
     setNewNote('')
     setIsDraftSaved(true)
     

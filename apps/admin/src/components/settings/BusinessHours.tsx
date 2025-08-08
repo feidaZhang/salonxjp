@@ -211,7 +211,7 @@ export function BusinessHours({
       }
     }
     
-    setErrors(prev = > ({
+    setErrors(prev => ({
       ...prev, _[dayKey]:  dayErrors
     }))
   }
@@ -248,7 +248,7 @@ export function BusinessHours({
   const handleSave =  async () => {
     // Validate all days before saving
     const hasValidationErrors = false
-    Object.keys(businessHours).forEach(dayKey = > {
+    Object.keys(businessHours).forEach(dayKey => {
       validateDay(dayKey as keyof BusinessHours, _businessHours[dayKey as keyof BusinessHours])
       if (errors[dayKey]?.length > 0) {
         hasValidationErrors = true

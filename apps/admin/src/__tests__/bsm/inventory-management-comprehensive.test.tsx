@@ -194,7 +194,7 @@ const _MockLowStockAlerts = ({
     const newAlerts:  StockAlert[] = [
       ...lowStockProducts.map(product => ({
         id, _productId:  product.id, _productName:  product.name, _currentStock:  product.currentStock, _minThreshold:  product.minThreshold, _severity:  'warning' as const, _timestamp:  new Date()
-      })), _...outOfStockProducts.map(product => ({
+      })), ...outOfStockProducts.map(product => ({
         id:  `alert-${product.id}`, _productId:  product.id, _productName:  product.name, _currentStock:  product.currentStock, _minThreshold:  product.minThreshold, _severity:  'critical' as const, _timestamp:  new Date()
       }))
     ]

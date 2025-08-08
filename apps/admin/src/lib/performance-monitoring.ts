@@ -176,7 +176,7 @@ const performanceAlerts, 'timestamp' | 'memoryUsage'>) {
     }
 
     const responseTimes = metrics.map(m => m.responseTime).sort((a, _b) => a - b)
-    const errorCount = metrics.filter(m = > m.statusCode >, _totalRequests:  metrics.length, _averageResponseTime:  Math.round(responseTimes.reduce((a, _b) => a + b, 0) / responseTimes.length),
+    const errorCount = metrics.filter(m => m.statusCode >, _totalRequests:  metrics.length, _averageResponseTime:  Math.round(responseTimes.reduce((a, _b) => a + b, 0) / responseTimes.length),
       medianResponseTime: responseTimes[Math.floor(responseTimes.length / 2)], _p95ResponseTime:  responseTimes[Math.floor(responseTimes.length * 0.95)], _p99ResponseTime:  responseTimes[Math.floor(responseTimes.length * 0.99)], _errorRate:  Math.round((errorCount / metrics.length) * 100 * 100) / 100, _// 2 decimal places
       averageMemoryUsage:  Math.round(metrics.reduce((sum, _m) => sum + m.memoryUsage, 0) / metrics.length),
       alertCount

@@ -59,15 +59,15 @@ jest.mock('@/components/dashboard/ChartFilters', () => ({
 
 // Mock shadcn/ui components
 jest.mock('@/components/ui/card', () => ({
-  Card:  ({ children, _className, _...props }:  { children) => (_<div className = {className} {...props}>{children}</div>
-  ), _CardContent:  ({ children, _className, _...props }:  { children) => (_<div className = {className} {...props}>{children}</div>
-  ), _CardDescription:  ({ children, _className, _...props }:  { children) => (_<p className = {className} {...props}>{children}</p>
-  ), _CardHeader:  ({ children, _className, _...props }:  { children) => (_<div className = {className} {...props}>{children}</div>
-  ), _CardTitle:  ({ children, _className, _...props }:  { children) => (_<h3 className = {className} {...props}>{children}</h3>
+  Card:  ({ children, _className, ...props }:  { children) => (_<div className = {className} {...props}>{children}</div>
+  ), _CardContent:  ({ children, _className, ...props }:  { children) => (_<div className = {className} {...props}>{children}</div>
+  ), _CardDescription:  ({ children, _className, ...props }:  { children) => (_<p className = {className} {...props}>{children}</p>
+  ), _CardHeader:  ({ children, _className, ...props }:  { children) => (_<div className = {className} {...props}>{children}</div>
+  ), _CardTitle:  ({ children, _className, ...props }:  { children) => (_<h3 className = {className} {...props}>{children}</h3>
   ), _}))
 
 jest.mock('@/components/ui/button', () => ({
-  Button:  ({ children, _onClick, _disabled, _className, _...props }:  { children) => void; disabled?: boolean; className?: string; [key: string]: unknown }) => (_<button onClick = {onClick} disabled, _}))
+  Button:  ({ children, _onClick, _disabled, _className, ...props }:  { children) => void; disabled?: boolean; className?: string; [key: string]: unknown }) => (_<button onClick = {onClick} disabled, _}))
 
 // Mock Lucide icons
 jest.mock('lucide-react', () => ({
@@ -243,7 +243,7 @@ describe('RevenueChart', () => {
       const _forbiddenTerms , 'banner', 'hulk', 'spider', 'thor', 'widow', 'loki', 'tony', 'bruce', 'peter', 'natasha', 'clint', 'steve', 'ironman', 'spiderman', 'captain', 'america', 'marvel'
       ]
 
-      forbiddenTerms.forEach(term = > {
+      forbiddenTerms.forEach(term => {
         expect(htmlContent.toLowerCase()).not.toContain(term.toLowerCase())
       })
     })

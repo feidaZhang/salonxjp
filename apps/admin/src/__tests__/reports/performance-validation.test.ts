@@ -103,7 +103,7 @@ describe('API Response Time Performance', () => {
     }
 
     const _averageResponseTime = responseTimes.reduce((a, _b) => a + b, 0) / responseTimes.length
-    const _maxResponseTime = Math.max(_...responseTimes)
+    const _maxResponseTime = Math.max(...responseTimes)
     const _p95ResponseTime =  tracker.getPercentile('daily-sales-api', _95)
     console.log(`Daily Sales API Performance: `)
     console.log(`  Average, async () => {

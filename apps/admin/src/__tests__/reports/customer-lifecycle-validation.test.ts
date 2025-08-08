@@ -28,7 +28,7 @@ import type {
   CustomerLifecycleRow, _CustomerLifecycleData, _CohortAnalysis, _ChurnPrediction, _CustomerSegmentation
 } from '@salonx/shared-types'
 // Test data fixtures
-const _createCustomerFixture = (overrides:  Partial<CustomerLifecycleRow> = {}), _customer_name:  '田中花子', _customer_name_kana:  'タナカハナコ', _lifecycle_stage:  'regular', _churn_risk:  'low', _customer_value:  'premium', _last_visit_date:  '2024-01-25', _last_visit_days_ago:  3, _total_visits:  15, _total_revenue:  180000, _average_visit_interval:  21, _predicted_next_visit:  '2024-02-15', _churn_probability:  0.15, _...overrides
+const _createCustomerFixture = (overrides:  Partial<CustomerLifecycleRow> = {}), _customer_name:  '田中花子', _customer_name_kana:  'タナカハナコ', _lifecycle_stage:  'regular', _churn_risk:  'low', _customer_value:  'premium', _last_visit_date:  '2024-01-25', _last_visit_days_ago:  3, _total_visits:  15, _total_revenue:  180000, _average_visit_interval:  21, _predicted_next_visit:  '2024-02-15', _churn_probability:  0.15, ...overrides
 })
 
 describe('Color Coding Accuracy - Blue/Pink/Purple/Red Classification', () => {

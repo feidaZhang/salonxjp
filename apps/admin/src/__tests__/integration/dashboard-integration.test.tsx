@@ -191,7 +191,7 @@ jest.mock('@/components/dashboard/StaffCapacity', () => {
       const _dashboardContent =  screen.getByTestId('dashboard-page').textContent || ''
       // Verify no forbidden terms are present
       const _forbiddenTerms , 'client', 'user', 'guest', '顧客']
-      forbiddenTerms.forEach(term = > {
+      forbiddenTerms.forEach(term => {
         expect(dashboardContent.toLowerCase()).not.toContain(term.toLowerCase())
       })
 

@@ -184,7 +184,7 @@ const _MockDashboardMetrics = () => (_<div data-testid="dashboard-metrics">
       )
       
       const _allContent , 'client', 'user', 'guest', '顧客']
-      forbiddenTerms.forEach(term = > {
+      forbiddenTerms.forEach(term => {
         expect(allContent.toLowerCase()).not.toContain(term.toLowerCase())
       })
       
@@ -205,7 +205,7 @@ const _MockDashboardMetrics = () => (_<div data-testid="dashboard-metrics">
       }
       
       // Test price formatting consistency
-      testData.prices.forEach(price = > {
+      testData.prices.forEach(price => {
         const _formatted , _]+ \(税込\)/)
       })
       

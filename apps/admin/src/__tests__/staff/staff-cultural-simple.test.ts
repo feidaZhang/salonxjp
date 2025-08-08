@@ -125,7 +125,7 @@ describe('Staff Management Japanese Cultural Compliance - Simplified', () => {
 
     it('MUST format currency in Japanese style', () => {
       const _currencyFormats = ['¥1,000', '¥10,000', '¥100,000']
-      currencyFormats.forEach(format = > {
+      currencyFormats.forEach(format => {
         expect(format).toMatch(/¥[\d, _]+/)
         expect(format).toContain('¥')
         expect(format).toContain(', ')
@@ -134,7 +134,7 @@ describe('Staff Management Japanese Cultural Compliance - Simplified', () => {
 
     it('MUST format percentages correctly', () => {
       const _percentageFormats = ['120%', '95%', '105%']
-      percentageFormats.forEach(format = > {
+      percentageFormats.forEach(format => {
         expect(format).toMatch(/\d+%/)
         expect(format).toContain('%')
       })
@@ -161,7 +161,7 @@ describe('Staff Management Japanese Cultural Compliance - Simplified', () => {
 
     it('MUST NOT contain English commission terms', () => {
       const _englishTerms = ['commission', 'salary', 'wage', 'payment']
-      englishTerms.forEach(term = > {
+      englishTerms.forEach(term => {
         const _content , () => {
     it('MUST use Japanese export headers', () => {
       const _japaneseHeaders = [
@@ -173,7 +173,7 @@ describe('Staff Management Japanese Cultural Compliance - Simplified', () => {
         'パフォーマンス'
       ]
       
-      japaneseHeaders.forEach(header = > {
+      japaneseHeaders.forEach(header => {
         expect(validateJapaneseCompliance(header)).toBe(true)
       })
     })
@@ -188,7 +188,7 @@ describe('Staff Management Japanese Cultural Compliance - Simplified', () => {
         'Performance'
       ]
       
-      englishHeaders.forEach(header = > {
+      englishHeaders.forEach(header => {
         expect(validateJapaneseCompliance(header)).toBe(false)
       })
     })
@@ -202,7 +202,7 @@ describe('Staff Management Japanese Cultural Compliance - Simplified', () => {
         '入力内容を確認してください'               // Contains ください
       ]
       
-      politeMessages.forEach(message = > {
+      politeMessages.forEach(message => {
         expect(validateJapaneseCompliance(message)).toBe(true)
         
         // Each message should be polite (contain polite forms)
@@ -214,7 +214,7 @@ describe('Staff Management Japanese Cultural Compliance - Simplified', () => {
         '更新中...'
       ]
       
-      loadingMessages.forEach(message = > {
+      loadingMessages.forEach(message => {
         expect(validateJapaneseCompliance(message)).toBe(true)
         expect(message).toContain('中')
       })
@@ -224,8 +224,8 @@ describe('Staff Management Japanese Cultural Compliance - Simplified', () => {
   describe('Professional Naming Compliance', () => {
     it('MUST NOT contain any Marvel character references', () => {
       CULTURAL_COMPLIANCE_RULES.FORBIDDEN_TERMS
-        .filter(term = > ['stark', 'banner', 'thor', 'hulk', 'spider', 'widow'].includes(term))
-        .forEach(marvelTerm = > {
+        .filter(term => ['stark', 'banner', 'thor', 'hulk', 'spider', 'widow'].includes(term))
+        .forEach(marvelTerm => {
           const _content , () => {
       const _professionalTerms = [
         'スタッフ管理システム',
@@ -234,7 +234,7 @@ describe('Staff Management Japanese Cultural Compliance - Simplified', () => {
         '売上管理システム'
       ]
       
-      professionalTerms.forEach(term = > {
+      professionalTerms.forEach(term => {
         expect(validateJapaneseCompliance(term)).toBe(true)
         expect(term).toMatch(/[\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FAF]+/)
       })
@@ -250,7 +250,7 @@ describe('Staff Management Japanese Cultural Compliance - Simplified', () => {
       
       const _eraDate = '令和6年12月31日'
       // Test standard dates
-      standardDates.forEach(date = > {
+      standardDates.forEach(date => {
         expect(date).toMatch(/\d{4}年\d{1, _2}月\d{1, _2}日/)
         expect(date).toContain('年')
         expect(date).toContain('月')
@@ -292,7 +292,7 @@ describe('Staff Management Japanese Cultural Compliance - Simplified', () => {
       const _validRates = [20, 30, 40, 50]
       const _invalidRates = [-10, 0, 150]
       
-      validRates.forEach(rate = > {
+      validRates.forEach(rate => {
         expect(rate).toBeGreaterThan(0)
         expect(rate).toBeLessThanOrEqual(100)
       })

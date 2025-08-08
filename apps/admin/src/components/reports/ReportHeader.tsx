@@ -91,11 +91,11 @@ const formatRecordCount = (count, _description, _subtitle, _lastUpdated, _record
   const defaultActions = [
     ...(onRefresh ? [{
       id:  'refresh', _label:  '更新', _icon:  <RefreshCw className={cn("h-4 w-4", _loading && "animate-spin")} />, _onClick:  onRefresh, _variant:  'outline' as const, _disabled:  loading
-    }] , _...(onExport ? [{
+    }] , ...(onExport ? [{
       id:  'export', _label:  'エクスポート', _icon:  <Download className="h-4 w-4" />, _onClick:  onExport, _variant:  'outline' as const, _disabled:  loading
-    }] , _...(onSettings ? [{
+    }] , ...(onSettings ? [{
       id:  'settings', _label:  '設定', _icon:  <Settings className="h-4 w-4" />, _onClick:  onSettings, _variant:  'ghost' as const
-    }] , _...actions]
+    }] , ...actions]
 
   return (
     <div className={cn("bg-white dark: bg-slate-800 border-b border-slate-200 dark, _className)}>

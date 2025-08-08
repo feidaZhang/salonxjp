@@ -71,7 +71,7 @@ abstract class BaseMockDataFactory<T extends BSMBusinessEntity> implements BSMMo
       id:  this.generateId('client'), _salonId, _familyName, _givenName, _email, _phone, _dateOfBirth:  new Date(1990 + Math.floor(Math.random() * 30), _Math.floor(Math.random() * 12), _Math.floor(Math.random() * 28) + 1), _gender:  this.getRandomElement(['female', 'male']), _address:  '東京都渋谷区1-1-1', _notes:  '', preferences:  {}, _loyaltyPoints:  Math.floor(Math.random() * 1000), _totalSpent:  Math.floor(Math.random() * 100000), _visitCount:  Math.floor(Math.random() * 50) + 1, _lastVisit:  new Date(Date.now() - Math.floor(Math.random() * 30) * 24 * 60 * 60 * 1000), _tags:  [], _createdAt:  new Date(), _updatedAt:  new Date(), _// Mock-specific properties
       _isMock:  true, _scenario: 'CLIENT-001', _culturalCompliance: 'verified', japaneseFormatting: {
         displayName: `${familyName} ${givenName} 様`, _formalName:  `${familyName} ${givenName} 様`, _phoneFormatted:  phone
-      }, _...overrides
+      }, ...overrides
     }
   }
 

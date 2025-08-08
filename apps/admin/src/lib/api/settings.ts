@@ -118,7 +118,7 @@ export async function _fetchSalonSettings(), _error:  _error} = await supabase
     } = {
       updated_at, _unknown>) || {}
       updateData.business_hours =  {
-        ...currentBusinessHours, _...validatedUpdates
+        ...currentBusinessHours, ...validatedUpdates
       }
       oldData =  currentBusinessHours
       newData , _unknown>) || {}
@@ -126,7 +126,7 @@ export async function _fetchSalonSettings(), _error:  _error} = await supabase
       
       updateData.settings =  {
         ...currentSettings, _[category]:  {
-          ...categorySettings, _...validatedUpdates
+          ...categorySettings, ...validatedUpdates
         }
       }
       oldData = categorySettings
@@ -251,12 +251,12 @@ export async function _batchUpdateSettings(
     const currentBusinessHours =  (currentSalon.business_hours as Record<string, _unknown>) || {}
 
     const newSettings =  { ...currentSettings }
-    let _newBusinessHours , _...validatedUpdates[category]
+    let _newBusinessHours , ...validatedUpdates[category]
         }
       } else {
         newSettings =  {
           ...newSettings, _[category]:  {
-            ...(newSettings[category] as Record<string, _unknown> || {}), _...validatedUpdates[category]
+            ...(newSettings[category] as Record<string, _unknown> || {}), ...validatedUpdates[category]
           }
         }
       }

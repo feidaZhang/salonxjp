@@ -59,7 +59,7 @@ export interface ProtectedRouteProps {
  * Shorthand for admin and manager access
  */
 export function AdminRoute({ 
-  children, _...props 
+  children, ...props 
 }:  Omit<ProtectedRouteProps, 'requiredRoles'>) {
   return (
     <ProtectedRoute requiredRoles = {['admin', 'manager']} {...props}>
@@ -73,7 +73,7 @@ export function AdminRoute({
  * For admin and manager access
  */
 export function ManagerRoute({ 
-  children, _...props 
+  children, ...props 
 }:  Omit<ProtectedRouteProps, 'requiredRoles'>) {
   return (
     <ProtectedRoute requiredRoles = {['admin', 'manager']} {...props}>
@@ -87,7 +87,7 @@ export function ManagerRoute({
  * For all authenticated users
  */
 export function StaffRoute({ 
-  children, _...props 
+  children, ...props 
 }:  Omit<ProtectedRouteProps, 'requiredRoles'>) {
   return (
     <ProtectedRoute requiredRoles = {['admin', 'manager', 'staff']} {...props}>

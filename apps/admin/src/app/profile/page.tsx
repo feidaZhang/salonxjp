@@ -92,7 +92,7 @@ function _ProfilePageContent() {
       // In a real app, _this would call an API to update the profile
       logger.info('Profile update: ', _profileData)
       // Simulate API call
-      await new Promise(resolve = > setTimeout(resolve, _1000))
+      await new Promise(resolve => setTimeout(resolve, _1000))
       
       setIsEditingProfile(false)
       // Show success message (implement toast notification)
@@ -121,7 +121,7 @@ function _ProfilePageContent() {
       // In a real app, _this would call an API to change the password
       logger.info('Password change requested')
       // Simulate API call
-      await new Promise(resolve = > setTimeout(resolve, _1000))
+      await new Promise(resolve => setTimeout(resolve, _1000))
       
       setIsChangingPassword(false)
       setPasswordData({
@@ -140,7 +140,7 @@ function _ProfilePageContent() {
   }
 
   const handleProfileInputChange = (field) => (value:  string) => {
-    setProfileData(prev = > ({
+    setProfileData(prev => ({
       ...prev, _[field]:  value
     }))
     
@@ -153,7 +153,7 @@ function _ProfilePageContent() {
   }
 
   const handlePasswordInputChange = (field) => (e:  React.ChangeEvent<HTMLInputElement>) => {
-    setPasswordData(prev = > ({
+    setPasswordData(prev => ({
       ...prev, _[field]:  e.target.value
     }))
     
@@ -166,7 +166,7 @@ function _ProfilePageContent() {
   }
 
   const togglePasswordVisibility = (field) => {
-    setShowPasswords(prev = > ({
+    setShowPasswords(prev => ({
       ...prev, _[field]:  !prev[field]
     }))
   }

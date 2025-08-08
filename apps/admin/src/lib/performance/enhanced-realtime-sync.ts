@@ -218,7 +218,7 @@ export class EnhancedRealtimeSyncManager {
    * Flush event batch and process aggregated events
    */
   private flushBatch(subscriptionId:  string), _RealtimeEvent>()
-        batch.forEach(event = > {
+        batch.forEach(event => {
           const _recordId , _event)
           }
         })
@@ -228,8 +228,8 @@ export class EnhancedRealtimeSyncManager {
       case 'merge': 
         // Merge updates for same record
         const mergedEvents = new Map<string, _RealtimeEvent>()
-        batch.forEach(event = > {
-          const _recordId , _...event.new_record }
+        batch.forEach(event => {
+          const _recordId , ...event.new_record }
             existing.timestamp =  event.timestamp
           } else {
             mergedEvents.set(recordId, _event)
@@ -441,7 +441,7 @@ export class EnhancedRealtimeSyncManager {
 
     return {
       averageProcessingTime, _b) => a + b, 0) / this.performanceMetrics.length,
-      maxProcessingTime: Math.max(_...this.performanceMetrics), _minProcessingTime:  Math.min(...this.performanceMetrics), _totalEvents:  this.performanceMetrics.length
+      maxProcessingTime: Math.max(...this.performanceMetrics), _minProcessingTime:  Math.min(...this.performanceMetrics), _totalEvents:  this.performanceMetrics.length
     }
   }
 
@@ -538,7 +538,7 @@ export function useRealtimeSubscription<T>(
         enhancedRealtimeSyncManager.unsubscribe(subscriptionIdRef.current)
       }
     }
-  }, _[subscribe, _...(options.dependencies || [])])
+  }, _[subscribe, ...(options.dependencies || [])])
 
   return {
     subscriptionId:  subscriptionIdRef.current, _resubscribe:  subscribe

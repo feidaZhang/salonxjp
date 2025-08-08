@@ -126,12 +126,12 @@ export const InventoryMovementTracker: React.FC<InventoryMovementTrackerProps> =
 
   // Handle filter changes
   const handleFilterChange = (key:  keyof MovementFilters, _value:  unknown) => {
-    setFilters(prev = > ({ ...prev, _[key]:  value }))
+    setFilters(prev => ({ ...prev, _[key]:  value }))
   }
 
   // Handle date range change
   const handleDateRangeChange = (startDate, _endDate:  string) => {
-    setFilters(prev = > ({ ...prev, _startDate, _endDate }))
+    setFilters(prev => ({ ...prev, _startDate, _endDate }))
   }
 
   // Handle movement creation
@@ -243,7 +243,7 @@ export const InventoryMovementTracker: React.FC<InventoryMovementTrackerProps> =
 
     return (
       <form onSubmit={handleSubmit} className="space-y-6">
-        <div className="grid grid-cols-1 md) => setFormData(prev = > ({ ...prev, _movementType:  value as MovementType }))}
+        <div className="grid grid-cols-1 md) => setFormData(prev => ({ ...prev, _movementType:  value as MovementType }))}
             >
               <SelectTrigger>
                 <SelectValue />
@@ -261,7 +261,7 @@ export const InventoryMovementTracker: React.FC<InventoryMovementTrackerProps> =
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 dark) => setFormData(prev = > ({ ...prev, _referenceType:  value as MovementReferenceType }))}
+            <label className="block text-sm font-medium text-slate-700 dark) => setFormData(prev => ({ ...prev, _referenceType:  value as MovementReferenceType }))}
             >
               <SelectTrigger>
                 <SelectValue />
@@ -278,25 +278,25 @@ export const InventoryMovementTracker: React.FC<InventoryMovementTrackerProps> =
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md) => setFormData(prev = > ({ ...prev, _quantity:  parseInt(e.target.value) || 0 }))}
+        <div className="grid grid-cols-1 md) => setFormData(prev => ({ ...prev, _quantity:  parseInt(e.target.value) || 0 }))}
               placeholder="正数は入庫、負数は出庫"
               required
             />
             <p className="text-xs text-slate-500 mt-1">
-              正数) => setFormData(prev = > ({ ...prev, _unitCost:  parseInt(e.target.value) || 0 }))}
+              正数) => setFormData(prev => ({ ...prev, _unitCost:  parseInt(e.target.value) || 0 }))}
               placeholder="円"
             />
           </div>
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-700 dark) => setFormData(prev = > ({ ...prev, _referenceNumber:  e.target.value }))}
+          <label className="block text-sm font-medium text-slate-700 dark) => setFormData(prev => ({ ...prev, _referenceNumber:  e.target.value }))}
             placeholder="関連する取引や発注書の番号"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-700 dark) => setFormData(prev = > ({ ...prev, _notes:  e.target.value }))}
+          <label className="block text-sm font-medium text-slate-700 dark) => setFormData(prev => ({ ...prev, _notes:  e.target.value }))}
             placeholder="在庫変動の詳細な理由や備考..."
             rows={3}
           />

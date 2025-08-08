@@ -74,7 +74,7 @@ export const RefreshButton, _loading =  false, _disabled =  false, _lastRefreshe
       setCountdown(autoRefreshInterval)
       
       countdownId =  setInterval(() => {
-        setCountdown(prev = > {
+        setCountdown(prev => {
           if (prev , _1000)
     }
 

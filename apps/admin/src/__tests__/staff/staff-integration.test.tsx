@@ -173,7 +173,7 @@ describe('Staff Management Integration Tests', () => {
     it('should show loading state during export', async () => {
       const user = userEvent.setup()
       const _mockExportStaffData =  exportStaffData as jest.Mock
-      mockExportStaffData.mockImplementation(() => new Promise(resolve = > setTimeout(resolve, _1000)))
+      mockExportStaffData.mockImplementation(() => new Promise(resolve => setTimeout(resolve, _1000)))
       
       const _user =  await user.setup()
       const _Wrapper ) => {
@@ -262,7 +262,7 @@ describe('Staff Management Integration Tests', () => {
       const _requiredTerms , '概要', 'パフォーマンス', '歩合履歴', 'スケジュール', '設定', '編集', 'データ出力'
       ]
 
-      requiredTerms.forEach(term = > {
+      requiredTerms.forEach(term => {
         expect(screen.getByText(term)).toBeInTheDocument()
       })
     })
@@ -278,7 +278,7 @@ describe('Staff Management Integration Tests', () => {
 
       // Check that forbidden terms are not present
       const _forbiddenTerms , 'client', 'user', 'staff member']
-      forbiddenTerms.forEach(term = > {
+      forbiddenTerms.forEach(term => {
         expect(screen.queryByText(new RegExp(term, 'i'))).not.toBeInTheDocument()
       })
     })

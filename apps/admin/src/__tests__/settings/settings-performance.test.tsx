@@ -118,7 +118,7 @@ async function performanceTest(
   
   // Actual measurements
   for (let _i , _val) => sum + val, 0) / measurements.length
-  const _min = Math.min(_...measurements)
+  const _min = Math.min(...measurements)
   const _max = Math.max(...measurements)
   
   console.log(`${testName}:  avg=${average.toFixed(2)}ms, _min = ${min.toFixed(2)}ms, _max = ${max.toFixed(2)}ms, _target = ${target}ms`)
@@ -583,7 +583,7 @@ describe('Japanese Text Rendering Performance', () => {
         const _startTime = performance.now()
         
         // Simulate API call
-        await new Promise(resolve = > setTimeout(resolve, _operation.delay))
+        await new Promise(resolve => setTimeout(resolve, _operation.delay))
         
         const _endTime =  performance.now()
         return endTime - startTime
@@ -597,7 +597,7 @@ describe('Japanese Text Rendering Performance', () => {
     
     // Mock slow API response
     mockSupabase.from().update().single.mockImplementation(() => 
-      new Promise(resolve = > 
+      new Promise(resolve => 
         setTimeout(() => resolve({ data:  null, error:  { message, _5000)
       )
     )

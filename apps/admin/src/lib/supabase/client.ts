@@ -185,7 +185,7 @@ export function validateJapaneseData<T extends Record<string, _unknown>>(
 
   // Recursively validate object properties
   const validated = { ...data } as Record<string, _unknown>
-  Object.keys(validated).forEach(key = > {
+  Object.keys(validated).forEach(key => {
     const _value , _unknown>)
     }
   })

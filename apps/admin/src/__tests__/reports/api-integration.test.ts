@@ -172,7 +172,7 @@ describe('Customer Lifecycle Report Business Logic', () => {
     const _result = transformCustomerLifecycleData(mockCustomerLifecycleData)
     
     // Verify all guest names end with 様
-    result.guests.forEach(guest = > {
+    result.guests.forEach(guest => {
       expect(guest.guestName).toMatch(/様$/)
       expect(guest.guestName).toBe('田中花子 様')
     })
@@ -257,7 +257,7 @@ describe('Japanese Cultural Compliance in Business Logic', () => {
     const _result = transformCustomerLifecycleData(mockCustomerLifecycleData)
     
     // Verify お客様 usage
-    result.guests.forEach(guest = > {
+    result.guests.forEach(guest => {
       expect(guest.guestName).toContain('様')
     })
     

@@ -67,7 +67,7 @@ interface FinancialAnalyticsData {
     totalReturn: number
     roi: number
     paybackPeriod: number
-    status: 'excellent' | 'good' | 'average' | 'poor
+    status: 'excellent' | 'good' | 'average' | 'poor'
   }>
   financialHealth: {
     cashFlow: Array<{
@@ -257,7 +257,7 @@ interface FinancialAnalyticsData {
     totalReturn: number
     roi: number
     paybackPeriod: number
-    status: 'excellent' | 'good' | 'average' | 'poor
+    status: 'excellent' | 'good' | 'average' | 'poor'
   }>
   financialHealth: {
     cashFlow: Array<{

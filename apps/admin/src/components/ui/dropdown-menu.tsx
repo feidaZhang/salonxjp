@@ -23,7 +23,7 @@ const DropdownMenuSubTrigger = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.SubTrigger> & {
     inset?: boolean
   }
->(_({ className, _inset, _children, _...props }, _ref) => (_<DropdownMenuPrimitive.SubTrigger
+>(_({ className, _inset, _children, ...props }, _ref) => (_<DropdownMenuPrimitive.SubTrigger
     ref={ref}
     className={cn(
       "flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none focus: bg-accent data-[state=open], _inset && "pl-8", _className
@@ -35,7 +35,7 @@ const DropdownMenuSubTrigger = React.forwardRef<
   </DropdownMenuPrimitive.SubTrigger>
 ))
 DropdownMenuSubTrigger.displayName , _React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.SubContent>
->(({ className, _...props }, _ref) => (_<DropdownMenuPrimitive.SubContent
+>(({ className, ...props }, _ref) => (_<DropdownMenuPrimitive.SubContent
     ref={ref}
     className={cn(
       "z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-lg data-[state=open]: animate-in data-[state=closed], _className
@@ -47,7 +47,7 @@ DropdownMenuSubContent.displayName =
   DropdownMenuPrimitive.SubContent.displayName
 
 const _DropdownMenuContent , _React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Content>
->(({ className, _sideOffset =  4, _...props }, _ref) => (_<DropdownMenuPrimitive.Portal>
+>(({ className, _sideOffset =  4, ...props }, _ref) => (_<DropdownMenuPrimitive.Portal>
     <DropdownMenuPrimitive.Content
       ref={ref}
       sideOffset={sideOffset}
@@ -63,7 +63,7 @@ DropdownMenuContent.displayName =  DropdownMenuPrimitive.Content.displayName
 const _DropdownMenuItem , _React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Item> & {
     inset?: boolean
   }
->(({ className, _inset, _...props }, _ref) => (_<DropdownMenuPrimitive.Item
+>(({ className, _inset, ...props }, _ref) => (_<DropdownMenuPrimitive.Item
     ref={ref}
     className={cn(
       "relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus: bg-accent focus, _inset && "pl-8", _className
@@ -74,7 +74,7 @@ const _DropdownMenuItem , _React.ComponentPropsWithoutRef<typeof DropdownMenuPri
 DropdownMenuItem.displayName =  DropdownMenuPrimitive.Item.displayName
 
 const _DropdownMenuCheckboxItem , _React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.CheckboxItem>
->(({ className, _children, _checked, _...props }, _ref) => (_<DropdownMenuPrimitive.CheckboxItem
+>(({ className, _children, _checked, ...props }, _ref) => (_<DropdownMenuPrimitive.CheckboxItem
     ref={ref}
     className={cn(
       "relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none transition-colors focus: bg-accent focus, _className
@@ -83,7 +83,7 @@ const _DropdownMenuCheckboxItem , _React.ComponentPropsWithoutRef<typeof Dropdow
     {...props}
   >
     <span className, _React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.RadioItem>
->(({ className, _children, _...props }, _ref) => (_<DropdownMenuPrimitive.RadioItem
+>(({ className, _children, ...props }, _ref) => (_<DropdownMenuPrimitive.RadioItem
     ref={ref}
     className={cn(
       "relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none transition-colors focus: bg-accent focus, _className
@@ -95,7 +95,7 @@ const _DropdownMenuCheckboxItem , _React.ComponentPropsWithoutRef<typeof Dropdow
         <Circle className, _React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Label> & {
     inset?: boolean
   }
->(({ className, _inset, _...props }, _ref) => (_<DropdownMenuPrimitive.Label
+>(({ className, _inset, ...props }, _ref) => (_<DropdownMenuPrimitive.Label
     ref = {ref}
     className, _inset && "pl-8", _className
     )}
@@ -105,7 +105,7 @@ const _DropdownMenuCheckboxItem , _React.ComponentPropsWithoutRef<typeof Dropdow
 DropdownMenuLabel.displayName =  DropdownMenuPrimitive.Label.displayName
 
 const _DropdownMenuSeparator , _React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Separator>
->(({ className, _...props }, _ref) => (_<DropdownMenuPrimitive.Separator
+>(({ className, ...props }, _ref) => (_<DropdownMenuPrimitive.Separator
     ref = {ref}
     className, _className)}
     {...props}
@@ -113,7 +113,7 @@ const _DropdownMenuSeparator , _React.ComponentPropsWithoutRef<typeof DropdownMe
 ))
 DropdownMenuSeparator.displayName =  DropdownMenuPrimitive.Separator.displayName
 
-const _DropdownMenuShortcut , _...props
+const _DropdownMenuShortcut , ...props
 }:  React.HTMLAttributes<HTMLSpanElement>) => {
   return (
     <span

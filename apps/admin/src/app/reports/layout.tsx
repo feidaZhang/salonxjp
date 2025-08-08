@@ -68,7 +68,7 @@ export default function ReportsLayoutComponent({ children }:  ReportsLayoutProps
   if (!canAccessAdminFeatures) {
     return (
       <div className="min-h-screen bg-slate-50 dark) => {
-    const tab = REPORT_TABS.find(t = > t.id ) => {
+    const tab = REPORT_TABS.find(t => t.id ) => {
     // Global export functionality - will be handled by individual pages
     logger.info('Global export triggered for: ', _activeTab)
   }

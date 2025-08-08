@@ -202,22 +202,22 @@ const UI_SPECIFIC_PATTERNS = [
   // React/Flutter components (high confidence)
   /(?:<Text[^>]*>|Text\s*\()\s*[^<]*(?:customer|user|client)/i,
   /(?:<Label[^>]*>|Label\s*\()\s*[^<]*(?:customer|user|client)/i,
-  /(?:<Button[^>]*(?:title|children)\s*=|Button\s*\([^)]*(?:title|text)\s*:)\s*['"`][^'"]*(?:customer|user|client)/i,
-  /(?:title|label|placeholder|hint)\s*[:=]\s*['"`][^'"]*(?:customer|user|client)/i,
+  /(?:<Button[^>]*(?:title|children)\s*=|Button\s*\([^)]*(?:title|text)\s*:)\s*['"`][^'"`]*(?:customer|user|client)/i,
+  /(?:title|label|placeholder|hint)\s*[:=]\s*['"`][^'"`]*(?:customer|user|client)/i,
   
   // User-facing messages (high confidence)
-  /(?:toast|alert|notification|message|confirm)\s*\.\s*\w+\s*\(\s*['"`][^'"]*(?:customer|user|client)/i,
-  /(?:error|success|warning|info|danger)\s*[:=]\s*['"`][^'"]*(?:customer|user|client)/i,
+  /(?:toast|alert|notification|message|confirm)\s*\.\s*\w+\s*\(\s*['"`][^'"`]*(?:customer|user|client)/i,
+  /(?:error|success|warning|info|danger)\s*[:=]\s*['"`][^'"`]*(?:customer|user|client)/i,
   
   // Form configurations (medium confidence)
-  /(?:formData|formConfig|validation|schema).*['"`][^'"]*(?:customer|user|client)/i,
+  /(?:formData|formConfig|validation|schema).*['"`][^'"`]*(?:customer|user|client)/i,
   
   // Menu/navigation (medium confidence)  
-  /(?:menuItems?|navigation|routes?|breadcrumb).*['"`][^'"]*(?:customer|user|client)/i,
+  /(?:menuItems?|navigation|routes?|breadcrumb).*['"`][^'"`]*(?:customer|user|client)/i,
   
   // Accessibility and semantic elements
-  /(?:aria-label|accessibilityLabel|semanticsLabel)\s*[:=]\s*['"`][^'"]*(?:customer|user|client)/i,
-  /(?:alt|title)\s*=\s*['"`][^'"]*(?:customer|user|client)/i,
+  /(?:aria-label|accessibilityLabel|semanticsLabel)\s*[:=]\s*['"`][^'"`]*(?:customer|user|client)/i,
+  /(?:alt|title)\s*=\s*['"`][^'"`]*(?:customer|user|client)/i,
 ];
 
 function isDefinitelyUIContext(line, surroundingLines) {
@@ -543,11 +543,9 @@ function generateReport(filePath, violations) {
       console.log(
         `      ${colors.cyan}Fix: Use "${violation.replacement}" instead${colors.reset}`,
       );
-      if (violation.reason) {
-        console.log(
-          `      ${colors.blue}Confidence: ${violation.confidence} (${violation.reason})${colors.reset}`,
-        );
-      }
+      console.log(
+        `      ${colors.blue}Reason: ${violation.reason || 'High-confidence UI context'}${colors.reset}`,
+      );
       console.log("");
     });
   }
@@ -573,9 +571,12 @@ function generateReport(filePath, violations) {
   }
 
   // Cultural guidance
-  console.log(`${colors.blue}🎯 SalonXJP Cultural Standards (UI-Only):${colors.reset}`);
+  console.log(`${colors.blue}🎌 SalonXJP Cultural Standards (UI-Only Enforcement):${colors.reset}`);
   console.log(
     `${colors.cyan}   • Always use "お客様" for customers in UI contexts${colors.reset}`,
+  );
+  console.log(
+    `${colors.cyan}   • Technical fields like customer_id are allowed${colors.reset}`,
   );
   console.log(
     `${colors.cyan}   • Use polite keigo "申し訳ございません" for errors${colors.reset}`,
@@ -585,9 +586,6 @@ function generateReport(filePath, violations) {
   );
   console.log(
     `${colors.cyan}   • Use "¥" for Japanese currency display${colors.reset}`,
-  );
-  console.log(
-    `${colors.green}   • Technical fields like customer_id are ignored${colors.reset}`,
   );
 
   // Return appropriate exit code

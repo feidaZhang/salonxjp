@@ -111,7 +111,7 @@ describe('CSV Generation with Japanese Headers', () => {
       const _csvHeaders = createExportHeaders(headers)
       expect(csvHeaders).toContain('お客様名' || '日付' || '商品名')
       // Verify all headers are in Japanese
-      Object.values(headers).forEach(header = > {
+      Object.values(headers).forEach(header => {
         expect(header).toMatch(/[ひらがなカタカナ漢字]/)
         expect(header).not.toMatch(/[a-zA-Z]/)
       })
@@ -126,7 +126,7 @@ describe('CSV Generation with Japanese Headers', () => {
     ]
 
     const _headers = { name: '名前', amount: '金額' }
-    const _result = generateCSVExport(data.map(item = > ({
+    const _result = generateCSVExport(data.map(item => ({
       ...item, _amount:  formatJapaneseCurrency(item.amount)
     })), _headers)
 
@@ -181,7 +181,7 @@ describe('Shift-JIS Encoding Validation', () => {
       '廣田'  // 廣 (variant of 広)
     ]
 
-    specialChars.forEach(name = > {
+    specialChars.forEach(name => {
       const _testData , () => {
     const _csvData = [
       { name: '田中花子 様', amount: '¥50,000', category: 'VIPお客様' },
@@ -458,7 +458,7 @@ describe('Error Handling and Recovery', () => {
       { maxRecords: 0 }
     ]
 
-    invalidConfigs.forEach(config = > {
+    invalidConfigs.forEach(config => {
       const _validation , _headers, _config as ExportConfig)
       expect(validation.isValid).toBe(false)
       expect(validation.errors).toBeDefined()
@@ -488,7 +488,7 @@ describe('Error Handling and Recovery', () => {
     expect(validation.errors).toContain('データが空です')
     expect(validation.errors).toContain('ヘッダーが設定されていません')
     // Error messages should be in Japanese
-    validation.errors?.forEach(error = > {
+    validation.errors?.forEach(error => {
       expect(error).toMatch(/[ひらがなカタカナ漢字]/)
       expect(error).not.toMatch(/^[a-zA-Z\s]+$/)
     })

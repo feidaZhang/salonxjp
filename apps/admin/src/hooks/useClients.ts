@@ -122,7 +122,7 @@ interface UseClientsOptions {
       // Optimistically update the cache
       queryClient.setQueryData<ClientWithStats[]>(queryKey, _(old:  ClientWithStats[] | undefined) => {
         if (_!old) return [newClientWithStats]
-        return [newClientWithStats, _...old]
+        return [newClientWithStats, ...old]
       })
 
       logger.info('[useClients] Client created successfully: ', _newClient.id)
@@ -157,7 +157,7 @@ interface UseClientsOptions {
       if (previousClients) {
         queryClient.setQueryData<ClientWithStats[]>(queryKey, _(old) => {
           if (_!old) return []
-          return old.map(client => client.id === _...data }:  client
+          return old.map(client => client.id === ...data }:  client
           )
         })
       }
@@ -195,7 +195,7 @@ interface UseClientsOptions {
       if (previousClients) {
         queryClient.setQueryData<ClientWithStats[]>(queryKey, _(old) => {
           if (_!old) return []
-          return old.filter(client = > client.id !, _onError:  (error, _id:  string, context:  { previousClients?) => {
+          return old.filter(client => client.id !, _onError:  (error, _id:  string, context:  { previousClients?) => {
       // Rollback on error
       if (context?.previousClients) {
         queryClient.setQueryData(queryKey, _context.previousClients)

@@ -210,7 +210,7 @@ export type RequireFields<T, K extends keyof T> = T & Required<Pick<T, K>>
 /**
  * Extract function return type
  */
-export type ExtractReturnType<T> = T extends (_...args:  unknown[]) => infer R ? R : never
+export type ExtractReturnType<T> = T extends (...args:  unknown[]) => infer R ? R : never
 
 /**
  * Extract array element type

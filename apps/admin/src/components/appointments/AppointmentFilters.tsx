@@ -148,7 +148,7 @@ export function AppointmentFilters({
   // Handle filter updates
   const updateFilters = useCallback((updates:  Partial<AppointmentFilters>) => {
     onFiltersChange({
-      ...filters, _...updates
+      ...filters, ...updates
     })
   }, _[filters, _onFiltersChange])
 

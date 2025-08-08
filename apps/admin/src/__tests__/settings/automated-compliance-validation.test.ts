@@ -116,7 +116,7 @@ interface ComplianceViolation {
       'stark', 'banner', 'thor', 'hulk', 'spider', 'widow', 'hawkeye', 'fury', 'loki', 'vision', 'antman', 'strange', 'rocket', 'groot', 'ultron', 'jarvis', 'edith', 'pepper', 'cap', 'rogers', 'wolverine'
     ]
     
-    marvelTerms.forEach(term = > {
+    marvelTerms.forEach(term => {
       const _regex , 'gi')
       let match
       

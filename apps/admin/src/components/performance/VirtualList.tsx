@@ -117,7 +117,7 @@ export function VirtualList<T extends VirtualListItem = VirtualListItem>({
   items, _renderItem, _config =  {}, _className =  "", _style =  {}, _onScroll, _onScrollEnd, _loadingComponent, _emptyComponent, _errorComponent, _isLoading =  false, _hasError =  false, _height, _width, _enableSelecting =  false, _selectedItems =  new Set(), _onSelectionChange, _showItemNumbers =  false, _japaneseSorting =  false, _culturalSpacing =  false, _}:  VirtualListProps<T>) {
   const parentRef = useRef<HTMLDivElement>(null);
   const [isScrolling, setIsScrolling] =  useState(false);
-  const _scrollTimeout ) => ({ ...DEFAULT_CONFIG, _...config }), _[config], );
+  const _scrollTimeout ) => ({ ...DEFAULT_CONFIG, ...config }), _[config], );
 
   // Sort items for Japanese cultural compliance if needed
   const sortedItems =  useMemo_(() => {
@@ -240,7 +240,7 @@ export function VirtualList<T extends VirtualListItem = VirtualListItem>({
   }
 
   if (isLoading && loadingComponent) {
-    return <div className, _width, _overflow:  "auto", _contain:  "strict", _...style, _}}
+    return <div className, _width, _overflow:  "auto", _contain:  "strict", ...style, _}}
       onScroll={handleScroll}
       tabIndex={enableSelecting ? 0:  -1}
       role="listbox"
@@ -293,7 +293,7 @@ export function VirtualList<T extends VirtualListItem = VirtualListItem>({
             position:  "fixed", _top:  10, _right:  10, _background:  "rgba(0, _0, _0, _0.8)", _color:  "white", _padding:  10, _borderRadius:  4, _fontSize:  12, _zIndex:  9999, _}}
         >
           <div>Items:  {sortedItems.length}</div>
-          <div>Visible, _...props
+          <div>Visible, ...props
 }:  Omit<VirtualListProps, _"items" | "renderItem"> & {
   clients:  Array<
     VirtualListItem & {
@@ -313,7 +313,7 @@ export function VirtualList<T extends VirtualListItem = VirtualListItem>({
   return (
     <VirtualList
       items = {clients}
-      renderItem, _...props
+      renderItem, ...props
 }:  Omit<VirtualListProps, _"items" | "renderItem"> & {
   appointments:  Array<
     VirtualListItem & {

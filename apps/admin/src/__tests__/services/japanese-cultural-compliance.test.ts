@@ -40,7 +40,7 @@ describe('Service Management Japanese Cultural Compliance', () => {
       
       const _errors = validateServiceDataCompliance(invalidService)
       expect(errors.length).toBeGreaterThan(0)
-      expect(errors.some(error = > error.includes('forbidden customer terms'))).toBe(true)
+      expect(errors.some(error => error.includes('forbidden customer terms'))).toBe(true)
     })
 
     it('should validate pricing format includes tax indication', () => {
@@ -63,13 +63,13 @@ describe('Service Management Japanese Cultural Compliance', () => {
         '¥12, _500' // Missing tax indication  
       ]
       
-      validPrices.forEach(price = > {
+      validPrices.forEach(price => {
         expect(validateComponentCompliance(price)).toBe(true)
       })
       
       invalidPricesWithYen.forEach(price , () => {
       const _prices = ['¥3,300 (_税込)', '¥12, _500 (税込)', '¥1, _100 (税込)']
-      prices.forEach(price = > {
+      prices.forEach(price => {
         expect(price).toMatch(/¥[\d, _]+ \(税込\)/)
       })
     })
@@ -90,7 +90,7 @@ describe('Service Management Japanese Cultural Compliance', () => {
         '90分間'
       ]
       
-      validDurations.forEach(duration = > {
+      validDurations.forEach(duration => {
         expect(duration).toMatch(/^(\d+分|\d+時間|\d+時間\d+分)$/)
       })
       
@@ -99,7 +99,7 @@ describe('Service Management Japanese Cultural Compliance', () => {
       const _forbiddenTerms = JAPANESE_TERMS.forbiddenCustomerTerms
       
       // Test service names
-      forbiddenTerms.forEach(forbiddenTerm = > {
+      forbiddenTerms.forEach(forbiddenTerm => {
         expect(mockService.name.toLowerCase()).not.toContain(forbiddenTerm.toLowerCase())
         expect(mockService.categoryName?.toLowerCase()).not.toContain(forbiddenTerm.toLowerCase())
       })
@@ -113,7 +113,7 @@ describe('Service Management Japanese Cultural Compliance', () => {
       
       const _serviceText = `${mockService.name} ${mockService.categoryName}`
       
-      marvelReferences.forEach(marvelRef = > {
+      marvelReferences.forEach(marvelRef => {
         expect(serviceText.toLowerCase()).not.toContain(marvelRef.toLowerCase())
       })
     })
@@ -126,7 +126,7 @@ describe('Service Management Japanese Cultural Compliance', () => {
         'トリートメント', 'ヘッドスパ', 'セット・スタイリング'
       ]
       
-      standardCategories.forEach(category = > {
+      standardCategories.forEach(category => {
         expect(category).toMatch(/^[\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FAF・\-]+$/)
         expect(validateServiceCategory(category)).toBe(true)
       })
@@ -134,7 +134,7 @@ describe('Service Management Japanese Cultural Compliance', () => {
 
     it('should reject non-standard categories', () => {
       const _invalidCategories = ['Hair Care', 'customer service', '顧客対応']
-      invalidCategories.forEach(category = > {
+      invalidCategories.forEach(category => {
         expect(validateServiceCategory(category)).toBe(false)
       })
     })

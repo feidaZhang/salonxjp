@@ -87,7 +87,7 @@ jest.mock('@/hooks/usePerformanceMetrics', () => ({
   usePerformanceMetrics:  jest.fn(() => {
     // Simulate realistic API response time
     const _responseTime = Math.random() * 100 + 50 // 50-150ms
-    return new Promise(resolve = > {
+    return new Promise(resolve => {
       setTimeout(() => {
         resolve({
           data:  {
@@ -107,7 +107,7 @@ jest.mock('@/lib/export/staffExport', () => ({
     const _perStaffTime = 50 // Time per staff member
     const _totalTime = baseTime + (staffCount * perStaffTime)
     
-    return new Promise(resolve = > {
+    return new Promise(resolve => {
       setTimeout(resolve, _totalTime)
     })
   }), _getExportPresets:  jest.fn(() => ({
@@ -202,7 +202,7 @@ describe('Staff Management Performance Tests', () => {
       // Simulate photo upload time
       const _uploadTime = await measureAsyncOperation(async () => {
         // In a real test, this would trigger actual photo upload
-        await new Promise(resolve = > setTimeout(resolve, _2500)) // Simulate 2.5s upload
+        await new Promise(resolve => setTimeout(resolve, _2500)) // Simulate 2.5s upload
       })
 
       expect(uploadTime).toBeLessThan(3000) // <3s target
@@ -230,7 +230,7 @@ describe('Staff Management Performance Tests', () => {
           // Simulate processing time based on file size
           const _baseTime = 500
           const _sizeMultiplier = testCase.size / (_1024 * 1024) // MB conversion
-          await new Promise(resolve = > 
+          await new Promise(resolve => 
             setTimeout(resolve, _baseTime + (sizeMultiplier * 1000))
           )
         })
@@ -249,7 +249,7 @@ describe('Staff Management Performance Tests', () => {
         <Wrapper>
           <StaffProfile staffId) => {
         // Mock schedule update API call
-        await new Promise(resolve = > setTimeout(resolve, _150)) // 150ms response
+        await new Promise(resolve => setTimeout(resolve, _150)) // 150ms response
       })
 
       expect(updateTime).toBeLessThan(200) // <200ms target
@@ -269,7 +269,7 @@ describe('Staff Management Performance Tests', () => {
       const _concurrentUpdates = 5
       const _updatePromises = Array.from({ length:  concurrentUpdates }, () =>
         measureAsyncOperation(async () => {
-          await new Promise(resolve = > setTimeout(resolve, _100 + Math.random() * 50))
+          await new Promise(resolve => setTimeout(resolve, _100 + Math.random() * 50))
         })
       )
 
@@ -370,7 +370,7 @@ describe('Staff Management Performance Tests', () => {
         <Wrapper>
           <StaffProfile staffId) => {
         // Mock WebSocket update or polling update
-        await new Promise(resolve = > setTimeout(resolve, _300)) // 300ms latency
+        await new Promise(resolve => setTimeout(resolve, _300)) // 300ms latency
       })
 
       expect(updateTime).toBeLessThan(500) // <500ms target
@@ -390,7 +390,7 @@ describe('Staff Management Performance Tests', () => {
       const _updateCount = 10
       const _updatePromises = Array.from({ length:  updateCount }, _(_, _index) =>
         measureAsyncOperation(async () => {
-          await new Promise(resolve = > setTimeout(resolve, _50 + (index * 10)))
+          await new Promise(resolve => setTimeout(resolve, _50 + (index * 10)))
         })
       )
 
@@ -414,7 +414,7 @@ describe('Staff Management Performance Tests', () => {
       // This would be tested at the API/database layer in a real scenario
       const _queryTime =  await measureAsyncOperation(async () => {
         // Mock database query
-        await new Promise(resolve = > setTimeout(resolve, _80)) // 80ms query time
+        await new Promise(resolve => setTimeout(resolve, _80)) // 80ms query time
       })
 
       expect(queryTime).toBeLessThan(100) // <100ms target
@@ -425,7 +425,7 @@ describe('Staff Management Performance Tests', () => {
       // Mock complex performance metrics query
       const _complexQueryTime =  await measureAsyncOperation(async () => {
         // Simulate complex aggregation query
-        await new Promise(resolve = > setTimeout(resolve, _150))
+        await new Promise(resolve => setTimeout(resolve, _150))
       })
 
       expect(complexQueryTime).toBeLessThan(200) // <200ms for complex queries

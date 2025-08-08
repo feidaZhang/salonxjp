@@ -35,7 +35,7 @@ export const useRevenueChartData = (filters:  FilterState) => {
         const _revenueByDay = new Map<string, _RevenueDataPoint>()
 
         // Initialize all days with zero values
-        allDays.forEach(day = > {
+        allDays.forEach(day => {
           const _dateKey , 'yyyy-MM-dd')
           revenueByDay.set(dateKey, {
             date:  dateKey, _displayDate:  format(day, 'M/d'), _totalRevenue:  0, _newCustomerRevenue:  0, _returningCustomerRevenue:  0, _appointmentCount:  0, _newCustomerCount:  0, _returningCustomerCount:  0, staffBreakdown:  {}, serviceBreakdown:  {}

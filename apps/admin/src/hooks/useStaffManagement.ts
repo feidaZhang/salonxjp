@@ -178,7 +178,7 @@ export const useStaff = (staffId:  string) => {
   const { user: currentUser } = useAuth();
 
   return useMutation({
-    mutationFn, _...staffData:  _...staffData} = updateData;
+    mutationFn, ...staffData:  ...staffData} = updateData;
 
         // Get current staff data for permission check
         const { data, _id)
@@ -244,7 +244,7 @@ export const useStaff = (staffId:  string) => {
       // Optimistically update individual staff
       if (previousStaff) {
         const _updatedStaff =  {
-          ...previousStaff, _...updateData, _name: 
+          ...previousStaff, ...updateData, _name: 
             updateData.familyName && updateData.givenName
               ? `${updateData.familyName} ${updateData.givenName}`
               , _};

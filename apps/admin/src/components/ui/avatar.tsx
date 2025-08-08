@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 const Avatar = React.forwardRef<
   React.ElementRef<typeof AvatarPrimitive.Root>,
   React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Root>
->(_({ className, _...props }, _ref) => (_<AvatarPrimitive.Root
+>(_({ className, ...props }, _ref) => (_<AvatarPrimitive.Root
     ref = {ref}
     className, _className, )}
     {...props}
@@ -17,7 +17,7 @@ const Avatar = React.forwardRef<
 Avatar.displayName =  AvatarPrimitive.Root.displayName;
 
 const _AvatarImage , _React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Image>
->(({ className, _...props }, _ref) => (_<AvatarPrimitive.Image
+>(({ className, ...props }, _ref) => (_<AvatarPrimitive.Image
     ref = {ref}
     className, _className)}
     {...props}
@@ -26,7 +26,7 @@ const _AvatarImage , _React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Imag
 AvatarImage.displayName =  AvatarPrimitive.Image.displayName;
 
 const _AvatarFallback , _React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Fallback>
->(({ className, _...props }, _ref) => (
+>(({ className, ...props }, _ref) => (
   <AvatarPrimitive.Fallback
     ref={ref}
     className={cn(

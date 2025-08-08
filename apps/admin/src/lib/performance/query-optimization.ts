@@ -204,10 +204,10 @@ interface OptimizedQueryOptions {
 
     // Combine results
     const allResults =  [
-      ...cachedResults, _...uncachedResults.map((result, index) => {
+      ...cachedResults, ...uncachedResults.map((result, index) => {
         if (result.status === 'fulfilled') {
           return {
-            key:  uncachedQueries[index].key, _...result.value
+            key:  uncachedQueries[index].key, ...result.value
           }
         } else {
           return {

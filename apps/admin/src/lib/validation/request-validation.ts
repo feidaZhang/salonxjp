@@ -31,7 +31,7 @@ export const BatchStockUpdateRequestSchema = z.object({
     .max(100, '一度に更新できるのは100項目までです')
     .refine(
       (updates) => {
-        const productIds = updates.map(u = > u.product_id)
+        const productIds = updates.map(u => u.product_id)
         return new Set(productIds).size , { message:  '重複する商品IDが含まれています' }
     )
 })

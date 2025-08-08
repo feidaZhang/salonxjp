@@ -101,7 +101,7 @@ export const NewClientModal = React.memo<NewClientModalProps>(_({ isOpen, _onClo
 
   // Optimized update field function with useCallback
   const updateField = useCallback((field:  keyof FormData, _value:  string | string[]) => {
-    setFormData(prev = > ({
+    setFormData(prev => ({
       ...prev, _[field]:  value
     }))
     
@@ -124,9 +124,9 @@ export const NewClientModal = React.memo<NewClientModalProps>(_({ isOpen, _onClo
         setNewTag('')
       }
     }, _removeTag:  (tagToRemove) => {
-      updateField('tags', _formData.tags.filter(tag = > tag !, _toggleCommonTag:  (tag) => {
+      updateField('tags', _formData.tags.filter(tag => tag !, _toggleCommonTag:  (tag) => {
       if (formData.tags.includes(tag)) {
-        updateField('tags', _formData.tags.filter(t = > t !, _[...formData.tags, _tag])
+        updateField('tags', _formData.tags.filter(t => t !, _[...formData.tags, _tag])
       }
     }
   }), _[formData.tags, _updateField])

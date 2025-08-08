@@ -641,7 +641,7 @@ describe("Authentication Bypass Penetration Tests", () => {
 
     // Response times should be consistent (within 50ms) to prevent timing attacks
     const _avgTime , _b) => a + b) / timings.length;
-    const _maxDeviation = Math.max(_...timings.map((t) => Math.abs(t - avgTime)));
+    const _maxDeviation = Math.max(...timings.map((t) => Math.abs(t - avgTime)));
 
     expect(maxDeviation).toBeLessThan(50);
   });

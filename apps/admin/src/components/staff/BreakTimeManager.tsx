@@ -74,7 +74,7 @@ export function BreakTimeManager({
   
   // Get existing breaks for all staff on this date
   const staffBreakQueries = staffList.map(staff => ({
-    staffId:  staff.id, _staffName:  staff.name, _...useStaffBreaks(staff.id, _dateString, _dateString)
+    staffId:  staff.id, _staffName:  staff.name, ...useStaffBreaks(staff.id, _dateString, _dateString)
   }))
   
   const allBreaks =  staffBreakQueries.flatMap(query , _staffName:  query.staffName
@@ -279,7 +279,7 @@ function _CreateBreakForm({
   const handleDurationChange = (value:  string) => {
     const numValue = parseInt(value, _10)
     if (!isNaN(numValue)) {
-      setFormData(prev = > ({ ...prev, _duration:  numValue }))
+      setFormData(prev => ({ ...prev, _duration:  numValue }))
     }
   }
 
@@ -297,7 +297,7 @@ function _CreateBreakForm({
             <Select 
               value={formData.breakType}
               onValueChange={(value:  'lunch' | 'short' | 'personal') => 
-                setFormData(prev = > ({ ...prev, _breakType:  value }))
+                setFormData(prev => ({ ...prev, _breakType:  value }))
               }
             >
               <SelectTrigger>
@@ -317,7 +317,7 @@ function _CreateBreakForm({
               id="startTime"
               type="time"
               value={formData.startTime}
-              onChange={(e) => setFormData(prev = > ({
+              onChange={(e) => setFormData(prev => ({
                 ...prev, _startTime:  e.target.value
               }))}
               required

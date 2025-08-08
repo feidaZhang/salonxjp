@@ -46,7 +46,7 @@ export function StaffProfile({ staffId }, _setState] = useState<ProfileState>({
   const canViewSensitive = useCanViewSensitive()
 
   const updateState = (updates) => {
-    setState(prev = > ({ ...prev, _...updates }))
+    setState(prev => ({ ...prev, ...updates }))
   }
 
   // Handle form success

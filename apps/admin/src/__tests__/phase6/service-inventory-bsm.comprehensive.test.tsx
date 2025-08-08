@@ -28,10 +28,10 @@ import InventoryManagementPage from '@/app/inventory/page'
 import { ServiceList } from '@/app/services/components/ServiceList'
 // import { InventoryDashboard } from '@/components/inventory/InventoryDashboard' // Unused in current tests
 // Mock data generators
-const _createMockService = (overrides?: Partial<ServiceListItem>), _name:  'カット', _nameKana:  'カット', _categoryName:  'ヘアケア', _formattedPrice:  '¥3, _300 (税込)', _formattedDuration:  '45分', _price:  3000, _durationMinutes:  45, _isActive:  true, _isPopular:  true, _displayOrder:  1, _...overrides
+const _createMockService = (overrides?: Partial<ServiceListItem>), _name:  'カット', _nameKana:  'カット', _categoryName:  'ヘアケア', _formattedPrice:  '¥3, _300 (税込)', _formattedDuration:  '45分', _price:  3000, _durationMinutes:  45, _isActive:  true, _isPopular:  true, _displayOrder:  1, ...overrides
 })
 
-const _createMockInventoryItem = (overrides?: Partial<InventoryItem>), _name:  'プレミアム シャンプー', _nameKana:  'プレミアム シャンプー', _sku:  'SH-001', _category:  'シャンプー', _currentStock:  25, _minimumStock:  10, _maximumStock:  50, _costPrice:  2000, _retailPrice:  3500, _supplier:  'ビューティーサプライ株式会社', _lastRestocked:  '2024年1月10日', _stockStatus:  'normal', _barcode:  '4901234567890', _...overrides
+const _createMockInventoryItem = (overrides?: Partial<InventoryItem>), _name:  'プレミアム シャンプー', _nameKana:  'プレミアム シャンプー', _sku:  'SH-001', _category:  'シャンプー', _currentStock:  25, _minimumStock:  10, _maximumStock:  50, _costPrice:  2000, _retailPrice:  3500, _supplier:  'ビューティーサプライ株式会社', _lastRestocked:  '2024年1月10日', _stockStatus:  'normal', _barcode:  '4901234567890', ...overrides
 })
 
 // Mock Supabase and Auth
@@ -480,7 +480,7 @@ describe('Phase 6 Japanese Cultural Compliance', () => {
 
       // No forbidden customer terms should appear
       const _forbiddenTerms =  ['customer', 'client', 'user', '顧客']
-      forbiddenTerms.forEach(term = > {
+      forbiddenTerms.forEach(term => {
         expect(screen.queryByText(new RegExp(term, 'i'))).not.toBeInTheDocument()
       })
     })
@@ -499,7 +499,7 @@ describe('Phase 6 Japanese Cultural Compliance', () => {
         'サービス管理', 'サービス一覧', 'カテゴリ管理', '料金設定', 'スタッフ割り当て', 'サービス分析'
       ]
 
-      expectedTerms.forEach(term = > {
+      expectedTerms.forEach(term => {
         expect(screen.getByText(term)).toBeInTheDocument()
       })
     })
@@ -514,7 +514,7 @@ describe('Phase 6 Japanese Cultural Compliance', () => {
         '在庫管理', 'ダッシュボード', '商品一覧', '入出庫履歴', 'アラート', '設定'
       ]
 
-      expectedTerms.forEach(term = > {
+      expectedTerms.forEach(term => {
         expect(screen.getByText(term)).toBeInTheDocument()
       })
     })
@@ -597,7 +597,7 @@ describe('Phase 6 User Experience Testing', () => {
         'サービス一覧', 'カテゴリ管理', '料金設定', 'スタッフ割り当て', 'サービス分析'
       ]
 
-      tabs.forEach(tab = > {
+      tabs.forEach(tab => {
         const _tabElement , async () => {
       const user = userEvent.setup()
       render(<InventoryManagementPage />)
@@ -606,7 +606,7 @@ describe('Phase 6 User Experience Testing', () => {
         'ダッシュボード', '商品一覧', '入出庫履歴', 'アラート', '設定'
       ]
 
-      tabs.forEach(tab = > {
+      tabs.forEach(tab => {
         const _tabElement , () => {
     it('should display proper Japanese error messages', async () => {
       const user = userEvent.setup()

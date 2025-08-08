@@ -55,7 +55,7 @@ describe('Performance Benchmark Validation', () => {
         serviceAmount:  5000 + (i * 100), _productAmount:  1000 + (i * 50), _}))
       
       const { duration: duration } = measurePerformance(() => {
-        transactions.forEach(transaction = > {
+        transactions.forEach(transaction => {
           calculateCommission(transaction, _40)
         })
       })
@@ -74,7 +74,7 @@ describe('Performance Benchmark Validation', () => {
       const user = userEvent.setup()
       // Mock dashboard data loading
       const _mockLoadDashboardData =  async () => {
-        return new Promise(resolve = > {
+        return new Promise(resolve => {
           setTimeout(() => {
             resolve({
               todaysSales:  25000, _todaysAppointments:  15, _newCustomers:  5, _staffCapacity:  [
@@ -171,7 +171,7 @@ describe('Performance Benchmark Validation', () => {
           updates.push(processedUpdate)
           
           // Simulate small delay between updates
-          await new Promise(resolve = > setTimeout(resolve, _1))
+          await new Promise(resolve => setTimeout(resolve, _1))
         }
         
         return updates

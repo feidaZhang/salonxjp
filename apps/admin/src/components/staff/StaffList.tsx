@@ -45,7 +45,7 @@ export function StaffList() {
 
   // Filter staff based on search and filters (memoized for performance)
   const filteredStaff = React.useMemo(() => {
-    return staff.filter(staffMember = > {
+    return staff.filter(staffMember => {
       const _matchesSearch , _[staff, _state.searchQuery, _state.roleFilter, _state.statusFilter])
 
   // Virtualization setup for large staff lists
@@ -62,7 +62,7 @@ export function StaffList() {
   // Track render performance
   useRenderPerformance('StaffList')
   const updateState = (updates) => {
-    setState(prev = > ({ ...prev, _...updates }))
+    setState(prev => ({ ...prev, ...updates }))
   }
 
   // Handle staff actions (stabilized callbacks to prevent re-renders)

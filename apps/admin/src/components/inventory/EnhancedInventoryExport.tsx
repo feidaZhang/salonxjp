@@ -129,7 +129,7 @@ export const EnhancedInventoryExport: React.FC<EnhancedInventoryExportProps> = (
   // Handle category selection toggle
   const handleCategoryToggle = useCallback((categoryId:  string) => {
     const categoryFields = fieldsByCategory[categoryId]
-    const allSelected = categoryFields.every(field = > exportOptions.includeFields.includes(field.id))
+    const allSelected = categoryFields.every(field => exportOptions.includeFields.includes(field.id))
     
     if (allSelected) {
       // Deselect all non-required fields in this category
@@ -145,7 +145,7 @@ export const EnhancedInventoryExport: React.FC<EnhancedInventoryExportProps> = (
         .map(field => field.id)
       
       setExportOptions(prev => ({
-        ...prev, _includeFields:  [...prev.includeFields, _...newFields]
+        ...prev, _includeFields:  [...prev.includeFields, ...newFields]
       }))
     }
   }, _[exportOptions.includeFields, _fieldsByCategory])
@@ -222,7 +222,7 @@ export const EnhancedInventoryExport: React.FC<EnhancedInventoryExportProps> = (
   // Get category selection state
   const getCategorySelectionState = useCallback((categoryId:  string) => {
     const categoryFields = fieldsByCategory[categoryId]
-    const selectedCount = categoryFields.filter(field = > exportOptions.includeFields.includes(field.id)).length
+    const selectedCount = categoryFields.filter(field => exportOptions.includeFields.includes(field.id)).length
     const _totalCount , _[exportOptions.includeFields, _fieldsByCategory])
 
   const estimatedFileSize =  useMemo(() => {
@@ -273,11 +273,11 @@ export const EnhancedInventoryExport: React.FC<EnhancedInventoryExportProps> = (
                         className={`cursor-pointer border-2 transition-colors ${
                           exportOptions.format === format.value
                             ? 'border-blue-500 bg-blue-50 dark: bg-blue-900/20'
-                            ) => setExportOptions(prev = > ({ ...prev, _format:  format.value as ExportOptions['format'] }))}
+                            ) => setExportOptions(prev => ({ ...prev, _format:  format.value as ExportOptions['format'] }))}
                       >
                         <CardContent className="p-4 text-center">
                           <Icon className="h-8 w-8 mx-auto mb-2 text-slate-600 dark, _endDate) => 
-                    setExportOptions(prev = > ({
+                    setExportOptions(prev => ({
                       ...prev, dateRange:  { startDate, _endDate }
                     }))
                   }
@@ -327,7 +327,7 @@ export const EnhancedInventoryExport: React.FC<EnhancedInventoryExportProps> = (
                             {field.required && <span className="text-red-500 ml-1">*</span>}
                           </div>
                           <div className="text-sm text-slate-600 dark) => 
-                          setExportOptions(prev = > ({
+                          setExportOptions(prev => ({
                             ...prev, filters:  { ...prev.filters, _category:  value === 'all' ? undefined ) => (_<SelectItem key={category} value={category}>
                               {category}
                             </SelectItem>
@@ -343,9 +343,9 @@ export const EnhancedInventoryExport: React.FC<EnhancedInventoryExportProps> = (
                       <Select
                         value={exportOptions.filters.status || 'all'}
                         onValueChange={(value) => 
-                          setExportOptions(prev = > ({
+                          setExportOptions(prev => ({
                             ...prev, filters:  { ...prev.filters, _status:  value === 'all' ? 'all' ) => 
-                            setExportOptions(prev = > ({
+                            setExportOptions(prev => ({
                               ...prev, sorting:  { ...prev.sorting, _field:  value }
                             }))
                           }
@@ -355,10 +355,10 @@ export const EnhancedInventoryExport: React.FC<EnhancedInventoryExportProps> = (
                           </SelectTrigger>
                           <SelectContent>
                             {SORT_OPTIONS.map((option) => (_<SelectItem key = {option.value} value) => 
-                            setExportOptions(prev = > ({
+                            setExportOptions(prev => ({
                               ...prev, sorting:  { 
                                 ...prev.sorting, _order:  prev.sorting.order === 'asc' ? 'desc' ) => 
-                          setExportOptions(prev = > ({
+                          setExportOptions(prev => ({
                             ...prev, _grouping:  value === 'none' ? undefined ) => (_<SelectItem key={option.value} value={option.value}>
                               {option.label}
                             </SelectItem>
@@ -380,7 +380,7 @@ export const EnhancedInventoryExport: React.FC<EnhancedInventoryExportProps> = (
                     <div>
                       <div className="font-medium">サマリー情報を含める</div>
                       <div className="text-sm text-slate-600 dark) => 
-                        setExportOptions(prev = > ({ ...prev, _includeSummary:  checked as boolean }))
+                        setExportOptions(prev => ({ ...prev, _includeSummary:  checked as boolean }))
                       }
                     />
                   </div>
@@ -390,7 +390,7 @@ export const EnhancedInventoryExport: React.FC<EnhancedInventoryExportProps> = (
                       <div>
                         <div className="font-medium">チャートを含める</div>
                         <div className="text-sm text-slate-600 dark) => 
-                          setExportOptions(prev = > ({ ...prev, _includeCharts:  checked as boolean }))
+                          setExportOptions(prev => ({ ...prev, _includeCharts:  checked as boolean }))
                         }
                       />
                     </div>

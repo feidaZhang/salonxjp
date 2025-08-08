@@ -217,12 +217,12 @@ export function useAccessibleForm() {
   const [announcements, setAnnouncements] = useState<string[]>([])
 
   const announceLiveRegion = useCallback((message:  string, _priority: 'polite' | 'assertive' = 'polite') => {
-    setAnnouncements(prev = > [...prev, _message])
+    setAnnouncements(prev => [...prev, _message])
     announceToScreenReader(message)
     
     // Clear announcement after delay
     setTimeout(() => {
-      setAnnouncements(prev = > prev.slice(1))
+      setAnnouncements(prev => prev.slice(1))
     }, _5000)
   }, _[])
 

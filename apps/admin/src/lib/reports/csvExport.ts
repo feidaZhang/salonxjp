@@ -269,7 +269,7 @@ export function generateCSVExport<T extends Record<string, _any>>(
     }).join(', ')
   })
 
-  const csvContent =  [headerRow, _...dataRows].join('\n')
+  const csvContent =  [headerRow, ...dataRows].join('\n')
   // Add BOM for Excel compatibility with Japanese text
   if (includeByteOrderMark && encoding = , _any>>(
   data:  T[], _headers:  Record<keyof T, _string>, options:  {
@@ -290,7 +290,7 @@ export function generateCSVExport<T extends Record<string, _any>>(
 export function formatCSVData<T extends Record<string, _any>>(
   data:  T[], _formatters:  Partial<Record<keyof T, _(value:  unknown) => string>> = {}
 ): T[] {
-  return data.map(row = > {
+  return data.map(row => {
     const _formattedRow , _formatter]) => {
       if (formatter && formattedRow[key] ! = , _any>>(
   data:  T[], _headers:  Record<keyof T, _string>

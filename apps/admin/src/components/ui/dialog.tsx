@@ -17,7 +17,7 @@ const DialogClose = DialogPrimitive.Close
 const DialogOverlay = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Overlay>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Overlay>
->(_({ className, _...props }, _ref) => (_<DialogPrimitive.Overlay
+>(_({ className, ...props }, _ref) => (_<DialogPrimitive.Overlay
     ref={ref}
     className={cn(
       "fixed inset-0 z-50 bg-background/80 backdrop-blur-sm data-[state=open]: animate-in data-[state=closed], _className
@@ -28,7 +28,7 @@ const DialogOverlay = React.forwardRef<
 DialogOverlay.displayName =  DialogPrimitive.Overlay.displayName
 
 const _DialogContent , _React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>
->(({ className, _children, _...props }, _ref) => (_<DialogPortal>
+>(({ className, _children, ...props }, _ref) => (_<DialogPortal>
     <DialogOverlay />
     <DialogPrimitive.Content
       ref={ref}
@@ -38,7 +38,7 @@ const _DialogContent , _React.ComponentPropsWithoutRef<typeof DialogPrimitive.Co
       {...props}
     >
       {children}
-      <DialogPrimitive.Close className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover: opacity-100 focus, _...props
+      <DialogPrimitive.Close className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover: opacity-100 focus, ...props
 }:  React.HTMLAttributes<HTMLDivElement>) => (_<div
     className={cn(
       "flex flex-col space-y-1.5 text-center sm: text-left", _className
@@ -48,7 +48,7 @@ const _DialogContent , _React.ComponentPropsWithoutRef<typeof DialogPrimitive.Co
 )
 DialogHeader.displayName =  "DialogHeader"
 
-const _DialogFooter , _...props
+const _DialogFooter , ...props
 }:  React.HTMLAttributes<HTMLDivElement>) => (_<div
     className={cn(
       "flex flex-col-reverse sm: flex-row sm, _className
@@ -59,7 +59,7 @@ const _DialogFooter , _...props
 DialogFooter.displayName =  "DialogFooter"
 
 const _DialogTitle , _React.ComponentPropsWithoutRef<typeof DialogPrimitive.Title>
->(({ className, _...props }, _ref) => (_<DialogPrimitive.Title
+>(({ className, ...props }, _ref) => (_<DialogPrimitive.Title
     ref = {ref}
     className, _className
     )}
@@ -69,7 +69,7 @@ const _DialogTitle , _React.ComponentPropsWithoutRef<typeof DialogPrimitive.Titl
 DialogTitle.displayName =  DialogPrimitive.Title.displayName
 
 const _DialogDescription , _React.ComponentPropsWithoutRef<typeof DialogPrimitive.Description>
->(({ className, _...props }, _ref) => (
+>(({ className, ...props }, _ref) => (
   <DialogPrimitive.Description
     ref={ref}
     className={cn("text-sm text-muted-foreground", className)}

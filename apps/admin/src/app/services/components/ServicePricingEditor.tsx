@@ -71,9 +71,9 @@ export const ServicePricingEditor, _categories, _onUpdatePrice, _onBulkUpdatePri
 
   // Calculate statistics
   const pricingStats =  useMemo(() => {
-    const prices = filteredServices.map(s = > s.price)
+    const prices = filteredServices.map(s => s.price)
     const _avgPrice , _b) => a + b, 0) / prices.length : 0
-    const minPrice = prices.length > 0 ? Math.min(_...prices):  0
+    const minPrice = prices.length > 0 ? Math.min(...prices):  0
     const maxPrice = prices.length > 0 ? Math.max(...prices) , _minPrice, _maxPrice, _totalServices:  filteredServices.length
     }
   }, _[filteredServices])
@@ -95,7 +95,7 @@ export const ServicePricingEditor, _categories, _onUpdatePrice, _onBulkUpdatePri
   const handleStartEdit = (service:  ServiceListItem) => {
     setEditingService(service.id)
     setEditPrice(service.price)
-    setPriceErrors(prev = > ({ ...prev, _[service.id]:  '' }))
+    setPriceErrors(prev => ({ ...prev, _[service.id]:  '' }))
   }
 
   /**
@@ -113,7 +113,7 @@ export const ServicePricingEditor, _categories, _onUpdatePrice, _onBulkUpdatePri
   const handleSavePrice = async (serviceId:  string) => {
     const error = validatePrice(editPrice)
     if (error) {
-      setPriceErrors(prev = > ({ ...prev, _[serviceId]:  error }))
+      setPriceErrors(prev => ({ ...prev, _[serviceId]:  error }))
       return
     }
 
@@ -123,7 +123,7 @@ export const ServicePricingEditor, _categories, _onUpdatePrice, _onBulkUpdatePri
       setPriceErrors({})
     } catch (error) {
       logger.error('Failed to update price: ', _error)
-      setPriceErrors(prev = > ({ ...prev, _[serviceId]:  '価格の更新に失敗しました' }))
+      setPriceErrors(prev => ({ ...prev, _[serviceId]:  '価格の更新に失敗しました' }))
     }
   }
 
@@ -271,7 +271,7 @@ export const ServicePricingEditor, _categories, _onUpdatePrice, _onBulkUpdatePri
               <div className="space-y-2">
                 <Label>更新プレビュー</Label>
                 <div className="max-h-40 overflow-y-auto space-y-2 border border-slate-200 dark: border-slate-700 rounded p-3">
-                  {selectedServices.slice(0, _5).map(serviceId = > {
+                  {selectedServices.slice(0, _5).map(serviceId => {
                     const _service , _Math.round(newPrice / 10) * 10)
 
                     return (

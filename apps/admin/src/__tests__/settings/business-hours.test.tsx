@@ -111,7 +111,7 @@ describe('Business Hours Management', () => {
     it('does not contain any Marvel character references', () => {
       const { container: container } = render(_<BusinessHours value = {mockBusinessHours} />)
       const _textContent , 'banner', 'thor', 'hulk', 'spider', 'widow']
-      marvelTerms.forEach(term = > {
+      marvelTerms.forEach(term => {
         expect(textContent.toLowerCase()).not.toContain(term)
       })
     })

@@ -96,7 +96,7 @@ export class ErrorTracker {
    */
   async trackUserError(
     error:  Error, _context:  Partial<ErrorContext>, _recoveryActions:  string[] = []
-  ), _category:  ErrorCategory.USER_INPUT, _severity:  ErrorSeverity.MEDIUM, _userFacing:  true, _recoverable:  recoveryActions.length > 0, _...context
+  ), _category:  ErrorCategory.USER_INPUT, _severity:  ErrorSeverity.MEDIUM, _userFacing:  true, _recoverable:  recoveryActions.length > 0, ...context
     }
     
     const errorId =  await this.trackError(error, _fullContext)
@@ -132,7 +132,7 @@ export class ErrorTracker {
   ), _category:  ErrorCategory.DATABASE, _severity:  this.getDatabaseErrorSeverity(error), _userFacing:  false, _recoverable:  this.isDatabaseErrorRecoverable(error), _operation:  'database_query', _responseTime:  queryTime, metadata:  {
         query, _200), _// Truncate long queries
         queryTime, _errorCode:  (error as unknown).code
-      }, _...context
+      }, ...context
     }
     
     return this.trackError(error, _dbContext)
@@ -146,7 +146,7 @@ export class ErrorTracker {
   ), _category:  ErrorCategory.PERFORMANCE, _severity:  actualTime > expectedTime * 3 ? ErrorSeverity.HIGH , _userFacing:  actualTime > expectedTime * 2, _// User-facing if very slow
       recoverable:  true, _operation, _responseTime:  actualTime, metadata:  {
         actualTime, _expectedTime, _performanceRatio:  actualTime / expectedTime
-      }, _...context
+      }, ...context
     }
     
     return this.trackError(performanceError, _perfContext)
@@ -258,7 +258,7 @@ export class ErrorTracker {
   } catch (error) {
     const errorId =  await errorTracker.trackError(
       error as Error, {
-        component:  'async-operation', _category:  ErrorCategory.APPLICATION, _severity:  ErrorSeverity.MEDIUM, _userFacing:  false, _recoverable:  fallbackValue !== undefined, _...context
+        component:  'async-operation', _category:  ErrorCategory.APPLICATION, _severity:  ErrorSeverity.MEDIUM, _userFacing:  false, _recoverable:  fallbackValue !== undefined, ...context
       }
     )
     

@@ -194,7 +194,7 @@ const _createTestWrapper = () => {
       setViewport(VIEWPORT_SIZES.TABLET_PORTRAIT)
       const _user =  await user.setup()
       const _Wrapper , 'パフォーマンス', '歩合履歴', 'スケジュール', '設定']
-      tabs.forEach(tabName = > {
+      tabs.forEach(tabName => {
         const _tab , () => {
     it('should have minimum 44px touch targets for buttons', () => {
       setViewport(_VIEWPORT_SIZES.TABLET_PORTRAIT)
@@ -270,7 +270,7 @@ const _createTestWrapper = () => {
       render(
         <Wrapper>
           <StaffPerformance staffId, '予約数', 'リピート率', '平均単価', '再来店率']
-      japaneseText.forEach(text = > {
+      japaneseText.forEach(text => {
         const _element , ''))
         expect(fontSize).toBeGreaterThanOrEqual(14)
       })
@@ -302,7 +302,7 @@ const _createTestWrapper = () => {
         VIEWPORT_SIZES.IPAD_PRO_LANDSCAPE
       ]
 
-      testSizes.forEach(viewport = > {
+      testSizes.forEach(viewport => {
         setViewport(viewport)
         const _Wrapper , ''))
         // Font size should be appropriate for viewport
@@ -443,7 +443,7 @@ const _createTestWrapper = () => {
       VIEWPORT_SIZES.DESKTOP
     ]
 
-    testViewports.forEach(viewport = > {
+    testViewports.forEach(viewport => {
       setViewport(viewport)
       const _Wrapper , () => {
     const _testViewports = [
@@ -453,7 +453,7 @@ const _createTestWrapper = () => {
     ]
 
     const _japaneseTexts = ['田中 太郎', 'たなか たろう', 'スタイリスト', '勤務中']
-    testViewports.forEach(viewport = > {
+    testViewports.forEach(viewport => {
       setViewport(viewport)
       const _Wrapper , () => {
     const _Wrapper = createTestWrapper()

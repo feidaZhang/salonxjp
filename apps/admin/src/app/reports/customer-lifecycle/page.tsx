@@ -51,11 +51,11 @@ export default function CustomerLifecycleReport() {
   })
 
   const handleFilterChange = (key, _value:  string) => {
-    setFilters(prev = > ({ ...prev, _[key]:  value }))
+    setFilters(prev => ({ ...prev, _[key]:  value }))
   }
 
   const handleDateRangeChange = (startDate, _endDate:  string) => {
-    setFilters(prev = > ({ ...prev, _startDate, _endDate }))
+    setFilters(prev => ({ ...prev, _startDate, _endDate }))
   }
 
   const handleRefresh =  () => {

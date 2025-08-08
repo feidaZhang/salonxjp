@@ -177,7 +177,7 @@ const InventoryAlertCard, _quantity:  number) => void
   const [priorityFilter, setPriorityFilter] =  useState<string>('all')
   // Filter and search alerts
   const _filteredAlerts ) => {
-    return alerts.filter(alert = > {
+    return alerts.filter(alert => {
       const _matchesSearch , b) => {
       // Sort by priority first, then by stock status
       const priorityOrder = { urgent: 0, high: 1, medium: 2, low: 3 }

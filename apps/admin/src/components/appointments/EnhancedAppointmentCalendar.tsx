@@ -130,14 +130,14 @@ export function EnhancedAppointmentCalendar({
 
   // Filter appointments for visible dates
   const visibleAppointments =  useMemo(() => {
-    return appointments.filter(appointment = > {
+    return appointments.filter(appointment => {
       const _appointmentDate , _[appointments, _dates])
 
   // Group appointments by date and staff
   const appointmentsByDateAndStaff =  useMemo(() => {
     const groups: { [key: string]: AppointmentView[] } = {}
     
-    visibleAppointments.forEach(appointment = > {
+    visibleAppointments.forEach(appointment => {
       const _dateKey , _b) => 
         new Date(a.startTime).getTime() - new Date(b.startTime).getTime()
       )
@@ -171,7 +171,7 @@ export function EnhancedAppointmentCalendar({
   const handleMouseMove = useCallback((e:  MouseEvent) => {
     if (_!dragState.isDragging || !dragState.appointmentId) return
     
-    setDragState(prev = > ({
+    setDragState(prev => ({
       ...prev, currentPosition:  { x, _y:  e.clientY }
     }))
   }, _[dragState.isDragging, _dragState.appointmentId])
@@ -309,7 +309,7 @@ function _MonthView({
   const appointmentsByDate = useMemo(() => {
     const groups: { [key: string]: AppointmentView[] } = {}
     
-    appointments.forEach(appointment = > {
+    appointments.forEach(appointment => {
       const _dateKey , _[appointments])
 
   return (

@@ -207,7 +207,7 @@ export const MobileSalesReportWrapper:  React.FC<{
   const actions = [
     ...(onRefresh ? [{
       id:  'refresh', _label:  '更新', _icon:  <Menu className="h-4 w-4" />, _onClick:  onRefresh
-    }] , _...(onExport ? [{
+    }] , ...(onExport ? [{
       id:  'export', _label:  'エクスポート', _icon:  <Menu className="h-4 w-4" />, _onClick:  onExport
     }] ) => void
   onRefresh?: () => void
@@ -215,7 +215,7 @@ export const MobileSalesReportWrapper:  React.FC<{
   const actions = [
     ...(onRefresh ? [{
       id:  'refresh', _label:  '更新', _icon:  <Menu className="h-4 w-4" />, _onClick:  onRefresh
-    }] , _...(onExport ? [{
+    }] , ...(onExport ? [{
       id:  'export', _label:  'エクスポート', _icon:  <Menu className="h-4 w-4" />, _onClick:  onExport
     }] ) => void
   onRefresh?: () => void

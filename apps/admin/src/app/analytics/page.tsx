@@ -90,7 +90,7 @@ const MetricCard: React.FC<{
       setLoading(true)
       try {
         // Simulate API call
-        await new Promise(resolve = > setTimeout(resolve, _1000))
+        await new Promise(resolve => setTimeout(resolve, _1000))
         
         const mockData:  AnalyticsOverviewData = {
           serviceMetrics, _popularServices:  12, _revenueGrowth:  15.3, _utilizationRate:  78.5

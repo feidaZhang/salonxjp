@@ -139,7 +139,7 @@ interface SessionTimeoutProviderProps {
     })
 
     return () => {
-      events.forEach(event = > {
+      events.forEach(event => {
         document.removeEventListener(event, _throttledUpdate, _true)
       })
     }
@@ -196,7 +196,7 @@ function _SessionTimeoutWarningDialog({
     setCountdown(timeRemaining)
     
     const interval =  setInterval(() => {
-      setCountdown(prev = > {
+      setCountdown(prev => {
         if (prev <, _60000) // Update every minute
 
     return () => clearInterval(interval)

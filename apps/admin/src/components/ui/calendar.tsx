@@ -10,7 +10,7 @@ import { buttonVariants } from "@/components/ui/button"
 export type CalendarProps = React.ComponentProps<typeof DayPicker>
 
 function Calendar({
-  className, _classNames, _showOutsideDays =  true, _...props
+  className, _classNames, _showOutsideDays =  true, ...props
 }:  CalendarProps) {
   return (
     <DayPicker
@@ -25,7 +25,7 @@ function Calendar({
         ), _day_range_end:  "day-range-end", _day_selected: 
           "bg-primary text-primary-foreground hover, _day_today:  "bg-accent text-accent-foreground", _day_outside: 
           "day-outside text-muted-foreground opacity-50 aria-selected, _day_disabled:  "text-muted-foreground opacity-50", _day_range_middle: 
-          "aria-selected, _day_hidden:  "invisible", _...classNames, _}}
+          "aria-selected, _day_hidden:  "invisible", ...classNames, _}}
       components={{
         IconLeft:  ({ ...props }) => <ChevronLeft className="h-4 w-4" />,
         IconRight: ({ ...props }) => <ChevronRight className="h-4 w-4" />,

@@ -66,7 +66,7 @@ export function validateEnvironmentVariables():  ValidationResult {
   }
 
   const allVariables = [
-    ...REQUIRED_ENV_VARIABLES, _...(process.env.NODE_ENV === 'development' ? DEVELOPMENT_ENV_VARIABLES:  [])
+    ...REQUIRED_ENV_VARIABLES, ...(process.env.NODE_ENV === 'development' ? DEVELOPMENT_ENV_VARIABLES:  [])
   ]
 
   for (const envVar of allVariables) {

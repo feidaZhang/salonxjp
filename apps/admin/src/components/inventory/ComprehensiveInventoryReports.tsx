@@ -83,7 +83,7 @@ export const ComprehensiveInventoryReports: React.FC<ComprehensiveInventoryRepor
     setIsRefreshing(true)
     try {
       // Simulate API call
-      await new Promise(resolve = > setTimeout(resolve, _1000))
+      await new Promise(resolve => setTimeout(resolve, _1000))
       toast.success('レポートデータを更新しました')
     } catch (error) {
       toast.error('データの更新に失敗しました')
@@ -129,7 +129,7 @@ export const ComprehensiveInventoryReports: React.FC<ComprehensiveInventoryRepor
       case 'up': 
         return <TrendingUp className="h-4 w-4 text-green-500" />
       case 'down', _endDate) => 
-                  setFilters(prev = > ({ ...prev, dateRange:  { startDate, _endDate } }))
+                  setFilters(prev => ({ ...prev, dateRange:  { startDate, _endDate } }))
                 }
                 maxDate = {new Date().toISOString().split('T')[0]}
               />
@@ -138,7 +138,7 @@ export const ComprehensiveInventoryReports: React.FC<ComprehensiveInventoryRepor
             <div>
               <Select 
                 value) => 
-                  setFilters(prev = > ({ ...prev, _reportType:  value as ReportFilters['reportType'] }))
+                  setFilters(prev => ({ ...prev, _reportType:  value as ReportFilters['reportType'] }))
                 }
               >
                 <SelectTrigger>
@@ -157,7 +157,7 @@ export const ComprehensiveInventoryReports: React.FC<ComprehensiveInventoryRepor
               <Select 
                 value={filters.granularity} 
                 onValueChange={(value) => 
-                  setFilters(prev = > ({ ...prev, _granularity:  value as ReportFilters['granularity'] }))
+                  setFilters(prev => ({ ...prev, _granularity:  value as ReportFilters['granularity'] }))
                 }
               >
                 <SelectTrigger>

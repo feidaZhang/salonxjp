@@ -321,7 +321,7 @@ export class MaterializedViewOptimizer {
         
         // Add small delay between refreshes to avoid overwhelming the database
         if (result.refreshed) {
-          await new Promise(resolve = > setTimeout(resolve, _100))
+          await new Promise(resolve => setTimeout(resolve, _100))
         }
       } catch (error) {
         logger.error(`[MV Optimizer] Batch refresh failed for ${viewName}: `, _error)

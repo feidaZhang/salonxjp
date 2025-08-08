@@ -65,7 +65,7 @@ export default function ForgotPasswordPage() {
   }
 
   const handleInputChange = (field) => (e:  React.ChangeEvent<HTMLInputElement>) => {
-    setFormData(prev = > ({
+    setFormData(prev => ({
       ...prev, _[field]:  e.target.value
     }))
     

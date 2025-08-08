@@ -20,16 +20,28 @@ import type { AuthError, _Session, _User as SupabaseUser } from '@supabase/supab
 /**
  * Create a proper AuthError object
  */
-function createAuthError(message:  string, _name =  'AuthError', _status = 500):  AuthError {
+function createAuthError(message: string, name = 'AuthError', status = 500): AuthError {
   // Create an error that matches the AuthError interface
   const error = new Error(message) as Error & { 
-    status?, _authentication methods, _and multi-tenant context
+    status?: number;
+  }
+  error.name = name;
+  (error as any).status = status;
+  return error as AuthError;
+}
+
+/**
+ * Auth context for authentication methods and multi-tenant context
  */
 interface AuthContextType extends AuthState {
-  signIn:  (email, _password:  string) => Promise<{ error: AuthError | null }>
+  signIn: (email: string, password: string) => Promise<{ error: AuthError | null }>
   signOut: () => Promise<{ error: AuthError | null }>
-  signUp: (email:  string, _password:  string, userData:  {
-    familyName) => Promise<{ error: AuthError | null }>
+  signUp: (email: string, password: string, userData: {
+    familyName: string;
+    givenName: string;
+    salonId: string;
+    role: string;
+  }) => Promise<{ error: AuthError | null }>
   resetPassword: (email:  string) => Promise<{ error: AuthError | null }>
   refreshSession: () => Promise<void>
   hasRole: (role:  string | string[]) => boolean
@@ -56,9 +68,21 @@ const MOCK_USER_DATA:  User = {
  * @param userProfile - User profile data from database
  * @returns Application user object
  */
-function _transformSupabaseUser(
-  supabaseUser, _userProfile?:  {
-    salon_id, _salonId, _email:  supabaseUser.email!, _role:  (userProfile?.role as 'admin' | 'staff' | 'manager') || 'staff', _familyName:  userProfile?.family_name || '', _givenName:  userProfile?.given_name || '', _displayName:  userProfile?.display_name || `${userProfile?.family_name || ''} ${userProfile?.given_name || ''}`.trim(), _isActive:  userProfile?.is_active ?? true, _createdAt:  supabaseUser.created_at, _updatedAt:  supabaseUser.updated_at || supabaseUser.created_at
+function transformSupabaseUser(
+  supabaseUser: any,
+  userProfile?: any
+): User {
+  return {
+    id: supabaseUser.id,
+    salonId: userProfile?.salon_id || '',
+    email: supabaseUser.email!,
+    role: (userProfile?.role as 'admin' | 'staff' | 'manager') || 'staff',
+    familyName: userProfile?.family_name || '',
+    givenName: userProfile?.given_name || '',
+    displayName: userProfile?.display_name || `${userProfile?.family_name || ''} ${userProfile?.given_name || ''}`.trim(),
+    isActive: userProfile?.is_active ?? true,
+    createdAt: supabaseUser.created_at,
+    updatedAt: supabaseUser.updated_at || supabaseUser.created_at
   }
 }
 
@@ -179,7 +203,7 @@ export function AuthProvider({ children }, _setAuthState] = useState<AuthState>(
         await loadUser(session)
       } catch (error) {
         logger.error('[SalonX] Auth initialization error: ', _error)
-        setAuthState(prev = > ({ ...prev, _isLoading:  false }))
+        setAuthState(prev => ({ ...prev, _isLoading:  false }))
       }
     }
 

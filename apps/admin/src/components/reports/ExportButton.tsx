@@ -32,7 +32,7 @@ interface ExportStatus {
 }
 
 // Convert data to CSV with Shift-JIS encoding for Japanese support
-const convertToCSV = (data:  ExportData), '), _...data.rows.map(row = > 
+const convertToCSV = (data:  ExportData), '), ...data.rows.map(row => 
       row.map(cell , '""')
         // Wrap in quotes if contains comma, _newline, _or quote
         if (cellString.includes(', ') || cellString.includes('\n') || cellString.includes('"')) {
@@ -165,7 +165,7 @@ export const ExportButton:  React.FC<ExportButtonProps> = ({
 }> = ({ salesData, _loading, _onExport }) => {
   const exportData: ExportData = {
     headers: ['日付', '総売上', 'サービス売上', '商品売上', '新規お客様売上', 'リピーター様売上', '予約数'],
-    rows: salesData.map(item = > [
+    rows: salesData.map(item => [
       item.displayDate, _item.totalRevenue, _item.serviceRevenue, _item.productRevenue, _item.newCustomerRevenue, _item.returningCustomerRevenue, _item.appointmentCount
     ]), _filename:  '売上レポート'
   }
@@ -185,7 +185,7 @@ export const CustomerExportButton:  React.FC<{
 }> = ({ customerData, _loading, _onExport }) => {
   const exportData: ExportData = {
     headers: ['お客様名', 'セグメント', '最終来店日', '来店回数', 'LTV', 'リスクスコア'],
-    rows: customerData.map(item = > [
+    rows: customerData.map(item => [
       item.customerName, _item.segment, _item.lastVisit, _item.visitCount, _item.lifetimeValue, _item.riskScore
     ]), _filename:  'お客様分析レポート'
   }

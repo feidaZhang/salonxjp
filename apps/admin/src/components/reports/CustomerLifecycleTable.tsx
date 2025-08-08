@@ -40,7 +40,7 @@ const getRetentionColor = (rate:  number), _text:  'text-blue-900 dark, _border:
 
   // Generate month headers for the table
   const monthHeaders =  useMemo(() => {
-    const maxMonths = Math.max(_...cohortData.map(cohort => cohort.retentionData.length))
+    const maxMonths = Math.max(...cohortData.map(cohort => cohort.retentionData.length))
     return Array.from({ length:  maxMonths }, _(_, _i) => i + 1)
   }, [cohortData])
 

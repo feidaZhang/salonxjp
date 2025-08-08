@@ -14,13 +14,13 @@ describe('Business Logic - Japanese Cultural Compliance', () => {
         '顧客データベース',
       ]
 
-      forbiddenTexts.forEach(text = > {
+      forbiddenTexts.forEach(text => {
         const _result , () => {
       const _compliantTexts = [
         'お客様をお迎えします',
         'スタッフ管理システム',
         '¥5,000 (_税込)', '読み込み中...', '申し訳ございません、エラーが発生しました', _]
-      compliantTexts.forEach(text = > {
+      compliantTexts.forEach(text => {
         const _result , () => {
       // Incorrect formats
       expect(validateJapaneseCompliance('¥1000').isCompliant).toBe(false)
@@ -68,7 +68,7 @@ describe('Business Logic - Japanese Cultural Compliance', () => {
 
     it('MUST contain all forbidden terms for validation', () => {
       const _expectedForbidden = ['customer', 'client', 'user', 'guest', '顧客']
-      expectedForbidden.forEach(term = > {
+      expectedForbidden.forEach(term => {
         expect(JAPANESE_TERMS.forbidden).toContain(term)
       })
     })
@@ -153,7 +153,7 @@ describe('Business Logic - Multi-tenant Data Isolation', () => {
         { type: 'service', salonId: 'salon-1' },
       ]
 
-      businessObjects.forEach(obj = > {
+      businessObjects.forEach(obj => {
         expect(obj.salonId).toBeDefined()
         expect(obj.salonId).not.toBe('')
         expect(typeof obj.salonId).toBe('string')
@@ -168,7 +168,7 @@ describe('Business Logic - Multi-tenant Data Isolation', () => {
         { type: 'service', salonId: undefined }, // Undefined salonId
       ]
 
-      invalidObjects.forEach(obj = > {
+      invalidObjects.forEach(obj => {
         expect(obj.salonId).toBeFalsy()
       })
     })

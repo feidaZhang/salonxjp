@@ -56,7 +56,7 @@ interface DetailedHealthResponse {
       (check) => check.status === "degraded",
     ).length;
     const totalWarnings = [
-      ...(securityCheck.warnings || []), _...(culturalCheck.warnings || []), _].length;
+      ...(securityCheck.warnings || []), ...(culturalCheck.warnings || []), _].length;
 
     let overallStatus:  "healthy" | "degraded" | "unhealthy" = "healthy";
     if (failingChecks > 0) {

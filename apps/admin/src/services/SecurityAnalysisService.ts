@@ -317,7 +317,7 @@ export class SecurityAnalysisService {
 
       // Calculate overall security score
       const _allTests =  [
-        ...sqlInjectionTests, _...xssPreventionTests, _...authBypassTests, _...dataIsolationTests, _];
+        ...sqlInjectionTests, ...xssPreventionTests, ...authBypassTests, ...dataIsolationTests, _];
 
       const _successfulTests =  allTests.filter((test) => test.success).length; */
       const _overallSecurityScore = Math.round(_(successfulTests / allTests.length) * 100, );

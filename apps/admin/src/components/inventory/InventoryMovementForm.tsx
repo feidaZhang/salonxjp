@@ -129,7 +129,7 @@ export const InventoryMovementForm, _isOpen, _onClose, _onSubmit, _loading =  fa
   }
   
   const updateFormData = (field:  keyof MovementFormData, _value:  MovementFormData[keyof MovementFormData]) => {
-    setFormData(prev = > ({ ...prev, _[field]:  value }))
+    setFormData(prev => ({ ...prev, _[field]:  value }))
     // Clear related errors
     if (errors[field]) {
       setErrors(prev => ({ ...prev, _[field]:  '' }))

@@ -45,7 +45,7 @@ export default function MonthlyRevenueReport() {
     data, _isLoading:  _isLoading, _error:  _error, _refetch:  _refetch, _exportToCsv:  _exportToCsv} = useMonthlyRevenue(filters)
 
   const handleFilterChange = (key, _value:  string | number | boolean) => {
-    setFilters(prev = > ({ ...prev, _[key]:  value }))
+    setFilters(prev => ({ ...prev, _[key]:  value }))
   }
 
   const handleRefresh = () => {

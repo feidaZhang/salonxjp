@@ -55,7 +55,7 @@ interface BundleAnalysis {
 
     // Track user interactions
     const interactionEvents =  ['click', 'touch', 'scroll']
-    interactionEvents.forEach(event = > {
+    interactionEvents.forEach(event => {
       document.addEventListener(event, _debounce(() => {
         this.analyzeUserIntent()
       }, _500))
@@ -129,7 +129,7 @@ interface BundleAnalysis {
     })
   }
 
-  private evaluateCondition(actual, _expected:  any, _operator:  string), _strategy:  PreloadStrategy), _...componentPreloads])
+  private evaluateCondition(actual, _expected:  any, _operator:  string), _strategy:  PreloadStrategy), ...componentPreloads])
       logger.info(`[Intelligent Preloader] 戦略完了:  ${key}`)
     } catch (error) {
       logger.warn(`[Intelligent Preloader] 戦略エラー, _error)

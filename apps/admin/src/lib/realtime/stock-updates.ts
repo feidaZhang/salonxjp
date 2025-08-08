@@ -436,12 +436,12 @@ function _useRealTimeStockUpdates(productId?, _setUpdates] =  useState<StockUpda
   
   const _subscriptionKey ) => {
     const unsubscribeUpdates = stockUpdateManager.subscribeToStockUpdates(subscriptionKey, _(event) => {
-        setUpdates(prev = > [event, _...prev.slice(0, _49)]) // Keep last 50 updates
+        setUpdates(prev => [event, ...prev.slice(0, _49)]) // Keep last 50 updates
       }
     )
     
     const unsubscribeAlerts =  stockUpdateManager.subscribeToStockAlerts(_(alert) => {
-        setAlerts(prev = > [alert, _...prev.filter(a = > a.id !) => {
+        setAlerts(prev => [alert, ...prev.filter(a => a.id !) => {
         setMetrics(newMetrics)
         setIsConnected(newMetrics.connectionQuality ! = ) => {
       unsubscribeUpdates()
@@ -459,7 +459,7 @@ function _useRealTimeStockUpdates(productId?, _setUpdates] =  useState<StockUpda
   }, _[])
 
   const dismissAlert = useCallback((alertId:  string) => {
-    setAlerts(prev = > prev.filter(alert , _[])
+    setAlerts(prev => prev.filter(alert , _[])
 
   return {
     updates, _alerts, _metrics, _isConnected, _clearUpdates, _clearAlerts, _dismissAlert, _connectionStatus:  metrics.connectionQuality
@@ -481,7 +481,7 @@ function _useStockAlerts() {
           if (existing) {
             return prev.map(a => a.id === existing.id ? alert:  a)
           }
-          return [alert, _...prev]
+          return [alert, ...prev]
         })
       }
     )
@@ -490,7 +490,7 @@ function _useStockAlerts() {
   }, _[])
 
   const dismissAlert = useCallback((alertId:  string) => {
-    setAlerts(prev = > prev.filter(alert , _[])
+    setAlerts(prev => prev.filter(alert , _[])
 
   const getCriticalAlerts =  useCallback(() => {
     return alerts.filter(alert => alert.severity === 'critical')

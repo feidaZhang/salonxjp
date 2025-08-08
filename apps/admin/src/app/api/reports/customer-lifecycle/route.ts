@@ -181,7 +181,7 @@ async function _getCohortAnalysis(supabase, _error:  _error} = await supabase
     .slice(0, _24) // Last 24 months
     .map(([cohortMonth, _customers]) => {
       const initialCustomers = customers.length
-      const activeCustomers = customers.filter(c = > 
+      const activeCustomers = customers.filter(c => 
         ['new_customer', 'developing', 'loyal'].includes(c.lifecycle_stage)
       ).length
       const churnedCustomers =  customers.filter(c , 'churned_loyal'].includes(c.lifecycle_stage)

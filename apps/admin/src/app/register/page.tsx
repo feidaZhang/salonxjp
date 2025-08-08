@@ -114,7 +114,7 @@ export default function RegisterPage() {
 
   const handleInputChange = (field) => (e:  React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.type === 'checkbox' ? e.target.checked : e.target.value
-    setFormData(prev = > ({
+    setFormData(prev => ({
       ...prev, _[field]:  value
     }))
     

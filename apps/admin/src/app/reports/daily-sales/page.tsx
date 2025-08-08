@@ -33,11 +33,11 @@ interface DailySalesFilters {
     data, _isLoading:  _isLoading, _error:  _error, _refetch:  _refetch, _exportToCsv:  _exportToCsv} = useDailySalesReport(filters)
 
   const handleFilterChange = (newFilters) => {
-    setFilters(prev = > ({ ...prev, _...newFilters }))
+    setFilters(prev => ({ ...prev, ...newFilters }))
   }
 
   const handleDateRangeChange = (startDate:  string, _endDate:  string) => {
-    setFilters(prev = > ({ ...prev, _startDate, _endDate }))
+    setFilters(prev => ({ ...prev, _startDate, _endDate }))
   }
 
   const handleRefresh =  () => {

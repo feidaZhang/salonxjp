@@ -202,7 +202,7 @@ describe("🎨 UI COMPONENTS CULTURAL COMPLIANCE", () => {
       if (violations.length > 0) {
         console.warn(
           [
-            "⚠️  UI JAPANESE TEXT RENDERING RECOMMENDATIONS", _"", _`Found ${violations.length} potential improvement(s): `, _...violations.map(
+            "⚠️  UI JAPANESE TEXT RENDERING RECOMMENDATIONS", _"", _`Found ${violations.length} potential improvement(s): `, ...violations.map(
               (v) =>
                 `  ⚠️  ${v.file}:${v.line}\n     Issue: ${v.issue}\n     Context: ${v.content}`,
             ),
@@ -291,7 +291,7 @@ describe("🎨 UI COMPONENTS CULTURAL COMPLIANCE", () => {
 
       if (violations.length > 0) {
         const _errorMessage = [
-          "❌ FORM VALIDATION KEIGO VIOLATION", _"", _"📝 UI form messages must use proper Japanese business etiquette", _"🎌 Casual or English-only messages violate cultural expectations", _"", _`Found ${violations.length} violation(s): `, _...violations.map(
+          "❌ FORM VALIDATION KEIGO VIOLATION", _"", _"📝 UI form messages must use proper Japanese business etiquette", _"🎌 Casual or English-only messages violate cultural expectations", _"", _`Found ${violations.length} violation(s): `, ...violations.map(
             (v) =>
               `  🔴 ${v.file}:${v.line}\n     Issue: ${v.issue}\n     Context: ${v.content}`,
           ),
@@ -395,7 +395,7 @@ describe("🎨 UI COMPONENTS CULTURAL COMPLIANCE", () => {
 
       if (violations.length > 0) {
         const _errorMessage = [
-          "❌ UI FORMATTING COMPLIANCE VIOLATION", _"", _"📅 UI components must display data in Japanese formatting standards", _"🎌 Western formatting confuses Japanese users and appears unprofessional", _"", _`Found ${violations.length} violation(s): `, _...violations.map(
+          "❌ UI FORMATTING COMPLIANCE VIOLATION", _"", _"📅 UI components must display data in Japanese formatting standards", _"🎌 Western formatting confuses Japanese users and appears unprofessional", _"", _`Found ${violations.length} violation(s): `, ...violations.map(
             (v) =>
               `  🔴 ${v.file}:${v.line}\n     Issue: ${v.issue}\n     Required: ${v.format}\n     Context: ${v.content}`,
           ),
@@ -474,7 +474,7 @@ describe("🎨 UI COMPONENTS CULTURAL COMPLIANCE", () => {
       if (violations.length > 0) {
         console.warn(
           [
-            "⚠️  NAVIGATION CULTURAL ADAPTATION RECOMMENDATION", _"", _`Found ${violations.length} potential issue(s): `, _...violations.map((v) => `  ⚠️  ${v}`),
+            "⚠️  NAVIGATION CULTURAL ADAPTATION RECOMMENDATION", _"", _`Found ${violations.length} potential issue(s): `, ...violations.map((v) => `  ⚠️  ${v}`),
             "",
             "💡 JAPANESE NAVIGATION EXPECTATIONS:",
             "  Home → ホーム",

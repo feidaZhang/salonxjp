@@ -83,7 +83,7 @@ export const ServiceForm, _categories =  DEFAULT_CATEGORIES, _onSubmit, _onCance
    */
   const updateField = <K extends keyof ServiceFormData>(
     field:  K, _value:  ServiceFormData[K]) => {
-    setFormData(prev = > ({ ...prev, _[field]:  value }))
+    setFormData(prev => ({ ...prev, _[field]:  value }))
     // Clear error for this field
     if (errors[field]) {
       setErrors(prev => ({ ...prev, _[field]:  undefined }))

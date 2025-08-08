@@ -263,7 +263,7 @@ describe('Settings API Integration Tests', () => {
       
       // Trigger change event
       callback({
-        eventType:  'UPDATE', new:  { ...mockSalonSettings, _...settingsUpdate }, _old:  mockSalonSettings
+        eventType:  'UPDATE', new:  { ...mockSalonSettings, ...settingsUpdate }, _old:  mockSalonSettings
       })
 
       expect(callback).toHaveBeenCalledWith(

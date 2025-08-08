@@ -34,7 +34,7 @@ interface ProvidersProps {
   queryClient?: QueryClient
   user?, _options:  CustomRenderOptions = {}
 ) {
-  const { queryClient, _user:  _mockUser, _...renderOptions:  _...renderOptions} = options
+  const { queryClient, _user:  _mockUser, ...renderOptions:  ...renderOptions} = options
   
   const _Wrapper = ({ children }) => (_<TestProviders queryClient={queryClient} user={mockUser}>{children}</TestProviders>
   )
@@ -42,7 +42,7 @@ interface ProvidersProps {
   const _queryClientInstance = queryClient || createTestQueryClient()
 
   return {
-    user:  userEvent.setup(), _queryClient:  queryClientInstance, _...render(ui, { wrapper:  Wrapper, _...renderOptions }), _}
+    user:  userEvent.setup(), _queryClient:  queryClientInstance, ...render(ui, { wrapper:  Wrapper, ...renderOptions }), _}
 }
 
 // Mock data generators for Japanese salon context

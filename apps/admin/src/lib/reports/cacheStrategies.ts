@@ -230,7 +230,7 @@ interface CacheMetrics {
    */
   private async processBackgroundRefresh(reportType:  string), _5)
       
-      await Promise.all(queries.map(queryKeyString = > {
+      await Promise.all(queries.map(queryKeyString => {
         const _queryKey , _type:  'active'
         })
       }))
@@ -330,7 +330,7 @@ let cacheManager, _queryFn:  () => Promise<unknown>,
   const baseOptions =  manager.setupStaleWhileRevalidate(queryKey, _queryFn, _reportType)
   
   return {
-    ...baseOptions, _...customOptions
+    ...baseOptions, ...customOptions
   }
 }
 

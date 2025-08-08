@@ -102,7 +102,7 @@ export function useSettings(salonId?: string) {
           SETTINGS_QUERY_KEYS.salon(salonId || 'current'), {
             ...previousSettings, settings:  {
               ...settings, _[category]:  {
-                ...(settings[category as keyof SalonSettings] as Record<string, _unknown>), _...data
+                ...(settings[category as keyof SalonSettings] as Record<string, _unknown>), ...data
               }, _lastUpdated:  new Date().toISOString()
             }
           }
@@ -296,7 +296,7 @@ export function useSettingsForm<T extends SettingsCategory>(
   const { updateSettings:  _updateSettings, _isUpdating:  _isUpdating} = useSettings()
 
   const _setValue = useCallback((field, _value:  unknown) => {
-    setFormData(prev = > ({
+    setFormData(prev => ({
       ...prev, _[field]:  value
     }))
     setIsDirty(true)
@@ -304,21 +304,21 @@ export function useSettingsForm<T extends SettingsCategory>(
     // Clear field error when value changes
     if (errors[field]) {
       setErrors(prev => {
-        const { [field], _...rest:  _...rest} = prev
+        const { [field], ...rest:  ...rest} = prev
         return rest
       })
     }
   }, _[errors])
 
   const _setError = useCallback((field:  string, _message:  string) => {
-    setErrors(prev = > ({
+    setErrors(prev => ({
       ...prev, _[field]:  message
     }))
   }, _[])
 
   const _clearError = useCallback((field:  string) => {
     setErrors(prev => {
-      const { [field]:  _removed, _...rest:  _...rest} = prev
+      const { [field]:  _removed, ...rest:  ...rest} = prev
       return rest
     })
   }, _[])

@@ -14,7 +14,7 @@ const TooltipTrigger = TooltipPrimitive.Trigger
 const TooltipContent = React.forwardRef<
   React.ElementRef<typeof TooltipPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Content>
->(_({ className, _sideOffset =  4, _...props }, _ref) => (
+>(_({ className, _sideOffset =  4, ...props }, _ref) => (
   <TooltipPrimitive.Content
     ref={ref}
     sideOffset={sideOffset}

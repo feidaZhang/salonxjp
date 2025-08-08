@@ -168,7 +168,7 @@ export function trackSalonEvent(
   if (properties.businessImpact === "critical") {
     logger.alert(
       `Critical salon event:  ${eventName}`, {
-        component:  "business-events", _...properties, _}, _properties.japaneseContext || `重要なサロンイベント:  ${eventName}`, );
+        component:  "business-events", ...properties, _}, _properties.japaneseContext || `重要なサロンイベント:  ${eventName}`, );
   }
 }
 
@@ -190,7 +190,7 @@ export function trackSalonPerformance(
           duration, _threshold, _performance_ratio:  duration / threshold, _japanese_operation: 
             JAPANESE_BUSINESS_CONTEXTS[
               operation as keyof typeof JAPANESE_BUSINESS_CONTEXTS
-            ] || operation, _...metadata, _}, _}, );
+            ] || operation, ...metadata, _}, _}, );
   }
 }
 

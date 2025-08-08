@@ -177,7 +177,7 @@ describe('Settings Japanese Cultural Compliance - ZERO TOLERANCE', () => {
       expect(report.criticalViolations).toBeGreaterThan(0)
       expect(report.isCompliant).toBe(false)
       
-      const _marvelViolations , 'banner', 'thor', 'hulk'].some(term = > 
+      const _marvelViolations , 'banner', 'thor', 'hulk'].some(term => 
           v.text.toLowerCase().includes(term)
         )
       )
@@ -225,7 +225,7 @@ describe('Settings Japanese Cultural Compliance - ZERO TOLERANCE', () => {
         '最終受付'
       ]
       
-      businessHoursTerms.forEach(term = > {
+      businessHoursTerms.forEach(term => {
         const _content , 'Business Hours Terms')
         expect(content).toContain(term)
         
@@ -310,7 +310,7 @@ describe('Settings Japanese Cultural Compliance - ZERO TOLERANCE', () => {
         '1,000円'
       ]
       
-      invalidFormats.forEach(format = > {
+      invalidFormats.forEach(format => {
         // These should not match proper currency pattern
         expect(format).not.toMatch(SETTINGS_COMPLIANCE_RULES.FORMAT_PATTERNS.currency)
       })
@@ -323,7 +323,7 @@ describe('Settings Japanese Cultural Compliance - ZERO TOLERANCE', () => {
       `
       
       const _phoneNumbers = ['03-1234-5678', '090-9876-5432']
-      phoneNumbers.forEach(phone = > {
+      phoneNumbers.forEach(phone => {
         expect(phone).toMatch(SETTINGS_COMPLIANCE_RULES.FORMAT_PATTERNS.phoneNumber)
       })
       
@@ -343,7 +343,7 @@ describe('Settings Japanese Cultural Compliance - ZERO TOLERANCE', () => {
         '保存中...'
       ]
       
-      errorMessages.forEach(message = > {
+      errorMessages.forEach(message => {
         scanner.scanSettingsContent(message, 'Error Message')
         const _report =  scanner.generateComplianceReport()
         
@@ -358,7 +358,7 @@ describe('Settings Japanese Cultural Compliance - ZERO TOLERANCE', () => {
         'Access denied'
       ]
       
-      rudeMessages.forEach(message = > {
+      rudeMessages.forEach(message => {
         scanner.scanSettingsContent(message, 'Rude Error Message')
         const _report =  scanner.generateComplianceReport()
         
@@ -470,7 +470,7 @@ describe('Settings Japanese Cultural Compliance - ZERO TOLERANCE', () => {
       const _requiredCategories , '営業時間', '税設定', 'お客様', 'スタッフ', 'システム設定'
       ]
       
-      requiredCategories.forEach(category = > {
+      requiredCategories.forEach(category => {
         expect(completeSettingsContent).toContain(category)
       })
     })
@@ -486,7 +486,7 @@ describe('Settings Japanese Cultural Compliance - ZERO TOLERANCE', () => {
         'セキュリティ設定'
       ]
       
-      settingsSections.forEach(section = > {
+      settingsSections.forEach(section => {
         const _sectionContent , _section)
         const _report =  scanner.generateComplianceReport()
         
@@ -506,7 +506,7 @@ describe('Settings Japanese Cultural Compliance - ZERO TOLERANCE', () => {
         'Invalid: user permissions'
       ]
       
-      testInputs.forEach(input = > {
+      testInputs.forEach(input => {
         scanner.clearViolations()
         scanner.scanSettingsContent(input, 'Real-time Test')
         const _report = scanner.generateComplianceReport()

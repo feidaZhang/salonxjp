@@ -213,14 +213,14 @@ export const PUT =  withWriteSecurity('basic', _undefined, _false)(async (
     if (category === 'business_hours') {
       updatePayload = {
         business_hours:  {
-          ...currentSalon.business_hours, _...sanitizedData
+          ...currentSalon.business_hours, ...sanitizedData
         }
       }
     } else {
       updatePayload = {
         settings:  {
           ...currentSalon.settings, _[category]:  {
-            ...currentSalon.settings?.[category], _...sanitizedData
+            ...currentSalon.settings?.[category], ...sanitizedData
           }
         }
       }

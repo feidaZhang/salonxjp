@@ -73,7 +73,7 @@ export function StaffForm({
     setFormState({ isSubmitting:  true, _error:  null, _success:  false })
 
     try {
-      let result, _...data
+      let result, ...data
         })
       } else {
         throw new Error('編集モードではスタッフ情報が必要です')
@@ -102,7 +102,7 @@ export function StaffForm({
 
   // Clear form state messages
   const clearMessages =  () => {
-    setFormState(prev = > ({ ...prev, _error:  null, _success:  false }))
+    setFormState(prev => ({ ...prev, _error:  null, _success:  false }))
   }
 
   const isEditing = mode === 'edit'

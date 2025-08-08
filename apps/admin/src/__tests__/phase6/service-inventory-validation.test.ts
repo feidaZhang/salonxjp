@@ -37,10 +37,10 @@ interface ServiceListItem {
 /**
  * Mock data generators
  */
-const _createMockService = (overrides?: Partial<ServiceListItem>), _name:  'カット', _nameKana:  'カット', _categoryName:  'ヘアケア', _formattedPrice:  '¥3, _300 (税込)', _formattedDuration:  '45分', _price:  3000, _durationMinutes:  45, _isActive:  true, _isPopular:  true, _displayOrder:  1, _...overrides
+const _createMockService = (overrides?: Partial<ServiceListItem>), _name:  'カット', _nameKana:  'カット', _categoryName:  'ヘアケア', _formattedPrice:  '¥3, _300 (税込)', _formattedDuration:  '45分', _price:  3000, _durationMinutes:  45, _isActive:  true, _isPopular:  true, _displayOrder:  1, ...overrides
 })
 
-const _createMockInventoryItem = (overrides?: Partial<InventoryItem>), _name:  'プレミアム シャンプー', _nameKana:  'プレミアム シャンプー', _sku:  'SH-001', _category:  'シャンプー', _currentStock:  25, _minimumStock:  10, _maximumStock:  50, _costPrice:  2000, _retailPrice:  3500, _supplier:  'ビューティーサプライ株式会社', _lastRestocked:  '2024年1月10日', _stockStatus:  'normal', _barcode:  '4901234567890', _...overrides
+const _createMockInventoryItem = (overrides?: Partial<InventoryItem>), _name:  'プレミアム シャンプー', _nameKana:  'プレミアム シャンプー', _sku:  'SH-001', _category:  'シャンプー', _currentStock:  25, _minimumStock:  10, _maximumStock:  50, _costPrice:  2000, _retailPrice:  3500, _supplier:  'ビューティーサプライ株式会社', _lastRestocked:  '2024年1月10日', _stockStatus:  'normal', _barcode:  '4901234567890', ...overrides
 })
 
 /**
@@ -179,7 +179,7 @@ describe('BSM Service Management Business Logic Validation', () => {
       
       // Simulate bulk deactivation
       const _bulkDeactivate = (serviceIds) => {
-        return services.map(service = > 
+        return services.map(service => 
           serviceIds.includes(service.id) 
             ? { ...service, _isActive:  false }
             , 'serv-2'])
@@ -231,7 +231,7 @@ describe('BSM Service Management Business Logic Validation', () => {
         '2時間15分'
       ]
       
-      validDurations.forEach(duration = > {
+      validDurations.forEach(duration => {
         expect(validateDurationFormat(duration)).toBe(true)
       })
     })
@@ -452,7 +452,7 @@ describe('Phase 6 Japanese Cultural Compliance Validation', () => {
         '申し訳ございません'
       ]
       
-      businessTerms.forEach(term = > {
+      businessTerms.forEach(term => {
         const _compliance , () => {
     it('should use proper Japanese date format', () => {
       const _validDates = [
@@ -461,7 +461,7 @@ describe('Phase 6 Japanese Cultural Compliance Validation', () => {
         '2023年6月5日'
       ]
       
-      validDates.forEach(date = > {
+      validDates.forEach(date => {
         expect(validateJapaneseDateFormat(date)).toBe(true)
       })
     })
@@ -473,7 +473,7 @@ describe('Phase 6 Japanese Cultural Compliance Validation', () => {
         '10-01-2024'
       ]
       
-      invalidDates.forEach(date = > {
+      invalidDates.forEach(date => {
         expect(validateJapaneseDateFormat(date)).toBe(false)
       })
     })

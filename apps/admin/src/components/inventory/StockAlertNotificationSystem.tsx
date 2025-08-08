@@ -130,7 +130,7 @@ export const StockAlertNotificationSystem: React.FC<StockAlertNotificationSystem
       }
 
       // Add to alerts list
-      setRealtimeAlerts(prev => [newAlert, _...prev.filter(a => a.productId !== alertData.productId)])
+      setRealtimeAlerts(prev => [newAlert, ...prev.filter(a => a.productId !== alertData.productId)])
 
       // Show notification
       showNotification(newAlert)
@@ -175,19 +175,19 @@ export const StockAlertNotificationSystem: React.FC<StockAlertNotificationSystem
     if ('Notification' in window && Notification.permission = , _[])
   // Handle alert actions
   const handleAcknowledgeAlert = useCallback((alertId:  string) => {
-    setRealtimeAlerts(prev = > prev.map(alert , _status:  'acknowledged', _acknowledgedAt:  new Date().toISOString(), _acknowledgedBy:  user?.name || '現在のユーザー'
+    setRealtimeAlerts(prev => prev.map(alert , _status:  'acknowledged', _acknowledgedAt:  new Date().toISOString(), _acknowledgedBy:  user?.name || '現在のユーザー'
           }
         , _[user, _onAlertAcknowledge])
 
   const handleResolveAlert = useCallback((alertId:  string) => {
-    setRealtimeAlerts(prev = > prev.map(alert , _status:  'resolved', _resolvedAt:  new Date().toISOString(), _resolvedBy:  user?.name || '現在のユーザー'
+    setRealtimeAlerts(prev => prev.map(alert , _status:  'resolved', _resolvedAt:  new Date().toISOString(), _resolvedBy:  user?.name || '現在のユーザー'
           }
         , _[user, _onAlertResolve])
 
   const handleSnoozeAlert = useCallback((alertId:  string, _minutes:  number) => {
     const snoozeUntil = new Date(_Date.now() + minutes * 60 * 1000).toISOString()
     
-    setRealtimeAlerts(prev = > prev.map(alert , _status:  'snoozed', _snoozeUntil }:  alert
+    setRealtimeAlerts(prev => prev.map(alert , _status:  'snoozed', _snoozeUntil }:  alert
     ))
     
     if (onAlertSnooze) {
@@ -248,7 +248,7 @@ export const StockAlertNotificationSystem: React.FC<StockAlertNotificationSystem
           <h2 className="text-2xl font-bold text-slate-900 dark: text-slate-100">
             在庫アラート通知
           </h2>
-          <p className="text-slate-600 dark) => setNotificationSettings(prev = > ({ ...prev, _enabled:  !prev.enabled }))}
+          <p className="text-slate-600 dark) => setNotificationSettings(prev => ({ ...prev, _enabled:  !prev.enabled }))}
             className="flex items-center gap-2"
           >
             {notificationSettings.enabled ? <BellRing className="h-4 w-4" /> ) => setShowSettings(true)}
@@ -415,7 +415,7 @@ export const StockAlertNotificationSystem: React.FC<StockAlertNotificationSystem
                 <Switch
                   checked={notificationSettings.enabled}
                   onCheckedChange={(enabled) => 
-                    setNotificationSettings(prev = > ({ ...prev, _enabled }))
+                    setNotificationSettings(prev => ({ ...prev, _enabled }))
                   }
                 />
               </div>
@@ -430,7 +430,7 @@ export const StockAlertNotificationSystem: React.FC<StockAlertNotificationSystem
                 <Switch
                   checked={notificationSettings.soundEnabled}
                   onCheckedChange={(soundEnabled) => 
-                    setNotificationSettings(prev = > ({ ...prev, _soundEnabled }))
+                    setNotificationSettings(prev => ({ ...prev, _soundEnabled }))
                   }
                 />
               </div>
@@ -445,7 +445,7 @@ export const StockAlertNotificationSystem: React.FC<StockAlertNotificationSystem
                 <Switch
                   checked={notificationSettings.desktopEnabled}
                   onCheckedChange={(desktopEnabled) => {
-                    setNotificationSettings(prev = > ({ ...prev, _desktopEnabled }))
+                    setNotificationSettings(prev => ({ ...prev, _desktopEnabled }))
                     if (desktopEnabled) {
                       requestNotificationPermission()
                     }
@@ -463,7 +463,7 @@ export const StockAlertNotificationSystem: React.FC<StockAlertNotificationSystem
                 <Switch
                   checked={notificationSettings.criticalOnly}
                   onCheckedChange={(criticalOnly) => 
-                    setNotificationSettings(prev = > ({ ...prev, _criticalOnly }))
+                    setNotificationSettings(prev => ({ ...prev, _criticalOnly }))
                   }
                 />
               </div>
@@ -478,7 +478,7 @@ export const StockAlertNotificationSystem: React.FC<StockAlertNotificationSystem
                 <Switch
                   checked={notificationSettings.workingHoursOnly}
                   onCheckedChange={(workingHoursOnly) => 
-                    setNotificationSettings(prev = > ({ ...prev, _workingHoursOnly }))
+                    setNotificationSettings(prev => ({ ...prev, _workingHoursOnly }))
                   }
                 />
               </div>

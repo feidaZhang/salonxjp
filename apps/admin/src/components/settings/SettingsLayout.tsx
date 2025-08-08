@@ -92,7 +92,7 @@ export const SettingsLayout: React.FC<SettingsLayoutProps> = ({
       </div>
 
       {/* Page Content */}
-      <div className="max-w-7xl mx-auto px-4 sm: px-6 lg, _...props }) => {
+      <div className="max-w-7xl mx-auto px-4 sm: px-6 lg, ...props }) => {
   const statusColors = {
     connected: 'text-green-600 dark:text-green-400',
     disconnected: 'text-slate-600 dark:text-slate-400',
@@ -110,7 +110,7 @@ export const SettingsLayout: React.FC<SettingsLayoutProps> = ({
       description={
         connectionStatus 
           ? `${props.description} - ステータス:  ${statusLabels[connectionStatus]}`
-          , _...props }) => {
+          , ...props }) => {
   return (
     <SettingsLayout
       {...props}

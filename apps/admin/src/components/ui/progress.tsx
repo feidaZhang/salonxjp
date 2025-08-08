@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils"
 const Progress = React.forwardRef<
   React.ElementRef<typeof ProgressPrimitive.Root>,
   React.ComponentPropsWithoutRef<typeof ProgressPrimitive.Root>
->(_({ className, _value, _...props }, _ref) => (
+>(_({ className, _value, ...props }, _ref) => (
   <ProgressPrimitive.Root
     ref={ref}
     className={cn(

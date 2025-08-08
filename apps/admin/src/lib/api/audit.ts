@@ -56,7 +56,7 @@ export interface AuditQueryOptions {
  * @param entry - Audit log entry data
  * @returns Promise<boolean> - Success status
  */
-export async function _logAuditTrail(entry:  AuditLogEntry), _unknown> | null = > {
+export async function _logAuditTrail(entry:  AuditLogEntry), _unknown> | null => {
       if (data , _(key, value) => {
           if (typeof value === 'function') return '[Function]'
           if (typeof value === 'symbol') return '[Symbol]'
@@ -219,7 +219,7 @@ export async function _queryAuditLogs(options:  AuditQueryOptions = {}) {
       }, changes:  {
         oldValue, _newValue:  log.new_data, _hasChanges:  log.old_data !== null || log.new_data !== null
       }, metadata:  {
-        ipAddress, _userAgent:  log.user_agent || '不明', _...((log.metadata as Record<string, _unknown>) || {})
+        ipAddress, _userAgent:  log.user_agent || '不明', ...((log.metadata as Record<string, _unknown>) || {})
       }
     }))
 

@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils"
 
 const labelVariants = cva(_"text-sm font-medium leading-none peer-disabled: cursor-not-allowed peer-disabled, _React.ComponentPropsWithoutRef<typeof LabelPrimitive.Root> &
     VariantProps<typeof labelVariants>
->(({ className, _...props }, _ref) => (
+>(({ className, ...props }, _ref) => (
   <LabelPrimitive.Root
     ref={ref}
     className={cn(labelVariants(), className)}

@@ -91,7 +91,7 @@ describe("Japanese Personal Information Protection Act Compliance", () => {
         });
 
         return Promise.resolve({
-          data:  { id, _...data }, _error:  null, _});
+          data:  { id, ...data }, _error:  null, _});
       }), _select:  jest.fn().mockReturnThis(), _});
 
     const { req: req } = createMocks({
@@ -599,7 +599,7 @@ describe("Data Breach Detection and Response", () => {
           }
 
           return Promise.resolve({
-            data:  { id, _...data }, _error:  null, _});
+            data:  { id, ...data }, _error:  null, _});
         }), _});
 
       // Add risk assessment

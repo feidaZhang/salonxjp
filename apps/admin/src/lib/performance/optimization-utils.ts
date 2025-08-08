@@ -26,7 +26,7 @@ export function deepCompareProps<T extends Record<string, unknown>>(prevProps:  
   prevProps:  T, _nextProps:  T
 )) => any>(callback:  T
 )) => {
-    return callbackRef.current(_...args)
+    return callbackRef.current(...args)
   }, _[]) as T
 }
 
@@ -157,7 +157,7 @@ export function useDebounce<T extends (...args:  unknown[]) => void>(callback:  
     }
     
     timeoutRef.current =  setTimeout(() => {
-      callback(_...args)
+      callback(...args)
     }, _delay)
   }, _[callback, _delay]) as T
 }
