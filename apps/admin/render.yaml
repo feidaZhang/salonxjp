@@ -1,0 +1,321 @@
+# SalonXJP Admin Portal - Render.com Production Deployment Configuration
+# Enterprise-grade deployment with auto-scaling, monitoring, and 99.9% uptime target
+# Zero-downtime deployment with health checks and rollback capability
+
+services:
+  - type: web
+    name: salonx-admin-production
+    region: oregon # US West for optimal performance
+    plan: standard # Optimized for production workloads
+    runtime: node
+    buildCommand: npm run build
+    startCommand: npm start
+    
+    # Repository Configuration
+    repo: https://github.com/yourusername/salonx-admin # Replace with actual repo
+    branch: main
+    rootDir: apps/admin
+    
+    # Environment Configuration
+    envVars:
+      # Required Production Variables
+      - key: NODE_ENV
+        value: production
+      - key: NEXT_PUBLIC_APP_VERSION
+        sync: false # Set manually in Render dashboard
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        sync: false # Set manually from Supabase dashboard
+      - key: NEXT_PUBLIC_SUPABASE_ANON_KEY
+        sync: false # Set manually from Supabase dashboard
+      
+      # Japanese Cultural Compliance
+      - key: NEXT_PUBLIC_JAPANESE_LOCALE
+        value: ja-JP
+      - key: NEXT_PUBLIC_TIMEZONE
+        value: Asia/Tokyo
+      
+      # Performance Optimization
+      - key: NEXT_PUBLIC_PERFORMANCE_MONITORING
+        value: true
+      - key: NEXT_TELEMETRY_DISABLED
+        value: 1 # Disable Next.js telemetry for privacy
+      
+      # Security Configuration
+      - key: NEXT_PUBLIC_AUTH_BYPASS
+        value: false # Never bypass auth in production
+      
+      # Render-specific optimizations
+      - key: PORT
+        value: 10000
+      - key: HOST
+        value: 0.0.0.0
+        
+    # Auto-scaling Configuration
+    autoDeploy: true
+    scaling:
+      minInstances: 2 # Always have at least 2 instances for high availability
+      maxInstances: 10 # Scale up to 10 instances under load
+      targetCPUPercent: 70 # Scale when CPU usage exceeds 70%
+      targetMemoryPercent: 80 # Scale when memory usage exceeds 80%
+    
+    # Health Check Configuration
+    healthCheckPath: /api/health
+    
+    # Build Configuration
+    buildFilter:
+      paths:
+        - apps/admin/**
+        - packages/shared-types/**
+        - packages/supabase-client/**
+        - packages/ui-theme/**
+        - packages/japanese-compliance/**
+      ignoredPaths:
+        - apps/tablet/**
+        - docs/**
+        - README.md
+        - "*.md"
+    
+    # Custom Headers for Security and Performance
+    headers:
+      - path: /*
+        headers:
+          X-Frame-Options: DENY
+          X-Content-Type-Options: nosniff
+          X-XSS-Protection: "1; mode=block"
+          Referrer-Policy: strict-origin-when-cross-origin
+          Strict-Transport-Security: "max-age=31536000; includeSubDomains; preload"
+          Permissions-Policy: "camera=(), microphone=(), geolocation=()"
+          Content-Security-Policy: "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co"
+      
+      # Cache Control for Static Assets
+      - path: /_next/static/*
+        headers:
+          Cache-Control: "public, max-age=31536000, immutable"
+      
+      - path: /static/*
+        headers:
+          Cache-Control: "public, max-age=31536000, immutable"
+      
+      # API response headers
+      - path: /api/*
+        headers:
+          Cache-Control: "no-cache, no-store, must-revalidate"
+          X-API-Version: "1.0"
+          X-Cultural-Compliance: "ja-JP-salon"
+
+    # Resource Configuration
+    disk:
+      name: salonx-admin-disk
+      size: 2GB
+      mountPath: /tmp
+    
+    # Pre-deploy Script
+    preDeployCommand: |
+      echo "🚀 Starting SalonXJP Admin Portal deployment..."
+      npm ci --only=production
+      npm run type-check
+      echo "✅ Pre-deployment validation complete"
+    
+    # Post-deploy Verification
+    postDeployCommand: |
+      echo "🔍 Post-deployment health verification..."
+      curl -f $RENDER_EXTERNAL_URL/api/health/ready || exit 1
+      echo "✅ Deployment verification complete"
+
+  # Redis Cache Service for Performance (Optional)
+  - type: redis
+    name: salonx-cache
+    region: oregon
+    plan: starter # Upgrade to standard for production
+    maxmemoryPolicy: allkeys-lru
+    
+    # Cache configuration optimized for salon data
+    envVars:
+      - key: REDIS_MAX_MEMORY
+        value: 256mb
+      - key: REDIS_TIMEOUT
+        value: 300
+
+# Database Configuration (External Supabase)
+# Note: Database is hosted on Supabase Cloud, not on Render
+
+# Global Configuration
+databases: [] # Using external Supabase database
+
+# Notification Configuration
+notifications:
+  - type: email
+    emails:
+      - admin@salonxjp.com # Replace with actual admin email
+    events:
+      - deploy-succeeded
+      - deploy-failed
+      - service-suspended
+      - auto-scale-up
+      - auto-scale-down
+
+# Custom Domain Configuration (Optional)
+# domains:
+#   - name: admin.salonxjp.com
+#     type: apex
+#   - name: www.admin.salonxjp.com
+#     type: redirect
+#     redirectTo: admin.salonxjp.com
+
+# Monitoring and Logging
+logging:
+  level: info
+  format: json
+  retention: 7 # days
+  
+# Backup Configuration
+backups: [] # Application is stateless, data is in Supabase
+
+# Security Configuration
+security:
+  allowedIPs: [] # Open to public, protected by application-level auth
+  
+# Performance Targets
+performance:
+  targets:
+    - metric: response_time_p95
+      value: 800ms # 95th percentile response time under 800ms
+    - metric: availability
+      value: 99.9% # 99.9% uptime target
+    - metric: error_rate
+      value: 0.1% # Less than 0.1% error rate
+
+# Deployment Strategy
+deployment:
+  strategy: rolling # Rolling deployment for zero downtime
+  maxUnavailable: 0 # No downtime allowed
+  maxSurge: 1 # Add 1 extra instance during deployment
+  
+# Feature Flags
+features:
+  - name: performance_monitoring
+    enabled: true
+  - name: japanese_compliance_strict
+    enabled: true
+  - name: auto_scaling
+    enabled: true
+  - name: health_check_detailed
+    enabled: true
+
+# Cost Optimization
+costOptimization:
+  hibernate: false # Never hibernate production service
+  autoSuspend: false # Never auto-suspend
+  
+# Custom Build Configuration
+build:
+  commands:
+    # Install dependencies
+    - npm ci --only=production --no-audit
+    
+    # Validate environment
+    - node -e "console.log('🔍 Environment validation...'); require('./src/lib/environment-validation').validateEnvironmentVariables()"
+    
+    # Type checking
+    - npm run type-check
+    
+    # Build application
+    - npm run build
+    
+    # Post-build validation
+    - node -e "console.log('✅ Build validation complete')"
+
+# Runtime Configuration
+runtime:
+  # Node.js optimizations for production
+  nodeOptions:
+    - --max-old-space-size=2048
+    - --optimize-for-size
+    - --gc-interval=100
+  
+  # Environment optimizations
+  environment:
+    NODE_OPTIONS: "--max-old-space-size=2048 --optimize-for-size"
+    UV_THREADPOOL_SIZE: 32
+    
+# Health Check Configuration (Detailed)
+healthCheck:
+  path: /api/health
+  interval: 30s # Check every 30 seconds
+  timeout: 10s # 10 second timeout
+  retries: 3 # Retry 3 times before marking unhealthy
+  startPeriod: 60s # Wait 60 seconds after start before checking
+  
+  # Custom health check endpoints
+  additionalChecks:
+    - path: /api/health/live
+      description: "Liveness probe"
+    - path: /api/health/ready
+      description: "Readiness probe"
+    - path: /api/health/detailed
+      description: "Detailed health check"
+
+# Scaling Policies
+scaling:
+  policies:
+    - name: cpu_scale_up
+      metric: cpu_usage
+      threshold: 70
+      action: scale_up
+      cooldown: 300s
+    
+    - name: memory_scale_up
+      metric: memory_usage
+      threshold: 80
+      action: scale_up
+      cooldown: 300s
+    
+    - name: response_time_scale_up
+      metric: response_time_p95
+      threshold: 1000ms
+      action: scale_up
+      cooldown: 180s
+    
+    - name: scale_down
+      metric: cpu_usage
+      threshold: 30
+      action: scale_down
+      cooldown: 600s # Longer cooldown for scale down
+
+# Alerting Configuration
+alerts:
+  - name: high_error_rate
+    condition: error_rate > 1%
+    duration: 5m
+    severity: critical
+    
+  - name: high_response_time
+    condition: response_time_p95 > 2s
+    duration: 3m
+    severity: warning
+    
+  - name: low_availability
+    condition: availability < 99.5%
+    duration: 1m
+    severity: critical
+    
+  - name: deployment_failed
+    condition: deployment_status == "failed"
+    duration: immediate
+    severity: critical
+
+# Documentation Links
+documentation:
+  deployment: "https://docs.salonxjp.com/deployment"
+  monitoring: "https://docs.salonxjp.com/monitoring"
+  troubleshooting: "https://docs.salonxjp.com/troubleshooting"
+  
+# Support Contacts
+support:
+  primary: "devops@salonxjp.com"
+  secondary: "admin@salonxjp.com"
+  
+# Version Information
+version: "1.0.0"
+lastUpdated: "2024-12-16"
+maintainedBy: "SalonXJP DevOps Team"

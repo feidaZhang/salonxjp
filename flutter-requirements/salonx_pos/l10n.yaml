@@ -1,0 +1,13 @@
+arb-dir: lib/l10n
+template-arb-file: app_en.arb
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+output-dir: lib/generated/l10n
+header-insertion-file: lib/l10n/header.txt
+synthetic-package: false
+nullable-getter: false
+format: false
+use-deferred-loading: false
+gen-inputs-and-outputs-list: false
+required-resource-attributes: []
+preferred-supported-locales: [ "ja" ]

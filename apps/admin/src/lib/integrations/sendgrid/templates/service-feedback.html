@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>サービスアンケートのお願い</title>
+    <style>
+        /* Japanese email design with cultural compliance - Feedback Template */
+        body {
+            font-family: 'Hiragino Kaku Gothic Pro', 'ヒラギノ角ゴ Pro W3', 'Meiryo', 'メイリオ', sans-serif;
+            line-height: 1.7;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+        }
+        
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+            color: #ffffff;
+            padding: 35px 40px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+        
+        .feedback-badge {
+            background-color: #ffffff;
+            color: #9b59b6;
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            display: inline-block;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .greeting {
+            font-size: 16px;
+            margin-bottom: 25px;
+            color: #555;
+        }
+        
+        .customer-name {
+            font-weight: bold;
+            color: #333;
+            font-size: 18px;
+        }
+        
+        .thank-you-section {
+            background: linear-gradient(135deg, #f8f5ff 0%, #f0e6ff 100%);
+            border-left: 4px solid #9b59b6;
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 0 12px 12px 0;
+            text-align: center;
+        }
+        
+        .thank-you-section h2 {
+            margin: 0 0 20px 0;
+            color: #7b1fa2;
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .service-summary {
+            background-color: #ffffff;
+            border: 1px solid #e1bee7;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .service-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #f5f5f5;
+        }
+        
+        .service-item:last-child {
+            border-bottom: none;
+        }
+        
+        .service-name {
+            font-weight: 500;
+            color: #4a4a4a;
+        }
+        
+        .service-date {
+            color: #9b59b6;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .feedback-request {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            border-left: 4px solid #ff9800;
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 0 12px 12px 0;
+        }
+        
+        .feedback-request h3 {
+            margin: 0 0 20px 0;
+            color: #ef6c00;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .feedback-questions {
+            margin: 25px 0;
+        }
+        
+        .question-category {
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .question-category h4 {
+            margin: 0 0 15px 0;
+            color: #9b59b6;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .question-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .question-list li {
+            padding: 8px 0;
+            color: #666;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .question-list li:before {
+            content: "・";
+            color: #9b59b6;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        
+        .rating-section {
+            background-color: #e8f5e8;
+            border-left: 4px solid #4caf50;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 0 12px 12px 0;
+            text-align: center;
+        }
+        
+        .rating-section h3 {
+            margin: 0 0 20px 0;
+            color: #2e7d32;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .rating-scale {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .rating-option {
+            background-color: #ffffff;
+            border: 2px solid #4caf50;
+            color: #2e7d32;
+            padding: 10px 15px;
+            border-radius: 25px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        .rating-option:hover {
+            background-color: #4caf50;
+            color: #ffffff;
+            transform: scale(1.05);
+        }
+        
+        .survey-button {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+            color: white;
+            text-decoration: none;
+            padding: 18px 40px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 16px;
+            display: inline-block;
+            margin: 25px 0;
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .survey-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+        }
+        
+        .incentive-section {
+            background: linear-gradient(135deg, #e1f5fe 0%, #b3e5fc 100%);
+            border: 1px solid #4fc3f7;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .incentive-section h3 {
+            margin: 0 0 15px 0;
+            color: #0277bd;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .incentive-details {
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        
+        .reward-amount {
+            font-size: 24px;
+            font-weight: 700;
+            color: #d32f2f;
+            margin: 10px 0;
+        }
+        
+        .time-limit {
+            background-color: #ffebee;
+            border-left: 4px solid #f44336;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .time-limit h3 {
+            margin: 0 0 10px 0;
+            color: #d32f2f;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .countdown-timer {
+            font-size: 20px;
+            font-weight: 700;
+            color: #d32f2f;
+            text-align: center;
+            margin: 15px 0;
+        }
+        
+        .alternative-feedback {
+            background-color: #f5f5f5;
+            border-radius: 8px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+        
+        .alternative-feedback h3 {
+            margin: 0 0 15px 0;
+            color: #666;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .contact-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .contact-option {
+            background-color: #ffffff;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .contact-option h4 {
+            margin: 0 0 8px 0;
+            color: #9b59b6;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .footer {
+            background-color: #f8f9fa;
+            padding: 30px 40px;
+            text-align: center;
+            border-top: 1px solid #e9ecef;
+        }
+        
+        .footer-message {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .salon-commitment {
+            background-color: #ffffff;
+            border: 1px solid #9b59b6;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            color: #7b1fa2;
+        }
+        
+        .unsubscribe-section {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #e9ecef;
+            font-size: 12px;
+            color: #999;
+        }
+        
+        .unsubscribe-link {
+            color: #9b59b6;
+            text-decoration: none;
+        }
+        
+        .unsubscribe-link:hover {
+            text-decoration: underline;
+        }
+        
+        /* Responsive design for mobile */
+        @media only screen and (max-width: 600px) {
+            .header, .content, .footer {
+                padding: 25px 20px;
+            }
+            
+            .thank-you-section, .feedback-request, .rating-section, .incentive-section {
+                padding: 20px;
+            }
+            
+            .contact-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .rating-scale {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .survey-button {
+                padding: 15px 30px;
+                font-size: 14px;
+            }
+            
+            .header h1 {
+                font-size: 20px;
+            }
+        }
+        
+        /* Japanese typography improvements */
+        .jp-large {
+            font-size: 18px;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+        }
+        
+        /* Hover animations */
+        .question-category:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(155, 89, 182, 0.1);
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="feedback-badge">アンケート</div>
+            <h1>サービスアンケートのお願い</h1>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="content">
+            <!-- Greeting -->
+            <div class="greeting">
+                <span class="customer-name">{{customerName}} 様</span><br>
+                この度は {{salonName}} をご利用いただき、<br>
+                誠にありがとうございました。
+            </div>
+            
+            <!-- Thank You Section -->
+            <div class="thank-you-section">
+                <h2>心より感謝申し上げます</h2>
+                <p style="margin: 0; font-size: 16px; color: #7b1fa2; line-height: 1.7;">
+                    {{customerName}} 様にご満足いただけるサービスを<br>
+                    提供させていただけましたことを、<br>
+                    スタッフ一同大変嬉しく思っております。
+                </p>
+                
+                <div class="service-summary">
+                    <div class="service-item">
+                        <span class="service-name">ご利用サービス:</span>
+                        <span class="service-date">{{serviceNames}}</span>
+                    </div>
+                    
+                    <div class="service-item">
+                        <span class="service-name">ご利用日:</span>
+                        <span class="service-date">{{appointmentDate}}</span>
+                    </div>
+                    
+                    <div class="service-item">
+                        <span class="service-name">サロン名:</span>
+                        <span class="service-date">{{salonName}}</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Feedback Request -->
+            <div class="feedback-request">
+                <h3>ご感想をお聞かせください</h3>
+                <p style="margin: 0 0 20px 0; font-size: 15px; color: #e65100; line-height: 1.7;">
+                    より良いサービスを提供するため、<br>
+                    {{customerName}} 様のご感想やご意見を<br>
+                    お聞かせいただけますでしょうか。
+                </p>
+                
+                <div class="feedback-questions">
+                    <div class="question-category">
+                        <h4>🏪 サロンの雰囲気について</h4>
+                        <ul class="question-list">
+                            <li>清潔感や快適性はいかがでしたか？</li>
+                            <li>リラックスしてお過ごしいただけましたか？</li>
+                            <li>設備や内装についてのご感想は？</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="question-category">
+                        <h4>👥 スタッフのサービスについて</h4>
+                        <ul class="question-list">
+                            <li>接客態度やマナーはいかがでしたか？</li>
+                            <li>技術力やアドバイスは満足いただけましたか？</li>
+                            <li>コミュニケーションは適切でしたか？</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="question-category">
+                        <h4>✨ 施術・サービス内容について</h4>
+                        <ul class="question-list">
+                            <li>仕上がりにご満足いただけましたか？</li>
+                            <li>所要時間は適切でしたか？</li>
+                            <li>料金に対する満足度はいかがですか？</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Rating Section -->
+            <div class="rating-section">
+                <h3>総合満足度</h3>
+                <p style="margin: 0 0 15px 0; font-size: 14px; color: #2e7d32;">
+                    今回のご利用について、総合的にはいかがでしたか？
+                </p>
+                
+                <div class="rating-scale">
+                    <a href="#" class="rating-option">非常に満足</a>
+                    <a href="#" class="rating-option">満足</a>
+                    <a href="#" class="rating-option">普通</a>
+                    <a href="#" class="rating-option">不満</a>
+                    <a href="#" class="rating-option">非常に不満</a>
+                </div>
+            </div>
+            
+            <!-- Survey Button -->
+            <div style="text-align: center; margin: 35px 0;">
+                <a href="#" class="survey-button">
+                    📝 アンケートに回答する
+                </a>
+                <p style="margin: 15px 0 0 0; font-size: 13px; color: #666;">
+                    回答時間は約3分です
+                </p>
+            </div>
+            
+            <!-- Incentive Section -->
+            <div class="incentive-section">
+                <h3>🎁 アンケート回答特典</h3>
+                <div class="incentive-details">
+                    <p style="margin: 0 0 10px 0; font-size: 15px; color: #0277bd;">
+                        アンケートにご協力いただいたお客様には
+                    </p>
+                    <div class="reward-amount">次回ご利用時 500円OFF</div>
+                    <p style="margin: 10px 0 0 0; font-size: 14px; color: #666;">
+                        クーポンコードをメールでお送りいたします
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Time Limit -->
+            <div class="time-limit">
+                <h3>⏰ 回答期限について</h3>
+                <p style="margin: 0 0 10px 0; font-size: 14px; color: #d32f2f;">
+                    アンケートの回答期限は、このメール送信から
+                </p>
+                <div class="countdown-timer">7日間</div>
+                <p style="margin: 10px 0 0 0; font-size: 13px; color: #d32f2f;">
+                    お忙しい中恐縮ですが、お早めのご回答をお願いいたします
+                </p>
+            </div>
+            
+            <!-- Alternative Feedback -->
+            <div class="alternative-feedback">
+                <h3>その他のお問い合わせ方法</h3>
+                <p style="margin: 0 0 15px 0; font-size: 14px; color: #666;">
+                    アンケート以外にも、以下の方法でご意見をお寄せいただけます
+                </p>
+                
+                <div class="contact-options">
+                    <div class="contact-option">
+                        <h4>お電話</h4>
+                        <div style="font-size: 12px; color: #666;">直接お話をお聞かせください</div>
+                    </div>
+                    
+                    <div class="contact-option">
+                        <h4>ご来店時</h4>
+                        <div style="font-size: 12px; color: #666;">次回ご来店時にお気軽に</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Important Notes -->
+            <div style="background-color: #fff8e1; border: 1px solid #ffcc02; border-radius: 8px; padding: 20px; margin: 25px 0;">
+                <h3 style="margin: 0 0 15px 0; color: #f57f17; font-size: 16px;">アンケートについて</h3>
+                <ul style="margin: 10px 0; padding-left: 20px; color: #e65100; font-size: 13px; line-height: 1.6;">
+                    <li>いただいたご意見は、サービス改善のために活用させていただきます</li>
+                    <li>個人情報は適切に管理し、他の目的では使用いたしません</li>
+                    <li>匿名でのご回答も可能です</li>
+                    <li>ご不明な点がございましたら、お気軽にお問い合わせください</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-message">
+                {{customerName}} 様の貴重なご意見は、<br>
+                私たちにとって何よりも大切な財産です。<br><br>
+                今後もより良いサービスを提供できるよう、<br>
+                スタッフ一同努力してまいります。
+            </div>
+            
+            <div class="salon-commitment">
+                <strong>{{salonName}} の約束</strong><br>
+                お客様お一人おひとりのご意見を真摯に受け止め、<br>
+                常にサービス向上に努めてまいります。<br>
+                今後ともよろしくお願いいたします。
+            </div>
+            
+            <!-- Unsubscribe Section -->
+            <div class="unsubscribe-section">
+                <p style="margin: 0 0 10px 0;">
+                    アンケートメールの配信停止をご希望の場合は、
+                    <a href="{{unsubscribeUrl}}" class="unsubscribe-link">こちらのリンク</a>
+                    から手続きができます。
+                </p>
+                <p style="margin: 0; font-size: 11px;">
+                    このメールは {{salonName}} より {{customerName}} 様へお送りしております。<br>
+                    送信日時: {{currentDate}}
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "description": "SalonXJP Quality Enforcement System - Comprehensive Hook Configuration",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".claude/hooks/typescript-validator.js",
+            "timeout": 30000,
+            "description": "Block TypeScript 'any' types with zero tolerance"
+          },
+          {
+            "type": "command",
+            "command": ".claude/hooks/naming-validator.js",
+            "timeout": 30000,
+            "description": "Block fictional character names, enforce professional conventions"
+          },
+          {
+            "type": "command",
+            "command": ".claude/hooks/cultural-compliance.js",
+            "timeout": 30000,
+            "description": "Enforce Japanese cultural compliance (お客様, keigo)"
+          },
+          {
+            "type": "command",
+            "command": ".claude/hooks/eslint-enforcer.sh",
+            "timeout": 45000,
+            "description": "Enforce ESLint code quality standards with zero tolerance"
+          },
+          {
+            "type": "command",
+            "command": ".claude/hooks/flutter-validator.sh",
+            "timeout": 45000,
+            "description": "Comprehensive Flutter validation (performance, architecture, Japanese UI, Supabase, security)"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".claude/hooks/auto-formatter.sh",
+            "timeout": 60000,
+            "description": "Automatic code formatting and cleanup pipeline"
+          }
+        ]
+      }
+    ]
+  },
+  "toolAllowlist": [
+    "Edit",
+    "MultiEdit",
+    "Write",
+    "Read",
+    "LS",
+    "Bash",
+    "Glob",
+    "Grep",
+    "Task",
+    "TodoWrite",
+    "WebFetch",
+    "WebSearch"
+  ],
+  "projectSettings": {
+    "name": "SalonXJP",
+    "type": "japanese-salon-management",
+    "qualityEnforcement": true,
+    "note": "Comprehensive quality gates active - PreTool validation + PostTool cleanup"
+  }
+}

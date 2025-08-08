@@ -1,0 +1,372 @@
+#!/bin/bash
+
+# SalonXJP React Native Specific Validation
+# 
+# This hook validates React Native specific code patterns and
+# ensures tablet optimization for iPad POS system.
+# 
+# Exit codes:
+# 0 - Pass (React Native standards met)
+# 2 - Block (critical React Native violations)
+# 1 - Warning (minor issues)
+# 
+# Usage: Called automatically by Claude Code PreToolUse hooks
+
+# Colors for output
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+CYAN='\033[0;36m'
+NC='\033[0m' # No Color
+BOLD='\033[1m'
+
+# Configuration
+PROJECT_ROOT="/Users/jonathansoh/Desktop/SalonXJP"
+TABLET_APP_PATH="$PROJECT_ROOT/apps/tablet"
+
+echo -e "${CYAN}📱 React Native Validator - SalonXJP Tablet Optimization${NC}"
+
+# Function to log messages
+log() {
+    local color=$1
+    local message=$2
+    echo -e "${color}${message}${NC}"
+}
+
+# Extract file path from Claude Code tool input
+extract_file_path() {
+    # If we have a command line argument, use it directly
+    if [ -n "$1" ]; then
+        echo "$1"
+        return
+    fi
+    
+    # Otherwise try to parse from stdin (Claude Code hook)
+    if [ ! -t 0 ]; then
+        local input=$(cat)
+        local parsed_path=$(echo "$input" | jq -r '.tool_input.file_path // .file_path // empty' 2>/dev/null)
+        if [ "$parsed_path" != "null" ] && [ "$parsed_path" != "empty" ] && [ -n "$parsed_path" ]; then
+            echo "$parsed_path"
+            return
+        fi
+    fi
+    
+    # Return empty if no path found
+    echo ""
+}
+
+# Check if file is in React Native tablet app
+is_react_native_file() {
+    local file_path="$1"
+    
+    # Must be in tablet app directory
+    if [[ "$file_path" != *"/apps/tablet/"* ]]; then
+        return 1
+    fi
+    
+    # Must be a relevant file type
+    local ext="${file_path##*.}"
+    case "$ext" in
+        js|jsx|ts|tsx|json)
+            return 0
+            ;;
+        *)
+            return 1
+            ;;
+    esac
+}
+
+# Validate React Native imports and dependencies
+validate_rn_imports() {
+    local file_path="$1"
+    local violations=0
+    
+    log "$BLUE" "📦 Validating React Native imports..."
+    
+    # Check for deprecated React Native imports
+    if grep -q "import.*from 'react-native'" "$file_path" 2>/dev/null; then
+        # Check for specific deprecated components
+        if grep -q "ListView\|Navigator\|NavigatorIOS" "$file_path" 2>/dev/null; then
+            log "$RED" "❌ Found deprecated React Native components (ListView, Navigator)"
+            log "$CYAN" "   Fix: Use FlatList, SectionList, and React Navigation instead"
+            ((violations++))
+        fi
+        
+        # Check for VirtualizedList usage (performance concern)
+        if grep -q "VirtualizedList" "$file_path" 2>/dev/null; then
+            log "$YELLOW" "⚠️  VirtualizedList usage detected"
+            log "$CYAN" "   Consider: FlatList or SectionList for better performance"
+        fi
+    fi
+    
+    # Check for proper Expo imports
+    if grep -q "import.*expo" "$file_path" 2>/dev/null; then
+        # Check for deprecated Expo imports
+        if grep -q "import.*from 'expo'" "$file_path" 2>/dev/null; then
+            log "$YELLOW" "⚠️  Using deprecated 'expo' import"
+            log "$CYAN" "   Fix: Import specific modules like 'expo-constants', 'expo-font', etc."
+        fi
+    fi
+    
+    return $violations
+}
+
+# Validate tablet-specific UI patterns
+validate_tablet_ui() {
+    local file_path="$1"
+    local violations=0
+    
+    log "$BLUE" "📐 Validating tablet UI patterns..."
+    
+    # Check for responsive design considerations
+    if grep -q -E "(width|height).*100%" "$file_path" 2>/dev/null; then
+        log "$YELLOW" "⚠️  Found 100% width/height - ensure tablet responsiveness"
+        log "$CYAN" "   Consider: Using flex, maxWidth, or responsive dimensions"
+    fi
+    
+    # Check for proper TouchableOpacity usage for tablets
+    if grep -q "TouchableHighlight\|TouchableWithoutFeedback" "$file_path" 2>/dev/null; then
+        log "$YELLOW" "⚠️  Consider TouchableOpacity for better tablet experience"
+        log "$CYAN" "   Reason: Better visual feedback on larger screens"
+    fi
+    
+    # Check for proper SafeAreaView usage
+    if grep -q "StatusBar\|SafeAreaView" "$file_path" 2>/dev/null; then
+        if ! grep -q "SafeAreaProvider\|useSafeAreaInsets" "$file_path" 2>/dev/null; then
+            log "$YELLOW" "⚠️  Consider using react-native-safe-area-context for better tablet support"
+        fi
+    fi
+    
+    # Check for hardcoded dimensions (tablet optimization issue)
+    if grep -q -E "width.*[0-9]+[^%]|height.*[0-9]+[^%]" "$file_path" 2>/dev/null; then
+        log "$YELLOW" "⚠️  Found hardcoded dimensions - ensure tablet scalability"
+        log "$CYAN" "   Fix: Use Dimensions.get('window') or responsive libraries"
+    fi
+    
+    return $violations
+}
+
+# Validate performance optimizations
+validate_performance() {
+    local file_path="$1"
+    local violations=0
+    
+    log "$BLUE" "⚡ Validating performance optimizations..."
+    
+    # Check for proper FlatList usage
+    if grep -q "FlatList" "$file_path" 2>/dev/null; then
+        # Check for required performance props
+        if ! grep -q "getItemLayout\|keyExtractor\|removeClippedSubviews" "$file_path" 2>/dev/null; then
+            log "$YELLOW" "⚠️  FlatList missing performance optimizations"
+            log "$CYAN" "   Add: keyExtractor, getItemLayout (if fixed height), removeClippedSubviews"
+        fi
+    fi
+    
+    # Check for memo usage on components
+    if grep -q -E "export.*function|export.*const.*=.*React\.FC" "$file_path" 2>/dev/null; then
+        if ! grep -q -E "React\.memo|memo\(" "$file_path" 2>/dev/null; then
+            log "$BLUE" "💡 Consider React.memo for component optimization"
+        fi
+    fi
+    
+    # Check for proper useCallback/useMemo usage
+    if grep -q -E "useState|useEffect" "$file_path" 2>/dev/null; then
+        local has_callback=$(grep -c "useCallback" "$file_path" 2>/dev/null || echo "0")
+        local has_memo=$(grep -c "useMemo" "$file_path" 2>/dev/null || echo "0")
+        
+        if [ "$has_callback" -eq 0 ] && [ "$has_memo" -eq 0 ]; then
+            log "$BLUE" "💡 Consider useCallback/useMemo for expensive operations"
+        fi
+    fi
+    
+    # Check for Image optimization
+    if grep -q "Image\|ImageBackground" "$file_path" 2>/dev/null; then
+        if ! grep -q "resizeMode\|defaultSource" "$file_path" 2>/dev/null; then
+            log "$YELLOW" "⚠️  Image components missing optimization props"
+            log "$CYAN" "   Add: resizeMode, defaultSource for better UX"
+        fi
+    fi
+    
+    return $violations
+}
+
+# Validate accessibility for business users
+validate_accessibility() {
+    local file_path="$1"
+    local violations=0
+    
+    log "$BLUE" "♿ Validating accessibility (business user friendly)..."
+    
+    # Check for accessibility props
+    if grep -q -E "TouchableOpacity|Pressable|Button" "$file_path" 2>/dev/null; then
+        if ! grep -q "accessibilityLabel\|accessibilityHint" "$file_path" 2>/dev/null; then
+            log "$YELLOW" "⚠️  Interactive elements missing accessibility labels"
+            log "$CYAN" "   Add: accessibilityLabel for business user clarity"
+        fi
+    fi
+    
+    # Check for proper heading structure
+    if grep -q -E "<Text.*style.*fontSize.*[2-4][0-9]" "$file_path" 2>/dev/null; then
+        if ! grep -q "accessibilityRole.*header" "$file_path" 2>/dev/null; then
+            log "$BLUE" "💡 Large text should have accessibilityRole='header'"
+        fi
+    fi
+    
+    return $violations
+}
+
+# Validate Japanese business context
+validate_business_context() {
+    local file_path="$1"
+    local violations=0
+    
+    log "$BLUE" "🎌 Validating Japanese business context..."
+    
+    # Check for proper Japanese text handling
+    if grep -q -E "お客様|税込|年|月|日" "$file_path" 2>/dev/null; then
+        # Check for proper text styling for Japanese
+        if ! grep -q -E "fontFamily.*noto|lineHeight" "$file_path" 2>/dev/null; then
+            log "$YELLOW" "⚠️  Japanese text may need specific font/styling"
+            log "$CYAN" "   Consider: Noto Sans CJK font and proper lineHeight"
+        fi
+    fi
+    
+    # Check for currency formatting
+    if grep -q "¥\|JPY\|yen" "$file_path" 2>/dev/null; then
+        log "$GREEN" "✅ Found Japanese currency formatting"
+    fi
+    
+    # Check for date formatting
+    if grep -q -E "\d+年\d+月\d+日" "$file_path" 2>/dev/null; then
+        log "$GREEN" "✅ Found proper Japanese date format"
+    fi
+    
+    return $violations
+}
+
+# Check tablet-specific navigation patterns
+validate_navigation() {
+    local file_path="$1"
+    local violations=0
+    
+    log "$BLUE" "🧭 Validating navigation patterns..."
+    
+    # Check for proper drawer/tab navigation
+    if grep -q "navigation\." "$file_path" 2>/dev/null; then
+        # Check for proper tablet navigation patterns
+        if grep -q "createDrawerNavigator\|createBottomTabNavigator" "$file_path" 2>/dev/null; then
+            log "$GREEN" "✅ Using tablet-appropriate navigation"
+        fi
+        
+        # Check for navigation optimization
+        if ! grep -q "useFocusEffect\|useIsFocused" "$file_path" 2>/dev/null; then
+            log "$BLUE" "💡 Consider navigation focus optimization hooks"
+        fi
+    fi
+    
+    return $violations
+}
+
+# Generate React Native specific report
+generate_rn_report() {
+    local file_path="$1"
+    local total_violations="$2"
+    local warnings="$3"
+    
+    log "$BLUE" "📊 React Native Validation Report:"
+    log "$CYAN" "   File: $(basename "$file_path")"
+    log "$CYAN" "   App: SalonXJP Tablet POS"
+    log "$CYAN" "   Platform: iPad Optimization"
+    
+    if [ $total_violations -eq 0 ] && [ $warnings -eq 0 ]; then
+        log "$GREEN" "   ✅ All validations passed"
+    elif [ $total_violations -eq 0 ]; then
+        log "$YELLOW" "   ⚠️  $warnings minor optimization suggestions"
+    else
+        log "$RED" "   ❌ $total_violations critical issues, $warnings warnings"
+    fi
+    
+    echo ""
+    
+    # SalonXJP specific guidance
+    log "$BLUE" "🎯 SalonXJP Tablet Optimization Guidelines:"
+    log "$CYAN" "   • Target 60fps animations for smooth POS experience"
+    log "$CYAN" "   • Ensure touch targets ≥44pt for business user interaction"
+    log "$CYAN" "   • Test on actual iPad hardware (not just simulator)"
+    log "$CYAN" "   • Optimize for portrait and landscape orientations"
+    log "$CYAN" "   • Consider staff workflow and one-handed usage"
+}
+
+# Main validation function
+main() {
+    local file_path=$(extract_file_path "$1")
+    
+    # Debug output for testing
+    # echo "Debug: received argument: '$1'"
+    # echo "Debug: extracted file_path: '$file_path'"
+    
+    if [ -z "$file_path" ]; then
+        log "$YELLOW" "⚠️  No file path detected, skipping React Native validation"
+        exit 0
+    fi
+    
+    # Only validate React Native files in tablet app
+    if ! is_react_native_file "$file_path"; then
+        log "$GREEN" "✅ Skipping non-React Native file: $(basename "$file_path")"
+        exit 0
+    fi
+    
+    # Check if file exists
+    if [ ! -f "$file_path" ]; then
+        log "$YELLOW" "⚠️  File does not exist: $file_path"
+        exit 0
+    fi
+    
+    local filename=$(basename "$file_path")
+    log "$NC" "📱 Validating React Native: ${BOLD}$filename${NC}"
+    
+    # Run all React Native validations
+    local total_violations=0
+    local warnings=0
+    
+    validate_rn_imports "$file_path"
+    total_violations=$((total_violations + $?))
+    
+    validate_tablet_ui "$file_path"
+    warnings=$((warnings + $?))
+    
+    validate_performance "$file_path"
+    warnings=$((warnings + $?))
+    
+    validate_accessibility "$file_path"
+    warnings=$((warnings + $?))
+    
+    validate_business_context "$file_path"
+    warnings=$((warnings + $?))
+    
+    validate_navigation "$file_path"
+    warnings=$((warnings + $?))
+    
+    # Generate report
+    generate_rn_report "$file_path" $total_violations $warnings
+    
+    # Determine exit code
+    if [ $total_violations -gt 0 ]; then
+        log "$RED" "🚫 BLOCKED: Fix critical React Native issues before proceeding"
+        log "$YELLOW" "📋 SalonXJP Standard: Tablet optimization is mandatory"
+        exit 2
+    elif [ $warnings -gt 0 ]; then
+        log "$YELLOW" "⚠️  React Native optimizations recommended"
+        log "$BLUE" "💡 Consider implementing suggestions for better UX"
+        exit 1
+    else
+        log "$GREEN" "🎉 React Native validation passed - excellent tablet optimization!"
+        exit 0
+    fi
+}
+
+# Handle different invocation methods
+if [ "${BASH_SOURCE[0]}" = "${0}" ]; then
+    main "$@"
+fi

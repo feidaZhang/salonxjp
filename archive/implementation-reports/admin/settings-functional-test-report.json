@@ -1,0 +1,41 @@
+{
+  "metadata": {
+    "testSuite": "SalonX Settings System Functional Testing",
+    "timestamp": "2025-08-05T07:10:16.566Z",
+    "duration": 1754377816566,
+    "environment": "Development",
+    "baseUrl": "http://localhost:3001"
+  },
+  "summary": {
+    "total": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "startTime": null,
+    "endTime": "2025-08-05T07:10:16.566Z",
+    "duration": 1754377816566
+  },
+  "performance": {},
+  "cultural": {
+    "violations": [],
+    "score": 0
+  },
+  "categories": {},
+  "errors": [
+    {
+      "type": "fatal",
+      "message": "browserType.launch: Executable doesn't exist at /Users/jonathansoh/Library/Caches/ms-playwright/chromium-1181/chrome-mac/Chromium.app/Contents/MacOS/Chromium\n╔═════════════════════════════════════════════════════════════════════════╗\n║ Looks like Playwright Test or Playwright was just installed or updated. ║\n║ Please run the following command to download new browsers:              ║\n║                                                                         ║\n║     npx playwright install                                              ║\n║                                                                         ║\n║ <3 Playwright Team                                                      ║\n╚═════════════════════════════════════════════════════════════════════════╝",
+      "stack": "browserType.launch: Executable doesn't exist at /Users/jonathansoh/Library/Caches/ms-playwright/chromium-1181/chrome-mac/Chromium.app/Contents/MacOS/Chromium\n╔═════════════════════════════════════════════════════════════════════════╗\n║ Looks like Playwright Test or Playwright was just installed or updated. ║\n║ Please run the following command to download new browsers:              ║\n║                                                                         ║\n║     npx playwright install                                              ║\n║                                                                         ║\n║ <3 Playwright Team                                                      ║\n╚═════════════════════════════════════════════════════════════════════════╝\n    at SettingsFunctionalTester.initialize (/Users/jonathansoh/Desktop/SalonXJP/apps/admin/functional-testing-report.js:86:35)\n    at SettingsFunctionalTester.runAllTests (/Users/jonathansoh/Desktop/SalonXJP/apps/admin/functional-testing-report.js:739:18)\n    at Object.<anonymous> (/Users/jonathansoh/Desktop/SalonXJP/apps/admin/functional-testing-report.js:930:10)",
+      "timestamp": "2025-08-05T07:10:16.566Z"
+    }
+  ],
+  "screenshots": [],
+  "recommendations": [
+    {
+      "category": "Cultural Compliance",
+      "priority": "CRITICAL",
+      "message": "Cultural compliance score is 0.0%. Must achieve 100% for production deployment.",
+      "violations": []
+    }
+  ]
+}

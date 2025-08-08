@@ -1,0 +1,604 @@
+# SalonX Enterprise Auto-Scaling Configuration
+# Japanese-market optimized scaling with seasonal patterns and multi-tenant resource isolation
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: salonx-autoscaling-config
+  namespace: salonx-production
+  labels:
+    app: salonx
+    component: autoscaling
+    environment: production
+    compliance: japan-privacy-act
+data:
+  # Global scaling configuration
+  global_config: |
+    timezone: "Asia/Tokyo"
+    business_hours:
+      start: 9
+      end: 21
+    peak_hours:
+      start: 18
+      end: 21
+    maintenance_window:
+      start: 2
+      end: 6
+    
+    # Japanese cultural and business patterns
+    cultural_patterns:
+      respect_maintenance_windows: true
+      gradual_scaling: true
+      customer_impact_minimization: true
+    
+    # Performance targets (from TAB requirements)
+    performance_targets:
+      tablet_cold_start: 3000  # 3s maximum
+      admin_page_load: 2000    # 2s maximum
+      api_response: 200        # 200ms maximum
+      database_query: 100      # 100ms maximum
+      navigation_transition: 100 # 100ms maximum
+
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: salonx-admin-hpa
+  namespace: salonx-production
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: salonx-admin
+  
+  # Scaling range with Japanese business patterns
+  minReplicas: 2
+  maxReplicas: 20
+  
+  # Multi-metric scaling strategy
+  metrics:
+    # CPU-based scaling with business hours adjustment
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70
+    
+    # Memory-based scaling for data-intensive operations
+    - type: Resource
+      resource:
+        name: memory
+        target:
+          type: Utilization
+          averageUtilization: 80
+    
+    # Custom metrics for Japanese business patterns
+    - type: Pods
+      pods:
+        metric:
+          name: japanese_business_hours_load
+        target:
+          type: AverageValue
+          averageValue: 100
+    
+    # Response time based scaling (critical for salon operations)
+    - type: Pods
+      pods:
+        metric:
+          name: avg_response_time_ms
+        target:
+          type: AverageValue
+          averageValue: 200
+    
+    # Multi-tenant load balancing
+    - type: Pods
+      pods:
+        metric:
+          name: active_salon_connections
+        target:
+          type: AverageValue
+          averageValue: 50
+
+  # Scaling behavior with Japanese considerations
+  behavior:
+    scaleDown:
+      # Conservative scale-down to avoid service interruptions
+      stabilizationWindowSeconds: 300
+      policies:
+        - type: Percent
+          value: 10
+          periodSeconds: 60
+        - type: Pods
+          value: 1
+          periodSeconds: 60
+      selectPolicy: Min
+    
+    scaleUp:
+      # Aggressive scale-up during business hours
+      stabilizationWindowSeconds: 60
+      policies:
+        - type: Percent
+          value: 50
+          periodSeconds: 30
+        - type: Pods
+          value: 2
+          periodSeconds: 30
+      selectPolicy: Max
+
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: salonx-tablet-sync-hpa
+  namespace: salonx-production
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: salonx-tablet-sync
+  
+  minReplicas: 1
+  maxReplicas: 10
+  
+  metrics:
+    # Real-time sync load
+    - type: Pods
+      pods:
+        metric:
+          name: realtime_connections
+        target:
+          type: AverageValue
+          averageValue: 100
+    
+    # POS transaction load
+    - type: Pods
+      pods:
+        metric:
+          name: pos_transactions_per_second
+        target:
+          type: AverageValue
+          averageValue: 10
+
+---
+# Database connection pool auto-scaling
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: salonx-database-scaling
+  namespace: salonx-production
+data:
+  connection_pool_config: |
+    # Supabase connection pool scaling
+    base_pool_size: 10
+    max_pool_size: 100
+    
+    # Japanese business hours scaling
+    business_hours_multiplier: 2.0
+    peak_hours_multiplier: 3.0
+    
+    # Multi-tenant isolation
+    salon_specific_pools: true
+    max_connections_per_salon: 20
+    
+    # Performance thresholds
+    scale_up_threshold:
+      connection_utilization: 0.8
+      query_latency_ms: 100
+      queue_depth: 10
+    
+    scale_down_threshold:
+      connection_utilization: 0.3
+      idle_time_minutes: 10
+
+  redis_scaling_config: |
+    # Redis cache scaling for high availability
+    base_memory: "512Mi"
+    max_memory: "4Gi"
+    
+    # Cache hit rate optimization
+    scale_up_triggers:
+      hit_rate_below: 0.85
+      memory_utilization_above: 0.8
+      response_time_above: 10
+    
+    # Japanese-specific cache patterns
+    japanese_font_cache: "1Gi"  # Permanent allocation for Japanese fonts
+    cultural_compliance_cache: "256Mi"  # Fast access to compliance rules
+    business_hours_cache: "128Mi"  # Timezone and holiday calculations
+
+---
+# Seasonal scaling patterns for Japanese holidays
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: salonx-seasonal-scaling
+  namespace: salonx-production
+data:
+  seasonal_patterns: |
+    # Golden Week (April 29 - May 5)
+    golden_week:
+      start_date: "04-29"
+      end_date: "05-05"
+      capacity_multiplier: 3.0
+      preemptive_scaling: true
+      scale_up_days_before: 2
+      
+      scaling_strategy:
+        admin_replicas: 15
+        database_connections: 300
+        redis_memory: "8Gi"
+        cdn_cache_size: "10Gi"
+    
+    # Summer Obon (August 13-16)
+    summer_obon:
+      start_date: "08-13"
+      end_date: "08-16"
+      capacity_multiplier: 2.0
+      
+      scaling_strategy:
+        admin_replicas: 10
+        database_connections: 200
+        redis_memory: "4Gi"
+    
+    # New Year Period (December 29 - January 3)
+    new_year:
+      start_date: "12-29"
+      end_date: "01-03"
+      capacity_multiplier: 0.5  # Reduced operations
+      maintenance_mode: true
+      
+      scaling_strategy:
+        admin_replicas: 1
+        database_connections: 20
+        redis_memory: "512Mi"
+        background_jobs: false
+    
+    # Regular Japanese holidays
+    national_holidays:
+      - name: "Coming of Age Day"
+        date: "01-08"  # Second Monday of January
+        multiplier: 1.5
+      - name: "Foundation Day"
+        date: "02-11"
+        multiplier: 1.2
+      - name: "Emperor's Birthday"
+        date: "02-23"
+        multiplier: 1.2
+      - name: "Vernal Equinox"
+        date: "03-20"  # Around this date
+        multiplier: 1.3
+      - name: "Showa Day"
+        date: "04-29"
+        multiplier: 2.0
+      - name: "Constitution Day"
+        date: "05-03"
+        multiplier: 2.0
+      - name: "Greenery Day"
+        date: "05-04"
+        multiplier: 2.0
+      - name: "Children's Day"
+        date: "05-05"
+        multiplier: 2.0
+
+---
+# Japanese business hours adaptive scaling
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: salonx-business-hours-scaler
+  namespace: salonx-production
+spec:
+  # Run every 15 minutes during business hours
+  schedule: "*/15 9-21 * * *"  # 9 AM to 9 PM JST
+  timeZone: "Asia/Tokyo"
+  
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+          - name: business-hours-scaler
+            image: salonx/autoscaler:latest
+            env:
+            - name: SCALING_MODE
+              value: "business_hours"
+            - name: TIMEZONE
+              value: "Asia/Tokyo"
+            - name: CURRENT_HOUR_MULTIPLIER
+              value: "1.5"
+            
+            command:
+            - /bin/sh
+            - -c
+            - |
+              echo "Scaling for Japanese business hours: $(date)"
+              
+              # Get current JST hour
+              HOUR=$(TZ=Asia/Tokyo date +%H)
+              
+              # Peak hours (18:00-21:00) - maximum scaling
+              if [ $HOUR -ge 18 ] && [ $HOUR -le 21 ]; then
+                kubectl scale deployment salonx-admin --replicas=15
+                kubectl scale deployment salonx-tablet-sync --replicas=8
+                echo "Peak hours scaling applied"
+              
+              # Business hours (9:00-21:00) - moderate scaling
+              elif [ $HOUR -ge 9 ] && [ $HOUR -le 21 ]; then
+                kubectl scale deployment salonx-admin --replicas=8
+                kubectl scale deployment salonx-tablet-sync --replicas=4
+                echo "Business hours scaling applied"
+              
+              # Off hours - minimal scaling
+              else
+                kubectl scale deployment salonx-admin --replicas=2
+                kubectl scale deployment salonx-tablet-sync --replicas=1
+                echo "Off hours scaling applied"
+              fi
+              
+              # Update connection pool sizes
+              kubectl patch configmap salonx-database-config \
+                --patch='{"data":{"pool_size":"'$((20 * HOUR / 10))'"}}'
+          
+          restartPolicy: OnFailure
+
+---
+# Predictive scaling based on historical patterns
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: salonx-predictive-scaling
+  namespace: salonx-production
+data:
+  predictive_config: |
+    # Machine learning based scaling predictions
+    enable_predictive: true
+    prediction_window_minutes: 30
+    confidence_threshold: 0.75
+    
+    # Historical patterns for Japanese salons
+    daily_patterns:
+      monday:
+        peak_hours: [18, 19, 20]
+        load_factor: 1.2
+      tuesday:
+        peak_hours: [19, 20]
+        load_factor: 1.0
+      wednesday:
+        peak_hours: [18, 19, 20]
+        load_factor: 1.3
+      thursday:
+        peak_hours: [18, 19, 20, 21]
+        load_factor: 1.4
+      friday:
+        peak_hours: [17, 18, 19, 20, 21]
+        load_factor: 1.8
+      saturday:
+        peak_hours: [10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+        load_factor: 2.2
+      sunday:
+        peak_hours: [10, 11, 12, 13, 14, 15, 16, 17]
+        load_factor: 1.9
+    
+    # Monthly patterns (Japanese beauty industry)
+    monthly_patterns:
+      - month: 1
+        factor: 0.8  # Post-holiday slowdown
+      - month: 2
+        factor: 0.9
+      - month: 3
+        factor: 1.3  # Spring preparation
+      - month: 4
+        factor: 1.4  # New fiscal year, Golden Week prep
+      - month: 5
+        factor: 1.2
+      - month: 6
+        factor: 1.1
+      - month: 7
+        factor: 1.3  # Summer preparation
+      - month: 8
+        factor: 1.2
+      - month: 9
+        factor: 1.1
+      - month: 10
+        factor: 1.2
+      - month: 11
+        factor: 1.4  # Year-end preparation
+      - month: 12
+        factor: 1.6  # Year-end rush
+
+---
+# Cost optimization and efficiency monitoring
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: salonx-cost-optimization
+  namespace: salonx-production
+data:
+  cost_config: |
+    # Cost optimization strategies
+    enable_cost_optimization: true
+    budget_alert_threshold: 0.8
+    max_monthly_budget_usd: 5000
+    
+    # Resource efficiency targets
+    target_cpu_utilization: 0.70
+    target_memory_utilization: 0.80
+    target_cost_per_salon: 50  # USD per month per salon
+    
+    # Automatic cost controls
+    auto_scale_down_enabled: true
+    off_hours_scaling: true
+    weekend_scaling_factor: 2.0
+    
+    # Resource allocation efficiency
+    resource_allocation:
+      admin_app:
+        cpu_request: "500m"
+        cpu_limit: "2000m"
+        memory_request: "512Mi"
+        memory_limit: "2Gi"
+      
+      tablet_sync:
+        cpu_request: "200m"
+        cpu_limit: "1000m"
+        memory_request: "256Mi"
+        memory_limit: "1Gi"
+      
+      database_proxy:
+        cpu_request: "300m"
+        cpu_limit: "1000m"
+        memory_request: "512Mi"
+        memory_limit: "2Gi"
+
+---
+# Health checks and auto-recovery
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: salonx-health-scaling
+  namespace: salonx-production
+data:
+  health_config: |
+    # Health-based scaling triggers
+    enable_health_scaling: true
+    
+    # Health check endpoints
+    health_endpoints:
+      - name: "admin_health"
+        url: "/api/health"
+        expected_status: 200
+        timeout_ms: 5000
+        
+      - name: "database_health"
+        url: "/api/db-health"
+        expected_status: 200
+        timeout_ms: 2000
+        
+      - name: "cultural_compliance"
+        url: "/api/cultural/health"
+        expected_status: 200
+        timeout_ms: 1000
+    
+    # Auto-recovery scaling
+    auto_recovery:
+      enable: true
+      failure_threshold: 3
+      recovery_delay_seconds: 30
+      max_recovery_attempts: 5
+      
+      # Scale up on failures
+      failure_scaling:
+        cpu_boost: 1.5
+        memory_boost: 1.3
+        replica_boost: 2
+        
+    # Performance degradation scaling
+    performance_scaling:
+      response_time_threshold_ms: 2000
+      error_rate_threshold: 0.05
+      throughput_drop_threshold: 0.3
+      
+      # Immediate scaling response
+      immediate_scale:
+        replicas_add: 2
+        cpu_boost: 1.4
+        priority_class: "high-priority"
+
+---
+# Multi-tenant resource isolation and scaling
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: salonx-multitenant-scaling
+  namespace: salonx-production
+data:
+  multitenant_config: |
+    # Multi-tenant resource allocation
+    enable_salon_isolation: true
+    max_salons_per_pod: 10
+    resource_isolation: "strict"
+    
+    # Per-salon resource limits
+    salon_limits:
+      cpu_per_salon: "100m"
+      memory_per_salon: "128Mi"
+      storage_per_salon: "1Gi"
+      api_calls_per_hour: 1000
+      
+    # Salon tier-based scaling
+    salon_tiers:
+      basic:
+        max_cpu: "200m"
+        max_memory: "256Mi"
+        max_api_calls: 500
+        support_level: "standard"
+        
+      professional:
+        max_cpu: "500m"
+        max_memory: "512Mi"
+        max_api_calls: 2000
+        support_level: "priority"
+        
+      enterprise:
+        max_cpu: "1000m"
+        max_memory: "1Gi"
+        max_api_calls: 5000
+        support_level: "dedicated"
+    
+    # Cross-tenant isolation monitoring
+    isolation_monitoring:
+      enable_resource_tracking: true
+      alert_on_resource_leak: true
+      enforce_strict_boundaries: true
+      
+    # Salon-specific scaling patterns
+    salon_scaling:
+      new_salon_grace_period_days: 30
+      scaling_based_on_salon_size: true
+      staff_count_multiplier: 0.1
+      client_count_multiplier: 0.05
+
+---
+# Monitoring and alerting for auto-scaling
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: salonx-autoscaling-monitor
+  namespace: salonx-production
+spec:
+  selector:
+    matchLabels:
+      app: salonx
+  endpoints:
+  - port: metrics
+    interval: 30s
+    path: /metrics
+
+---
+# Japanese compliance and cultural adaptations
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: salonx-cultural-scaling
+  namespace: salonx-production
+data:
+  cultural_config: |
+    # Japanese cultural compliance in scaling
+    cultural_compliance:
+      maintain_during_scaling: true
+      preserve_user_sessions: true
+      minimize_service_disruption: true
+      
+    # Cultural error messages during scaling
+    scaling_messages:
+      scaling_up: "サービス向上のためシステムを拡張しています"
+      scaling_down: "リソース最適化を実行しています"
+      maintenance: "短時間のメンテナンスを実施中です"
+      
+    # Japanese business etiquette in operations
+    operational_etiquette:
+      gradual_changes: true
+      advance_notification: true
+      respect_business_hours: true
+      minimize_customer_impact: true

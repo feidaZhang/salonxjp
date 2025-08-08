@@ -1,0 +1,106 @@
+{
+  "timestamp": "2025-08-05T07:15:11.543Z",
+  "summary": {
+    "total": 16,
+    "passed": 14,
+    "failed": 2,
+    "tests": [
+      {
+        "name": "Settings page returns HTTP 200",
+        "passed": true,
+        "details": "Got status code: 200"
+      },
+      {
+        "name": "Page contains Japanese \"設定\" (Settings)",
+        "passed": true,
+        "details": "Settings page should have Japanese title"
+      },
+      {
+        "name": "Admin access validation",
+        "passed": false,
+        "details": "Access denied - check auth configuration"
+      },
+      {
+        "name": "Uses correct customer terminology (お客様)",
+        "passed": true,
+        "details": "Should use お客様 instead of 顧客/customer/client"
+      },
+      {
+        "name": "No forbidden customer terminology",
+        "passed": false,
+        "details": "Found: client"
+      },
+      {
+        "name": "Japanese breadcrumb navigation",
+        "passed": true,
+        "details": "Should have パンくずナビゲーション aria-label"
+      },
+      {
+        "name": "Japanese error messages",
+        "passed": true,
+        "details": "Uses proper Japanese error messaging"
+      },
+      {
+        "name": "Proper HTML structure",
+        "passed": true,
+        "details": "Page should have html, head, and body elements"
+      },
+      {
+        "name": "Japanese locale set",
+        "passed": true,
+        "details": "HTML should have lang=\"ja\" attribute"
+      },
+      {
+        "name": "Responsive viewport meta tag",
+        "passed": true,
+        "details": "Should have viewport meta tag for responsive design"
+      },
+      {
+        "name": "CSS stylesheet loaded",
+        "passed": true,
+        "details": "Page should load CSS for proper styling"
+      },
+      {
+        "name": "React/Next.js framework loaded",
+        "passed": true,
+        "details": "Should use React/Next.js framework"
+      },
+      {
+        "name": "Page loads successfully",
+        "passed": true,
+        "details": "Settings page should load without errors"
+      },
+      {
+        "name": "Proper content type",
+        "passed": true,
+        "details": "Content-Type: text/html; charset=utf-8"
+      },
+      {
+        "name": "Reasonable response size",
+        "passed": true,
+        "details": "Response size: 20.7KB"
+      },
+      {
+        "name": "No JavaScript errors in HTML",
+        "passed": true,
+        "details": "No obvious JS errors"
+      }
+    ]
+  },
+  "environment": {
+    "nodeVersion": "v22.16.0",
+    "baseUrl": "http://localhost:3000"
+  },
+  "recommendations": [
+    {
+      "issue": "Settings page shows access denied",
+      "priority": "HIGH",
+      "solution": "Check environment variables: NEXT_PUBLIC_AUTH_BYPASS=true and NEXT_PUBLIC_MOCK_USER_ROLE=admin"
+    },
+    {
+      "issue": "Found forbidden customer terminology",
+      "priority": "CRITICAL",
+      "solution": "Replace all instances with お客様 - this is zero tolerance requirement"
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "name": "@salonx/k6-performance-tests",
+  "version": "1.0.0",
+  "description": "Comprehensive k6 performance and load testing suite for SalonX Japanese salon tablet POS system",
+  "private": true,
+  "scripts": {
+    "test": "npm run test:smoke",
+    "test:smoke": "k6 run --env TEST_PROFILE=smoke --duration 2m transaction-speed.js",
+    "test:dev": "k6 run --env TEST_PROFILE=development transaction-speed.js",
+    "test:speed": "k6 run transaction-speed.js",
+    "test:concurrent": "k6 run concurrent-users.js",
+    "test:peak": "k6 run peak-hour-load.js",
+    "test:memory": "k6 run --duration 8h memory-stability.js",
+    "test:all": "npm run test:speed && npm run test:concurrent && npm run test:peak",
+    "test:quick": "npm run test:speed && npm run test:concurrent",
+    "test:ci": "k6 run --env TEST_PROFILE=load --out json=results.json transaction-speed.js",
+    "report": "k6 run --out html=performance-report.html transaction-speed.js",
+    "report:json": "k6 run --out json=performance-data.json concurrent-users.js",
+    "validate": "k6 validate transaction-speed.js concurrent-users.js peak-hour-load.js memory-stability.js",
+    "clean": "rm -f *.html *.json k6-*.log",
+    "setup": "echo 'Setting up k6 performance test environment...' && npm run validate"
+  },
+  "keywords": [
+    "k6",
+    "performance-testing",
+    "load-testing",
+    "salonx",
+    "japanese-salon",
+    "pos-system",
+    "tablet",
+    "react-native",
+    "supabase",
+    "multi-tenant"
+  ],
+  "author": "SalonXJP Development Team",
+  "license": "UNLICENSED",
+  "engines": {
+    "k6": ">=0.45.0",
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {},
+  "peerDependencies": {
+    "k6": ">=0.45.0"
+  },
+  "k6": {
+    "scenarios": {
+      "transaction-speed": {
+        "description": "POS transaction speed validation (<300ms requirement)",
+        "file": "transaction-speed.js",
+        "tags": ["speed", "pos", "transactions"],
+        "thresholds": {
+          "http_req_duration": ["p(95)<300"],
+          "http_req_failed": ["rate<0.01"]
+        }
+      },
+      "concurrent-users": {
+        "description": "50 simultaneous staff members with race condition testing",
+        "file": "concurrent-users.js",
+        "tags": ["concurrency", "race-conditions", "staff"],
+        "thresholds": {
+          "concurrency_success_rate": ["rate>0.95"],
+          "inventory_conflicts": ["count<5"],
+          "receipt_collisions": ["count<1"]
+        }
+      },
+      "peak-hour-load": {
+        "description": "Saturday afternoon rush hour simulation",
+        "file": "peak-hour-load.js",
+        "tags": ["peak-load", "saturday-rush", "scalability"],
+        "thresholds": {
+          "peak_hour_success_rate": ["rate>0.95"],
+          "response_time_p95": ["p(95)<500"]
+        }
+      },
+      "memory-stability": {
+        "description": "8-hour continuous usage and memory leak detection",
+        "file": "memory-stability.js",
+        "tags": ["memory", "stability", "long-running"],
+        "thresholds": {
+          "memory_stability_rate": ["rate>0.98"],
+          "memory_leak_detections": ["count<3"]
+        }
+      }
+    }
+  },
+  "config": {
+    "environment": {
+      "API_BASE_URL": "http://localhost:3000/api",
+      "SALON_ID": "salon_perf_test",
+      "TEST_MODE": "development",
+      "SUPABASE_URL": "https://your-project.supabase.co",
+      "ENABLE_LOGGING": "true"
+    },
+    "japanese_compliance": {
+      "customer_term": "お客様",
+      "currency_format": "¥{amount:,}",
+      "date_format": "YYYY年MM月DD日",
+      "tax_rate": 0.10,
+      "timezone": "Asia/Tokyo"
+    },
+    "performance_targets": {
+      "pos_operations_ms": 300,
+      "api_calls_ms": 200,
+      "database_queries_ms": 100,
+      "concurrent_users": 50,
+      "peak_users": 100,
+      "memory_growth_mb": 200,
+      "success_rate_percent": 95
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/salonxjp/salonx",
+    "directory": "apps/tablet/performance/k6"
+  },
+  "bugs": {
+    "url": "https://github.com/salonxjp/salonx/issues"
+  },
+  "homepage": "https://github.com/salonxjp/salonx#readme"
+}

@@ -1,0 +1,159 @@
+# SalonX Admin Portal - CLAUDE.md Compliant Docker Compose
+# Multi-agent orchestrated deployment with Japanese cultural compliance
+# Performance monitoring and health checks included
+
+version: '3.8'
+
+services:
+  # Main SalonX Admin Portal
+  salonx-admin:
+    build:
+      context: ./apps/admin
+      dockerfile: Dockerfile.optimized
+      args:
+        - NODE_ENV=production
+        - BUILDKIT_INLINE_CACHE=1
+    container_name: salonx-admin-demo
+    ports:
+      - "3000:3000"
+    environment:
+      # CLAUDE.md: Japanese Cultural Compliance (Zero Tolerance)
+      - NEXT_PUBLIC_CUSTOMER_TERM=お客様
+      - NEXT_PUBLIC_FORBIDDEN_TERMS_CHECK=true
+      - NEXT_PUBLIC_CULTURAL_VALIDATION=strict
+      - NEXT_PUBLIC_JAPANESE_LOCALE=ja-JP
+      - NEXT_PUBLIC_TIMEZONE=Asia/Tokyo
+      - NEXT_PUBLIC_CURRENCY=JPY
+      - NEXT_PUBLIC_TAX_RATE=0.10
+      - NEXT_PUBLIC_DATE_FORMAT=YYYY年MM月DD日
+      
+      # CLAUDE.md: Performance Targets (<2s load time requirement)
+      - NEXT_PUBLIC_PAGE_LOAD_TARGET=2000
+      - NEXT_PUBLIC_API_RESPONSE_TARGET=200
+      - NEXT_PUBLIC_DATABASE_QUERY_TARGET=100
+      - NEXT_PUBLIC_PERFORMANCE_MONITORING=true
+      
+      # CLAUDE.md: Professional Naming (No Marvel References)
+      - NEXT_PUBLIC_APP_NAME=SalonX Admin Portal
+      - NEXT_PUBLIC_APP_VERSION=1.0.0-demo
+      - NEXT_PUBLIC_DEMO_MODE=true
+      - NEXT_PUBLIC_DEMO_WATERMARK=true
+      
+      # CLAUDE.md: Multi-tenant Architecture Ready
+      - NEXT_PUBLIC_TENANT_ISOLATION_MODE=strict
+      - NEXT_PUBLIC_DEFAULT_SALON_ID=salon_demo_001
+      
+      # Demo Configuration (Option A - Mock Data)
+      - NEXT_PUBLIC_AUTH_BYPASS=true
+      - NEXT_PUBLIC_MOCK_DATA=true
+      - NEXT_PUBLIC_MOCK_USER_EMAIL=admin@salonx.jp
+      - NEXT_PUBLIC_MOCK_USER_ROLE=admin
+      - NEXT_PUBLIC_MOCK_SALON_NAME=サロンX デモ店舗
+      
+      # Placeholder Supabase (for health checks)
+      - NEXT_PUBLIC_SUPABASE_URL=https://demo.supabase.co
+      - NEXT_PUBLIC_SUPABASE_ANON_KEY=demo_key_for_health_checks_only
+      
+      # Security Settings
+      - NODE_ENV=production
+      - NEXT_TELEMETRY_DISABLED=1
+      
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - salonx-network
+    volumes:
+      - salonx-logs:/app/logs:rw
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.salonx.rule=Host(`localhost`)"
+      - "traefik.http.services.salonx.loadbalancer.server.port=3000"
+      - "salonx.component=admin-portal"
+      - "salonx.compliance=japanese"
+      - "salonx.version=1.0.0-demo"
+
+  # CLAUDE.md: System Monitoring (Performance Validation)
+  salonx-monitor:
+    image: prom/prometheus:latest
+    container_name: salonx-monitoring
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/etc/prometheus/console_libraries'
+      - '--web.console.templates=/etc/prometheus/consoles'
+      - '--web.enable-lifecycle'
+      - '--web.external-url=http://localhost:9090'
+    networks:
+      - salonx-network
+    labels:
+      - "salonx.component=monitoring"
+
+  # Health Check Service (CLAUDE.md Compliance Validation)
+  salonx-healthcheck:
+    image: curlimages/curl:latest
+    container_name: salonx-healthcheck
+    depends_on:
+      - salonx-admin
+    networks:
+      - salonx-network
+    command: >
+      sh -c "
+        echo '🏥 SalonX Health Check Service Starting...';
+        while true; do
+          echo '⏰ $(date): Checking application health...';
+          if curl -f http://salonx-admin:3000/api/health; then
+            echo '✅ Application healthy';
+          else
+            echo '❌ Application unhealthy';
+          fi;
+          
+          echo '🎌 Checking Japanese compliance...';
+          if curl -s http://salonx-admin:3000/api/health | grep -q 'お客様'; then
+            echo '✅ Japanese compliance verified';
+          else
+            echo '❌ Japanese compliance failed';
+          fi;
+          
+          echo '⚡ Checking performance...';
+          RESPONSE_TIME=$$(curl -o /dev/null -s -w '%{time_total}' http://salonx-admin:3000);
+          echo \"Response time: $${RESPONSE_TIME}s\";
+          
+          echo '---';
+          sleep 60;
+        done
+      "
+    restart: unless-stopped
+    labels:
+      - "salonx.component=healthcheck"
+
+volumes:
+  salonx-logs:
+    driver: local
+    labels:
+      - "salonx.component=logs"
+      - "salonx.retention=7d"
+  
+  prometheus-data:
+    driver: local
+    labels:
+      - "salonx.component=monitoring-data"
+
+networks:
+  salonx-network:
+    driver: bridge
+    labels:
+      - "salonx.environment=demo"
+      - "salonx.compliance=claude-md"
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16

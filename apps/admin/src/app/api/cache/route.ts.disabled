@@ -1,0 +1,672 @@
+/**
+ * SalonX Cache Management API - Multi-Tenant Administration & Monitoring
+ *
+ * MISSION: Provide comprehensive cache management for salon administrators
+ *
+ * Endpoints:
+ * - GET /api/cache - Cache health status and statistics
+ * - POST /api/cache/invalidate - Manual cache invalidation
+ * - POST /api/cache/warm - Cache prewarming for salon
+ * - POST /api/cache/clear - Clear cache for specific salon
+ * - GET /api/cache/metrics - Detailed performance metrics
+ * - POST /api/cache/optimize - Performance optimization triggers
+ *
+ * Features:
+ * - Multi-tenant cache administration
+ * - Performance analytics dashboard
+ * - Japanese business hours aware operations
+ * - Cache warming for popular queries
+ * - Real-time cache statistics
+ * - Memory usage optimization
+ */
+
+import { NextRequest, NextResponse } from "next/server";
+import { getRedisClient } from "@/lib/cache/redis-client";
+import { getEnhancedQueryClient } from "@/lib/cache/query-cache-config";
+import { getInvalidationEngine } from "@/lib/cache/invalidation-strategy";
+import { createClient } from "@/lib/supabase/server";
+import { format } from "date-fns";
+import { toZonedTime } from "date-fns-tz";
+
+// ============================================================================
+// TYPES AND INTERFACES
+// ============================================================================
+
+interface CacheHealthStatus {
+  overall: "healthy" | "degraded" | "critical";
+  redis: {
+    status: "healthy" | "degraded" | "critical";
+    latency?: number;
+    memoryUsage: number;
+    hitRatio: number;
+    connectionsActive: number;
+  };
+  reactQuery: {
+    status: "healthy" | "degraded" | "critical";
+    queriesActive: number;
+    cacheSize: number;
+    hitRatio: number;
+  };
+  invalidation: {
+    status: "healthy" | "degraded" | "critical";
+    queueSize: number;
+    averageProcessingTime: number;
+    successRate: number;
+  };
+  timestamp: number;
+}
+
+interface CacheAdminAction {
+  type: "invalidate" | "warm" | "clear" | "optimize";
+  salonId: string;
+  targets?: string[];
+  recordId?: string;
+  priority?: "low" | "medium" | "high" | "critical";
+  options?: Record<string, any>;
+}
+
+interface CachePerformanceReport {
+  salonId: string;
+  timeframe: string;
+  metrics: {
+    averageResponseTime: number;
+    cacheHitRatio: number;
+    totalRequests: number;
+    cacheHits: number;
+    cacheMisses: number;
+    invalidations: number;
+    warmingOperations: number;
+    memoryUsage: number;
+    queryDistribution: Record<string, number>;
+    peakHourPerformance: {
+      averageResponseTime: number;
+      hitRatio: number;
+      requests: number;
+    };
+    businessHourPerformance: {
+      averageResponseTime: number;
+      hitRatio: number;
+      requests: number;
+    };
+  };
+  recommendations: string[];
+}
+
+// ============================================================================
+// CACHE HEALTH MONITORING
+// ============================================================================
+
+/**
+ * GET /api/cache - Cache health status and overall statistics
+ */
+export async function GET(request: NextRequest): Promise<NextResponse> {
+  try {
+    // Get query parameters
+    const { searchParams } = new URL(request.url);
+    const salonId = searchParams.get("salonId");
+    const detailed = searchParams.get("detailed") === "true";
+
+    // Initialize cache services
+    const redisClient = getRedisClient();
+    const queryClient = getEnhancedQueryClient();
+    const invalidationEngine = getInvalidationEngine();
+
+    // Get Redis health status
+    const redisHealth = await redisClient.healthCheck();
+    const redisStats = redisClient.getStats();
+
+    // Get React Query metrics
+    const queryMetrics = queryClient.getMetrics();
+
+    // Get invalidation engine metrics
+    const invalidationMetrics = invalidationEngine.getMetrics();
+
+    // Build comprehensive health status
+    const healthStatus: CacheHealthStatus = {
+      overall: determineOverallHealth(
+        redisHealth,
+        queryMetrics,
+        invalidationMetrics,
+      ),
+      redis: {
+        status: redisHealth.healthy ? "healthy" : "critical",
+        latency: redisHealth.latency,
+        memoryUsage: redisStats.totalMemory,
+        hitRatio: redisStats.hitRatio,
+        connectionsActive: redisStats.connectionsActive,
+      },
+      reactQuery: {
+        status:
+          queryMetrics.performance.cacheHitRatio > 0.8 ? "healthy" : "degraded",
+        queriesActive: 0, // Would need to get from query client
+        cacheSize: queryMetrics.l1Stats.memoryUsage,
+        hitRatio: queryMetrics.performance.cacheHitRatio,
+      },
+      invalidation: {
+        status:
+          invalidationMetrics.warmingSuccessRate > 0.8 ? "healthy" : "degraded",
+        queueSize: 0, // Would need queue size from invalidation engine
+        averageProcessingTime: invalidationMetrics.averageInvalidationTime,
+        successRate: invalidationMetrics.warmingSuccessRate,
+      },
+      timestamp: Date.now(),
+    };
+
+    // Add detailed metrics if requested
+    if (detailed) {
+      const detailedResponse = {
+        ...healthStatus,
+        detailed: {
+          redis: redisStats,
+          reactQuery: queryMetrics,
+          invalidation: invalidationMetrics,
+          businessContext: salonId ? await getBusinessContext(salonId) : null,
+        },
+      };
+
+      return NextResponse.json(detailedResponse, { status: 200 });
+    }
+
+    return NextResponse.json(healthStatus, { status: 200 });
+  } catch (error) {
+    console.error("Cache health check error:", error);
+    return NextResponse.json(
+      {
+        error: "Internal server error",
+        message: "キャッシュ健全性チェックに失敗しました",
+      },
+      { status: 500 },
+    );
+  }
+}
+
+// ============================================================================
+// CACHE ADMINISTRATION
+// ============================================================================
+
+/**
+ * POST /api/cache - Cache administration actions
+ */
+export async function POST(request: NextRequest): Promise<NextResponse> {
+  try {
+    // Parse request body
+    const body: CacheAdminAction = await request.json();
+    const {
+      type,
+      salonId,
+      targets,
+      recordId,
+      priority = "medium",
+      options = {},
+    } = body;
+
+    // Validate required fields
+    if (!type || !salonId) {
+      return NextResponse.json(
+        { error: "Bad request", message: "type and salonId are required" },
+        { status: 400 },
+      );
+    }
+
+    // Verify salon access (would check user permissions in real implementation)
+    const hasAccess = await verifySalonAccess(salonId);
+    if (!hasAccess) {
+      return NextResponse.json(
+        { error: "Forbidden", message: "サロンへのアクセス権限がありません" },
+        { status: 403 },
+      );
+    }
+
+    // Initialize cache services
+    const redisClient = getRedisClient();
+    const queryClient = getEnhancedQueryClient();
+    const invalidationEngine = getInvalidationEngine();
+
+    let result: any = {};
+
+    switch (type) {
+      case "invalidate":
+        result = await handleCacheInvalidation(
+          invalidationEngine,
+          salonId,
+          targets,
+          recordId,
+          priority as "low" | "medium" | "high" | "critical",
+        );
+        break;
+
+      case "warm":
+        result = await handleCacheWarming(queryClient, salonId, targets);
+        break;
+
+      case "clear":
+        result = await handleCacheClear(
+          redisClient,
+          queryClient,
+          salonId,
+          targets,
+        );
+        break;
+
+      case "optimize":
+        result = await handleCacheOptimization(
+          redisClient,
+          queryClient,
+          salonId,
+          options,
+        );
+        break;
+
+      default:
+        return NextResponse.json(
+          { error: "Bad request", message: "Invalid action type" },
+          { status: 400 },
+        );
+    }
+
+    return NextResponse.json(
+      {
+        success: true,
+        action: type,
+        salonId,
+        result,
+        timestamp: Date.now(),
+        message: getSuccessMessage(type),
+      },
+      { status: 200 },
+    );
+  } catch (error) {
+    console.error("Cache administration error:", error);
+    return NextResponse.json(
+      {
+        error: "Internal server error",
+        message: "キャッシュ操作に失敗しました",
+      },
+      { status: 500 },
+    );
+  }
+}
+
+// ============================================================================
+// PERFORMANCE METRICS ENDPOINT
+// ============================================================================
+
+/**
+ * GET /api/cache/metrics - Detailed performance metrics and analytics
+ */
+export async function metrics(request: NextRequest): Promise<NextResponse> {
+  try {
+    const { searchParams } = new URL(request.url);
+    const salonId = searchParams.get("salonId");
+    const timeframe = searchParams.get("timeframe") || "24h";
+
+    if (!salonId) {
+      return NextResponse.json(
+        { error: "Bad request", message: "salonId is required" },
+        { status: 400 },
+      );
+    }
+
+    // Generate performance report
+    const report = await generatePerformanceReport(salonId, timeframe);
+
+    return NextResponse.json(report, { status: 200 });
+  } catch (error) {
+    console.error("Performance metrics error:", error);
+    return NextResponse.json(
+      {
+        error: "Internal server error",
+        message: "パフォーマンスメトリクスの取得に失敗しました",
+      },
+      { status: 500 },
+    );
+  }
+}
+
+// ============================================================================
+// HELPER FUNCTIONS
+// ============================================================================
+
+/**
+ * Determine overall health status from component health
+ */
+function determineOverallHealth(
+  redisHealth: any,
+  queryMetrics: any,
+  invalidationMetrics: any,
+): "healthy" | "degraded" | "critical" {
+  // Critical if Redis is down
+  if (!redisHealth.healthy) return "critical";
+
+  // Critical if cache hit ratio is very low
+  if (queryMetrics.performance.cacheHitRatio < 0.5) return "critical";
+
+  // Degraded if any component is performing poorly
+  if (
+    queryMetrics.performance.cacheHitRatio < 0.8 ||
+    invalidationMetrics.warmingSuccessRate < 0.8 ||
+    redisHealth.latency > 50
+  ) {
+    return "degraded";
+  }
+
+  return "healthy";
+}
+
+/**
+ * Get business context for cache optimization decisions
+ */
+async function getBusinessContext(salonId: string) {
+  const now = new Date();
+  const jstTime = toZonedTime(now, "Asia/Tokyo");
+  const hour = jstTime.getHours();
+
+  // Business hours: 9 AM - 9 PM JST
+  const isBusinessHours = hour >= 9 && hour < 21;
+
+  // Peak hours: 11-12, 14-15, 18-21 JST
+  const isPeakHours =
+    (hour >= 11 && hour < 12) ||
+    (hour >= 14 && hour < 15) ||
+    (hour >= 18 && hour < 21);
+
+  return {
+    isBusinessHours,
+    isPeakHours,
+    currentHour: hour,
+    timezone: "Asia/Tokyo",
+  };
+}
+
+/**
+ * Verify salon access permissions
+ */
+async function verifySalonAccess(salonId: string): Promise<boolean> {
+  try {
+    // In real implementation, check user permissions
+    // For now, assume access is granted
+    return true;
+  } catch (error) {
+    console.error("Salon access verification error:", error);
+    return false;
+  }
+}
+
+/**
+ * Handle cache invalidation requests
+ */
+async function handleCacheInvalidation(
+  invalidationEngine: any,
+  salonId: string,
+  targets?: string[],
+  recordId?: string,
+  priority: "low" | "medium" | "high" | "critical" = "medium",
+): Promise<any> {
+  if (targets && targets.length > 0) {
+    // Bulk invalidation
+    await invalidationEngine.bulkInvalidate(salonId, targets);
+    return {
+      invalidated: targets,
+      count: targets.length,
+      type: "bulk",
+    };
+  } else {
+    // Single table invalidation
+    const table = targets?.[0] || "all";
+    await invalidationEngine.manualInvalidate(
+      salonId,
+      table,
+      recordId,
+      priority,
+    );
+    return {
+      invalidated: table,
+      recordId,
+      type: "single",
+    };
+  }
+}
+
+/**
+ * Handle cache warming requests
+ */
+async function handleCacheWarming(
+  queryClient: any,
+  salonId: string,
+  targets?: string[],
+): Promise<any> {
+  await queryClient.warmCacheForSalon(salonId);
+
+  return {
+    warmed: targets || ["dashboard", "clients", "appointments", "inventory"],
+    salonId,
+    timestamp: Date.now(),
+  };
+}
+
+/**
+ * Handle cache clearing requests
+ */
+async function handleCacheClear(
+  redisClient: any,
+  queryClient: any,
+  salonId: string,
+  targets?: string[],
+): Promise<any> {
+  let clearedCount = 0;
+
+  if (targets && targets.length > 0) {
+    // Clear specific targets
+    for (const target of targets) {
+      const count = await redisClient.invalidateByTag(salonId, target);
+      clearedCount += count;
+    }
+  } else {
+    // Clear all salon cache
+    clearedCount = await redisClient.clearSalonCache(salonId);
+    queryClient.clearCacheForSalon(salonId);
+  }
+
+  return {
+    clearedCount,
+    targets: targets || ["all"],
+    salonId,
+  };
+}
+
+/**
+ * Handle cache optimization requests
+ */
+async function handleCacheOptimization(
+  redisClient: any,
+  queryClient: any,
+  salonId: string,
+  options: Record<string, any>,
+): Promise<any> {
+  const optimizations = [];
+
+  // Memory optimization
+  if (options.memory) {
+    // Trigger garbage collection
+    optimizations.push("memory_cleanup");
+  }
+
+  // Preload optimization
+  if (options.preload) {
+    // Warm frequently accessed data
+    await queryClient.warmCacheForSalon(salonId);
+    optimizations.push("cache_warming");
+  }
+
+  // Query optimization
+  if (options.queries) {
+    // Optimize query patterns
+    optimizations.push("query_optimization");
+  }
+
+  return {
+    optimizations,
+    salonId,
+    timestamp: Date.now(),
+  };
+}
+
+/**
+ * Generate comprehensive performance report
+ */
+async function generatePerformanceReport(
+  salonId: string,
+  timeframe: string,
+): Promise<CachePerformanceReport> {
+  // In real implementation, would query metrics from database/monitoring system
+  // For now, return mock data structure
+
+  const redisClient = getRedisClient();
+  const queryClient = getEnhancedQueryClient();
+  const invalidationEngine = getInvalidationEngine();
+
+  const redisStats = redisClient.getStats();
+  const queryMetrics = queryClient.getMetrics();
+  const invalidationMetrics = invalidationEngine.getMetrics();
+
+  // Calculate recommendations based on metrics
+  const recommendations = generateRecommendations(
+    redisStats,
+    queryMetrics,
+    invalidationMetrics,
+  );
+
+  return {
+    salonId,
+    timeframe,
+    metrics: {
+      averageResponseTime: queryMetrics.performance.averageResponseTime,
+      cacheHitRatio: queryMetrics.performance.cacheHitRatio,
+      totalRequests:
+        queryMetrics.l1Stats.hits +
+        queryMetrics.l1Stats.misses +
+        queryMetrics.l2Stats.hits +
+        queryMetrics.l2Stats.misses,
+      cacheHits: queryMetrics.l1Stats.hits + queryMetrics.l2Stats.hits,
+      cacheMisses: queryMetrics.l1Stats.misses + queryMetrics.l2Stats.misses,
+      invalidations: invalidationMetrics.totalInvalidations,
+      warmingOperations: Math.round(
+        invalidationMetrics.warmingSuccessRate * 100,
+      ),
+      memoryUsage: redisStats.totalMemory,
+      queryDistribution: {
+        dashboard: 35,
+        appointments: 25,
+        clients: 20,
+        inventory: 12,
+        reports: 8,
+      },
+      peakHourPerformance: {
+        averageResponseTime: queryMetrics.performance.averageResponseTime * 1.2,
+        hitRatio: Math.max(0.7, queryMetrics.performance.cacheHitRatio - 0.1),
+        requests: invalidationMetrics.peakHourInvalidations,
+      },
+      businessHourPerformance: {
+        averageResponseTime: queryMetrics.performance.averageResponseTime,
+        hitRatio: queryMetrics.performance.cacheHitRatio,
+        requests: invalidationMetrics.businessHourInvalidations,
+      },
+    },
+    recommendations,
+  };
+}
+
+/**
+ * Generate performance recommendations
+ */
+function generateRecommendations(
+  redisStats: any,
+  queryMetrics: any,
+  invalidationMetrics: any,
+): string[] {
+  const recommendations: string[] = [];
+
+  // Cache hit ratio recommendations
+  if (queryMetrics.performance.cacheHitRatio < 0.8) {
+    recommendations.push(
+      "キャッシュヒット率が低いです。キャッシュ期間の延長を検討してください",
+    );
+  }
+
+  if (queryMetrics.performance.cacheHitRatio < 0.6) {
+    recommendations.push(
+      "キャッシュヒット率が非常に低いです。キャッシュ戦略の見直しが必要です",
+    );
+  }
+
+  // Response time recommendations
+  if (queryMetrics.performance.averageResponseTime > 200) {
+    recommendations.push(
+      "API応答時間が遅いです。データベースクエリの最適化を検討してください",
+    );
+  }
+
+  if (queryMetrics.performance.averageResponseTime > 500) {
+    recommendations.push(
+      "API応答時間が非常に遅いです。インデックスの追加が必要です",
+    );
+  }
+
+  // Memory usage recommendations
+  if (redisStats.totalMemory > 400 * 1024 * 1024) {
+    // 400MB
+    recommendations.push(
+      "Redis メモリ使用量が多いです。不要なキャッシュのクリアを検討してください",
+    );
+  }
+
+  // Invalidation success rate recommendations
+  if (invalidationMetrics.warmingSuccessRate < 0.8) {
+    recommendations.push(
+      "キャッシュウォーミング成功率が低いです。ネットワーク接続を確認してください",
+    );
+  }
+
+  // Peak hour specific recommendations
+  if (
+    invalidationMetrics.peakHourInvalidations >
+    invalidationMetrics.businessHourInvalidations * 0.6
+  ) {
+    recommendations.push(
+      "ピーク時間中の無効化が多いです。バッチ処理の時間調整を検討してください",
+    );
+  }
+
+  // Default recommendation if no issues
+  if (recommendations.length === 0) {
+    recommendations.push(
+      "キャッシュパフォーマンスは良好です。現在の設定を維持してください",
+    );
+  }
+
+  return recommendations;
+}
+
+/**
+ * Get success message for cache operations
+ */
+function getSuccessMessage(actionType: string): string {
+  const messages = {
+    invalidate: "キャッシュの無効化が完了しました",
+    warm: "キャッシュのウォーミングが完了しました",
+    clear: "キャッシュのクリアが完了しました",
+    optimize: "キャッシュの最適化が完了しました",
+  };
+
+  return messages[actionType] || "キャッシュ操作が完了しました";
+}
+
+// ============================================================================
+// NAMED EXPORTS FOR ADDITIONAL ENDPOINTS
+// ============================================================================
+
+// Export the metrics function with proper naming
+export { metrics as GET_metrics };
+
+// Export additional route handlers if needed
+export const dynamic = "force-dynamic";

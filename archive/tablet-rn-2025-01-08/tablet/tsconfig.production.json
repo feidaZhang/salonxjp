@@ -1,0 +1,88 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    // Production-optimized settings
+    "jsx": "react-native",
+    "lib": ["ES2022"],
+    "target": "ES2019",
+    "types": ["react", "react-native", "expo"],
+    "module": "esnext",
+    "moduleResolution": "node",
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "noEmit": true,
+    
+    // Strict type safety maintained
+    "strict": true,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "exactOptionalPropertyTypes": false,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": false,
+    "noImplicitOverride": true,
+    "allowUnusedLabels": false,
+    "allowUnreachableCode": false,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    
+    // Additional strict checks
+    "noImplicitAny": false,
+    "strictNullChecks": true,
+    "strictFunctionTypes": true,
+    "strictBindCallApply": true,
+    "strictPropertyInitialization": true,
+    "alwaysStrict": true,
+    
+    // Prevent runtime errors
+    "noPropertyAccessFromIndexSignature": false,
+    "noImplicitThis": true,
+    
+    // Production optimization
+    "incremental": true,
+    "tsBuildInfoFile": ".tsbuildinfo.production",
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@/components/*": ["./src/components/*"],
+      "@/screens/*": ["./src/screens/*"],
+      "@/services/*": ["./src/services/*"],
+      "@/hooks/*": ["./src/hooks/*"],
+      "@/utils/*": ["./src/utils/*"],
+      "@/types/*": ["./src/types/*"],
+      "@/constants/*": ["./src/constants/*"],
+      "@/theme/*": ["./src/theme/*"]
+    }
+  },
+  "include": [
+    "src/types/jsx-compatibility.d.ts",
+    "src/types/expo-modules.d.ts",
+    "src/types/react-native-community.d.ts",
+    "src/components/**/*.ts",
+    "src/components/**/*.tsx",
+    "src/screens/**/*.ts", 
+    "src/screens/**/*.tsx",
+    "src/services/**/*.ts",
+    "src/services/**/*.tsx",
+    "src/hooks/**/*.ts",
+    "src/hooks/**/*.tsx",
+    "src/contexts/**/*.ts",
+    "src/contexts/**/*.tsx",
+    "src/navigation/**/*.ts",
+    "src/navigation/**/*.tsx",
+    "src/providers/**/*.ts",
+    "src/providers/**/*.tsx",
+    "src/theme/**/*.ts",
+    "src/theme/**/*.tsx",
+    "src/constants/**/*.ts",
+    "src/constants/**/*.tsx",
+    "src/utils/culturalCompliance.ts",
+    "src/utils/formatting.ts",
+    "src/utils/validation.ts",
+    ".expo/types/**/*.ts",
+    "expo-env.d.ts",
+    "src/types/jsx.d.ts",
+    "src/types/react-native-jsx.d.ts",
+    "src/types/react-native-paper-jsx.d.ts"
+  ]
+}

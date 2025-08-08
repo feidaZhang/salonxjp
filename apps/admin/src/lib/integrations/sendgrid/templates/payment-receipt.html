@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ご利用明細書</title>
+    <style>
+        /* Japanese email design with cultural compliance - Receipt Template */
+        body {
+            font-family: 'Hiragino Kaku Gothic Pro', 'ヒラギノ角ゴ Pro W3', 'Meiryo', 'メイリオ', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+        }
+        
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: #ffffff;
+            padding: 30px 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+        
+        .receipt-badge {
+            background-color: #27ae60;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .greeting {
+            font-size: 16px;
+            margin-bottom: 25px;
+            color: #555;
+        }
+        
+        .customer-name {
+            font-weight: bold;
+            color: #333;
+            font-size: 18px;
+        }
+        
+        .receipt-number {
+            background-color: #f8f9fa;
+            border: 2px solid #2c3e50;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 25px 0;
+            text-align: center;
+        }
+        
+        .receipt-number h2 {
+            margin: 0 0 10px 0;
+            color: #2c3e50;
+            font-size: 16px;
+            font-weight: 500;
+        }
+        
+        .receipt-id {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2c3e50;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 2px;
+        }
+        
+        .transaction-summary {
+            background: linear-gradient(135deg, #e8f5e8 0%, #f1f8e9 100%);
+            border-left: 4px solid #27ae60;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .transaction-summary h2 {
+            margin: 0 0 20px 0;
+            color: #2c3e50;
+            font-size: 18px;
+            font-weight: 600;
+            border-bottom: 2px solid #27ae60;
+            padding-bottom: 10px;
+        }
+        
+        .service-list {
+            margin: 20px 0;
+        }
+        
+        .service-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .service-item:last-child {
+            border-bottom: none;
+            font-weight: 600;
+            font-size: 16px;
+            background-color: rgba(39, 174, 96, 0.1);
+            margin: 10px -15px 0;
+            padding: 15px;
+            border-radius: 6px;
+        }
+        
+        .service-name {
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .service-price {
+            color: #27ae60;
+            font-weight: 600;
+            font-size: 16px;
+        }
+        
+        .total-amount {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            color: white;
+            padding: 25px;
+            margin: 30px 0;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3);
+        }
+        
+        .total-amount h2 {
+            margin: 0 0 10px 0;
+            font-size: 18px;
+            font-weight: 500;
+        }
+        
+        .total-value {
+            font-size: 32px;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+        
+        .tax-info {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .payment-details {
+            background-color: #f8f9fa;
+            border-left: 4px solid #3498db;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .payment-details h3 {
+            margin: 0 0 15px 0;
+            color: #2c3e50;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            padding: 5px 0;
+        }
+        
+        .detail-label {
+            font-weight: 500;
+            color: #666;
+            min-width: 120px;
+            flex-shrink: 0;
+        }
+        
+        .detail-value {
+            font-weight: 600;
+            color: #333;
+            text-align: right;
+        }
+        
+        .thank-you-section {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            border: 1px solid #ffb74d;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .thank-you-section h2 {
+            margin: 0 0 15px 0;
+            color: #ef6c00;
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .thank-you-message {
+            font-size: 16px;
+            color: #e65100;
+            line-height: 1.7;
+            margin: 0;
+        }
+        
+        .next-visit-section {
+            background-color: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .next-visit-section h3 {
+            margin: 0 0 15px 0;
+            color: #1976d2;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .loyalty-points {
+            background-color: #f3e5f5;
+            border: 2px solid #9c27b0;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 25px 0;
+            text-align: center;
+        }
+        
+        .loyalty-points h3 {
+            margin: 0 0 10px 0;
+            color: #7b1fa2;
+            font-size: 16px;
+        }
+        
+        .points-earned {
+            font-size: 24px;
+            font-weight: 700;
+            color: #9c27b0;
+        }
+        
+        .footer {
+            background-color: #f8f9fa;
+            padding: 30px 40px;
+            text-align: center;
+            border-top: 1px solid #e9ecef;
+        }
+        
+        .footer-message {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .contact-info {
+            background-color: #ffffff;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .unsubscribe-section {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #e9ecef;
+            font-size: 12px;
+            color: #999;
+        }
+        
+        .unsubscribe-link {
+            color: #27ae60;
+            text-decoration: none;
+        }
+        
+        .unsubscribe-link:hover {
+            text-decoration: underline;
+        }
+        
+        /* Responsive design for mobile */
+        @media only screen and (max-width: 600px) {
+            .header, .content, .footer {
+                padding: 20px;
+            }
+            
+            .transaction-summary, .payment-details, .next-visit-section {
+                padding: 20px;
+            }
+            
+            .service-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+            
+            .service-price, .detail-value {
+                text-align: left;
+            }
+            
+            .header h1 {
+                font-size: 20px;
+            }
+            
+            .total-value {
+                font-size: 28px;
+            }
+            
+            .receipt-id {
+                font-size: 20px;
+            }
+        }
+        
+        /* Japanese typography improvements */
+        .jp-currency {
+            font-feature-settings: "palt" 1;
+            letter-spacing: 0.05em;
+        }
+        
+        .jp-large {
+            font-size: 18px;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+        }
+        
+        /* Print styles for PDF generation */
+        @media print {
+            body {
+                background-color: white;
+            }
+            
+            .email-container {
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+            
+            .unsubscribe-section {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="receipt-badge">ご利用完了</div>
+            <h1>ご利用明細書</h1>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="content">
+            <!-- Greeting -->
+            <div class="greeting">
+                <span class="customer-name">{{customerName}} 様</span><br>
+                この度は {{salonName}} をご利用いただき、<br>
+                誠にありがとうございました。
+            </div>
+            
+            <!-- Receipt Number -->
+            <div class="receipt-number">
+                <h2>領収書番号</h2>
+                <div class="receipt-id">{{receiptNumber}}</div>
+            </div>
+            
+            <!-- Transaction Summary -->
+            <div class="transaction-summary">
+                <h2>ご利用サービス明細</h2>
+                
+                <div class="service-list">
+                    <!-- Services will be dynamically inserted here -->
+                    {{#each serviceNames}}
+                    <div class="service-item">
+                        <span class="service-name">{{this}}</span>
+                        <span class="service-price jp-currency">¥{{price}}</span>
+                    </div>
+                    {{/each}}
+                    
+                    <!-- Subtotal and Tax -->
+                    <div class="service-item">
+                        <span class="service-name">小計</span>
+                        <span class="service-price jp-currency">¥{{subtotal}}</span>
+                    </div>
+                    
+                    <div class="service-item">
+                        <span class="service-name">消費税（10%）</span>
+                        <span class="service-price jp-currency">¥{{taxAmount}}</span>
+                    </div>
+                    
+                    <!-- Total -->
+                    <div class="service-item">
+                        <span class="service-name">合計金額（税込）</span>
+                        <span class="service-price jp-currency">¥{{totalAmount}}</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Total Amount Highlight -->
+            <div class="total-amount">
+                <h2>お支払い総額</h2>
+                <div class="total-value jp-currency">¥{{totalAmount}}</div>
+                <div class="tax-info">（消費税10%込み）</div>
+            </div>
+            
+            <!-- Payment Details -->
+            <div class="payment-details">
+                <h3>お支払い詳細</h3>
+                
+                <div class="detail-item">
+                    <span class="detail-label">ご利用日時:</span>
+                    <span class="detail-value">{{currentDate}}</span>
+                </div>
+                
+                <div class="detail-item">
+                    <span class="detail-label">お支払い方法:</span>
+                    <span class="detail-value">現金</span>
+                </div>
+                
+                <div class="detail-item">
+                    <span class="detail-label">サロン名:</span>
+                    <span class="detail-value">{{salonName}}</span>
+                </div>
+                
+                <div class="detail-item">
+                    <span class="detail-label">領収書番号:</span>
+                    <span class="detail-value">{{receiptNumber}}</span>
+                </div>
+            </div>
+            
+            <!-- Loyalty Points (if applicable) -->
+            <div class="loyalty-points">
+                <h3>ポイント獲得</h3>
+                <div class="points-earned">{{earnedPoints}} ポイント</div>
+                <p style="margin: 10px 0 0 0; font-size: 14px; color: #7b1fa2;">
+                    次回ご来店時にご利用いただけます
+                </p>
+            </div>
+            
+            <!-- Thank You Section -->
+            <div class="thank-you-section">
+                <h2>心より感謝申し上げます</h2>
+                <p class="thank-you-message">
+                    {{customerName}} 様にご満足いただけるサービスを<br>
+                    提供できましたことを、スタッフ一同大変嬉しく思っております。<br><br>
+                    お時間をいただき、ありがとうございました。
+                </p>
+            </div>
+            
+            <!-- Next Visit Section -->
+            <div class="next-visit-section">
+                <h3>次回のご来店について</h3>
+                <p style="margin: 0; font-size: 14px; line-height: 1.7;">
+                    • 次回ご予約は4〜6週間後をおすすめしております<br>
+                    • ご予約はお電話またはオンラインで承っております<br>
+                    • メンテナンスのアドバイスなど、お気軽にご相談ください<br>
+                    • ポイントカードをお忘れなくお持ちください
+                </p>
+            </div>
+            
+            <!-- Important Notes -->
+            <div style="background-color: #fff8e1; border: 1px solid #ffcc02; border-radius: 8px; padding: 20px; margin: 25px 0;">
+                <h3 style="margin: 0 0 15px 0; color: #f57f17; font-size: 16px;">重要なお知らせ</h3>
+                <ul style="margin: 10px 0; padding-left: 20px; color: #e65100; font-size: 14px;">
+                    <li>この領収書は、大切に保管してください</li>
+                    <li>万一不具合がございましたら、お早めにご連絡ください</li>
+                    <li>アフターケアについてご不明な点がございましたら、お気軽にお問い合わせください</li>
+                    <li>次回ご来店時に、ご感想をお聞かせください</li>
+                </ul>
+            </div>
+            
+            <!-- Contact Information -->
+            <div class="contact-info">
+                <strong>{{salonName}}</strong><br>
+                アフターケアやご質問について<br>
+                お気軽にお電話ください<br><br>
+                スタッフ一同、またのご来店を<br>
+                心よりお待ちしております
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-message">
+                この度は {{salonName}} をご利用いただき、<br>
+                誠にありがとうございました。<br><br>
+                {{customerName}} 様により良いサービスを提供できるよう、<br>
+                スタッフ一同努力してまいります。
+            </div>
+            
+            <div style="font-weight: 500; color: #333; margin-top: 20px;">
+                またのご来店を心よりお待ちしております。
+            </div>
+            
+            <!-- Unsubscribe Section -->
+            <div class="unsubscribe-section">
+                <p style="margin: 0 0 10px 0;">
+                    領収書メールの配信停止をご希望の場合は、
+                    <a href="{{unsubscribeUrl}}" class="unsubscribe-link">こちらのリンク</a>
+                    から手続きができます。
+                </p>
+                <p style="margin: 0; font-size: 11px;">
+                    この領収書は {{salonName}} より {{customerName}} 様へお送りしております。<br>
+                    発行日時: {{currentDate}}
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

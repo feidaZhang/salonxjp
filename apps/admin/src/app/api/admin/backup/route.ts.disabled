@@ -1,0 +1,644 @@
+/**
+ * SalonX Backup Management API
+ * ============================
+ *
+ * On-demand backup API for salon owners with multi-tenant access control
+ * - On-demand backup initiation with progress tracking
+ * - Backup status monitoring and health checks
+ * - Multi-tenant backup access control (salon isolation)
+ * - Backup listing and metadata API
+ * - Japanese compliance backup retention policies
+ * - Audit logging for all backup operations
+ *
+ * Security: Requires admin authentication and salon_id validation
+ */
+
+import { NextRequest, NextResponse } from "next/server";
+import { createClient } from "@supabase/supabase-js";
+import {
+  SalonXBackupSystem,
+  type BackupConfig,
+} from "../../../../../scripts/backup/automated-backup";
+import * as crypto from "crypto";
+
+// Initialize Supabase client with service role for admin operations
+const supabase = createClient(
+  process.env.NEXT_PUBLIC_SUPABASE_URL!,
+  process.env.SUPABASE_SERVICE_ROLE_KEY!,
+  {
+    auth: {
+      autoRefreshToken: false,
+      persistSession: false,
+    },
+  },
+);
+
+// Backup configuration for production
+const backupConfig: BackupConfig = {
+  supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL!,
+  supabaseServiceKey: process.env.SUPABASE_SERVICE_ROLE_KEY!,
+  backupStoragePath: process.env.BACKUP_STORAGE_PATH || "/var/backups/salonx",
+  encryptionKey:
+    process.env.BACKUP_ENCRYPTION_KEY || crypto.randomBytes(32).toString("hex"),
+  compressionLevel: 9,
+  retentionDays: 30,
+  archiveRetentionDays: 365,
+  japanTimezone: "Asia/Tokyo",
+};
+
+/**
+ * Validate user authentication and salon access
+ */
+async function validateSalonAccess(
+  request: NextRequest,
+): Promise<{ userId: string; salonId: string } | null> {
+  try {
+    const authHeader = request.headers.get("authorization");
+    if (!authHeader?.startsWith("Bearer ")) {
+      return null;
+    }
+
+    const token = authHeader.substring(7);
+    const {
+      data: { user },
+      error,
+    } = await supabase.auth.getUser(token);
+
+    if (error || !user) {
+      return null;
+    }
+
+    // Get user's salon_id
+    const { data: profile } = await supabase
+      .from("user_profiles")
+      .select("salon_id, role")
+      .eq("id", user.id)
+      .single();
+
+    if (!profile || !profile.salon_id || profile.role !== "admin") {
+      return null;
+    }
+
+    return {
+      userId: user.id,
+      salonId: profile.salon_id,
+    };
+  } catch (error) {
+    console.error("Authentication validation failed:", error);
+    return null;
+  }
+}
+
+/**
+ * GET /api/admin/backup
+ * List backups for the authenticated salon
+ */
+export async function GET(request: NextRequest) {
+  try {
+    // Validate authentication and salon access
+    const auth = await validateSalonAccess(request);
+    if (!auth) {
+      return NextResponse.json(
+        { error: "認証が必要です" }, // Authentication required
+        { status: 401 },
+      );
+    }
+
+    const { searchParams } = new URL(request.url);
+    const page = parseInt(searchParams.get("page") || "1");
+    const limit = Math.min(parseInt(searchParams.get("limit") || "20"), 100);
+    const type = searchParams.get("type"); // full, incremental, point-in-time
+    const status = searchParams.get("status"); // completed, failed, in_progress
+    const dateFrom = searchParams.get("date_from");
+    const dateTo = searchParams.get("date_to");
+
+    // Build query with multi-tenant filtering
+    let query = supabase
+      .from("backup_audit")
+      .select("*", { count: "exact" })
+      .eq("salon_id", auth.salonId)
+      .order("created_at", { ascending: false })
+      .range((page - 1) * limit, page * limit - 1);
+
+    // Apply filters
+    if (type) {
+      query = query.eq("backup_type", type);
+    }
+    if (status) {
+      query = query.eq("status", status);
+    }
+    if (dateFrom) {
+      query = query.gte("created_at", dateFrom);
+    }
+    if (dateTo) {
+      query = query.lte("created_at", dateTo);
+    }
+
+    const { data: backups, count, error } = await query;
+
+    if (error) {
+      throw error;
+    }
+
+    // Calculate backup statistics
+    const stats = {
+      total_backups: count || 0,
+      completed:
+        backups?.filter(
+          (b) => b.status === "completed" || b.status === "verified",
+        ).length || 0,
+      failed: backups?.filter((b) => b.status === "failed").length || 0,
+      in_progress:
+        backups?.filter((b) => b.status === "in_progress").length || 0,
+      total_size_mb:
+        backups?.reduce((sum, b) => sum + (b.file_size_bytes || 0), 0) /
+          1024 /
+          1024 || 0,
+      last_backup: backups?.[0]?.created_at || null,
+    };
+
+    // Localize response for Japanese compliance
+    const response = {
+      backups:
+        backups?.map((backup) => ({
+          ...backup,
+          created_at_jst: new Date(backup.created_at).toLocaleString("ja-JP", {
+            timeZone: "Asia/Tokyo",
+          }),
+          size_mb:
+            Math.round(((backup.file_size_bytes || 0) / 1024 / 1024) * 100) /
+            100,
+          compressed_size_mb:
+            Math.round(
+              ((backup.compressed_size_bytes || 0) / 1024 / 1024) * 100,
+            ) / 100,
+          compression_ratio:
+            backup.file_size_bytes > 0
+              ? Math.round(
+                  (1 -
+                    (backup.compressed_size_bytes || 0) /
+                      backup.file_size_bytes) *
+                    100,
+                ) + "%"
+              : "0%",
+        })) || [],
+      stats,
+      pagination: {
+        page,
+        limit,
+        total: count || 0,
+        pages: Math.ceil((count || 0) / limit),
+      },
+    };
+
+    return NextResponse.json(response);
+  } catch (error) {
+    console.error("Backup listing failed:", error);
+    return NextResponse.json(
+      { error: "バックアップの一覧取得に失敗しました" }, // Failed to retrieve backup list
+      { status: 500 },
+    );
+  }
+}
+
+/**
+ * POST /api/admin/backup
+ * Create on-demand backup for the authenticated salon
+ */
+export async function POST(request: NextRequest) {
+  try {
+    // Validate authentication and salon access
+    const auth = await validateSalonAccess(request);
+    if (!auth) {
+      return NextResponse.json(
+        { error: "認証が必要です" }, // Authentication required
+        { status: 401 },
+      );
+    }
+
+    const body = await request.json();
+    const { type = "incremental", priority = "normal" } = body;
+
+    // Validate backup type
+    if (!["full", "incremental", "point-in-time"].includes(type)) {
+      return NextResponse.json(
+        { error: "無効なバックアップタイプです" }, // Invalid backup type
+        { status: 400 },
+      );
+    }
+
+    // Check for existing in-progress backup
+    const { data: existingBackup } = await supabase
+      .from("backup_audit")
+      .select("backup_id")
+      .eq("salon_id", auth.salonId)
+      .eq("status", "in_progress")
+      .limit(1)
+      .single();
+
+    if (existingBackup) {
+      return NextResponse.json(
+        { error: "バックアップが既に実行中です" }, // Backup already in progress
+        { status: 409 },
+      );
+    }
+
+    // Rate limiting: Max 5 backups per hour per salon
+    const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+    const { count: recentBackups } = await supabase
+      .from("backup_audit")
+      .select("*", { count: "exact" })
+      .eq("salon_id", auth.salonId)
+      .gte("created_at", oneHourAgo);
+
+    if ((recentBackups || 0) >= 5) {
+      return NextResponse.json(
+        { error: "1時間あたりのバックアップ実行回数の上限に達しました" }, // Hourly backup limit reached
+        { status: 429 },
+      );
+    }
+
+    // Get salon information
+    const { data: salon } = await supabase
+      .from("salons")
+      .select("name")
+      .eq("id", auth.salonId)
+      .single();
+
+    if (!salon) {
+      return NextResponse.json(
+        { error: "サロン情報が見つかりません" }, // Salon not found
+        { status: 404 },
+      );
+    }
+
+    // Initialize backup system
+    const backupSystem = new SalonXBackupSystem(backupConfig);
+    await backupSystem.initialize();
+
+    // Create backup job ID
+    const jobId = `manual-${type}-${auth.salonId}-${Date.now()}`;
+
+    // Start backup asynchronously
+    const backupPromise = async () => {
+      try {
+        let metadata;
+
+        switch (type) {
+          case "full":
+            metadata = await backupSystem.createFullBackup();
+            break;
+          case "point-in-time":
+            metadata = await backupSystem.createPointInTimeBackup();
+            break;
+          default: // incremental
+            metadata = await backupSystem.createIncrementalBackup(
+              auth.salonId,
+              salon.name,
+            );
+        }
+
+        // Log successful backup
+        await supabase.from("audit_logs").insert({
+          salon_id: auth.salonId,
+          user_id: auth.userId,
+          action: "backup_created",
+          resource_type: "backup",
+          resource_id: metadata.id,
+          details: {
+            backup_type: type,
+            size_bytes: metadata.size_bytes,
+            compressed_size_bytes: metadata.compressed_size_bytes,
+            manual_trigger: true,
+          },
+        });
+
+        return metadata;
+      } catch (error) {
+        // Log backup failure
+        await supabase.from("audit_logs").insert({
+          salon_id: auth.salonId,
+          user_id: auth.userId,
+          action: "backup_failed",
+          resource_type: "backup",
+          resource_id: jobId,
+          details: {
+            backup_type: type,
+            error_message:
+              error instanceof Error ? error.message : "Unknown error",
+            manual_trigger: true,
+          },
+        });
+
+        throw error;
+      }
+    };
+
+    // Execute backup in background (don't await)
+    backupPromise().catch(console.error);
+
+    // Return immediate response with job ID
+    const response = {
+      job_id: jobId,
+      backup_type: type,
+      status: "in_progress",
+      salon_id: auth.salonId,
+      estimated_completion_minutes: type === "full" ? 15 : 5,
+      message: `${type === "full" ? "フル" : type === "incremental" ? "増分" : "ポイントインタイム"}バックアップを開始しました`, // Backup started message
+      created_at: new Date().toISOString(),
+      created_at_jst: new Date().toLocaleString("ja-JP", {
+        timeZone: "Asia/Tokyo",
+      }),
+    };
+
+    return NextResponse.json(response, { status: 202 }); // Accepted
+  } catch (error) {
+    console.error("Manual backup initiation failed:", error);
+    return NextResponse.json(
+      { error: "バックアップの開始に失敗しました" }, // Failed to start backup
+      { status: 500 },
+    );
+  }
+}
+
+/**
+ * GET /api/admin/backup/status
+ * Get backup system status and health metrics
+ */
+export async function GET_STATUS(request: NextRequest) {
+  try {
+    // Validate authentication and salon access
+    const auth = await validateSalonAccess(request);
+    if (!auth) {
+      return NextResponse.json(
+        { error: "認証が必要です" }, // Authentication required
+        { status: 401 },
+      );
+    }
+
+    // Get backup statistics for the last 30 days
+    const thirtyDaysAgo = new Date(
+      Date.now() - 30 * 24 * 60 * 60 * 1000,
+    ).toISOString();
+
+    const { data: recentBackups } = await supabase
+      .from("backup_audit")
+      .select("*")
+      .eq("salon_id", auth.salonId)
+      .gte("created_at", thirtyDaysAgo);
+
+    // Calculate health metrics
+    const totalBackups = recentBackups?.length || 0;
+    const completedBackups =
+      recentBackups?.filter(
+        (b) => b.status === "completed" || b.status === "verified",
+      ).length || 0;
+    const failedBackups =
+      recentBackups?.filter((b) => b.status === "failed").length || 0;
+    const successRate =
+      totalBackups > 0 ? (completedBackups / totalBackups) * 100 : 0;
+
+    // Get last successful backup
+    const { data: lastBackup } = await supabase
+      .from("backup_audit")
+      .select("*")
+      .eq("salon_id", auth.salonId)
+      .in("status", ["completed", "verified"])
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .single();
+
+    // Calculate RPO (Recovery Point Objective) - time since last backup
+    const rpoHours = lastBackup
+      ? Math.round(
+          (Date.now() - new Date(lastBackup.created_at).getTime()) /
+            (1000 * 60 * 60),
+        )
+      : null;
+
+    // Assess backup system health
+    const health = {
+      status:
+        successRate >= 95
+          ? "healthy"
+          : successRate >= 80
+            ? "warning"
+            : "critical",
+      success_rate: Math.round(successRate),
+      rpo_hours: rpoHours,
+      rpo_status:
+        rpoHours === null
+          ? "no_backup"
+          : rpoHours <= 24
+            ? "good"
+            : rpoHours <= 48
+              ? "warning"
+              : "critical",
+      last_backup_jst: lastBackup
+        ? new Date(lastBackup.created_at).toLocaleString("ja-JP", {
+            timeZone: "Asia/Tokyo",
+          })
+        : null,
+    };
+
+    // Get storage usage
+    const totalStorageMB =
+      recentBackups?.reduce(
+        (sum, b) => sum + (b.compressed_size_bytes || 0),
+        0,
+      ) /
+        1024 /
+        1024 || 0;
+
+    const response = {
+      salon_id: auth.salonId,
+      health,
+      metrics: {
+        total_backups: totalBackups,
+        completed_backups: completedBackups,
+        failed_backups: failedBackups,
+        success_rate: successRate.toFixed(1) + "%",
+        total_storage_mb: Math.round(totalStorageMB * 100) / 100,
+        average_backup_size_mb:
+          totalBackups > 0
+            ? Math.round((totalStorageMB / totalBackups) * 100) / 100
+            : 0,
+      },
+      retention_policy: {
+        online_retention_days: backupConfig.retentionDays,
+        archive_retention_days: backupConfig.archiveRetentionDays,
+        compliance: "Japanese Personal Information Protection Act",
+      },
+      next_scheduled_backup: calculateNextScheduledBackup(),
+      recommendations: generateHealthRecommendations(
+        health,
+        rpoHours,
+        successRate,
+      ),
+    };
+
+    return NextResponse.json(response);
+  } catch (error) {
+    console.error("Backup status check failed:", error);
+    return NextResponse.json(
+      { error: "バックアップ状態の確認に失敗しました" }, // Failed to check backup status
+      { status: 500 },
+    );
+  }
+}
+
+/**
+ * Calculate next scheduled backup time (3:00 AM JST daily)
+ */
+function calculateNextScheduledBackup(): string {
+  const now = new Date();
+  const jstNow = new Date(
+    now.toLocaleString("en-US", { timeZone: "Asia/Tokyo" }),
+  );
+
+  const nextBackup = new Date(jstNow);
+  nextBackup.setHours(3, 0, 0, 0); // 3:00 AM JST
+
+  // If 3 AM has already passed today, schedule for tomorrow
+  if (nextBackup <= jstNow) {
+    nextBackup.setDate(nextBackup.getDate() + 1);
+  }
+
+  return nextBackup.toLocaleString("ja-JP", {
+    timeZone: "Asia/Tokyo",
+  });
+}
+
+/**
+ * Generate health recommendations based on metrics
+ */
+function generateHealthRecommendations(
+  health: any,
+  rpoHours: number | null,
+  successRate: number,
+): string[] {
+  const recommendations: string[] = [];
+
+  if (health.status === "critical") {
+    recommendations.push(
+      "🚨 緊急: バックアップシステムに重大な問題があります。すぐに技術サポートに連絡してください。",
+    ); // Critical backup system issue
+  }
+
+  if (rpoHours === null) {
+    recommendations.push(
+      "⚠️ バックアップが存在しません。手動でバックアップを実行してください。",
+    ); // No backups exist
+  } else if (rpoHours > 48) {
+    recommendations.push(
+      "⚠️ 最後のバックアップから48時間以上経過しています。バックアップを実行することをお勧めします。",
+    ); // Last backup over 48 hours ago
+  }
+
+  if (successRate < 95) {
+    recommendations.push(
+      "📊 バックアップの成功率が95%を下回っています。システム設定を確認してください。",
+    ); // Backup success rate below 95%
+  }
+
+  if (recommendations.length === 0) {
+    recommendations.push("✅ バックアップシステは正常に動作しています。"); // Backup system is operating normally
+  }
+
+  return recommendations;
+}
+
+/**
+ * DELETE /api/admin/backup/[backup_id]
+ * Delete a specific backup (with compliance checks)
+ */
+export async function DELETE(request: NextRequest) {
+  try {
+    // Validate authentication and salon access
+    const auth = await validateSalonAccess(request);
+    if (!auth) {
+      return NextResponse.json(
+        { error: "認証が必要です" }, // Authentication required
+        { status: 401 },
+      );
+    }
+
+    const { pathname } = new URL(request.url);
+    const backupId = pathname.split("/").pop();
+
+    if (!backupId) {
+      return NextResponse.json(
+        { error: "バックアップIDが必要です" }, // Backup ID required
+        { status: 400 },
+      );
+    }
+
+    // Verify backup ownership and compliance
+    const { data: backup } = await supabase
+      .from("backup_audit")
+      .select("*")
+      .eq("backup_id", backupId)
+      .eq("salon_id", auth.salonId)
+      .single();
+
+    if (!backup) {
+      return NextResponse.json(
+        { error: "バックアップが見つかりません" }, // Backup not found
+        { status: 404 },
+      );
+    }
+
+    // Check retention policy compliance
+    const backupAge = Date.now() - new Date(backup.created_at).getTime();
+    const minRetentionMs = 7 * 24 * 60 * 60 * 1000; // 7 days minimum
+
+    if (backupAge < minRetentionMs) {
+      return NextResponse.json(
+        {
+          error:
+            "7日以内のバックアップは削除できません（コンプライアンス要件）",
+        }, // Cannot delete backups less than 7 days old
+        { status: 403 },
+      );
+    }
+
+    // Delete backup file and record
+    try {
+      const fs = require("fs").promises;
+      await fs.unlink(backup.file_path);
+    } catch (fsError) {
+      console.warn(
+        "Backup file not found, continuing with database cleanup:",
+        fsError,
+      );
+    }
+
+    // Remove from audit table
+    await supabase.from("backup_audit").delete().eq("backup_id", backupId);
+
+    // Log deletion
+    await supabase.from("audit_logs").insert({
+      salon_id: auth.salonId,
+      user_id: auth.userId,
+      action: "backup_deleted",
+      resource_type: "backup",
+      resource_id: backupId,
+      details: {
+        backup_type: backup.backup_type,
+        size_bytes: backup.file_size_bytes,
+        reason: "manual_deletion",
+      },
+    });
+
+    return NextResponse.json({
+      message: "バックアップが正常に削除されました", // Backup successfully deleted
+      deleted_backup_id: backupId,
+    });
+  } catch (error) {
+    console.error("Backup deletion failed:", error);
+    return NextResponse.json(
+      { error: "バックアップの削除に失敗しました" }, // Failed to delete backup
+      { status: 500 },
+    );
+  }
+}

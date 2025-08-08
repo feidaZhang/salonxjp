@@ -1,0 +1,404 @@
+# SalonX Enterprise HTTP Security Headers Configuration
+# Comprehensive security headers with Japanese cultural compliance
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: salonx-security-headers
+  namespace: salonx-production
+  labels:
+    app: salonx
+    component: security-headers
+    compliance: japan-privacy-act
+data:
+  # Core security headers configuration
+  security_headers: |
+    # Strict Transport Security (HSTS)
+    # Enforce HTTPS for all connections with 2-year max-age
+    strict_transport_security:
+      enabled: true
+      max_age: 63072000  # 2 years in seconds
+      include_subdomains: true
+      preload: true
+      
+      # Japanese compliance considerations
+      respect_local_certificates: false
+      japan_ca_support: true
+    
+    # Content Security Policy (CSP)
+    content_security_policy:
+      enabled: true
+      report_only: false
+      
+      # Sources for Japanese salon operations
+      default_src: "'self'"
+      script_src:
+        - "'self'"
+        - "'unsafe-inline'"  # Required for React inline styles
+        - "https://cdn.salonx.jp"
+        - "https://js.stripe.com"  # Payment processing
+        - "https://maps.googleapis.com"  # Location services
+        - "https://fonts.googleapis.com"  # Google Fonts for Japanese typography
+        
+      style_src:
+        - "'self'"
+        - "'unsafe-inline'"  # Required for dynamic styles
+        - "https://cdn.salonx.jp"
+        - "https://fonts.googleapis.com"
+        - "https://fonts.gstatic.com"
+        
+      img_src:
+        - "'self'"
+        - "data:"  # Data URLs for inline images
+        - "https://cdn.salonx.jp"
+        - "https://storage.salonx.jp"
+        - "https://supabase.salonx.jp"  # Supabase storage
+        - "https://maps.googleapis.com"  # Map images
+        - "https://maps.gstatic.com"    # Map static assets
+        
+      font_src:
+        - "'self'"
+        - "https://cdn.salonx.jp"
+        - "https://fonts.googleapis.com"
+        - "https://fonts.gstatic.com"
+        - "data:"  # Data URLs for embedded fonts
+        
+      connect_src:
+        - "'self'"
+        - "https://api.salonx.jp"
+        - "https://supabase.salonx.jp"
+        - "wss://realtime.salonx.jp"  # WebSocket connections
+        - "https://api.stripe.com"    # Payment API
+        - "https://analytics.salonx.jp"  # Analytics (if used)
+        
+      media_src:
+        - "'self'"
+        - "https://cdn.salonx.jp"
+        - "https://storage.salonx.jp"
+        
+      object_src: "'none'"  # Disable plugins for security
+      base_uri: "'self'"
+      form_action: "'self'"
+      frame_ancestors: "'none'"  # Prevent embedding
+      
+      # Japanese specific sources
+      japanese_cdn:
+        - "https://cdnjs.cloudflare.com"  # Japanese font libraries
+        - "https://cdn.jsdelivr.net"      # Japanese UI libraries
+      
+      # Report endpoint for CSP violations
+      report_uri: "https://api.salonx.jp/security/csp-report"
+    
+    # X-Frame-Options (Clickjacking protection)
+    x_frame_options:
+      enabled: true
+      value: "DENY"  # Completely prevent framing
+      
+      # Japanese compliance note
+      compliance_reason: "Prevent UI hijacking of salon management interface"
+    
+    # X-Content-Type-Options (MIME sniffing protection)
+    x_content_type_options:
+      enabled: true
+      value: "nosniff"
+      
+      # Particularly important for Japanese character handling
+      japanese_encoding_protection: true
+    
+    # X-XSS-Protection (Legacy XSS filter)
+    x_xss_protection:
+      enabled: true
+      value: "1; mode=block"
+      
+      # Note: Modern browsers use CSP, but this provides legacy support
+      legacy_browser_support: true
+    
+    # Referrer Policy
+    referrer_policy:
+      enabled: true
+      value: "strict-origin-when-cross-origin"
+      
+      # Protect salon customer privacy
+      privacy_protection: true
+      customer_data_protection: true
+    
+    # Permissions Policy (Feature Policy)
+    permissions_policy:
+      enabled: true
+      policies:
+        camera: "()"      # Disable camera access (salon photos handled separately)
+        microphone: "()"  # Disable microphone
+        geolocation: "self"  # Allow location for salon address
+        payment: "self"   # Allow payment processing
+        fullscreen: "self"  # Allow fullscreen for POS operations
+        autoplay: "()"    # Disable autoplay
+        encrypted_media: "()"  # Disable DRM content
+        picture_in_picture: "()"  # Disable PiP
+        
+      # Japanese cultural considerations
+      japanese_features:
+        accelerometer: "()"     # Disable motion sensors
+        gyroscope: "()"        # Disable orientation sensors
+        magnetometer: "()"     # Disable compass
+    
+    # Cross-Origin Policies
+    cross_origin_policies:
+      # Cross-Origin-Opener-Policy
+      cross_origin_opener_policy:
+        enabled: true
+        value: "same-origin"
+        
+      # Cross-Origin-Embedder-Policy  
+      cross_origin_embedder_policy:
+        enabled: true
+        value: "require-corp"
+        
+      # Cross-Origin-Resource-Policy
+      cross_origin_resource_policy:
+        enabled: true
+        value: "same-origin"
+    
+    # Cache Control for security
+    cache_control:
+      enabled: true
+      
+      # Different policies for different content types
+      policies:
+        html:
+          value: "no-cache, no-store, must-revalidate"
+          reason: "Prevent cached sensitive salon data"
+          
+        css_js:
+          value: "public, max-age=31536000, immutable"
+          reason: "Cache static assets for performance"
+          
+        images:
+          value: "public, max-age=86400"
+          reason: "Cache images for 1 day"
+          
+        api_responses:
+          value: "no-store, no-cache, must-revalidate, private"
+          reason: "Never cache API responses containing customer data"
+          
+        japanese_fonts:
+          value: "public, max-age=31536000, immutable"
+          reason: "Long-term cache for Japanese typography"
+    
+    # Japanese Cultural and Legal Compliance Headers
+    japanese_compliance_headers:
+      # Data residency declaration
+      x_data_residency:
+        enabled: true
+        value: "Japan"
+        description: "Data processed and stored within Japan"
+        
+      # Privacy act compliance
+      x_privacy_compliance:
+        enabled: true
+        value: "Japan-Privacy-Protection-Act"
+        description: "Compliant with Japanese privacy regulations"
+        
+      # Cultural compliance indicator
+      x_cultural_compliance:
+        enabled: true
+        value: "Japanese-Salon-Standards"
+        description: "Adheres to Japanese beauty industry standards"
+        
+      # Language preference
+      content_language:
+        enabled: true
+        value: "ja-JP"
+        description: "Primary language: Japanese"
+        
+      # Business hours header (for compliance with working time regulations)
+      x_business_hours:
+        enabled: true
+        value: "JST-0900-2100"
+        description: "Japanese standard business hours"
+    
+    # Multi-Tenant Security Headers
+    multitenant_headers:
+      # Tenant isolation indicator
+      x_tenant_isolation:
+        enabled: true
+        value: "RLS-Enforced"
+        description: "Row-level security enforced for salon isolation"
+        
+      # Salon security context
+      x_salon_security:
+        enabled: true
+        value: "Isolated"
+        description: "Salon data completely isolated"
+        
+      # Multi-tenant compliance
+      x_mt_compliance:
+        enabled: true
+        value: "NIST-Compliant"
+        description: "Multi-tenant security best practices"
+
+  # Nginx configuration for security headers
+  nginx_config: |
+    # Security Headers Configuration for Nginx
+    
+    # Security headers map for different content types
+    map $sent_http_content_type $security_headers {
+        default "default";
+        ~^text/html "html";
+        ~^application/json "api";
+        ~^text/css "static";
+        ~^application/javascript "static";
+        ~^image/ "image";
+        ~^font/ "font";
+    }
+    
+    # Add security headers
+    add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
+    add_header X-Frame-Options "DENY" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-XSS-Protection "1; mode=block" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    
+    # Content Security Policy
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.salonx.jp https://js.stripe.com https://maps.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://cdn.salonx.jp https://storage.salonx.jp; font-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; connect-src 'self' https://api.salonx.jp wss://realtime.salonx.jp; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; report-uri https://api.salonx.jp/security/csp-report" always;
+    
+    # Permissions Policy
+    add_header Permissions-Policy "camera=(), microphone=(), geolocation=self, payment=self, fullscreen=self" always;
+    
+    # Cross-Origin Policies
+    add_header Cross-Origin-Opener-Policy "same-origin" always;
+    add_header Cross-Origin-Embedder-Policy "require-corp" always;
+    add_header Cross-Origin-Resource-Policy "same-origin" always;
+    
+    # Japanese compliance headers
+    add_header X-Data-Residency "Japan" always;
+    add_header X-Privacy-Compliance "Japan-Privacy-Protection-Act" always;
+    add_header X-Cultural-Compliance "Japanese-Salon-Standards" always;
+    add_header Content-Language "ja-JP" always;
+    add_header X-Business-Hours "JST-0900-2100" always;
+    
+    # Multi-tenant security headers
+    add_header X-Tenant-Isolation "RLS-Enforced" always;
+    add_header X-Salon-Security "Isolated" always;
+    add_header X-MT-Compliance "NIST-Compliant" always;
+    
+    # Cache control based on content type
+    location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot)$ {
+        add_header Cache-Control "public, max-age=31536000, immutable";
+        add_header X-Content-Category "static-asset";
+    }
+    
+    location ~* \.(html)$ {
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+        add_header Pragma "no-cache";
+        add_header Expires "0";
+        add_header X-Content-Category "dynamic-content";
+    }
+    
+    location /api/ {
+        add_header Cache-Control "no-store, no-cache, must-revalidate, private";
+        add_header X-Content-Category "api-response";
+    }
+
+---
+# Ingress configuration with security headers
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: salonx-secure-ingress
+  namespace: salonx-production
+  annotations:
+    kubernetes.io/ingress.class: nginx
+    cert-manager.io/cluster-issuer: salonx-letsencrypt-production
+    
+    # Security header annotations
+    nginx.ingress.kubernetes.io/server-snippet: |
+      add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
+      add_header X-Frame-Options "DENY" always;
+      add_header X-Content-Type-Options "nosniff" always;
+      add_header X-XSS-Protection "1; mode=block" always;
+      add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+      add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.salonx.jp; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://storage.salonx.jp; connect-src 'self' https://api.salonx.jp wss://realtime.salonx.jp; object-src 'none'; frame-ancestors 'none';" always;
+      add_header Permissions-Policy "camera=(), microphone=(), geolocation=self, payment=self" always;
+      add_header X-Data-Residency "Japan" always;
+      add_header X-Cultural-Compliance "Japanese-Salon-Standards" always;
+      add_header X-Tenant-Isolation "RLS-Enforced" always;
+      
+    # Rate limiting
+    nginx.ingress.kubernetes.io/rate-limit: "100"
+    nginx.ingress.kubernetes.io/rate-limit-burst: "20"
+    
+    # SSL redirect
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+    
+spec:
+  tls:
+  - hosts:
+    - admin.salonx.jp
+    - api.salonx.jp
+    secretName: salonx-main-tls
+  
+  rules:
+  - host: admin.salonx.jp
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: salonx-admin
+            port:
+              number: 3000
+  
+  - host: api.salonx.jp
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: salonx-api
+            port:
+              number: 8080
+
+---
+# Security headers monitoring
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: salonx-header-monitor
+  namespace: salonx-production
+data:
+  monitor_config: |
+    # Security header monitoring configuration
+    monitoring:
+      enabled: true
+      check_interval: 300  # 5 minutes
+      
+      # Headers to monitor
+      required_headers:
+        - "Strict-Transport-Security"
+        - "X-Frame-Options"
+        - "X-Content-Type-Options"
+        - "X-XSS-Protection"
+        - "Referrer-Policy"
+        - "Content-Security-Policy"
+        - "X-Data-Residency"
+        - "X-Cultural-Compliance"
+        - "X-Tenant-Isolation"
+      
+      # Alert thresholds
+      alerts:
+        missing_header_critical: true
+        weak_csp_policy: true
+        expired_hsts: true
+        
+      # Japanese compliance monitoring
+      compliance_checks:
+        data_residency_header: true
+        cultural_compliance_header: true
+        privacy_act_compliance: true
+        
+      # Reporting
+      report_endpoint: "https://api.salonx.jp/security/header-report"
+      alert_webhook: "https://api.salonx.jp/alerts/security-headers"

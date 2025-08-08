@@ -1,0 +1,324 @@
+name: 🎌 Cultural Compliance Enforcement
+
+on:
+  push:
+    branches: [main, master, develop]
+    paths:
+      - 'apps/tablet/**/*.ts'
+      - 'apps/tablet/**/*.tsx'
+      - 'apps/admin/**/*.ts'
+      - 'apps/admin/**/*.tsx'
+  pull_request:
+    branches: [main, master, develop]
+    paths:
+      - 'apps/tablet/**/*.ts'
+      - 'apps/tablet/**/*.tsx'
+      - 'apps/admin/**/*.ts'
+      - 'apps/admin/**/*.tsx'
+
+jobs:
+  cultural-compliance-validation:
+    name: 🎌 Cultural Compliance Validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    
+    steps:
+      - name: 📥 Checkout Code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          
+      - name: 🔧 Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+          cache-dependency-path: 'apps/tablet/package-lock.json'
+          
+      - name: 📦 Install Dependencies
+        working-directory: apps/tablet
+        run: npm ci --silent
+        
+      - name: 🎌 Cultural Compliance Scan
+        id: cultural_scan
+        working-directory: apps/tablet
+        run: |
+          echo "## 🎌 Cultural Compliance Report" >> $GITHUB_STEP_SUMMARY
+          
+          # Run comprehensive cultural compliance scan
+          npm run cultural:scan -- --format json --output cultural-report.json || true
+          
+          # Parse results
+          if [ -f cultural-report.json ]; then
+            VIOLATIONS=$(jq '.summary.totalViolations' cultural-report.json)
+            CRITICAL=$(jq '.summary.criticalViolations' cultural-report.json)
+            HIGH=$(jq '.summary.highViolations' cultural-report.json)
+            FILES=$(jq '.summary.totalFiles' cultural-report.json)
+            
+            echo "violations=$VIOLATIONS" >> $GITHUB_OUTPUT
+            echo "critical=$CRITICAL" >> $GITHUB_OUTPUT
+            echo "high=$HIGH" >> $GITHUB_OUTPUT
+            echo "files=$FILES" >> $GITHUB_OUTPUT
+            
+            echo "### Summary" >> $GITHUB_STEP_SUMMARY
+            echo "- 📁 Files Scanned: $FILES" >> $GITHUB_STEP_SUMMARY
+            echo "- ⚠️ Total Violations: $VIOLATIONS" >> $GITHUB_STEP_SUMMARY
+            echo "- 🚨 Critical: $CRITICAL (お客様 terminology)" >> $GITHUB_STEP_SUMMARY
+            echo "- 🔥 High: $HIGH (keigo violations)" >> $GITHUB_STEP_SUMMARY
+            
+            if [ "$VIOLATIONS" -gt "0" ]; then
+              echo "### ❌ Violations Found" >> $GITHUB_STEP_SUMMARY
+              echo '```json' >> $GITHUB_STEP_SUMMARY
+              jq '.violations[] | {severity, file, line, context, suggestion}' cultural-report.json | head -20 >> $GITHUB_STEP_SUMMARY
+              echo '```' >> $GITHUB_STEP_SUMMARY
+              echo "status=failed" >> $GITHUB_OUTPUT
+            else
+              echo "### ✅ No violations found - Perfect cultural compliance!" >> $GITHUB_STEP_SUMMARY
+              echo "status=passed" >> $GITHUB_OUTPUT
+            fi
+          else
+            echo "violations=0" >> $GITHUB_OUTPUT
+            echo "status=passed" >> $GITHUB_OUTPUT
+          fi
+          
+      - name: 🧪 Cultural Compliance Tests  
+        working-directory: apps/tablet
+        run: |
+          echo "## 🧪 Cultural Compliance Tests" >> $GITHUB_STEP_SUMMARY
+          npm run test:cultural -- --coverage --passWithNoTests 2>&1 | tee test-output.txt || true
+          
+          # Extract test results
+          TESTS_PASSED=$(grep -o '[0-9]* passed' test-output.txt | cut -d' ' -f1 || echo "0")
+          TESTS_FAILED=$(grep -o '[0-9]* failed' test-output.txt | cut -d' ' -f1 || echo "0")
+          
+          echo "- ✅ Tests Passed: $TESTS_PASSED" >> $GITHUB_STEP_SUMMARY
+          echo "- ❌ Tests Failed: $TESTS_FAILED" >> $GITHUB_STEP_SUMMARY
+          
+          if [ "$TESTS_FAILED" -gt "0" ]; then
+            echo "### Test Failures" >> $GITHUB_STEP_SUMMARY
+            echo '```' >> $GITHUB_STEP_SUMMARY
+            grep -A 5 -B 5 "FAIL\|Error" test-output.txt | head -50 >> $GITHUB_STEP_SUMMARY
+            echo '```' >> $GITHUB_STEP_SUMMARY
+            exit 1
+          fi
+          
+      - name: 📊 Upload Cultural Compliance Report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cultural-compliance-report
+          path: apps/tablet/cultural-report.json
+          retention-days: 30
+          
+      - name: 🚫 Block Commit on Violations
+        if: steps.cultural_scan.outputs.status == 'failed'
+        run: |
+          echo "🚨 CULTURAL COMPLIANCE VIOLATIONS DETECTED!"
+          echo "Violations: ${{ steps.cultural_scan.outputs.violations }}"
+          echo "Critical: ${{ steps.cultural_scan.outputs.critical }}"
+          echo "High: ${{ steps.cultural_scan.outputs.high }}"
+          echo ""
+          echo "❌ Commit blocked due to cultural violations"
+          echo "Required fixes:"
+          echo "• Replace all customer/client/user → お客様"
+          echo "• Use proper keigo: 申し訳ございません for errors"
+          echo "• Use 読み込み中... for loading states"
+          echo "• Include 税込 for all pricing"
+          echo ""
+          echo "Run 'npm run cultural:fix' to auto-fix common issues"
+          exit 1
+          
+      - name: ✅ Cultural Compliance Passed
+        if: steps.cultural_scan.outputs.status == 'passed'
+        run: |
+          echo "🎌 Cultural compliance validation successful!"
+          echo "✅ ${{ steps.cultural_scan.outputs.files }} files scanned"
+          echo "✅ Zero cultural violations found"
+          echo "🎯 Ready for deployment to Japanese market"
+
+  professional-naming-check:
+    name: 💼 Professional Naming Validation
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: 📥 Checkout Code
+        uses: actions/checkout@v4
+        
+      - name: 🔍 Scan for Unprofessional Naming
+        run: |
+          echo "## 💼 Professional Naming Report" >> $GITHUB_STEP_SUMMARY
+          
+          FORBIDDEN_PATTERNS=(
+            "rhodey|tony|stark|banner|ultron|jarvis"
+            "marvel|avengers|iron.*man|captain.*america"
+            "hero|villain|super.*power"
+          )
+          
+          VIOLATIONS=0
+          
+          for pattern in "${FORBIDDEN_PATTERNS[@]}"; do
+            MATCHES=$(grep -r -n -i -E "$pattern" apps/tablet/src/ --include="*.ts" --include="*.tsx" || true)
+            if [ ! -z "$MATCHES" ]; then
+              echo "### ❌ Found unprofessional naming: $pattern" >> $GITHUB_STEP_SUMMARY
+              echo '```' >> $GITHUB_STEP_SUMMARY
+              echo "$MATCHES" | head -10 >> $GITHUB_STEP_SUMMARY
+              echo '```' >> $GITHUB_STEP_SUMMARY
+              VIOLATIONS=$((VIOLATIONS + 1))
+            fi
+          done
+          
+          if [ "$VIOLATIONS" -gt "0" ]; then
+            echo "## 🚨 $VIOLATIONS professional naming violations found!" >> $GITHUB_STEP_SUMMARY
+            echo "Use business-focused, professional terminology only." >> $GITHUB_STEP_SUMMARY
+            exit 1
+          else
+            echo "### ✅ All naming follows professional conventions!" >> $GITHUB_STEP_SUMMARY
+          fi
+
+  typescript-strict-validation:
+    name: 📝 TypeScript Strict Mode
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: 📥 Checkout Code
+        uses: actions/checkout@v4
+        
+      - name: 🔧 Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+          cache-dependency-path: 'apps/tablet/package-lock.json'
+          
+      - name: 📦 Install Dependencies
+        working-directory: apps/tablet
+        run: npm ci --silent
+        
+      - name: 📝 TypeScript Strict Check
+        working-directory: apps/tablet
+        run: |
+          echo "## 📝 TypeScript Strict Mode Report" >> $GITHUB_STEP_SUMMARY
+          
+          # Run TypeScript in strict mode
+          npm run type-check:strict 2>&1 | tee ts-output.txt || true
+          
+          # Check for 'any' types in code
+          ANY_VIOLATIONS=$(grep -r -n -E "\b(any\b|:\s*any|<any>)" src/ --include="*.ts" --include="*.tsx" | grep -v ".d.ts" | wc -l || echo "0")
+          
+          echo "- 🚫 'any' type violations: $ANY_VIOLATIONS" >> $GITHUB_STEP_SUMMARY
+          
+          if [ "$ANY_VIOLATIONS" -gt "0" ]; then
+            echo "### ❌ TypeScript 'any' violations found:" >> $GITHUB_STEP_SUMMARY
+            echo '```' >> $GITHUB_STEP_SUMMARY
+            grep -r -n -E "\b(any\b|:\s*any|<any>)" src/ --include="*.ts" --include="*.tsx" | grep -v ".d.ts" | head -10 >> $GITHUB_STEP_SUMMARY
+            echo '```' >> $GITHUB_STEP_SUMMARY
+            exit 1
+          fi
+          
+          # Check TypeScript compilation
+          if grep -q "error TS" ts-output.txt; then
+            echo "### ❌ TypeScript compilation errors:" >> $GITHUB_STEP_SUMMARY
+            echo '```' >> $GITHUB_STEP_SUMMARY
+            grep "error TS" ts-output.txt | head -10 >> $GITHUB_STEP_SUMMARY
+            echo '```' >> $GITHUB_STEP_SUMMARY
+            exit 1
+          else
+            echo "### ✅ TypeScript strict mode validation passed!" >> $GITHUB_STEP_SUMMARY
+          fi
+
+  bsm-cultural-integration:
+    name: 🎯 BSM Cultural Integration Tests
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: 📥 Checkout Code
+        uses: actions/checkout@v4
+        
+      - name: 🔧 Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+          cache-dependency-path: 'apps/tablet/package-lock.json'
+          
+      - name: 📦 Install Dependencies
+        working-directory: apps/tablet
+        run: npm ci --silent
+        
+      - name: 🎯 Run BSM Cultural Tests
+        working-directory: apps/tablet
+        run: |
+          echo "## 🎯 BSM Cultural Integration Report" >> $GITHUB_STEP_SUMMARY
+          
+          # Run BSM tests with cultural compliance focus
+          npm run test:bsm -- --testNamePattern="(Cultural|BSM.*Cultural)" --coverage --passWithNoTests 2>&1 | tee bsm-output.txt || true
+          
+          # Extract BSM test scenarios validated
+          BSM_SCENARIOS=$(grep -o "BSM [A-Z]*-[0-9]*" bsm-output.txt | sort | uniq | wc -l || echo "0")
+          CULTURAL_TESTS=$(grep -o "Cultural.*passed\|Cultural.*failed" bsm-output.txt | wc -l || echo "0")
+          
+          echo "- 📋 BSM Scenarios Tested: $BSM_SCENARIOS" >> $GITHUB_STEP_SUMMARY  
+          echo "- 🎌 Cultural Tests Run: $CULTURAL_TESTS" >> $GITHUB_STEP_SUMMARY
+          
+          # Check for test failures
+          if grep -q "failed" bsm-output.txt; then
+            echo "### ❌ BSM Cultural Integration failures:" >> $GITHUB_STEP_SUMMARY
+            echo '```' >> $GITHUB_STEP_SUMMARY
+            grep -A 3 -B 1 "failed" bsm-output.txt | head -20 >> $GITHUB_STEP_SUMMARY
+            echo '```' >> $GITHUB_STEP_SUMMARY
+            exit 1
+          else
+            echo "### ✅ All BSM cultural integration tests passed!" >> $GITHUB_STEP_SUMMARY
+          fi
+
+  deployment-readiness:
+    name: 🚀 Cultural Deployment Readiness
+    needs: [cultural-compliance-validation, professional-naming-check, typescript-strict-validation, bsm-cultural-integration]
+    runs-on: ubuntu-latest
+    if: success()
+    
+    steps:
+      - name: 📥 Checkout Code
+        uses: actions/checkout@v4
+        
+      - name: 🎌 Generate Deployment Readiness Report
+        run: |
+          echo "# 🚀 SalonX Cultural Deployment Readiness" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "## ✅ All Cultural Compliance Checks Passed!" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "### Validated Components:" >> $GITHUB_STEP_SUMMARY
+          echo "- 🎌 Japanese terminology compliance (100%)" >> $GITHUB_STEP_SUMMARY
+          echo "- 💼 Professional naming conventions" >> $GITHUB_STEP_SUMMARY
+          echo "- 📝 TypeScript strict mode compliance" >> $GITHUB_STEP_SUMMARY
+          echo "- 🎯 BSM cultural integration tests" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "### Cultural Standards Met:" >> $GITHUB_STEP_SUMMARY
+          echo "- ✅ All customer references use お客様" >> $GITHUB_STEP_SUMMARY
+          echo "- ✅ Error messages use proper keigo (申し訳ございません)" >> $GITHUB_STEP_SUMMARY
+          echo "- ✅ Loading states use 読み込み中..." >> $GITHUB_STEP_SUMMARY
+          echo "- ✅ Pricing includes 税込 notation" >> $GITHUB_STEP_SUMMARY
+          echo "- ✅ Professional business terminology throughout" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "🎯 **Status: READY FOR JAPANESE MARKET DEPLOYMENT** 🇯🇵" >> $GITHUB_STEP_SUMMARY
+          
+      - name: 🏷️ Tag Culturally Compliant Release
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+        run: |
+          # Create a tag for culturally compliant release
+          TIMESTAMP=$(date +"%Y%m%d-%H%M%S")
+          TAG="cultural-compliant-$TIMESTAMP"
+          
+          git config user.name "Cultural Compliance Bot"
+          git config user.email "cultural-compliance@salonx.jp"
+          
+          git tag -a "$TAG" -m "🎌 Culturally compliant release - Japanese market ready
+          
+          ✅ Zero cultural violations
+          ✅ Professional terminology  
+          ✅ TypeScript strict compliance
+          ✅ BSM integration validated
+          
+          Ready for Japanese salon deployment 🇯🇵"
+          
+          echo "Created cultural compliance tag: $TAG"

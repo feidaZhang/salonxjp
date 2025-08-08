@@ -1,0 +1,1035 @@
+openapi: 3.0.3
+info:
+  title: SalonX API
+  description: |
+    SalonX salon management system API for Japanese beauty salons.
+    
+    ## Authentication
+    All API endpoints use JWT-based authentication via Supabase Auth.
+    Include the Authorization header with Bearer token:
+    ```
+    Authorization: Bearer <JWT_TOKEN>
+    ```
+    
+    ## Multi-Tenant Architecture
+    All data access is automatically filtered by `salon_id` using Row Level Security (RLS).
+    No manual filtering is required in API calls.
+    
+    ## Japanese Cultural Compliance
+    - All customer references use `お客様` (okyakusama)
+    - Date formats follow `YYYY年MM月DD日` pattern
+    - Currency uses `¥` with comma separators
+    - Error messages are in polite Japanese keigo
+    
+    ## Rate Limiting
+    - 1000 requests per minute per salon
+    - Burst limit of 100 requests per 10 seconds
+    
+    ## Real-time Updates
+    Subscribe to real-time changes using Supabase Realtime WebSocket connections.
+  version: 1.0.0
+  contact:
+    name: SalonX Support
+    email: support@salonx.jp
+  license:
+    name: Proprietary
+servers:
+  - url: https://your-project.supabase.co
+    description: Production Supabase instance
+  - url: http://localhost:54321
+    description: Local development
+
+# Security schemes
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: |
+        JWT token obtained from Supabase Auth.
+        The token contains salon_id in the JWT payload for multi-tenant isolation.
+
+  schemas:
+    # Core Business Entities
+    Client:
+      type: object
+      required:
+        - id
+        - salonId
+        - familyName
+        - givenName
+        - email
+        - phone
+        - createdAt
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Unique client identifier
+        salonId:
+          type: string
+          format: uuid
+          description: Salon identifier for multi-tenant isolation
+        familyName:
+          type: string
+          description: お客様の姓 (Family name)
+          example: "田中"
+        givenName:
+          type: string
+          description: お客様の名 (Given name) 
+          example: "太郎"
+        email:
+          type: string
+          format: email
+          description: Email address for お客様
+          example: "tanaka.taro@example.com"
+        phone:
+          type: string
+          pattern: '^\d{2,4}-\d{2,4}-\d{4}$'
+          description: Japanese phone number format
+          example: "090-1234-5678"
+        address:
+          $ref: '#/components/schemas/JapaneseAddress'
+        dateOfBirth:
+          type: string
+          format: date
+          description: 生年月日
+        notes:
+          type: string
+          description: Special notes about お客様
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    JapaneseAddress:
+      type: object
+      properties:
+        postalCode:
+          type: string
+          pattern: '^\d{3}-\d{4}$'
+          description: Japanese postal code
+          example: "100-0001"
+        prefecture:
+          type: string
+          description: 都道府県
+          example: "東京都"
+        city:
+          type: string
+          description: 市区町村
+          example: "千代田区"
+        addressLine1:
+          type: string
+          description: 町域・番地
+          example: "千代田1-1-1"
+        addressLine2:
+          type: string
+          description: 建物名・部屋番号
+          example: "千代田ビル101号室"
+
+    Appointment:
+      type: object
+      required:
+        - id
+        - salonId
+        - clientId
+        - staffId
+        - serviceId
+        - startTime
+        - endTime
+        - status
+      properties:
+        id:
+          type: string
+          format: uuid
+        salonId:
+          type: string
+          format: uuid
+        clientId:
+          type: string
+          format: uuid
+          description: Reference to お客様
+        staffId:
+          type: string
+          format: uuid
+        serviceId:
+          type: string
+          format: uuid
+        startTime:
+          type: string
+          format: date-time
+          description: 予約開始時間 (JST)
+        endTime:
+          type: string
+          format: date-time
+          description: 予約終了時間 (JST)
+        status:
+          type: string
+          enum: [confirmed, completed, cancelled, no_show]
+        notes:
+          type: string
+          description: Appointment notes
+        totalAmount:
+          type: number
+          format: decimal
+          description: Total amount in JPY
+          example: 5500
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    Service:
+      type: object
+      required:
+        - id
+        - salonId
+        - name
+        - duration
+        - price
+      properties:
+        id:
+          type: string
+          format: uuid
+        salonId:
+          type: string
+          format: uuid
+        name:
+          type: string
+          description: Service name in Japanese
+          example: "カット"
+        description:
+          type: string
+          description: Service description
+        duration:
+          type: integer
+          description: Duration in minutes
+          example: 60
+        price:
+          type: number
+          format: decimal
+          description: Price in JPY (tax-inclusive)
+          example: 3300
+        category:
+          type: string
+          description: Service category
+        isActive:
+          type: boolean
+          default: true
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    Staff:
+      type: object
+      required:
+        - id
+        - salonId
+        - familyName
+        - givenName
+        - email
+        - role
+      properties:
+        id:
+          type: string
+          format: uuid
+        salonId:
+          type: string
+          format: uuid
+        familyName:
+          type: string
+          example: "佐藤"
+        givenName:
+          type: string
+          example: "花子"
+        email:
+          type: string
+          format: email
+        phone:
+          type: string
+          pattern: '^\d{2,4}-\d{2,4}-\d{4}$'
+        role:
+          type: string
+          enum: [owner, manager, staff]
+        isActive:
+          type: boolean
+          default: true
+        commissionRate:
+          type: number
+          format: decimal
+          description: Commission rate (0.0-1.0)
+          example: 0.40
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    Transaction:
+      type: object
+      required:
+        - id
+        - salonId
+        - appointmentId
+        - staffId
+        - totalAmount
+        - paymentMethod
+        - status
+      properties:
+        id:
+          type: string
+          format: uuid
+        salonId:
+          type: string
+          format: uuid
+        appointmentId:
+          type: string
+          format: uuid
+        clientId:
+          type: string
+          format: uuid
+        staffId:
+          type: string
+          format: uuid
+        totalAmount:
+          type: number
+          format: decimal
+          description: Total amount in JPY (税込)
+        taxAmount:
+          type: number
+          format: decimal
+          description: Consumption tax amount (10%)
+        paymentMethod:
+          type: string
+          enum: [cash, card, other]
+        status:
+          type: string
+          enum: [pending, completed, voided]
+        receiptNumber:
+          type: string
+          description: Unique receipt number
+        createdAt:
+          type: string
+          format: date-time
+        completedAt:
+          type: string
+          format: date-time
+
+    Product:
+      type: object
+      required:
+        - id
+        - salonId
+        - name
+        - price
+        - stockQuantity
+      properties:
+        id:
+          type: string
+          format: uuid
+        salonId:
+          type: string
+          format: uuid
+        name:
+          type: string
+          description: Product name in Japanese
+        description:
+          type: string
+        price:
+          type: number
+          format: decimal
+          description: Retail price in JPY (税込)
+        cost:
+          type: number
+          format: decimal
+          description: Cost price in JPY
+        stockQuantity:
+          type: integer
+          description: Current stock level
+        lowStockThreshold:
+          type: integer
+          description: Alert threshold
+          default: 10
+        barcode:
+          type: string
+        category:
+          type: string
+        isActive:
+          type: boolean
+          default: true
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    # API Response Wrappers
+    ClientsResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Client'
+        count:
+          type: integer
+        page:
+          type: integer
+        totalPages:
+          type: integer
+
+    AppointmentsResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Appointment'
+        count:
+          type: integer
+        date:
+          type: string
+          format: date
+          description: Filter date (YYYY年MM月DD日)
+
+    # Error Responses
+    Error:
+      type: object
+      required:
+        - message
+        - code
+      properties:
+        message:
+          type: string
+          description: Error message in Japanese keigo
+          example: "申し訳ございません、エラーが発生しました"
+        code:
+          type: string
+          example: "VALIDATION_ERROR"
+        details:
+          type: object
+          description: Additional error details
+
+# Global security requirement
+security:
+  - BearerAuth: []
+
+paths:
+  # Client Management
+  /rest/v1/clients:
+    get:
+      tags:
+        - お客様管理 (Client Management)
+      summary: Get clients list
+      description: |
+        Retrieve list of お客様 for the authenticated salon.
+        Results are automatically filtered by salon_id via RLS.
+      parameters:
+        - name: search
+          in: query
+          description: Search by name, email, or phone
+          schema:
+            type: string
+        - name: limit
+          in: query
+          description: Number of results (max 100)
+          schema:
+            type: integer
+            default: 50
+            maximum: 100
+        - name: offset
+          in: query
+          description: Pagination offset
+          schema:
+            type: integer
+            default: 0
+        - name: order
+          in: query
+          description: Sort order
+          schema:
+            type: string
+            enum: [created_at.desc, family_name.asc, updated_at.desc]
+            default: created_at.desc
+      responses:
+        '200':
+          description: お客様リスト取得成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClientsResponse'
+        '400':
+          description: Invalid request parameters
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    post:
+      tags:
+        - お客様管理 (Client Management)
+      summary: Create new client
+      description: Create new お客様 record
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - familyName
+                - givenName
+                - email
+                - phone
+              properties:
+                familyName:
+                  type: string
+                  example: "田中"
+                givenName:
+                  type: string
+                  example: "太郎"
+                email:
+                  type: string
+                  format: email
+                phone:
+                  type: string
+                  pattern: '^\d{2,4}-\d{2,4}-\d{4}$'
+                address:
+                  $ref: '#/components/schemas/JapaneseAddress'
+                dateOfBirth:
+                  type: string
+                  format: date
+                notes:
+                  type: string
+      responses:
+        '201':
+          description: お客様作成成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Client'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Client already exists (duplicate email/phone)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /rest/v1/clients/{clientId}:
+    get:
+      tags:
+        - お客様管理 (Client Management)
+      summary: Get client details
+      description: Get detailed information for specific お客様
+      parameters:
+        - name: clientId
+          in: path
+          required: true
+          description: Client UUID
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: お客様詳細取得成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Client'
+        '404':
+          description: お客様が見つかりません
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    patch:
+      tags:
+        - お客様管理 (Client Management)
+      summary: Update client
+      description: Update お客様 information
+      parameters:
+        - name: clientId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                familyName:
+                  type: string
+                givenName:
+                  type: string
+                email:
+                  type: string
+                  format: email
+                phone:
+                  type: string
+                address:
+                  $ref: '#/components/schemas/JapaneseAddress'
+                notes:
+                  type: string
+      responses:
+        '200':
+          description: お客様更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Client'
+        '404':
+          description: お客様が見つかりません
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  # Appointment Management
+  /rest/v1/appointments:
+    get:
+      tags:
+        - 予約管理 (Appointment Management)
+      summary: Get appointments
+      description: |
+        Get appointments for specific date range.
+        Optimized for calendar views and daily schedules.
+      parameters:
+        - name: date
+          in: query
+          description: Target date (YYYY-MM-DD)
+          required: true
+          schema:
+            type: string
+            format: date
+        - name: staffId
+          in: query
+          description: Filter by staff member
+          schema:
+            type: string
+            format: uuid
+        - name: status
+          in: query
+          description: Filter by appointment status
+          schema:
+            type: string
+            enum: [confirmed, completed, cancelled, no_show]
+      responses:
+        '200':
+          description: 予約リスト取得成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AppointmentsResponse'
+
+    post:
+      tags:
+        - 予約管理 (Appointment Management)
+      summary: Create appointment
+      description: |
+        Create new appointment with conflict detection.
+        System validates time slot availability in real-time.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - clientId
+                - staffId
+                - serviceId
+                - startTime
+              properties:
+                clientId:
+                  type: string
+                  format: uuid
+                staffId:
+                  type: string
+                  format: uuid
+                serviceId:
+                  type: string
+                  format: uuid
+                startTime:
+                  type: string
+                  format: date-time
+                  description: Start time in JST
+                notes:
+                  type: string
+      responses:
+        '201':
+          description: 予約作成成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Appointment'
+        '409':
+          description: Time slot conflict
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Error'
+                  - type: object
+                    properties:
+                      conflictingAppointment:
+                        $ref: '#/components/schemas/Appointment'
+                      suggestedTimes:
+                        type: array
+                        items:
+                          type: string
+                          format: date-time
+
+  /rest/v1/appointments/{appointmentId}:
+    patch:
+      tags:
+        - 予約管理 (Appointment Management)
+      summary: Update appointment
+      description: Update appointment details or status
+      parameters:
+        - name: appointmentId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                startTime:
+                  type: string
+                  format: date-time
+                status:
+                  type: string
+                  enum: [confirmed, completed, cancelled, no_show]
+                notes:
+                  type: string
+      responses:
+        '200':
+          description: 予約更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Appointment'
+
+  # Service Management
+  /rest/v1/services:
+    get:
+      tags:
+        - サービス管理 (Service Management)
+      summary: Get services
+      description: Get list of salon services
+      parameters:
+        - name: category
+          in: query
+          description: Filter by category
+          schema:
+            type: string
+        - name: isActive
+          in: query
+          description: Filter by active status
+          schema:
+            type: boolean
+            default: true
+      responses:
+        '200':
+          description: サービスリスト取得成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Service'
+
+  # Staff Management
+  /rest/v1/staff:
+    get:
+      tags:
+        - スタッフ管理 (Staff Management)
+      summary: Get staff list
+      description: Get salon staff members
+      parameters:
+        - name: isActive
+          in: query
+          description: Filter by active status
+          schema:
+            type: boolean
+            default: true
+        - name: role
+          in: query
+          description: Filter by role
+          schema:
+            type: string
+            enum: [owner, manager, staff]
+      responses:
+        '200':
+          description: スタッフリスト取得成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Staff'
+
+  # POS Transactions
+  /rest/v1/transactions:
+    post:
+      tags:
+        - POS決済 (POS Transactions)
+      summary: Process transaction
+      description: |
+        Process payment transaction for appointment.
+        Supports cash and card payments with proper tax calculation.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - appointmentId
+                - totalAmount
+                - paymentMethod
+              properties:
+                appointmentId:
+                  type: string
+                  format: uuid
+                totalAmount:
+                  type: number
+                  format: decimal
+                  description: Total amount in JPY (税込)
+                paymentMethod:
+                  type: string
+                  enum: [cash, card, other]
+                receivedAmount:
+                  type: number
+                  format: decimal
+                  description: Amount received (cash transactions)
+      responses:
+        '201':
+          description: 決済処理成功
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Transaction'
+                  - type: object
+                    properties:
+                      changeAmount:
+                        type: number
+                        format: decimal
+                        description: Change amount (cash transactions)
+                      receiptUrl:
+                        type: string
+                        format: uri
+                        description: Receipt download URL
+
+  # Inventory Management
+  /rest/v1/products:
+    get:
+      tags:
+        - 在庫管理 (Inventory Management)
+      summary: Get products
+      description: Get salon products and stock levels
+      parameters:
+        - name: lowStock
+          in: query
+          description: Filter products with low stock
+          schema:
+            type: boolean
+        - name: category
+          in: query
+          description: Filter by category
+          schema:
+            type: string
+        - name: isActive
+          in: query
+          description: Filter by active status
+          schema:
+            type: boolean
+            default: true
+      responses:
+        '200':
+          description: 商品リスト取得成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Product'
+                  lowStockAlert:
+                    type: boolean
+                    description: True if any products are below threshold
+
+  /rest/v1/products/{productId}/stock:
+    patch:
+      tags:
+        - 在庫管理 (Inventory Management)
+      summary: Update stock level
+      description: Adjust product stock quantity
+      parameters:
+        - name: productId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - adjustment
+                - type
+                - reason
+              properties:
+                adjustment:
+                  type: integer
+                  description: Stock adjustment (+/- quantity)
+                type:
+                  type: string
+                  enum: [purchase, sale, adjustment, return, damage]
+                reason:
+                  type: string
+                  description: Reason for adjustment
+      responses:
+        '200':
+          description: 在庫更新成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  previousQuantity:
+                    type: integer
+                  newQuantity:
+                    type: integer
+                  adjustment:
+                    type: integer
+
+  # Reports and Analytics
+  /rest/v1/reports/daily-summary:
+    get:
+      tags:
+        - レポート (Reports)
+      summary: Daily summary report
+      description: Get daily sales and appointment summary
+      parameters:
+        - name: date
+          in: query
+          required: true
+          description: Report date (YYYY-MM-DD)
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: 日報取得成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  date:
+                    type: string
+                    format: date
+                    description: Report date (YYYY年MM月DD日)
+                  totalRevenue:
+                    type: number
+                    format: decimal
+                    description: Total revenue in JPY
+                  appointmentCount:
+                    type: integer
+                    description: Total appointments
+                  clientCount:
+                    type: integer
+                    description: Unique clients served
+                  averageServiceValue:
+                    type: number
+                    format: decimal
+                  topServices:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        serviceName:
+                          type: string
+                        count:
+                          type: integer
+                        revenue:
+                          type: number
+                          format: decimal
+
+# WebSocket Real-time Events
+  /realtime:
+    get:
+      tags:
+        - リアルタイム (Real-time)
+      summary: WebSocket connection
+      description: |
+        Connect to real-time updates via Supabase Realtime.
+        
+        Example JavaScript client:
+        ```javascript
+        const channel = supabase
+          .channel(`appointments:${salonId}`)
+          .on('postgres_changes', {
+            event: '*',
+            schema: 'public',
+            table: 'appointments'
+          }, (payload) => {
+            console.log('Appointment update:', payload)
+          })
+          .subscribe()
+        ```
+        
+        Available channels:
+        - `appointments:{salonId}` - Appointment changes
+        - `clients:{salonId}` - Client updates
+        - `transactions:{salonId}` - POS transactions
+        - `inventory:{salonId}` - Stock level changes
+      responses:
+        '101':
+          description: WebSocket connection established
+        '401':
+          description: Authentication failed

@@ -1,0 +1,585 @@
+# Performance Monitoring Dashboard - SalonX
+#
+# Comprehensive performance monitoring dashboard focusing on:
+# - Lighthouse scores and Web Vitals tracking
+# - API response time monitoring with Japanese salon operation thresholds
+# - Database query performance optimization
+# - Real-time system resource utilization
+# - Multi-tenant performance isolation
+# - Japanese business hours performance analysis
+# - Mobile device performance (iPad optimization)
+
+apiVersion: v1
+kind: Dashboard
+metadata:
+  name: salonx-performance-monitoring
+  title: "SalonX パフォーマンス監視"
+  description: "システムパフォーマンスとユーザーエクスペリエンス最適化のための包括的監視"
+  tags:
+    - salonx
+    - performance
+    - web-vitals
+    - database-optimization
+    - mobile-performance
+    - lighthouse
+  timezone: "Asia/Tokyo"
+  refresh_interval: "30s"
+
+# Performance Dashboard Variables
+variables:
+  - name: environment
+    type: custom
+    label: "環境"
+    options:
+      - { text: "本番環境", value: "production" }
+      - { text: "ステージング", value: "staging" }
+      - { text: "開発環境", value: "development" }
+    default: "production"
+    
+  - name: device_type
+    type: custom
+    label: "デバイス種別"
+    options:
+      - { text: "全デバイス", value: "all" }
+      - { text: "iPad/タブレット", value: "tablet" }
+      - { text: "モバイル", value: "mobile" }
+      - { text: "デスクトップ", value: "desktop" }
+    default: "all"
+    
+  - name: performance_timerange
+    type: interval
+    label: "監視期間"
+    options:
+      - { text: "過去5分", value: "5m" }
+      - { text: "過去15分", value: "15m" }
+      - { text: "過去1時間", value: "1h" }
+      - { text: "過去4時間", value: "4h" }
+      - { text: "過去24時間", value: "24h" }
+    default: "1h"
+
+# Performance Monitoring Panels
+panels:
+  # Core Web Vitals Overview
+  - id: core_web_vitals_overview
+    title: "Core Web Vitals 概要"
+    type: stat
+    position:
+      x: 0
+      y: 0
+      width: 12
+      height: 2
+    targets:
+      - query: |
+          SELECT 
+            'LCP (Largest Contentful Paint)' as metric,
+            ROUND(AVG(lcp_value), 0) || 'ms' as current_value,
+            CASE 
+              WHEN AVG(lcp_value) <= 2500 THEN 'Good'
+              WHEN AVG(lcp_value) <= 4000 THEN 'Needs Improvement'
+              ELSE 'Poor'
+            END as status,
+            '2500ms' as threshold
+          FROM web_vitals
+          WHERE timestamp >= NOW() - INTERVAL '$performance_timerange'
+            AND environment = '$environment'
+            AND ($device_type = 'all' OR device_type = '$device_type')
+          
+          UNION ALL
+          
+          SELECT 
+            'FID (First Input Delay)' as metric,
+            ROUND(AVG(fid_value), 0) || 'ms' as current_value,
+            CASE 
+              WHEN AVG(fid_value) <= 100 THEN 'Good'
+              WHEN AVG(fid_value) <= 300 THEN 'Needs Improvement'
+              ELSE 'Poor'
+            END as status,
+            '100ms' as threshold
+          FROM web_vitals
+          WHERE timestamp >= NOW() - INTERVAL '$performance_timerange'
+            AND environment = '$environment'
+            AND ($device_type = 'all' OR device_type = '$device_type')
+          
+          UNION ALL
+          
+          SELECT 
+            'CLS (Cumulative Layout Shift)' as metric,
+            ROUND(AVG(cls_value), 3)::text as current_value,
+            CASE 
+              WHEN AVG(cls_value) <= 0.1 THEN 'Good'
+              WHEN AVG(cls_value) <= 0.25 THEN 'Needs Improvement'
+              ELSE 'Poor'
+            END as status,
+            '0.1' as threshold
+          FROM web_vitals
+          WHERE timestamp >= NOW() - INTERVAL '$performance_timerange'
+            AND environment = '$environment'
+            AND ($device_type = 'all' OR device_type = '$device_type')
+        refresh: 30s
+    field_config:
+      color:
+        mode: thresholds
+        thresholds:
+          - color: green
+            value: "Good"
+          - color: yellow
+            value: "Needs Improvement"
+          - color: red
+            value: "Poor"
+
+  # Lighthouse Scores Trend
+  - id: lighthouse_scores_trend
+    title: "Lighthouse スコア推移"
+    type: timeseries
+    position:
+      x: 0
+      y: 2
+      width: 8
+      height: 4
+    targets:
+      - query: |
+          SELECT 
+            time_bucket('5 minutes', timestamp) as time,
+            AVG(performance_score) as "パフォーマンス",
+            AVG(accessibility_score) as "アクセシビリティ",
+            AVG(best_practices_score) as "ベストプラクティス",
+            AVG(seo_score) as "SEO",
+            AVG(pwa_score) as "PWA"
+          FROM lighthouse_audits
+          WHERE timestamp >= NOW() - INTERVAL '$performance_timerange'
+            AND environment = '$environment'
+            AND ($device_type = 'all' OR device_type = '$device_type')
+          GROUP BY 1
+          ORDER BY 1
+        refresh: 30s
+    field_config:
+      unit: short
+      min: 0
+      max: 100
+      legend:
+        display_mode: table
+        placement: right
+      color:
+        mode: palette-classic
+      thresholds:
+        - color: red
+          value: 0
+        - color: yellow
+          value: 50
+        - color: green
+          value: 90
+
+  # Page Load Performance by Japanese Business Operations
+  - id: page_load_by_operation
+    title: "日本サロン業務別ページ読み込み性能"
+    type: bargauge
+    position:
+      x: 8
+      y: 2
+      width: 4
+      height: 4
+    targets:
+      - query: |
+          SELECT 
+            CASE 
+              WHEN page_url LIKE '%/pos%' THEN 'POS決済'
+              WHEN page_url LIKE '%/appointments%' THEN '予約管理'
+              WHEN page_url LIKE '%/clients%' THEN 'お客様管理'
+              WHEN page_url LIKE '%/staff%' THEN 'スタッフ管理'
+              WHEN page_url LIKE '%/inventory%' THEN '在庫管理'
+              WHEN page_url LIKE '%/reports%' THEN 'レポート'
+              ELSE 'その他'
+            END as "業務カテゴリ",
+            ROUND(AVG(load_time), 0) as "平均読み込み時間 (ms)",
+            COUNT(*) as "測定回数",
+            CASE 
+              WHEN AVG(load_time) <= 1000 THEN '優秀'
+              WHEN AVG(load_time) <= 2000 THEN '良好'
+              WHEN AVG(load_time) <= 3000 THEN '許容'
+              ELSE '要改善'
+            END as "評価"
+          FROM page_load_metrics
+          WHERE timestamp >= NOW() - INTERVAL '$performance_timerange'
+            AND environment = '$environment'
+            AND ($device_type = 'all' OR device_type = '$device_type')
+          GROUP BY 1
+          HAVING COUNT(*) > 0
+          ORDER BY AVG(load_time) DESC
+        refresh: 1m
+    field_config:
+      orientation: horizontal
+      unit: ms
+      color:
+        mode: thresholds
+        thresholds:
+          - color: green
+            value: 0
+          - color: yellow
+            value: 2000
+          - color: red
+            value: 3000
+
+  # API Response Time Analysis
+  - id: api_response_time_analysis
+    title: "API レスポンス時間分析"
+    type: timeseries
+    position:
+      x: 0
+      y: 6
+      width: 6
+      height: 4
+    targets:
+      - query: |
+          SELECT 
+            time_bucket('1 minute', timestamp) as time,
+            api_endpoint,
+            AVG(response_time) as avg_response_time,
+            PERCENTILE_CONT(0.95) WITHIN GROUP (ORDER BY response_time) as p95_response_time,
+            PERCENTILE_CONT(0.99) WITHIN GROUP (ORDER BY response_time) as p99_response_time
+          FROM api_performance_metrics
+          WHERE timestamp >= NOW() - INTERVAL '$performance_timerange'
+            AND environment = '$environment'
+          GROUP BY 1, 2
+          ORDER BY 1
+        refresh: 30s
+    field_config:
+      unit: ms
+      legend:
+        display_mode: table
+        placement: right
+      thresholds:
+        - color: green
+          value: 0
+        - color: yellow
+          value: 500
+        - color: orange
+          value: 1000
+        - color: red
+          value: 2000
+
+  # Database Query Performance
+  - id: database_query_performance
+    title: "データベースクエリ性能"
+    type: table
+    position:
+      x: 6
+      y: 6
+      width: 6
+      height: 4
+    targets:
+      - query: |
+          SELECT 
+            query_type as "クエリ種別",
+            COUNT(*) as "実行回数",
+            ROUND(AVG(duration_ms), 2) as "平均実行時間 (ms)",
+            ROUND(PERCENTILE_CONT(0.95) WITHIN GROUP (ORDER BY duration_ms), 2) as "95%タイル (ms)",
+            COUNT(CASE WHEN duration_ms > 200 THEN 1 END) as "遅いクエリ数",
+            CASE 
+              WHEN AVG(duration_ms) <= 50 THEN '優秀'
+              WHEN AVG(duration_ms) <= 100 THEN '良好'
+              WHEN AVG(duration_ms) <= 200 THEN '許容'
+              ELSE '要改善'
+            END as "パフォーマンス評価"
+          FROM database_query_metrics
+          WHERE timestamp >= NOW() - INTERVAL '$performance_timerange'
+            AND environment = '$environment'
+          GROUP BY query_type
+          ORDER BY AVG(duration_ms) DESC
+        refresh: 1m
+
+  # Mobile Performance (iPad Optimization)
+  - id: mobile_performance_ipad
+    title: "モバイル性能 (iPad最適化)"
+    type: timeseries
+    position:
+      x: 0
+      y: 10
+      width: 8
+      height: 3
+    targets:
+      - query: |
+          SELECT 
+            time_bucket('5 minutes', timestamp) as time,
+            device_model,
+            AVG(frame_rate) as "フレームレート (fps)",
+            AVG(memory_usage_mb) as "メモリ使用量 (MB)",
+            AVG(cpu_usage_percent) as "CPU使用率 (%)",
+            AVG(battery_drain_percent) as "バッテリー消耗 (%/h)"
+          FROM mobile_performance_metrics
+          WHERE timestamp >= NOW() - INTERVAL '$performance_timerange'
+            AND environment = '$environment'
+            AND (device_type = 'tablet' OR device_model LIKE '%iPad%')
+          GROUP BY 1, 2
+          ORDER BY 1
+        refresh: 30s
+    field_config:
+      legend:
+        display_mode: table
+        placement: right
+      thresholds:
+        frame_rate:
+          - color: red
+            value: 0
+          - color: yellow
+            value: 30
+          - color: green
+            value: 60
+
+  # Real-time System Resources
+  - id: system_resources_realtime
+    title: "リアルタイムシステムリソース"
+    type: gauge
+    position:
+      x: 8
+      y: 10
+      width: 4
+      height: 3
+    targets:
+      - query: |
+          SELECT 
+            'CPU使用率' as metric,
+            AVG(cpu_usage_percent) as current_value,
+            80 as warning_threshold,
+            95 as critical_threshold
+          FROM system_metrics
+          WHERE timestamp >= NOW() - INTERVAL '5 minutes'
+            AND environment = '$environment'
+          
+          UNION ALL
+          
+          SELECT 
+            'メモリ使用率' as metric,
+            AVG(memory_usage_percent) as current_value,
+            85 as warning_threshold,
+            95 as critical_threshold
+          FROM system_metrics
+          WHERE timestamp >= NOW() - INTERVAL '5 minutes'
+            AND environment = '$environment'
+          
+          UNION ALL
+          
+          SELECT 
+            'ディスク使用率' as metric,
+            AVG(disk_usage_percent) as current_value,
+            80 as warning_threshold,
+            90 as critical_threshold
+          FROM system_metrics
+          WHERE timestamp >= NOW() - INTERVAL '5 minutes'
+            AND environment = '$environment'
+        refresh: 30s
+    field_config:
+      unit: percent
+      min: 0
+      max: 100
+      thresholds:
+        - color: green
+          value: 0
+        - color: yellow
+          value: 80
+        - color: red
+          value: 95
+
+  # Japanese Business Hours Performance Impact
+  - id: business_hours_performance
+    title: "営業時間別パフォーマンス影響"
+    type: heatmap
+    position:
+      x: 0
+      y: 13
+      width: 8
+      height: 3
+    targets:
+      - query: |
+          SELECT 
+            EXTRACT(HOUR FROM timestamp AT TIME ZONE 'Asia/Tokyo') as hour,
+            EXTRACT(DOW FROM timestamp AT TIME ZONE 'Asia/Tokyo') as day_of_week,
+            AVG(response_time) as avg_response_time
+          FROM performance_metrics
+          WHERE timestamp >= NOW() - INTERVAL '7 days'
+            AND environment = '$environment'
+          GROUP BY 1, 2
+          ORDER BY 2, 1
+        refresh: 10m
+    field_config:
+      unit: ms
+      color:
+        mode: spectrum
+        scheme: RdYlGn_r
+      tooltip:
+        mode: single
+
+  # Multi-tenant Performance Isolation
+  - id: multitenant_performance_isolation
+    title: "マルチテナント性能分離"
+    type: table
+    position:
+      x: 8
+      y: 13
+      width: 4
+      height: 3
+    targets:
+      - query: |
+          SELECT 
+            salon_id as "サロンID",
+            COUNT(*) as "リクエスト数",
+            ROUND(AVG(response_time), 2) as "平均応答時間 (ms)",
+            ROUND(PERCENTILE_CONT(0.95) WITHIN GROUP (ORDER BY response_time), 2) as "95%タイル (ms)",
+            COUNT(CASE WHEN response_time > 1000 THEN 1 END) as "遅いリクエスト数",
+            CASE 
+              WHEN AVG(response_time) <= 200 THEN '優秀'
+              WHEN AVG(response_time) <= 500 THEN '良好'
+              WHEN AVG(response_time) <= 1000 THEN '許容'
+              ELSE '要改善'
+            END as "評価"
+          FROM tenant_performance_metrics
+          WHERE timestamp >= NOW() - INTERVAL '$performance_timerange'
+            AND environment = '$environment'
+          GROUP BY salon_id
+          HAVING COUNT(*) > 10
+          ORDER BY AVG(response_time) DESC
+        refresh: 2m
+
+  # Error Rate vs Performance Correlation
+  - id: error_performance_correlation
+    title: "エラー率とパフォーマンスの相関"
+    type: scatter
+    position:
+      x: 0
+      y: 16
+      width: 6
+      height: 3
+    targets:
+      - query: |
+          SELECT 
+            time_bucket('5 minutes', timestamp) as time,
+            AVG(response_time) as response_time,
+            (COUNT(CASE WHEN status_code >= 400 THEN 1 END)::float / COUNT(*) * 100) as error_rate
+          FROM request_metrics
+          WHERE timestamp >= NOW() - INTERVAL '$performance_timerange'
+            AND environment = '$environment'
+          GROUP BY 1
+          HAVING COUNT(*) > 0
+          ORDER BY 1
+        refresh: 1m
+    field_config:
+      unit:
+        x_axis: ms
+        y_axis: percent
+
+  # Performance Budget Compliance
+  - id: performance_budget_compliance
+    title: "パフォーマンス予算遵守状況"
+    type: stat
+    position:
+      x: 6
+      y: 16
+      width: 6
+      height: 3
+    targets:
+      - query: |
+          SELECT 
+            'ページ読み込み時間' as budget_item,
+            '3000ms' as budget_limit,
+            ROUND(AVG(load_time), 0) || 'ms' as current_performance,
+            CASE 
+              WHEN AVG(load_time) <= 3000 THEN '遵守'
+              ELSE '予算超過'
+            END as compliance_status,
+            ROUND((AVG(load_time) / 3000 * 100), 1) || '%' as budget_usage
+          FROM page_performance_metrics
+          WHERE timestamp >= NOW() - INTERVAL '$performance_timerange'
+            AND environment = '$environment'
+          
+          UNION ALL
+          
+          SELECT 
+            'API応答時間' as budget_item,
+            '500ms' as budget_limit,
+            ROUND(AVG(response_time), 0) || 'ms' as current_performance,
+            CASE 
+              WHEN AVG(response_time) <= 500 THEN '遵守'
+              ELSE '予算超過'
+            END as compliance_status,
+            ROUND((AVG(response_time) / 500 * 100), 1) || '%' as budget_usage
+          FROM api_performance_metrics
+          WHERE timestamp >= NOW() - INTERVAL '$performance_timerange'
+            AND environment = '$environment'
+          
+          UNION ALL
+          
+          SELECT 
+            'データベースクエリ' as budget_item,
+            '200ms' as budget_limit,
+            ROUND(AVG(duration_ms), 0) || 'ms' as current_performance,
+            CASE 
+              WHEN AVG(duration_ms) <= 200 THEN '遵守'
+              ELSE '予算超過'
+            END as compliance_status,
+            ROUND((AVG(duration_ms) / 200 * 100), 1) || '%' as budget_usage
+          FROM database_query_metrics
+          WHERE timestamp >= NOW() - INTERVAL '$performance_timerange'
+            AND environment = '$environment'
+        refresh: 2m
+    field_config:
+      color:
+        mode: thresholds
+        thresholds:
+          - color: green
+            value: "遵守"
+          - color: red
+            value: "予算超過"
+
+# Performance Alert Rules
+alert_rules:
+  - name: core_web_vitals_degraded
+    condition: "lcp > 4000 OR fid > 300 OR cls > 0.25"
+    frequency: "2m"
+    message: "Core Web Vitalsが劣化しています - ユーザーエクスペリエンスへの影響あり"
+    severity: warning
+    
+  - name: lighthouse_score_low
+    condition: "performance_score < 75"
+    frequency: "5m"
+    message: "Lighthouseパフォーマンススコアが75を下回りました"
+    severity: warning
+    
+  - name: api_response_slow
+    condition: "avg_api_response_time > 1000"
+    frequency: "1m"
+    message: "API応答時間が1秒を超えています - サロン業務への影響あり"
+    severity: critical
+    
+  - name: database_queries_slow
+    condition: "avg_db_query_time > 200"
+    frequency: "1m"
+    message: "データベースクエリが遅延しています"
+    severity: warning
+    
+  - name: mobile_performance_degraded
+    condition: "mobile_frame_rate < 30"
+    frequency: "2m"
+    message: "モバイル端末のフレームレートが30fps未満です"
+    severity: warning
+    
+  - name: system_resources_high
+    condition: "cpu_usage > 90 OR memory_usage > 90"
+    frequency: "1m"
+    message: "システムリソース使用率が90%を超えています"
+    severity: critical
+    
+  - name: performance_budget_exceeded
+    condition: "page_load_time > 3000 OR api_response_time > 500"
+    frequency: "2m"
+    message: "パフォーマンス予算を超過しました"
+    severity: warning
+
+# Performance Optimization Recommendations
+optimization_recommendations:
+  enabled: true
+  auto_generate: true
+  categories:
+    - lighthouse_audit_suggestions
+    - database_query_optimization
+    - mobile_performance_tuning
+    - caching_strategy_improvements
+    - japanese_user_experience_optimization

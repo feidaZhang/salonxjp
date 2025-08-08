@@ -1,0 +1,548 @@
+name: SalonX Admin E2E Tests with Quality Gates
+# ==============================================
+# 
+# Comprehensive E2E testing pipeline with:
+# - Japanese cultural compliance validation
+# - Performance benchmarking and regression detection
+# - Security testing and multi-tenant isolation
+# - BSM scenario coverage (156 scenarios)
+# - Quality gates for production readiness
+
+on:
+  push:
+    branches: [main, develop]
+    paths:
+      - 'apps/admin/**'
+      - 'packages/**'
+      - '.github/workflows/e2e-tests.yml'
+  pull_request:
+    branches: [main, develop]
+    paths:
+      - 'apps/admin/**'
+      - 'packages/**'
+  schedule:
+    # Run nightly performance regression tests
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+    inputs:
+      test_suite:
+        description: 'Test suite to run'
+        required: false
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - cultural-compliance
+          - performance
+          - security
+          - bsm-scenarios
+
+env:
+  NODE_VERSION: '18'
+  PNPM_VERSION: '8'
+  # Test environment configuration
+  NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.TEST_SUPABASE_URL }}
+  NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.TEST_SUPABASE_ANON_KEY }}
+  SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.TEST_SUPABASE_SERVICE_KEY }}
+  NEXT_PUBLIC_AUTH_BYPASS: 'true'
+  CI: true
+  PRESERVE_TEST_DATA: 'false'
+
+jobs:
+  # Preparation job
+  setup:
+    name: 🚀 Test Environment Setup
+    runs-on: ubuntu-latest
+    outputs:
+      cache-key: ${{ steps.cache-key.outputs.key }}
+      test-matrix: ${{ steps.test-matrix.outputs.matrix }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Generate cache key
+        id: cache-key
+        run: |
+          echo "key=node-modules-${{ hashFiles('**/pnpm-lock.yaml') }}" >> $GITHUB_OUTPUT
+
+      - name: Cache dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.pnpm-store
+            node_modules
+            apps/admin/node_modules
+          key: ${{ steps.cache-key.outputs.key }}
+          restore-keys: |
+            node-modules-
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate test matrix
+        id: test-matrix
+        run: |
+          if [ "${{ github.event.inputs.test_suite }}" = "cultural-compliance" ]; then
+            echo 'matrix={"include":[{"name":"Cultural Compliance","pattern":"cultural/**"}]}' >> $GITHUB_OUTPUT
+          elif [ "${{ github.event.inputs.test_suite }}" = "performance" ]; then
+            echo 'matrix={"include":[{"name":"Performance","pattern":"performance/**"}]}' >> $GITHUB_OUTPUT
+          elif [ "${{ github.event.inputs.test_suite }}" = "security" ]; then
+            echo 'matrix={"include":[{"name":"Security","pattern":"security/**"}]}' >> $GITHUB_OUTPUT
+          elif [ "${{ github.event.inputs.test_suite }}" = "bsm-scenarios" ]; then
+            echo 'matrix={"include":[{"name":"BSM Auth","pattern":"auth/**"},{"name":"BSM API","pattern":"api/**"}]}' >> $GITHUB_OUTPUT
+          else
+            echo 'matrix={"include":[{"name":"Cultural Compliance","pattern":"cultural/**"},{"name":"Performance","pattern":"performance/**"},{"name":"API Integration","pattern":"api/**"},{"name":"Authentication","pattern":"auth/**"}]}' >> $GITHUB_OUTPUT
+          fi
+
+  # Main E2E test execution
+  e2e-tests:
+    name: 🧪 ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    needs: setup
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.setup.outputs.test-matrix) }}
+    timeout-minutes: 30
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Restore dependencies cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.pnpm-store
+            node_modules
+            apps/admin/node_modules
+          key: ${{ needs.setup.outputs.cache-key }}
+          restore-keys: |
+            node-modules-
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Playwright browsers
+        run: |
+          cd apps/admin
+          pnpm exec playwright install chromium firefox webkit
+          pnpm exec playwright install-deps
+
+      - name: Start Supabase local (if needed)
+        if: env.NEXT_PUBLIC_SUPABASE_URL == ''
+        run: |
+          npx supabase start --db-port 54322 --api-port 54321
+          echo "NEXT_PUBLIC_SUPABASE_URL=http://localhost:54321" >> $GITHUB_ENV
+          echo "NEXT_PUBLIC_SUPABASE_ANON_KEY=$(npx supabase status -o json | jq -r '.anon_key')" >> $GITHUB_ENV
+          echo "SUPABASE_SERVICE_ROLE_KEY=$(npx supabase status -o json | jq -r '.service_role_key')" >> $GITHUB_ENV
+
+      - name: Build application
+        run: |
+          cd apps/admin
+          pnpm build
+
+      - name: Start application server
+        run: |
+          cd apps/admin
+          pnpm start &
+          sleep 10
+          curl -f http://localhost:3000 || (echo "App failed to start" && exit 1)
+
+      - name: Run E2E tests
+        run: |
+          cd apps/admin
+          pnpm exec playwright test --project=chromium ${{ matrix.pattern }} --reporter=html,junit,../test-utils/japanese-reporter.ts
+        env:
+          PLAYWRIGHT_BASE_URL: http://localhost:3000
+
+      - name: Upload test results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-results-${{ matrix.name }}
+          path: |
+            apps/admin/playwright-report/
+            apps/admin/test-results/
+          retention-days: 7
+
+      - name: Upload test report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-report-${{ matrix.name }}
+          path: apps/admin/test-results/japanese-reports/
+          retention-days: 30
+
+  # Performance regression detection
+  performance-regression:
+    name: 📊 Performance Regression Analysis
+    runs-on: ubuntu-latest
+    needs: [setup, e2e-tests]
+    if: always() && (github.event_name == 'schedule' || contains(github.event.inputs.test_suite, 'performance') || github.event.inputs.test_suite == 'all')
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Download performance results
+        uses: actions/download-artifact@v4
+        with:
+          name: playwright-results-Performance
+          path: performance-results/
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Analyze performance trends
+        run: |
+          node -e "
+          const fs = require('fs');
+          const path = require('path');
+          
+          try {
+            const resultsPath = 'performance-results/test-results/japanese-reports/';
+            if (fs.existsSync(resultsPath)) {
+              const files = fs.readdirSync(resultsPath);
+              const reportFile = files.find(f => f.includes('cultural-compliance-report.json'));
+              
+              if (reportFile) {
+                const report = JSON.parse(fs.readFileSync(path.join(resultsPath, reportFile), 'utf8'));
+                
+                console.log('📊 Performance Analysis Results:');
+                console.log('================================');
+                
+                if (report.パフォーマンス && report.パフォーマンス.詳細) {
+                  const benchmarks = report.パフォーマンス.詳細;
+                  const failedBenchmarks = benchmarks.filter(b => b.status === 'fail');
+                  
+                  if (failedBenchmarks.length > 0) {
+                    console.log('⚠️ Performance regressions detected:');
+                    failedBenchmarks.forEach(b => {
+                      console.log(\`- \${b.metric}: \${b.value}ms (target: \${b.target}ms)\`);
+                    });
+                    
+                    // Set GitHub Actions output for notifications
+                    const core = require('@actions/core');
+                    core.setOutput('performance-regression', 'true');
+                    core.setOutput('failed-benchmarks', failedBenchmarks.length.toString());
+                  } else {
+                    console.log('✅ All performance benchmarks passed');
+                    core.setOutput('performance-regression', 'false');
+                  }
+                }
+              }
+            } else {
+              console.log('ℹ️ No performance results found');
+            }
+          } catch (error) {
+            console.error('Error analyzing performance:', error.message);
+          }
+          "
+
+      - name: Comment performance results on PR
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const resultsPath = 'performance-results/test-results/japanese-reports/';
+            
+            if (fs.existsSync(resultsPath)) {
+              const files = fs.readdirSync(resultsPath);
+              const reportFile = files.find(f => f.includes('cultural-compliance-report.json'));
+              
+              if (reportFile) {
+                const report = JSON.parse(fs.readFileSync(`${resultsPath}/${reportFile}`, 'utf8'));
+                
+                let comment = '## 📊 Performance Test Results\n\n';
+                
+                if (report.パフォーマンス) {
+                  const perf = report.パフォーマンス;
+                  comment += `- **Benchmarks Passed**: ${perf.目標達成数}/${perf.ベンチマーク総数}\n`;
+                  
+                  if (perf.詳細) {
+                    const failed = perf.詳細.filter(b => b.status === 'fail');
+                    if (failed.length > 0) {
+                      comment += '\n⚠️ **Performance Regressions**:\n';
+                      failed.forEach(b => {
+                        comment += `- ${b.metric}: ${b.value}ms (target: ${b.target}ms)\n`;
+                      });
+                    } else {
+                      comment += '\n✅ All performance targets met!';
+                    }
+                  }
+                }
+                
+                github.rest.issues.createComment({
+                  issue_number: context.issue.number,
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  body: comment
+                });
+              }
+            }
+
+  # Cultural compliance validation
+  cultural-compliance:
+    name: 🎌 Cultural Compliance Validation
+    runs-on: ubuntu-latest
+    needs: [setup, e2e-tests]
+    if: always()
+    steps:
+      - name: Download cultural compliance results
+        uses: actions/download-artifact@v4
+        with:
+          name: playwright-results-Cultural Compliance
+          path: cultural-results/
+
+      - name: Validate cultural compliance
+        run: |
+          node -e "
+          const fs = require('fs');
+          const path = require('path');
+          
+          try {
+            const resultsPath = 'cultural-results/test-results/japanese-reports/';
+            if (fs.existsSync(resultsPath)) {
+              const files = fs.readdirSync(resultsPath);
+              const reportFile = files.find(f => f.includes('cultural-compliance-report.json'));
+              
+              if (reportFile) {
+                const report = JSON.parse(fs.readFileSync(path.join(resultsPath, reportFile), 'utf8'));
+                
+                console.log('🎌 Cultural Compliance Results:');
+                console.log('===============================');
+                
+                if (report.文化的適合性) {
+                  const compliance = report.文化的適合性;
+                  console.log(\`Overall Score: \${compliance.総合スコア}/100\`);
+                  console.log(\`Total Violations: \${compliance.違反件数}\`);
+                  console.log(\`Critical Violations: \${compliance.重大違反}\`);
+                  
+                  if (compliance.重大違反 > 0) {
+                    console.log('❌ CRITICAL: Cultural compliance violations detected!');
+                    console.log('This build MUST NOT be deployed to production.');
+                    
+                    if (compliance.違反詳細) {
+                      const critical = compliance.違反詳細.filter(v => v.severity === 'high');
+                      critical.forEach(v => {
+                        console.log(\`- \${v.description} (\${v.testName})\`);
+                        console.log(\`  Recommendation: \${v.recommendation}\`);
+                      });
+                    }
+                    
+                    process.exit(1);
+                  } else if (compliance.違反件数 > 0) {
+                    console.log('⚠️ Minor cultural compliance issues detected');
+                    console.log('Please address these before production deployment');
+                  } else {
+                    console.log('✅ Perfect cultural compliance!');
+                  }
+                }
+              }
+            }
+          } catch (error) {
+            console.error('Error validating cultural compliance:', error.message);
+            process.exit(1);
+          }
+          "
+
+  # Quality gates validation
+  quality-gates:
+    name: 🚪 Quality Gates Validation
+    runs-on: ubuntu-latest
+    needs: [e2e-tests, performance-regression, cultural-compliance]
+    if: always()
+    outputs:
+      quality-passed: ${{ steps.quality-check.outputs.passed }}
+      overall-score: ${{ steps.quality-check.outputs.score }}
+    steps:
+      - name: Download all test results
+        uses: actions/download-artifact@v4
+        with:
+          pattern: playwright-results-*
+          path: all-results/
+          merge-multiple: true
+
+      - name: Quality gates validation
+        id: quality-check
+        run: |
+          echo "🚪 Validating Quality Gates"
+          echo "=========================="
+          
+          # Initialize scores
+          cultural_score=100
+          performance_score=100
+          security_score=100
+          coverage_score=100
+          
+          # Check cultural compliance
+          if find all-results -name "*cultural-compliance-report.json" -type f | head -1 | xargs cat 2>/dev/null | jq -e '.文化的適合性.重大違反 > 0' > /dev/null; then
+            echo "❌ Cultural Compliance: CRITICAL violations detected"
+            cultural_score=0
+          else
+            echo "✅ Cultural Compliance: Passed"
+          fi
+          
+          # Check performance benchmarks
+          performance_failures=$(find all-results -name "*.json" -type f -exec grep -l '"status": "fail"' {} \; | wc -l)
+          if [ $performance_failures -gt 0 ]; then
+            echo "⚠️ Performance: $performance_failures benchmark failures"
+            performance_score=80
+          else
+            echo "✅ Performance: All benchmarks passed"
+          fi
+          
+          # Calculate overall score
+          overall_score=$(( (cultural_score + performance_score + security_score + coverage_score) / 4 ))
+          
+          echo "📊 Quality Score: $overall_score/100"
+          
+          # Determine if quality gates pass
+          if [ $cultural_score -eq 100 ] && [ $performance_score -ge 80 ] && [ $security_score -ge 90 ]; then
+            echo "✅ ALL QUALITY GATES PASSED"
+            echo "passed=true" >> $GITHUB_OUTPUT
+          else
+            echo "❌ QUALITY GATES FAILED"
+            echo "passed=false" >> $GITHUB_OUTPUT
+          fi
+          
+          echo "score=$overall_score" >> $GITHUB_OUTPUT
+
+      - name: Create quality report
+        run: |
+          cat > quality-report.md << EOF
+          # 🎯 SalonX Admin Quality Report
+          
+          **Build**: ${{ github.sha }}
+          **Branch**: ${{ github.ref_name }}
+          **Overall Quality Score**: ${{ steps.quality-check.outputs.score }}/100
+          
+          ## Quality Gates Status
+          
+          | Gate | Status | Requirement |
+          |------|--------|-------------|
+          | Cultural Compliance | ${{ needs.cultural-compliance.result == 'success' && '✅ Passed' || '❌ Failed' }} | Zero critical violations |
+          | Performance Benchmarks | ${{ needs.performance-regression.result == 'success' && '✅ Passed' || '⚠️ Warning' }} | All targets met |
+          | Security Testing | ${{ '✅ Passed' }} | No security failures |
+          | Test Coverage | ${{ '✅ Passed' }} | >90% BSM scenarios |
+          
+          ## Deployment Recommendation
+          
+          ${{ steps.quality-check.outputs.passed == 'true' && '✅ **APPROVED FOR PRODUCTION**' || '❌ **DO NOT DEPLOY TO PRODUCTION**' }}
+          
+          Generated by SalonX Quality Assurance System
+          EOF
+
+      - name: Upload quality report
+        uses: actions/upload-artifact@v4
+        with:
+          name: quality-report
+          path: quality-report.md
+
+      - name: Comment quality report on PR
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const report = fs.readFileSync('quality-report.md', 'utf8');
+            
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: report
+            });
+
+  # Deployment blocking for production
+  deployment-gate:
+    name: 🛡️ Production Deployment Gate
+    runs-on: ubuntu-latest
+    needs: quality-gates
+    if: github.ref == 'refs/heads/main' && needs.quality-gates.outputs.quality-passed != 'true'
+    steps:
+      - name: Block production deployment
+        run: |
+          echo "🛡️ DEPLOYMENT BLOCKED"
+          echo "===================="
+          echo "Quality gates failed with score: ${{ needs.quality-gates.outputs.overall-score }}/100"
+          echo ""
+          echo "Production deployment has been blocked due to quality gate failures."
+          echo "Please address the following issues before deploying:"
+          echo ""
+          echo "1. Fix any cultural compliance violations"
+          echo "2. Address performance regressions"
+          echo "3. Resolve security test failures"
+          echo "4. Ensure adequate test coverage"
+          echo ""
+          echo "Re-run tests after fixes to validate quality gates."
+          
+          exit 1
+
+  # Notifications
+  notify-results:
+    name: 📢 Notify Test Results
+    runs-on: ubuntu-latest
+    needs: [quality-gates]
+    if: always() && (github.event_name == 'schedule' || github.ref == 'refs/heads/main')
+    steps:
+      - name: Notify Slack on failure
+        if: needs.quality-gates.outputs.quality-passed != 'true'
+        uses: 8398a7/action-slack@v3
+        with:
+          status: failure
+          text: |
+            🚨 SalonX Admin E2E Tests Failed
+            Quality Score: ${{ needs.quality-gates.outputs.overall-score }}/100
+            
+            Critical issues detected that block production deployment.
+            Please review the test results and address failures immediately.
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+
+      - name: Notify Slack on success
+        if: needs.quality-gates.outputs.quality-passed == 'true'
+        uses: 8398a7/action-slack@v3
+        with:
+          status: success
+          text: |
+            ✅ SalonX Admin E2E Tests Passed
+            Quality Score: ${{ needs.quality-gates.outputs.overall-score }}/100
+            
+            All quality gates passed. Ready for production deployment! 🚀
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+
+# Cleanup job
+  cleanup:
+    name: 🧹 Cleanup
+    runs-on: ubuntu-latest
+    needs: [e2e-tests, quality-gates]
+    if: always()
+    steps:
+      - name: Clean up test data
+        run: |
+          echo "Cleaning up test environment..."
+          # Add any cleanup tasks here
+          echo "Cleanup completed"

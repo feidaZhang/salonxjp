@@ -1,0 +1,324 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+echo "🛡️ TruthGuardian Pre-Commit Fabrication Prevention"
+echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+
+# Define colors for output
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+NC='\033[0m' # No Color
+
+# Function to print status
+print_status() {
+    local status=$1
+    local message=$2
+    if [ "$status" = "PASS" ]; then
+        echo "${GREEN}✓ ${message}${NC}"
+    elif [ "$status" = "FAIL" ]; then
+        echo "${RED}✗ ${message}${NC}"
+    elif [ "$status" = "WARN" ]; then
+        echo "${YELLOW}⚠ ${message}${NC}"
+    else
+        echo "${BLUE}ℹ ${message}${NC}"
+    fi
+}
+
+# Check if system is in emergency stop
+check_emergency_stop() {
+    if [ -f ".truth-guardian-emergency-stop" ]; then
+        print_status "FAIL" "SYSTEM IN EMERGENCY STOP STATE"
+        echo "${RED}Human authorization required to resume development.${NC}"
+        cat .truth-guardian-emergency-stop
+        return 1
+    fi
+    return 0
+}
+
+# Function to check for Marvel character names in staged files
+check_marvel_names() {
+    print_status "INFO" "Checking for Marvel character names..."
+    
+    # List of Marvel character names (case insensitive)
+    MARVEL_NAMES="stark|iron|man|banner|hulk|thor|cap|captain|america|widow|hawk|eye|spider|ant|man|strange|vision|loki|fury|ultron|pepper|rhodey|war|machine|falcon|panther|marvel|avenger|hero|super"
+    
+    # Check staged files for Marvel names
+    MARVEL_FOUND=$(git diff --cached --name-only | xargs grep -l -i -E "$MARVEL_NAMES" 2>/dev/null || true)
+    
+    if [ -n "$MARVEL_FOUND" ]; then
+        print_status "FAIL" "CRITICAL: Marvel character names found in staged files:"
+        echo "$MARVEL_FOUND" | while read -r file; do
+            echo "  ${RED}→ $file${NC}"
+            git diff --cached "$file" | grep -n -i -E "$MARVEL_NAMES" | head -5
+        done
+        echo "${RED}Fix: Remove all Marvel character references and use professional terminology${NC}"
+        return 1
+    fi
+    
+    print_status "PASS" "No Marvel character names found"
+    return 0
+}
+
+# Function to check Japanese cultural compliance
+check_japanese_compliance() {
+    print_status "INFO" "Checking Japanese cultural compliance..."
+    
+    # Forbidden terms that should be replaced with お客様
+    FORBIDDEN_TERMS="\\bcustomer\\b|\\bclient\\b(?!_id)|\\buser\\b(?!_id|Id)"
+    
+    COMPLIANCE_VIOLATIONS=$(git diff --cached --name-only | xargs grep -l -E "$FORBIDDEN_TERMS" 2>/dev/null || true)
+    
+    if [ -n "$COMPLIANCE_VIOLATIONS" ]; then
+        print_status "FAIL" "CRITICAL: Japanese cultural compliance violations found:"
+        echo "$COMPLIANCE_VIOLATIONS" | while read -r file; do
+            echo "  ${RED}→ $file${NC}"
+            git diff --cached "$file" | grep -n -E "$FORBIDDEN_TERMS" | head -3
+        done
+        echo "${RED}Fix: Replace customer/client/user with お客様 (okyakusama)${NC}"
+        return 1
+    fi
+    
+    print_status "PASS" "Japanese cultural compliance verified"
+    return 0
+}
+
+# Function to check for hardcoded bypasses
+check_hardcoded_bypasses() {
+    print_status "INFO" "Checking for hardcoded security bypasses..."
+    
+    BYPASS_PATTERNS="DEMO_MODE.*=.*true|DISABLE_AUTH.*=.*true|const.*DEMO|const.*BYPASS"
+    
+    BYPASS_FOUND=$(git diff --cached --name-only | xargs grep -l -E "$BYPASS_PATTERNS" 2>/dev/null || true)
+    
+    if [ -n "$BYPASS_FOUND" ]; then
+        print_status "FAIL" "CRITICAL: Hardcoded security bypasses found:"
+        echo "$BYPASS_FOUND" | while read -r file; do
+            echo "  ${RED}→ $file${NC}"
+            git diff --cached "$file" | grep -n -E "$BYPASS_PATTERNS"
+        done
+        echo "${RED}Fix: Use environment variables instead of hardcoded bypasses${NC}"
+        return 1
+    fi
+    
+    print_status "PASS" "No hardcoded bypasses found"
+    return 0
+}
+
+# Function to run TypeScript type checking
+check_typescript() {
+    print_status "INFO" "Running TypeScript strict type checking..."
+    
+    if ! npm run type-check; then
+        print_status "FAIL" "TypeScript type checking failed"
+        echo "${RED}Fix: Resolve all TypeScript errors. Zero 'any' types allowed.${NC}"
+        return 1
+    fi
+    
+    print_status "PASS" "TypeScript type checking passed"
+    return 0
+}
+
+# Function to run ESLint with our custom rules
+check_eslint() {
+    print_status "INFO" "Running ESLint with SalonX quality rules..."
+    
+    if ! npm run lint; then
+        print_status "FAIL" "ESLint validation failed"
+        echo "${RED}Fix: Resolve all ESLint errors. Use 'npm run lint:fix' for auto-fixes.${NC}"
+        return 1
+    fi
+    
+    print_status "PASS" "ESLint validation passed"
+    return 0
+}
+
+# Function to check for over-engineering patterns
+check_complexity() {
+    print_status "INFO" "Checking for over-engineering patterns..."
+    
+    # Check for excessive custom hooks (limit: 5 total)
+    HOOK_COUNT=$(find src/hooks -name "*.ts" -o -name "*.tsx" 2>/dev/null | wc -l | tr -d ' ')
+    if [ "$HOOK_COUNT" -gt 5 ]; then
+        print_status "FAIL" "Too many custom hooks detected: $HOOK_COUNT (limit: 5)"
+        echo "${RED}Fix: Consolidate or remove custom hooks to prevent over-engineering${NC}"
+        return 1
+    fi
+    
+    # Check for excessive abstraction layers in types
+    TYPE_LAYERS=$(find src/types -name "*.ts" 2>/dev/null | wc -l | tr -d ' ')
+    if [ "$TYPE_LAYERS" -gt 5 ]; then
+        print_status "FAIL" "Too many type layers detected: $TYPE_LAYERS (limit: 5)"
+        echo "${RED}Fix: Simplify type system to prevent over-engineering${NC}"
+        return 1
+    fi
+    
+    print_status "PASS" "Complexity checks passed"
+    return 0
+}
+
+# Function to run performance checks
+check_performance() {
+    print_status "INFO" "Running performance checks..."
+    
+    # Check bundle size (approximate)
+    if [ -f "package.json" ]; then
+        # Count total dependencies as rough bundle size indicator
+        TOTAL_DEPS=$(cat package.json | grep -c '".*":' || echo "0")
+        if [ "$TOTAL_DEPS" -gt 50 ]; then
+            print_status "WARN" "High dependency count: $TOTAL_DEPS (target: <50 for tablet performance)"
+        fi
+    fi
+    
+    print_status "PASS" "Performance checks completed"
+    return 0
+}
+
+# Function to check for critical fabrication patterns  
+check_fabrication_patterns() {
+    print_status "INFO" "Scanning for critical fabrication patterns..."
+    
+    # Pattern 1: The smoking gun from the crisis
+    FAKE_TEST_PATTERN="workflowResults\.push\(true\)"
+    if git diff --cached --name-only | xargs grep -l "$FAKE_TEST_PATTERN" 2>/dev/null; then
+        print_status "FAIL" "CRITICAL: Fabrication pattern detected - workflowResults.push(true)"
+        echo "${RED}This exact pattern caused the SalonXJP fabrication crisis.${NC}"
+        return 1
+    fi
+    
+    # Pattern 2: Meaningless assertions
+    MEANINGLESS_ASSERTIONS="expect.*\.every.*\.toBe\(true\)"
+    if git diff --cached --name-only | xargs grep -l "$MEANINGLESS_ASSERTIONS" 2>/dev/null; then
+        print_status "FAIL" "CRITICAL: Meaningless assertions detected"
+        echo "${RED}Assertions that always pass provide false confidence.${NC}"
+        return 1
+    fi
+    
+    print_status "PASS" "No critical fabrication patterns found"
+    return 0
+}
+
+# Function to check TypeScript any types (zero tolerance)
+check_any_types() {
+    print_status "INFO" "Checking for TypeScript 'any' types (zero tolerance)..."
+    
+    ANY_TYPES_FOUND=$(git diff --cached --name-only | grep -E '\.(ts|tsx)$' | xargs grep -n ": any[^a-zA-Z]" 2>/dev/null || true)
+    
+    if [ -n "$ANY_TYPES_FOUND" ]; then
+        print_status "FAIL" "CRITICAL: TypeScript 'any' types detected - ZERO TOLERANCE POLICY"
+        echo "$ANY_TYPES_FOUND"
+        echo "${RED}Fix: Remove all 'any' types. This was a key indicator in the fabrication crisis.${NC}"
+        return 1
+    fi
+    
+    print_status "PASS" "No 'any' types found - strict typing maintained"
+    return 0
+}
+
+# Function to check mock usage ratios
+check_mock_ratios() {
+    print_status "INFO" "Validating mock usage ratios..."
+    
+    for test_file in $(git diff --cached --name-only | grep -E '\.(test|spec)\.(ts|tsx|js|jsx)$'); do
+        if [ -f "$test_file" ]; then
+            MOCK_COUNT=$(grep -c "jest\.mock\|mockResolvedValue\|mockImplementation\|jest\.fn(" "$test_file" 2>/dev/null || echo 0)
+            TEST_COUNT=$(grep -c "it(\|test(" "$test_file" 2>/dev/null || echo 1)
+            
+            if [ $TEST_COUNT -gt 0 ]; then
+                MOCK_RATIO=$((MOCK_COUNT * 100 / TEST_COUNT))
+                
+                if [ $MOCK_RATIO -gt 20 ]; then
+                    print_status "FAIL" "CRITICAL: $test_file has $MOCK_RATIO% mock usage (limit: 20%)"
+                    echo "${RED}Excessive mocking was a key fabrication indicator in the crisis.${NC}"
+                    return 1
+                fi
+            fi
+        fi
+    done
+    
+    print_status "PASS" "Mock usage ratios within acceptable limits"
+    return 0
+}
+
+# Function to run TruthGuardian scan
+check_truthguardian_scan() {
+    print_status "INFO" "Running comprehensive TruthGuardian scan..."
+    
+    if [ -f "scripts/truth-guardian.js" ]; then
+        if ! node scripts/truth-guardian.js scan > /dev/null 2>&1; then
+            print_status "FAIL" "CRITICAL: TruthGuardian detected fabrication patterns or quality violations"
+            echo "${RED}Run 'node scripts/truth-guardian.js scan' to see detailed report.${NC}"
+            return 1
+        fi
+    else
+        print_status "WARN" "TruthGuardian script not found - manual patterns only"
+    fi
+    
+    print_status "PASS" "TruthGuardian scan completed"
+    return 0
+}
+
+# Main execution
+echo "${BLUE}Starting TruthGuardian fabrication prevention checks...${NC}"
+echo ""
+
+# Track overall status
+OVERALL_STATUS=0
+
+# Run emergency stop check first
+check_emergency_stop || OVERALL_STATUS=1
+echo ""
+
+# Run fabrication-specific checks
+check_fabrication_patterns || OVERALL_STATUS=1
+echo ""
+
+check_any_types || OVERALL_STATUS=1
+echo ""
+
+check_mock_ratios || OVERALL_STATUS=1
+echo ""
+
+# Run original quality checks
+check_marvel_names || OVERALL_STATUS=1
+echo ""
+
+check_japanese_compliance || OVERALL_STATUS=1
+echo ""
+
+check_hardcoded_bypasses || OVERALL_STATUS=1
+echo ""
+
+check_typescript || OVERALL_STATUS=1
+echo ""
+
+check_eslint || OVERALL_STATUS=1
+echo ""
+
+check_complexity || OVERALL_STATUS=1
+echo ""
+
+check_truthguardian_scan || OVERALL_STATUS=1
+echo ""
+
+check_performance
+echo ""
+
+# Final status
+echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+if [ $OVERALL_STATUS -eq 0 ]; then
+    print_status "PASS" "All quality gates passed! ✨ Ready to commit."
+    echo "${GREEN}Professional naming ✓ Japanese compliance ✓ Zero any types ✓${NC}"
+else
+    print_status "FAIL" "Quality gates FAILED! Commit blocked."
+    echo "${RED}Fix all issues above before committing. Zero tolerance policy.${NC}"
+    echo ""
+    echo "Quick fixes:"
+    echo "  ${YELLOW}• npm run lint:fix${NC}  - Auto-fix ESLint issues"
+    echo "  ${YELLOW}• npm run type-check${NC} - Check TypeScript errors"
+    echo "  ${YELLOW}• Search/replace Marvel names${NC} - Use business terminology"
+    echo "  ${YELLOW}• Replace customer/client with お客様${NC} - Japanese compliance"
+fi
+
+exit $OVERALL_STATUS

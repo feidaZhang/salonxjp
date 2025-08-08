@@ -1,0 +1,487 @@
+# SalonXJP Admin Portal - Auto-scaling Configuration
+# Enterprise-grade auto-scaling with predictive scaling and performance optimization
+
+# Service Configuration
+service:
+  name: salonx-admin-production
+  environment: production
+  region: oregon
+  
+# Resource Configuration
+resources:
+  # Base Instance Configuration
+  base:
+    cpu: 1.0 # 1 vCPU
+    memory: 2048 # 2GB RAM
+    disk: 2048 # 2GB SSD
+    network: 1000 # 1Gbps
+  
+  # Maximum Resource Limits
+  limits:
+    cpu: 4.0 # 4 vCPUs maximum
+    memory: 8192 # 8GB RAM maximum
+    disk: 8192 # 8GB SSD maximum
+    network: 4000 # 4Gbps maximum
+
+# Auto-scaling Configuration
+autoscaling:
+  # Scaling Boundaries
+  minInstances: 2 # Always maintain minimum availability
+  maxInstances: 10 # Scale up to handle peak load
+  
+  # Scaling Triggers
+  triggers:
+    # CPU-based scaling
+    cpu:
+      enabled: true
+      scaleUpThreshold: 70 # Scale up at 70% CPU usage
+      scaleDownThreshold: 30 # Scale down at 30% CPU usage
+      evaluationPeriod: 300 # 5 minutes
+      scaleUpCooldown: 180 # 3 minutes between scale up actions
+      scaleDownCooldown: 600 # 10 minutes between scale down actions
+    
+    # Memory-based scaling
+    memory:
+      enabled: true
+      scaleUpThreshold: 80 # Scale up at 80% memory usage
+      scaleDownThreshold: 40 # Scale down at 40% memory usage
+      evaluationPeriod: 300 # 5 minutes
+      scaleUpCooldown: 180 # 3 minutes
+      scaleDownCooldown: 600 # 10 minutes
+    
+    # Response time-based scaling
+    responseTime:
+      enabled: true
+      scaleUpThreshold: 800 # Scale up if p95 response time > 800ms
+      targetResponseTime: 400 # Target p95 response time 400ms
+      evaluationPeriod: 180 # 3 minutes
+      scaleUpCooldown: 120 # 2 minutes
+      scaleDownCooldown: 480 # 8 minutes
+    
+    # Request rate-based scaling
+    requestRate:
+      enabled: true
+      requestsPerInstance: 100 # Target 100 requests per minute per instance
+      scaleUpThreshold: 120 # Scale up at 120 requests per instance
+      evaluationPeriod: 60 # 1 minute
+      scaleUpCooldown: 180 # 3 minutes
+      scaleDownCooldown: 600 # 10 minutes
+    
+    # Error rate-based scaling
+    errorRate:
+      enabled: true
+      scaleUpThreshold: 2 # Scale up if error rate > 2%
+      evaluationPeriod: 120 # 2 minutes
+      scaleUpCooldown: 60 # 1 minute (immediate response to errors)
+      scaleDownCooldown: 900 # 15 minutes
+
+# Predictive Scaling (Advanced)
+predictiveScaling:
+  enabled: true
+  
+  # Time-based patterns (Japanese business hours)
+  timeBasedPatterns:
+    # Morning rush (salon opening hours)
+    - name: morning_rush
+      time: "08:00"
+      timezone: "Asia/Tokyo"
+      scaleAction: 
+        targetInstances: 4
+        preScaleMinutes: 15
+      active:
+        monday: true
+        tuesday: true
+        wednesday: true
+        thursday: true
+        friday: true
+        saturday: true
+        sunday: true
+    
+    # Lunch hours
+    - name: lunch_hours
+      time: "12:00"
+      timezone: "Asia/Tokyo"
+      scaleAction:
+        targetInstances: 5
+        preScaleMinutes: 10
+      active:
+        monday: true
+        tuesday: true
+        wednesday: true
+        thursday: true
+        friday: true
+        saturday: true
+        sunday: true
+    
+    # Evening peak (after work hours)
+    - name: evening_peak
+      time: "18:00"
+      timezone: "Asia/Tokyo"
+      scaleAction:
+        targetInstances: 6
+        preScaleMinutes: 20
+      active:
+        monday: true
+        tuesday: true
+        wednesday: true
+        thursday: true
+        friday: true
+        saturday: true
+        sunday: true
+    
+    # Night scale down
+    - name: night_scale_down
+      time: "22:00"
+      timezone: "Asia/Tokyo"
+      scaleAction:
+        targetInstances: 2
+        preScaleMinutes: 5
+      active:
+        monday: true
+        tuesday: true
+        wednesday: true
+        thursday: true
+        friday: true
+        saturday: true
+        sunday: true
+
+# Health Check Configuration for Scaling
+healthCheck:
+  # Primary health check
+  primary:
+    path: /api/health
+    interval: 30 # seconds
+    timeout: 10 # seconds
+    unhealthyThreshold: 3 # consecutive failures
+    healthyThreshold: 2 # consecutive successes
+    
+  # Detailed health check for scaling decisions
+  detailed:
+    path: /api/health/detailed
+    interval: 60 # seconds
+    timeout: 15 # seconds
+    adminRequired: true
+    
+  # Liveness probe
+  liveness:
+    path: /api/health/live
+    interval: 10 # seconds
+    timeout: 5 # seconds
+    
+  # Readiness probe
+  readiness:
+    path: /api/health/ready
+    interval: 15 # seconds
+    timeout: 8 # seconds
+
+# Load Balancing Configuration
+loadBalancing:
+  algorithm: least_connections # Distribute based on active connections
+  sessionAffinity: none # Stateless application
+  
+  # Health-based routing
+  healthChecks:
+    enabled: true
+    removeUnhealthyInstances: true
+    gracefulShutdownTimeout: 30 # seconds
+  
+  # Request routing
+  routing:
+    # Route health checks to all instances
+    healthCheckRouting: round_robin
+    
+    # Route API requests optimally
+    apiRouting: least_response_time
+    
+    # Route static assets efficiently
+    staticRouting: geographic_proximity
+
+# Resource Optimization
+optimization:
+  # CPU optimization
+  cpu:
+    # Enable CPU pinning for consistent performance
+    pinning: true
+    
+    # CPU governor for performance
+    governor: performance
+    
+    # NUMA optimization
+    numaAware: true
+  
+  # Memory optimization
+  memory:
+    # Enable memory overcommit protection
+    overcommitProtection: true
+    
+    # Memory allocation strategy
+    allocStrategy: first_fit
+    
+    # Swap configuration
+    swapEnabled: false # Disable swap for predictable performance
+  
+  # Network optimization
+  network:
+    # Enable network acceleration
+    acceleration: true
+    
+    # TCP optimization
+    tcp:
+      windowScaling: true
+      selectiveAck: true
+      timestamping: true
+      
+    # Connection pooling
+    connectionPooling:
+      enabled: true
+      maxConnections: 1000
+      keepAliveTimeout: 60
+
+# Japanese Business Hours Optimization
+businessHours:
+  timezone: "Asia/Tokyo"
+  
+  # Normal business hours (most salons)
+  standard:
+    weekday:
+      start: "09:00"
+      end: "20:00"
+      peakHours: ["12:00-13:00", "18:00-20:00"]
+    
+    weekend:
+      start: "09:00"
+      end: "19:00"
+      peakHours: ["11:00-12:00", "14:00-16:00"]
+  
+  # Holiday scaling (Japanese holidays)
+  holidays:
+    # Scale up during Japanese holidays
+    goldenWeek:
+      startDate: "2024-04-29"
+      endDate: "2024-05-05"
+      scaleMultiplier: 1.5
+      
+    obon:
+      startDate: "2024-08-13"
+      endDate: "2024-08-16"
+      scaleMultiplier: 1.3
+      
+    yearEnd:
+      startDate: "2024-12-29"
+      endDate: "2025-01-03"
+      scaleMultiplier: 2.0
+
+# Performance Targets
+performanceTargets:
+  # Response time targets
+  responseTime:
+    p50: 200 # 50th percentile < 200ms
+    p95: 800 # 95th percentile < 800ms
+    p99: 2000 # 99th percentile < 2s
+  
+  # Throughput targets
+  throughput:
+    requestsPerSecond: 100 # Handle 100 RPS per instance
+    concurrentUsers: 200 # Support 200 concurrent users per instance
+  
+  # Availability targets
+  availability:
+    uptime: 99.9 # 99.9% uptime
+    maxDowntime: 43.8 # minutes per month
+  
+  # Error rate targets
+  errorRate:
+    maximum: 0.1 # < 0.1% error rate
+    target: 0.05 # Target < 0.05% error rate
+
+# Monitoring Configuration
+monitoring:
+  # Metrics collection
+  metrics:
+    collection_interval: 30 # seconds
+    retention_period: 7 # days
+    
+    # System metrics
+    system:
+      - cpu_usage
+      - memory_usage
+      - disk_io
+      - network_io
+      - load_average
+    
+    # Application metrics
+    application:
+      - request_rate
+      - response_time
+      - error_rate
+      - active_connections
+      - queue_length
+    
+    # Business metrics
+    business:
+      - salon_count
+      - active_users
+      - appointment_bookings
+      - revenue_per_hour
+  
+  # Alerting thresholds
+  alerts:
+    # Critical alerts
+    critical:
+      cpu_usage: 90
+      memory_usage: 95
+      error_rate: 5
+      response_time_p95: 3000
+      availability: 99.0
+    
+    # Warning alerts
+    warning:
+      cpu_usage: 80
+      memory_usage: 85
+      error_rate: 2
+      response_time_p95: 1500
+      availability: 99.5
+
+# Deployment Strategy
+deployment:
+  # Rolling deployment configuration
+  strategy: rolling
+  
+  # Deployment parameters
+  parameters:
+    maxUnavailable: 0 # Zero downtime deployment
+    maxSurge: 1 # Add one extra instance during deployment
+    
+  # Health check during deployment
+  deploymentHealthCheck:
+    enabled: true
+    initialDelay: 30 # seconds
+    periodSeconds: 10
+    successThreshold: 3
+    failureThreshold: 3
+  
+  # Rollback configuration
+  rollback:
+    enabled: true
+    automaticRollbackTriggers:
+      - error_rate > 5%
+      - availability < 95%
+      - response_time_p95 > 5000ms
+    
+    rollbackTimeout: 300 # 5 minutes
+
+# Cost Optimization
+costOptimization:
+  # Spot instances for non-critical workloads
+  spotInstances:
+    enabled: false # Keep disabled for production stability
+    maxSpotPercentage: 0
+  
+  # Reserved capacity
+  reservedCapacity:
+    enabled: true
+    reservedInstances: 2 # Reserve 2 instances for cost savings
+    reservationPeriod: 12 # months
+  
+  # Auto-shutdown for development environments
+  autoShutdown:
+    enabled: false # Never auto-shutdown production
+    
+# Disaster Recovery
+disasterRecovery:
+  # Multi-region configuration
+  multiRegion:
+    enabled: false # Single region for initial deployment
+    primaryRegion: oregon
+    secondaryRegion: virginia # For future expansion
+  
+  # Backup and restore
+  backup:
+    # Application state backup (minimal for stateless app)
+    frequency: daily
+    retention: 7 # days
+    
+  # Failover configuration
+  failover:
+    automaticFailover: false # Manual failover initially
+    failoverTimeout: 300 # 5 minutes
+
+# Security Configuration
+security:
+  # Network security
+  network:
+    # Firewall rules
+    firewall:
+      inboundRules:
+        - port: 443
+          protocol: https
+          source: "0.0.0.0/0"
+        - port: 80
+          protocol: http
+          source: "0.0.0.0/0"
+          redirect: 443
+      
+      outboundRules:
+        - protocol: https
+          destination: "*.supabase.co"
+        - protocol: https
+          destination: "*.render.com"
+  
+  # Application security
+  application:
+    # Rate limiting
+    rateLimiting:
+      enabled: true
+      requestsPerMinute: 100
+      burstLimit: 200
+      
+    # DDoS protection
+    ddosProtection:
+      enabled: true
+      sensitivity: medium
+      
+# Compliance and Auditing
+compliance:
+  # Data residency (important for Japanese customers)
+  dataResidency:
+    region: oregon # All data processed in Oregon
+    dataLocality: us-west
+    
+  # Audit logging
+  auditLogging:
+    enabled: true
+    logLevel: info
+    retention: 90 # days
+    
+  # Compliance standards
+  standards:
+    - iso27001
+    - soc2_type2
+    - gdpr
+    - japanese_privacy_law
+
+# Configuration Validation
+validation:
+  # Required environment variables
+  requiredEnvVars:
+    - NEXT_PUBLIC_SUPABASE_URL
+    - NEXT_PUBLIC_SUPABASE_ANON_KEY
+    - NEXT_PUBLIC_APP_VERSION
+    
+  # Health check validation
+  healthCheckValidation:
+    enabled: true
+    timeout: 30 # seconds
+    
+  # Performance validation
+  performanceValidation:
+    enabled: true
+    benchmarkDuration: 60 # seconds
+    
+# Version and Metadata
+metadata:
+  version: "1.0.0"
+  lastUpdated: "2024-12-16"
+  maintainedBy: "SalonXJP DevOps Team"
+  documentation: "https://docs.salonxjp.com/scaling"
+  support: "devops@salonxjp.com"

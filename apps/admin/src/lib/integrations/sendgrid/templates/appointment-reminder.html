@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ご予約のリマインダー</title>
+    <style>
+        /* Japanese email design with cultural compliance */
+        body {
+            font-family: 'Hiragino Kaku Gothic Pro', 'ヒラギノ角ゴ Pro W3', 'Meiryo', 'メイリオ', sans-serif;
+            line-height: 1.7;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+        }
+        
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            color: #333;
+            padding: 30px 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+        
+        .reminder-badge {
+            background-color: #ff5722;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .greeting {
+            font-size: 16px;
+            margin-bottom: 25px;
+            color: #555;
+        }
+        
+        .customer-name {
+            font-weight: bold;
+            color: #333;
+            font-size: 18px;
+        }
+        
+        .urgent-notice {
+            background: linear-gradient(45deg, #ffeb3b, #ffc107);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(255,193,7,0.3);
+        }
+        
+        .urgent-notice h2 {
+            margin: 0 0 15px 0;
+            color: #f57f17;
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .countdown-timer {
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .time-remaining {
+            font-size: 24px;
+            font-weight: 700;
+            color: #d32f2f;
+            text-align: center;
+        }
+        
+        .appointment-details {
+            background-color: #f8f9fa;
+            border-left: 4px solid #ff5722;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .appointment-details h2 {
+            margin: 0 0 20px 0;
+            color: #333;
+            font-size: 18px;
+            font-weight: 500;
+            border-bottom: 1px solid #e9ecef;
+            padding-bottom: 10px;
+        }
+        
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding: 8px 0;
+        }
+        
+        .detail-label {
+            font-weight: 500;
+            color: #666;
+            min-width: 100px;
+            flex-shrink: 0;
+        }
+        
+        .detail-value {
+            font-weight: 600;
+            color: #333;
+            text-align: right;
+        }
+        
+        .service-names {
+            background-color: #fff3e0;
+            border-radius: 6px;
+            padding: 12px;
+            color: #e65100;
+            font-weight: 500;
+        }
+        
+        .preparation-checklist {
+            background-color: #e8f5e8;
+            border-left: 4px solid #4caf50;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .preparation-checklist h3 {
+            margin: 0 0 15px 0;
+            color: #2e7d32;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            margin: 12px 0;
+            font-size: 14px;
+        }
+        
+        .checklist-icon {
+            color: #4caf50;
+            margin-right: 10px;
+            font-size: 16px;
+        }
+        
+        .contact-info {
+            background-color: #ffebee;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 30px 0;
+            text-align: center;
+            border: 1px solid #ffcdd2;
+        }
+        
+        .contact-info h3 {
+            margin: 0 0 15px 0;
+            color: #d32f2f;
+            font-size: 16px;
+        }
+        
+        .emergency-contact {
+            background-color: #ffffff;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+            border: 2px solid #f44336;
+        }
+        
+        .footer {
+            background-color: #f8f9fa;
+            padding: 30px 40px;
+            text-align: center;
+            border-top: 1px solid #e9ecef;
+        }
+        
+        .footer-message {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .unsubscribe-section {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #e9ecef;
+            font-size: 12px;
+            color: #999;
+        }
+        
+        .unsubscribe-link {
+            color: #ff5722;
+            text-decoration: none;
+        }
+        
+        .unsubscribe-link:hover {
+            text-decoration: underline;
+        }
+        
+        /* Responsive design for mobile */
+        @media only screen and (max-width: 600px) {
+            .header, .content, .footer {
+                padding: 20px;
+            }
+            
+            .appointment-details, .preparation-checklist {
+                padding: 20px;
+            }
+            
+            .detail-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+            
+            .detail-value {
+                text-align: left;
+            }
+            
+            .header h1 {
+                font-size: 20px;
+            }
+            
+            .time-remaining {
+                font-size: 20px;
+            }
+        }
+        
+        /* Japanese typography improvements */
+        .jp-date {
+            font-feature-settings: "palt" 1;
+            letter-spacing: 0.05em;
+        }
+        
+        .jp-large {
+            font-size: 18px;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+        }
+        
+        /* Animation for attention */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="reminder-badge">リマインダー</div>
+            <h1>ご予約のお時間が近づいています</h1>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="content">
+            <!-- Greeting -->
+            <div class="greeting">
+                <span class="customer-name">{{customerName}} 様</span><br>
+                いつもお世話になっております。<br>
+                明日のご予約についてお知らせいたします。
+            </div>
+            
+            <!-- Urgent Notice -->
+            <div class="urgent-notice pulse-animation">
+                <h2>明日のご予約について</h2>
+                <div class="countdown-timer">
+                    <div class="time-remaining">明日 {{appointmentTime}} です</div>
+                </div>
+                <p style="margin: 15px 0 0 0; font-weight: 500; color: #f57f17;">
+                    ご来店をお待ちしております！
+                </p>
+            </div>
+            
+            <!-- Appointment Details -->
+            <div class="appointment-details">
+                <h2>ご予約内容の確認</h2>
+                
+                <div class="detail-item">
+                    <span class="detail-label">ご予約日時:</span>
+                    <span class="detail-value jp-date">{{appointmentDate}} {{appointmentTime}}</span>
+                </div>
+                
+                <div class="detail-item">
+                    <span class="detail-label">ご利用サービス:</span>
+                    <div class="detail-value service-names">{{serviceNames}}</div>
+                </div>
+                
+                <div class="detail-item">
+                    <span class="detail-label">サロン名:</span>
+                    <span class="detail-value">{{salonName}}</span>
+                </div>
+            </div>
+            
+            <!-- Preparation Checklist -->
+            <div class="preparation-checklist">
+                <h3>ご来店前の準備チェックリスト</h3>
+                
+                <div class="checklist-item">
+                    <span class="checklist-icon">✓</span>
+                    ご予約の15分前にお越しください
+                </div>
+                
+                <div class="checklist-item">
+                    <span class="checklist-icon">✓</span>
+                    マスクの着用をお願いいたします
+                </div>
+                
+                <div class="checklist-item">
+                    <span class="checklist-icon">✓</span>
+                    体調に問題がないかご確認ください
+                </div>
+                
+                <div class="checklist-item">
+                    <span class="checklist-icon">✓</span>
+                    アクセサリー等は事前に外しておくと便利です
+                </div>
+                
+                <div class="checklist-item">
+                    <span class="checklist-icon">✓</span>
+                    お支払い方法をご確認ください（現金・カード対応）
+                </div>
+            </div>
+            
+            <!-- Contact Information -->
+            <div class="contact-info">
+                <h3>変更・キャンセルについて</h3>
+                <div class="emergency-contact">
+                    <strong style="color: #d32f2f;">重要なお知らせ</strong><br>
+                    ご予約の変更・キャンセルは、当日の朝9時までに<br>
+                    お電話にてご連絡ください。<br><br>
+                    <strong>{{salonName}}</strong><br>
+                    お急ぎの場合は、直接お電話ください。
+                </div>
+            </div>
+            
+            <!-- Weather Notice -->
+            <div style="background-color: #e1f5fe; border-left: 4px solid #03a9f4; padding: 20px; margin: 25px 0; border-radius: 0 8px 8px 0;">
+                <h3 style="margin: 0 0 10px 0; color: #0277bd; font-size: 16px;">お天気についてのご案内</h3>
+                <p style="margin: 0; font-size: 14px; color: #0277bd;">
+                    明日の天気予報をご確認の上、雨の場合は傘をお忘れなく。<br>
+                    悪天候の場合でも、安全第一でお越しください。<br>
+                    お足元にお気をつけてお越しくださいませ。
+                </p>
+            </div>
+            
+            <!-- Special Instructions -->
+            <div style="background-color: #fff8e1; border: 1px solid #ffcc02; border-radius: 8px; padding: 20px; margin: 25px 0;">
+                <h3 style="margin: 0 0 15px 0; color: #f57f17; font-size: 16px;">当日のご案内</h3>
+                <ul style="margin: 10px 0; padding-left: 20px; color: #f57f17;">
+                    <li>受付でお名前をお伝えください</li>
+                    <li>お荷物はロッカーにお預けいただけます</li>
+                    <li>ご不明な点は、お気軽にスタッフにお声がけください</li>
+                    <li>リラックスしてお過ごしください</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-message">
+                {{salonName}} スタッフ一同、<br>
+                {{customerName}} 様のご来店を心よりお待ちしております。<br><br>
+                素敵なお時間をお過ごしいただけますよう、<br>
+                準備を整えてお待ちしております。
+            </div>
+            
+            <div style="font-weight: 500; color: #333; margin-top: 20px;">
+                明日お会いできることを楽しみにしております。
+            </div>
+            
+            <!-- Unsubscribe Section -->
+            <div class="unsubscribe-section">
+                <p style="margin: 0 0 10px 0;">
+                    リマインダーメールの配信停止をご希望の場合は、
+                    <a href="{{unsubscribeUrl}}" class="unsubscribe-link">こちらのリンク</a>
+                    から手続きができます。
+                </p>
+                <p style="margin: 0; font-size: 11px;">
+                    このメールは {{salonName}} より {{customerName}} 様へお送りしております。<br>
+                    送信日時: {{currentDate}}
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

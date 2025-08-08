@@ -1,0 +1,69 @@
+# SalonX Admin Portal - CLAUDE.md Compliant Dockerfile
+# Multi-stage build optimized for <2s page load performance targets
+# Japanese cultural compliance and professional naming conventions
+
+FROM node:20-alpine AS builder
+
+# CLAUDE.md: Performance optimization - increase memory limit
+ENV NODE_OPTIONS="--max_old_space_size=4096"
+ENV NEXT_TELEMETRY_DISABLED=1
+
+# Install dependencies for native modules and curl (for health checks)
+RUN apk add --no-cache libc6-compat curl
+
+WORKDIR /app
+
+# CLAUDE.md: Use pnpm for speed (requirement from package.json analysis)
+RUN corepack enable pnpm
+
+# Copy package files first for better layer caching
+COPY package.json pnpm-lock.yaml* ./
+
+# Install dependencies with frozen lockfile for security and reproducibility
+RUN pnpm install --frozen-lockfile --prefer-offline
+
+# Copy source code (respects .dockerignore)
+COPY . .
+
+# CLAUDE.md: Japanese cultural compliance build validation
+ENV NEXT_PUBLIC_CULTURAL_VALIDATION=strict
+ENV NEXT_PUBLIC_FORBIDDEN_TERMS_CHECK=true
+ENV NEXT_PUBLIC_CUSTOMER_TERM=お客様
+
+# Build Next.js with standalone output for optimized Docker deployment
+RUN pnpm build
+
+# Production stage - CLAUDE.md security and performance compliant
+FROM node:20-alpine AS runner
+
+# Install curl for health checks
+RUN apk add --no-cache curl
+
+WORKDIR /app
+
+# CLAUDE.md: Security - create non-root user
+RUN addgroup --system --gid 1001 nodejs
+RUN adduser --system --uid 1001 nextjs
+
+# Copy built application with proper ownership
+COPY --from=builder /app/public ./public
+COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
+COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+
+# Switch to non-root user for security
+USER nextjs
+
+# CLAUDE.md: Performance and security environment variables
+ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
+ENV PORT=3000
+ENV HOSTNAME="0.0.0.0"
+
+# CLAUDE.md: Health check for monitoring (performance target validation)
+HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 \
+  CMD curl -f http://localhost:3000/api/health || exit 1
+
+EXPOSE 3000
+
+# Start the Next.js server
+CMD ["node", "server.js"]

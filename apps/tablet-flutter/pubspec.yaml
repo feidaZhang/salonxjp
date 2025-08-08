@@ -1,0 +1,86 @@
+name: salonx_tablet
+description: SalonX POS Tablet Application
+version: 1.0.0+1
+publish_to: 'none'
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # Backend
+  supabase_flutter: ^2.0.0
+  
+  # State Management
+  flutter_riverpod: ^2.4.0
+  
+  # Routing
+  go_router: ^13.0.0
+  
+  # Local Storage
+  hive_flutter: ^1.1.0
+  shared_preferences: ^2.2.0
+  
+  # UI Components
+  flutter_screenutil: ^5.9.0
+  google_fonts: ^6.1.0
+  
+  # Utilities
+  intl: ^0.19.0
+  uuid: ^4.2.0
+  
+  # Networking
+  dio: ^5.4.0
+  connectivity_plus: ^5.0.0
+  
+  # Date/Time
+  timezone: ^0.9.0
+  
+  # Images
+  cached_network_image: ^3.3.0
+  image_picker: ^1.0.0
+  
+  # Localization
+  flutter_localizations:
+    sdk: flutter
+  
+  # Hardware SDKs (uncomment when ready)
+  # star_micronics: ^latest
+  # adyen_flutter: ^latest  
+  # sunmi_printer_plus: ^latest
+  # line_sdk: ^latest
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  
+  # Linting
+  flutter_lints: ^3.0.0
+  
+  # Testing
+  mockito: ^5.4.0
+  build_runner: ^2.4.0
+  
+  # Code Generation
+  freezed: ^2.4.0
+  freezed_annotation: ^2.4.0
+  json_serializable: ^6.7.0
+
+flutter:
+  uses-material-design: true
+  
+  # Assets
+  assets:
+    - assets/images/
+    - assets/icons/
+    - assets/fonts/
+  
+  # Fonts
+  fonts:
+    - family: NotoSansJP
+      fonts:
+        - asset: assets/fonts/NotoSansJP-Regular.ttf
+        - asset: assets/fonts/NotoSansJP-Bold.ttf
+          weight: 700

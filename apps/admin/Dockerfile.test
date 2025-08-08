@@ -1,0 +1,62 @@
+# SalonX Admin Portal - Test Dockerfile
+# CLAUDE.md: BSM-driven testing with 156 scenarios
+# Optimized for E2E testing, unit testing, and Japanese compliance validation
+
+FROM node:20-alpine AS test-base
+
+# Install testing dependencies and browsers
+RUN apk add --no-cache \
+    curl \
+    chromium \
+    firefox \
+    webkit2gtk \
+    xvfb \
+    dbus \
+    fontconfig \
+    freetype \
+    harfbuzz \
+    ca-certificates \
+    ttf-freefont
+
+WORKDIR /app
+
+# Enable pnpm
+RUN corepack enable pnpm
+
+# Copy package files
+COPY package.json pnpm-lock.yaml* ./
+
+# Install all dependencies including dev dependencies for testing
+RUN pnpm install --frozen-lockfile
+
+# Copy source code
+COPY . .
+
+# Install Playwright browsers
+RUN npx playwright install chromium
+RUN npx playwright install firefox
+RUN npx playwright install webkit
+
+# Set environment variables for testing
+ENV NODE_ENV=test
+ENV PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
+ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
+ENV CI=true
+
+# Create directories for test results
+RUN mkdir -p /app/test-results /app/coverage
+
+# Set proper permissions for test results
+RUN chown -R node:node /app/test-results /app/coverage
+
+# Switch to node user for security
+USER node
+
+# Health check for test environment
+HEALTHCHECK --interval=30s --timeout=10s --start-period=30s --retries=3 \
+  CMD curl -f http://localhost:3000/api/health || exit 1
+
+EXPOSE 3000
+
+# Default command runs the application in test mode
+CMD ["npm", "run", "dev"]

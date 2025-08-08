@@ -1,0 +1,554 @@
+# Japanese Salon Business Intelligence Dashboard - SalonX
+#
+# Comprehensive business intelligence dashboard specifically designed for
+# Japanese salon operations, market analysis, and cultural insights
+#
+# Features:
+# - Revenue analytics with Japanese yen formatting
+# - Customer satisfaction tracking (お客様満足度)
+# - Seasonal analysis (Golden Week, New Year, etc.)
+# - Regional performance across Japanese prefectures
+# - Cultural compliance metrics and trends
+# - Staff productivity analysis
+# - Competitive benchmarking for Japanese market
+
+apiVersion: v1
+kind: Dashboard
+metadata:
+  name: salonx-japanese-business-intelligence
+  title: "SalonX 日本ビジネスインテリジェンス"
+  description: "日本のサロン市場に特化した包括的ビジネス分析ダッシュボード"
+  tags:
+    - salonx
+    - business-intelligence
+    - japanese-market
+    - revenue-analysis
+    - customer-satisfaction
+    - cultural-compliance
+  timezone: "Asia/Tokyo"
+  refresh_interval: "5m"
+
+# Dashboard Variables
+variables:
+  - name: salon_group
+    type: custom
+    label: "サロングループ"
+    options:
+      - { text: "全サロン", value: "all" }
+      - { text: "東京エリア", value: "tokyo" }
+      - { text: "大阪エリア", value: "osaka" }
+      - { text: "名古屋エリア", value: "nagoya" }
+      - { text: "福岡エリア", value: "fukuoka" }
+    default: "all"
+    
+  - name: time_period
+    type: interval
+    label: "期間"
+    options:
+      - { text: "今日", value: "1d" }
+      - { text: "今週", value: "7d" }
+      - { text: "今月", value: "30d" }
+      - { text: "四半期", value: "90d" }
+      - { text: "年間", value: "365d" }
+    default: "30d"
+    
+  - name: comparison_period
+    type: custom
+    label: "比較期間"
+    options:
+      - { text: "前期間", value: "previous" }
+      - { text: "前年同期", value: "year_over_year" }
+      - { text: "業界平均", value: "industry_average" }
+    default: "previous"
+
+# Business Intelligence Panels
+panels:
+  # Executive Summary KPIs
+  - id: executive_kpi_summary
+    title: "経営KPIサマリー"
+    type: stat
+    position:
+      x: 0
+      y: 0
+      width: 12
+      height: 2
+    targets:
+      - query: |
+          SELECT 
+            '総売上' as metric,
+            TO_CHAR(SUM(revenue), 'FM¥999,999,999') as current_value,
+            ROUND(
+              (SUM(revenue) - LAG(SUM(revenue)) OVER (ORDER BY period)) / 
+              LAG(SUM(revenue)) OVER (ORDER BY period) * 100, 1
+            ) || '%' as growth_rate
+          FROM (
+            SELECT 
+              DATE_TRUNC('$time_period', date) as period,
+              SUM(amount) as revenue
+            FROM salon_revenue
+            WHERE date >= NOW() - INTERVAL '$time_period'
+              AND ($salon_group = 'all' OR region = '$salon_group')
+            GROUP BY 1
+          ) revenue_by_period
+          
+          UNION ALL
+          
+          SELECT 
+            'お客様満足度' as metric,
+            ROUND(AVG(rating), 1) || '/5' as current_value,
+            CASE 
+              WHEN AVG(rating) >= 4.5 THEN '優秀'
+              WHEN AVG(rating) >= 4.0 THEN '良好'
+              WHEN AVG(rating) >= 3.5 THEN '標準'
+              ELSE '改善要'
+            END as growth_rate
+          FROM customer_feedback
+          WHERE created_at >= NOW() - INTERVAL '$time_period'
+            AND ($salon_group = 'all' OR salon_region = '$salon_group')
+          
+          UNION ALL
+          
+          SELECT 
+            '新規お客様獲得' as metric,
+            COUNT(*)::text as current_value,
+            ROUND(
+              (COUNT(*) - LAG(COUNT(*)) OVER (ORDER BY period)) / 
+              LAG(COUNT(*)) OVER (ORDER BY period)::float * 100, 1
+            ) || '%' as growth_rate
+          FROM (
+            SELECT 
+              DATE_TRUNC('$time_period', first_visit_date) as period,
+              COUNT(*) 
+            FROM clients
+            WHERE first_visit_date >= NOW() - INTERVAL '$time_period'
+              AND ($salon_group = 'all' OR salon_region = '$salon_group')
+            GROUP BY 1
+          ) new_customers_by_period
+        refresh: 5m
+    field_config:
+      color:
+        mode: palette-classic
+      text_size: auto
+
+  # Revenue Trend Analysis (Japanese Yen)
+  - id: revenue_trend_analysis
+    title: "売上推移分析"
+    type: timeseries
+    position:
+      x: 0
+      y: 2
+      width: 8
+      height: 4
+    targets:
+      - query: |
+          SELECT 
+            date_trunc('day', date) as time,
+            SUM(amount) as "日次売上 (¥)",
+            AVG(SUM(amount)) OVER (
+              ORDER BY date_trunc('day', date) 
+              ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
+            ) as "7日移動平均 (¥)",
+            SUM(amount) - LAG(SUM(amount), 1) OVER (
+              ORDER BY date_trunc('day', date)
+            ) as "前日比 (¥)"
+          FROM salon_revenue
+          WHERE date >= NOW() - INTERVAL '$time_period'
+            AND ($salon_group = 'all' OR region = '$salon_group')
+          GROUP BY 1
+          ORDER BY 1
+        refresh: 5m
+    field_config:
+      unit: JPY
+      decimals: 0
+      legend:
+        display_mode: table
+        placement: right
+      color:
+        mode: palette-classic
+
+  # Seasonal Performance Analysis
+  - id: seasonal_performance
+    title: "季節性分析"
+    type: heatmap
+    position:
+      x: 8
+      y: 2
+      width: 4
+      height: 4
+    targets:
+      - query: |
+          SELECT 
+            EXTRACT(MONTH FROM date) as month,
+            EXTRACT(DOW FROM date) as day_of_week,
+            AVG(daily_revenue) as avg_revenue
+          FROM (
+            SELECT 
+              date,
+              SUM(amount) as daily_revenue
+            FROM salon_revenue
+            WHERE date >= NOW() - INTERVAL '2 years'
+              AND ($salon_group = 'all' OR region = '$salon_group')
+            GROUP BY date
+          ) daily_revenue
+          GROUP BY 1, 2
+          ORDER BY 1, 2
+        refresh: 30m
+    field_config:
+      unit: JPY
+      color:
+        mode: spectrum
+        scheme: RdYlGn
+
+  # Customer Satisfaction Trends
+  - id: customer_satisfaction_trends
+    title: "お客様満足度推移"
+    type: timeseries
+    position:
+      x: 0
+      y: 6
+      width: 6
+      height: 3
+    targets:
+      - query: |
+          SELECT 
+            date_trunc('week', created_at) as time,
+            AVG(rating) as "平均満足度",
+            COUNT(*) as "回答数",
+            COUNT(CASE WHEN rating >= 4 THEN 1 END)::float / COUNT(*) * 100 as "高評価率 (%)"
+          FROM customer_feedback
+          WHERE created_at >= NOW() - INTERVAL '$time_period'
+            AND ($salon_group = 'all' OR salon_region = '$salon_group')
+          GROUP BY 1
+          ORDER BY 1
+        refresh: 5m
+    field_config:
+      legend:
+        display_mode: table
+        placement: right
+
+  # Service Popularity Analysis
+  - id: service_popularity
+    title: "サービス人気ランキング"
+    type: bargauge
+    position:
+      x: 6
+      y: 6
+      width: 6
+      height: 3
+    targets:
+      - query: |
+          SELECT 
+            s.name as "サービス名",
+            COUNT(a.id) as "予約回数",
+            SUM(s.price) as "売上貢献 (¥)",
+            ROUND(AVG(cf.rating), 1) as "満足度"
+          FROM services s
+          JOIN appointments a ON s.id = a.service_id
+          LEFT JOIN customer_feedback cf ON a.id = cf.appointment_id
+          WHERE a.start_time >= NOW() - INTERVAL '$time_period'
+            AND a.status = 'completed'
+            AND ($salon_group = 'all' OR a.salon_region = '$salon_group')
+          GROUP BY s.id, s.name
+          ORDER BY COUNT(a.id) DESC
+          LIMIT 10
+        refresh: 5m
+    field_config:
+      orientation: horizontal
+      unit: short
+
+  # Regional Performance Comparison
+  - id: regional_performance
+    title: "地域別パフォーマンス"
+    type: geomap
+    position:
+      x: 0
+      y: 9
+      width: 6
+      height: 4
+    targets:
+      - query: |
+          SELECT 
+            prefecture as "都道府県",
+            lat,
+            lon,
+            SUM(revenue) as "売上 (¥)",
+            COUNT(DISTINCT salon_id) as "サロン数",
+            AVG(customer_satisfaction) as "満足度"
+          FROM salon_regional_metrics
+          WHERE period >= NOW() - INTERVAL '$time_period'
+          GROUP BY prefecture, lat, lon
+          ORDER BY SUM(revenue) DESC
+        refresh: 10m
+    field_config:
+      map:
+        view:
+          id: japan
+          lat: 36.2048
+          lon: 138.2529
+          zoom: 5
+
+  # Cultural Compliance Dashboard
+  - id: cultural_compliance_overview
+    title: "文化的コンプライアンス概要"
+    type: table
+    position:
+      x: 6
+      y: 9
+      width: 6
+      height: 4
+    targets:
+      - query: |
+          SELECT 
+            compliance_category as "項目",
+            ROUND(compliance_rate, 1) || '%' as "遵守率",
+            violation_count as "違反件数",
+            CASE 
+              WHEN compliance_rate >= 95 THEN '優秀'
+              WHEN compliance_rate >= 90 THEN '良好'  
+              WHEN compliance_rate >= 85 THEN '注意'
+              ELSE '要改善'
+            END as "評価",
+            last_check as "最終チェック"
+          FROM (
+            SELECT 
+              'お客様用語使用' as compliance_category,
+              AVG(CASE WHEN customer_term_compliant THEN 100 ELSE 0 END) as compliance_rate,
+              COUNT(CASE WHEN NOT customer_term_compliant THEN 1 END) as violation_count,
+              MAX(timestamp) as last_check
+            FROM cultural_compliance_checks
+            WHERE timestamp >= NOW() - INTERVAL '$time_period'
+              AND ($salon_group = 'all' OR salon_region = '$salon_group')
+            
+            UNION ALL
+            
+            SELECT 
+              '通貨フォーマット(¥)' as compliance_category,
+              AVG(CASE WHEN currency_format_compliant THEN 100 ELSE 0 END) as compliance_rate,
+              COUNT(CASE WHEN NOT currency_format_compliant THEN 1 END) as violation_count,
+              MAX(timestamp) as last_check
+            FROM cultural_compliance_checks
+            WHERE timestamp >= NOW() - INTERVAL '$time_period'
+              AND ($salon_group = 'all' OR salon_region = '$salon_group')
+              
+            UNION ALL
+            
+            SELECT 
+              '日付フォーマット' as compliance_category,
+              AVG(CASE WHEN date_format_compliant THEN 100 ELSE 0 END) as compliance_rate,
+              COUNT(CASE WHEN NOT date_format_compliant THEN 1 END) as violation_count,
+              MAX(timestamp) as last_check
+            FROM cultural_compliance_checks
+            WHERE timestamp >= NOW() - INTERVAL '$time_period'
+              AND ($salon_group = 'all' OR salon_region = '$salon_group')
+          ) compliance_summary
+        refresh: 10m
+
+  # Staff Productivity Analysis
+  - id: staff_productivity_analysis
+    title: "スタッフ生産性分析"
+    type: bargauge
+    position:
+      x: 0
+      y: 13
+      width: 8
+      height: 3
+    targets:
+      - query: |
+          SELECT 
+            staff_name as "スタッフ名",
+            services_completed as "完了サービス数",
+            total_revenue as "売上貢献 (¥)",
+            avg_customer_rating as "お客様評価",
+            utilization_rate as "稼働率 (%)"
+          FROM (
+            SELECT 
+              st.name as staff_name,
+              COUNT(a.id) as services_completed,
+              SUM(s.price) as total_revenue,
+              ROUND(AVG(cf.rating), 1) as avg_customer_rating,
+              ROUND(
+                (COUNT(a.id) * AVG(s.duration)) / 
+                (EXTRACT(EPOCH FROM (NOW() - MIN(a.start_time))) / 60) * 100, 1
+              ) as utilization_rate
+            FROM staff st
+            JOIN appointments a ON st.id = a.staff_id
+            JOIN services s ON a.service_id = s.id
+            LEFT JOIN customer_feedback cf ON a.id = cf.appointment_id
+            WHERE a.start_time >= NOW() - INTERVAL '$time_period'
+              AND a.status = 'completed'
+              AND ($salon_group = 'all' OR st.salon_region = '$salon_group')
+            GROUP BY st.id, st.name
+            HAVING COUNT(a.id) > 0
+          ) staff_metrics
+          ORDER BY total_revenue DESC
+        refresh: 10m
+    field_config:
+      orientation: horizontal
+      unit: JPY
+
+  # Holiday Impact Analysis
+  - id: holiday_impact_analysis
+    title: "祝日・季節イベント影響分析"
+    type: table
+    position:
+      x: 8
+      y: 13
+      width: 4
+      height: 3
+    targets:
+      - query: |
+          SELECT 
+            holiday_name as "祝日・イベント",
+            holiday_date as "日付",
+            revenue_impact as "売上影響 (%)",
+            booking_impact as "予約影響 (%)",
+            CASE 
+              WHEN revenue_impact > 20 THEN '高影響'
+              WHEN revenue_impact > 10 THEN '中影響'
+              WHEN revenue_impact > 0 THEN '低影響'
+              ELSE 'マイナス影響'
+            END as "影響度"
+          FROM (
+            SELECT 
+              jh.name as holiday_name,
+              jh.date as holiday_date,
+              ROUND(
+                ((sr_holiday.revenue - sr_normal.revenue) / sr_normal.revenue * 100), 1
+              ) as revenue_impact,
+              ROUND(
+                ((ab_holiday.bookings - ab_normal.bookings) / ab_normal.bookings::float * 100), 1
+              ) as booking_impact
+            FROM japanese_holidays jh
+            LEFT JOIN (
+              SELECT 
+                DATE(date) as holiday_date,
+                AVG(daily_revenue) as revenue
+              FROM salon_revenue
+              WHERE DATE(date) IN (SELECT date FROM japanese_holidays)
+                AND ($salon_group = 'all' OR region = '$salon_group')
+              GROUP BY 1
+            ) sr_holiday ON jh.date = sr_holiday.holiday_date
+            LEFT JOIN (
+              SELECT 
+                AVG(daily_revenue) as revenue
+              FROM salon_revenue  
+              WHERE DATE(date) NOT IN (SELECT date FROM japanese_holidays)
+                AND EXTRACT(DOW FROM date) NOT IN (0, 6) -- Exclude weekends
+                AND ($salon_group = 'all' OR region = '$salon_group')
+            ) sr_normal ON true
+            LEFT JOIN (
+              SELECT 
+                DATE(start_time) as holiday_date,
+                COUNT(*) as bookings
+              FROM appointments
+              WHERE DATE(start_time) IN (SELECT date FROM japanese_holidays)
+                AND ($salon_group = 'all' OR salon_region = '$salon_group')
+              GROUP BY 1
+            ) ab_holiday ON jh.date = ab_holiday.holiday_date
+            LEFT JOIN (
+              SELECT 
+                AVG(daily_bookings) as bookings
+              FROM (
+                SELECT 
+                  DATE(start_time) as date,
+                  COUNT(*) as daily_bookings
+                FROM appointments
+                WHERE DATE(start_time) NOT IN (SELECT date FROM japanese_holidays)
+                  AND EXTRACT(DOW FROM start_time) NOT IN (0, 6)
+                  AND ($salon_group = 'all' OR salon_region = '$salon_group')
+                GROUP BY 1
+              ) daily_booking_stats
+            ) ab_normal ON true
+            WHERE jh.date >= NOW() - INTERVAL '$time_period'
+          ) holiday_impact_stats
+          ORDER BY ABS(revenue_impact) DESC
+        refresh: 1h
+
+  # Competitive Benchmarking
+  - id: competitive_benchmarking
+    title: "業界ベンチマーク比較"
+    type: bargauge
+    position:
+      x: 0
+      y: 16
+      width: 12
+      height: 2
+    targets:
+      - query: |
+          SELECT 
+            metric_name as "指標",
+            our_performance as "当社実績",
+            industry_average as "業界平均",
+            CASE 
+              WHEN our_performance > industry_average THEN '業界平均超'
+              WHEN our_performance = industry_average THEN '業界平均'
+              ELSE '業界平均未満'
+            END as "比較結果"
+          FROM (
+            SELECT 
+              '平均客単価 (¥)' as metric_name,
+              ROUND(AVG(total_amount)) as our_performance,
+              (SELECT avg_transaction_value FROM industry_benchmarks WHERE metric = 'avg_transaction_value') as industry_average
+            FROM transactions
+            WHERE created_at >= NOW() - INTERVAL '$time_period'
+              AND ($salon_group = 'all' OR salon_region = '$salon_group')
+            
+            UNION ALL
+            
+            SELECT 
+              'お客様満足度' as metric_name,
+              ROUND(AVG(rating), 1) as our_performance,
+              (SELECT customer_satisfaction FROM industry_benchmarks WHERE metric = 'customer_satisfaction') as industry_average
+            FROM customer_feedback
+            WHERE created_at >= NOW() - INTERVAL '$time_period'
+              AND ($salon_group = 'all' OR salon_region = '$salon_group')
+            
+            UNION ALL
+            
+            SELECT 
+              'リピート率 (%)' as metric_name,
+              ROUND(
+                (COUNT(CASE WHEN visit_count > 1 THEN 1 END)::float / COUNT(*) * 100), 1
+              ) as our_performance,
+              (SELECT repeat_customer_rate FROM industry_benchmarks WHERE metric = 'repeat_customer_rate') as industry_average
+            FROM client_visit_stats
+            WHERE last_visit >= NOW() - INTERVAL '$time_period'
+              AND ($salon_group = 'all' OR salon_region = '$salon_group')
+          ) benchmark_comparison
+        refresh: 1h
+    field_config:
+      orientation: horizontal
+
+# Business Intelligence Alerts
+alert_rules:
+  - name: revenue_decline
+    condition: "revenue_growth < -10"
+    frequency: "1d"
+    message: "売上が前期間比10%以上減少しています"
+    severity: warning
+    
+  - name: customer_satisfaction_low
+    condition: "avg_satisfaction < 3.5"
+    frequency: "1d"
+    message: "お客様満足度が3.5を下回りました"
+    severity: high
+    
+  - name: cultural_compliance_violation
+    condition: "compliance_rate < 85"
+    frequency: "1h"
+    message: "文化的コンプライアンス遵守率が85%を下回りました"
+    severity: critical
+    
+  - name: staff_utilization_low
+    condition: "avg_utilization_rate < 60"
+    frequency: "1d"
+    message: "スタッフ稼働率が60%を下回りました"
+    severity: warning
+
+# Export Configuration
+export:
+  format: pdf
+  layout: A4
+  orientation: landscape
+  include_data: true
+  japanese_fonts: true

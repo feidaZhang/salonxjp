@@ -1,0 +1,455 @@
+# SalonX Enterprise CORS and CSP Configuration
+# Japanese domain-optimized cross-origin resource sharing and content security policy
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: salonx-cors-csp-config
+  namespace: salonx-production
+  labels:
+    app: salonx
+    component: security
+    compliance: japan-privacy-act
+data:
+  # CORS (Cross-Origin Resource Sharing) Configuration
+  cors_config: |
+    # CORS settings for Japanese salon operations
+    cors:
+      enabled: true
+      
+      # Allowed origins - Japanese domains and development
+      allowed_origins:
+        production:
+          - "https://salonx.jp"
+          - "https://www.salonx.jp"
+          - "https://admin.salonx.jp"
+          - "https://app.salonx.jp"
+          - "https://api.salonx.jp"
+          - "https://cdn.salonx.jp"
+          - "https://storage.salonx.jp"
+          
+        # Japanese partner integrations
+        partner_domains:
+          - "https://partners.salonx.jp"
+          - "https://integrations.salonx.jp"
+          
+        # Development environments (restricted)
+        development:
+          - "http://localhost:3000"
+          - "http://localhost:3001"
+          - "http://localhost:8080"
+          - "https://dev.salonx.jp"
+          - "https://staging.salonx.jp"
+          
+        # Mobile app origins (for React Native)
+        mobile:
+          - "capacitor://localhost"
+          - "ionic://localhost"
+          - "salonx://app"
+      
+      # Allowed methods for salon operations
+      allowed_methods:
+        - "GET"
+        - "POST"
+        - "PUT"
+        - "PATCH"
+        - "DELETE"
+        - "OPTIONS"
+        - "HEAD"
+      
+      # Allowed headers with Japanese considerations
+      allowed_headers:
+        - "Accept"
+        - "Accept-Language"
+        - "Content-Type"
+        - "Content-Language"
+        - "Authorization"
+        - "X-Requested-With"
+        - "X-CSRF-Token"
+        - "X-API-Key"
+        
+        # Multi-tenant headers
+        - "X-Salon-ID"
+        - "X-Tenant-ID"
+        
+        # Japanese cultural headers
+        - "X-Japanese-Locale"
+        - "X-Timezone"
+        - "X-Cultural-Context"
+        
+        # Performance and monitoring
+        - "X-Request-ID"
+        - "X-Correlation-ID"
+        - "X-Client-Version"
+        
+        # File upload headers
+        - "Content-Disposition"
+        - "Content-Range"
+        - "Range"
+      
+      # Exposed headers (visible to client)
+      exposed_headers:
+        - "X-Total-Count"
+        - "X-Page-Count"
+        - "X-Rate-Limit-Limit"
+        - "X-Rate-Limit-Remaining"
+        - "X-Rate-Limit-Reset"
+        - "X-Request-ID"
+        - "X-Response-Time"
+        - "X-API-Version"
+        - "X-Cultural-Compliance"
+        - "X-Data-Residency"
+        - "X-Salon-Context"
+      
+      # Credentials and cache settings
+      allow_credentials: true
+      max_age: 86400  # 24 hours
+      
+      # Japanese business hours optimization
+      business_hours_optimization:
+        enabled: true
+        timezone: "Asia/Tokyo"
+        
+        # Different CORS settings during business hours
+        business_hours:
+          start: 9
+          end: 21
+          relaxed_origins: true
+          extended_cache: true
+        
+        # Stricter settings during off-hours
+        off_hours:
+          strict_origins: true
+          reduced_cache: 3600  # 1 hour
+      
+      # Security enhancements
+      security:
+        # Origin validation
+        strict_origin_validation: true
+        subdomain_validation: true
+        
+        # Prevent CORS bypass attacks
+        null_origin_blocked: true
+        file_protocol_blocked: true
+        
+        # Japanese compliance
+        japan_domain_priority: true
+        international_domain_validation: true
+    
+    # Per-endpoint CORS configuration
+    endpoint_cors:
+      # Public API endpoints - more permissive
+      "/api/public/*":
+        allowed_origins:
+          - "https://salonx.jp"
+          - "https://www.salonx.jp"
+        allowed_methods: ["GET", "POST", "OPTIONS"]
+        allow_credentials: false
+        
+      # Authentication endpoints - restrictive
+      "/api/auth/*":
+        allowed_origins:
+          - "https://admin.salonx.jp"
+          - "https://app.salonx.jp"
+        allowed_methods: ["POST", "OPTIONS"]
+        allow_credentials: true
+        max_age: 300  # 5 minutes
+        
+      # Admin API - very restrictive
+      "/api/admin/*":
+        allowed_origins:
+          - "https://admin.salonx.jp"
+        allowed_methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"]
+        allow_credentials: true
+        strict_origin_validation: true
+        
+      # File upload endpoints
+      "/api/upload/*":
+        allowed_origins:
+          - "https://admin.salonx.jp"
+          - "https://app.salonx.jp"
+        allowed_methods: ["POST", "PUT", "OPTIONS"]
+        allowed_headers: 
+          - "Content-Type"
+          - "Content-Range"
+          - "X-Salon-ID"
+        max_age: 3600  # 1 hour
+        
+      # Real-time WebSocket endpoints
+      "/api/realtime/*":
+        allowed_origins:
+          - "https://admin.salonx.jp"
+          - "https://app.salonx.jp"
+        allowed_methods: ["GET", "OPTIONS"]
+        allow_credentials: true
+        websocket_support: true
+
+  # Content Security Policy (CSP) Configuration
+  csp_config: |
+    # Content Security Policy for Japanese salon management
+    csp:
+      enabled: true
+      report_only: false  # Enforce policy in production
+      
+      # Base policy directives
+      directives:
+        # Default source - self only
+        default-src:
+          - "'self'"
+          
+        # Script sources with Japanese CDN support
+        script-src:
+          - "'self'"
+          - "'unsafe-inline'"  # Required for React/Next.js
+          - "https://cdn.salonx.jp"
+          - "https://js.stripe.com"  # Payment processing
+          - "https://maps.googleapis.com"  # Google Maps
+          - "https://www.googletagmanager.com"  # Analytics (if used)
+          - "https://connect.facebook.net"  # Social integration (if used)
+          
+          # Japanese CDNs
+          - "https://cdnjs.cloudflare.com"
+          - "https://cdn.jsdelivr.net"
+          - "https://unpkg.com"
+          
+          # Development support
+          - "'unsafe-eval'"  # Only in development
+          
+        # Style sources with Japanese font support
+        style-src:
+          - "'self'"
+          - "'unsafe-inline'"  # Required for dynamic styles
+          - "https://cdn.salonx.jp"
+          - "https://fonts.googleapis.com"
+          - "https://fonts.gstatic.com"
+          
+          # Japanese font services
+          - "https://use.typekit.net"
+          - "https://fonts.adobe.com"
+          
+        # Image sources for salon content
+        img-src:
+          - "'self'"
+          - "data:"  # Data URLs for inline images
+          - "blob:"  # Blob URLs for uploaded images
+          - "https://cdn.salonx.jp"
+          - "https://storage.salonx.jp"
+          - "https://supabase.salonx.jp"
+          - "https://maps.googleapis.com"
+          - "https://maps.gstatic.com"
+          - "https://streetviewpixels-pa.googleapis.com"
+          
+          # Image optimization services
+          - "https://images.unsplash.com"  # Stock photos (if used)
+          - "https://res.cloudinary.com"  # Image CDN (if used)
+          
+        # Font sources for Japanese typography
+        font-src:
+          - "'self'"
+          - "data:"  # Embedded fonts
+          - "https://cdn.salonx.jp"
+          - "https://fonts.googleapis.com"
+          - "https://fonts.gstatic.com"
+          - "https://use.typekit.net"
+          
+        # Connection sources for APIs and real-time
+        connect-src:
+          - "'self'"
+          - "https://api.salonx.jp"
+          - "https://supabase.salonx.jp"
+          - "wss://realtime.salonx.jp"  # WebSocket
+          - "wss://supabase.salonx.jp"  # Supabase real-time
+          - "https://api.stripe.com"  # Payment processing
+          - "https://maps.googleapis.com"  # Maps API
+          
+          # Analytics and monitoring (if used)
+          - "https://analytics.salonx.jp"
+          - "https://sentry.io"
+          
+        # Media sources for salon content
+        media-src:
+          - "'self'"
+          - "https://cdn.salonx.jp"
+          - "https://storage.salonx.jp"
+          - "blob:"  # For recorded audio/video
+          
+        # Worker sources for service workers
+        worker-src:
+          - "'self'"
+          - "blob:"  # For web workers
+          
+        # Manifest source for PWA
+        manifest-src:
+          - "'self'"
+          
+        # Object sources (disabled for security)
+        object-src:
+          - "'none'"
+          
+        # Base URI restriction
+        base-uri:
+          - "'self'"
+          
+        # Form action restriction
+        form-action:
+          - "'self'"
+          - "https://api.salonx.jp"
+          
+        # Frame ancestors (prevent embedding)
+        frame-ancestors:
+          - "'none'"
+          
+        # Frame sources (if needed for integrations)
+        frame-src:
+          - "'none'"
+          # - "https://js.stripe.com"  # Uncomment if using Stripe frames
+          # - "https://maps.google.com"  # Uncomment if embedding maps
+          
+        # Upgrade insecure requests
+        upgrade-insecure-requests: true
+        
+        # Block mixed content
+        block-all-mixed-content: true
+      
+      # CSP reporting
+      reporting:
+        enabled: true
+        report_uri: "https://api.salonx.jp/security/csp-report"
+        report_to: "salonx-csp-endpoint"
+        
+        # Report-To header configuration
+        report_to_config:
+          group: "salonx-csp-endpoint"
+          max_age: 86400
+          endpoints:
+            - url: "https://api.salonx.jp/security/csp-report"
+              priority: 1
+              weight: 1
+      
+      # Environment-specific policies
+      environments:
+        production:
+          strict: true
+          unsafe_eval: false
+          unsafe_inline: false
+          report_only: false
+          
+        development:
+          strict: false
+          unsafe_eval: true
+          unsafe_inline: true
+          report_only: true
+          additional_sources:
+            script_src:
+              - "http://localhost:*"
+              - "ws://localhost:*"
+            connect_src:
+              - "http://localhost:*"
+              - "ws://localhost:*"
+      
+      # Japanese cultural adaptations
+      cultural_adaptations:
+        # Support for Japanese character rendering
+        font_loading_optimization: true
+        
+        # Japanese input method support
+        ime_support: true
+        
+        # Right-to-left text support (for mixed content)
+        rtl_support: false
+        
+        # Cultural compliance monitoring
+        compliance_monitoring:
+          enabled: true
+          japanese_content_validation: true
+          cultural_appropriate_content: true
+      
+      # Multi-tenant considerations
+      multitenant_csp:
+        # Salon-specific policies
+        salon_specific_sources: true
+        
+        # Dynamic source management
+        dynamic_sources:
+          enabled: true
+          source_validation: true
+          
+        # Tenant isolation
+        tenant_source_isolation: true
+
+  # Nginx configuration for CORS and CSP
+  nginx_cors_csp: |
+    # CORS Configuration
+    map $http_origin $cors_origin {
+        default "";
+        "~^https://([^.]+\.)?salonx\.jp$" $http_origin;
+        "~^https://localhost:[0-9]+$" $http_origin;
+        "~^http://localhost:[0-9]+$" $http_origin;
+    }
+    
+    # Add CORS headers
+    add_header Access-Control-Allow-Origin $cors_origin always;
+    add_header Access-Control-Allow-Methods "GET, POST, PUT, PATCH, DELETE, OPTIONS, HEAD" always;
+    add_header Access-Control-Allow-Headers "Accept, Accept-Language, Content-Type, Content-Language, Authorization, X-Requested-With, X-CSRF-Token, X-API-Key, X-Salon-ID, X-Tenant-ID" always;
+    add_header Access-Control-Expose-Headers "X-Total-Count, X-Page-Count, X-Rate-Limit-Limit, X-Rate-Limit-Remaining, X-Request-ID, X-Cultural-Compliance" always;
+    add_header Access-Control-Allow-Credentials true always;
+    add_header Access-Control-Max-Age 86400 always;
+    
+    # Handle preflight OPTIONS requests
+    location / {
+        if ($request_method = 'OPTIONS') {
+            add_header Access-Control-Allow-Origin $cors_origin always;
+            add_header Access-Control-Allow-Methods "GET, POST, PUT, PATCH, DELETE, OPTIONS, HEAD" always;
+            add_header Access-Control-Allow-Headers "Accept, Accept-Language, Content-Type, Authorization, X-Salon-ID" always;
+            add_header Access-Control-Max-Age 86400 always;
+            add_header Content-Length 0;
+            add_header Content-Type text/plain;
+            return 204;
+        }
+    }
+    
+    # Content Security Policy
+    set $csp_policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.salonx.jp https://js.stripe.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://storage.salonx.jp; font-src 'self' https://fonts.googleapis.com; connect-src 'self' https://api.salonx.jp wss://realtime.salonx.jp; media-src 'self' https://storage.salonx.jp; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests; block-all-mixed-content; report-uri https://api.salonx.jp/security/csp-report";
+    
+    add_header Content-Security-Policy $csp_policy always;
+    add_header Content-Security-Policy-Report-Only $csp_policy always;
+
+---
+# CORS and CSP validation service
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: salonx-cors-csp-validator
+  namespace: salonx-production
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: salonx
+      component: cors-csp-validator
+  template:
+    metadata:
+      labels:
+        app: salonx
+        component: cors-csp-validator
+    spec:
+      containers:
+      - name: validator
+        image: salonx/cors-csp-validator:latest
+        ports:
+        - containerPort: 8080
+        env:
+        - name: VALIDATION_INTERVAL
+          value: "3600"  # 1 hour
+        - name: DOMAINS_TO_CHECK
+          value: "admin.salonx.jp,api.salonx.jp,app.salonx.jp"
+        - name: JAPANESE_COMPLIANCE_MODE
+          value: "true"
+        
+        resources:
+          requests:
+            cpu: 50m
+            memory: 64Mi
+          limits:
+            cpu: 200m
+            memory: 256Mi

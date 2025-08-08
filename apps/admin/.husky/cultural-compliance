@@ -1,0 +1,49 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+echo "🎌 Validating Japanese cultural compliance..."
+
+# Check for forbidden customer terms (ZERO TOLERANCE)
+FORBIDDEN_TERMS="顧客|customer|client|user(?!Agent|Experience)|patron"
+VIOLATIONS=$(grep -rn -E "$FORBIDDEN_TERMS" src/ --exclude-dir=node_modules --exclude-dir=.git --exclude="*.test.*" --exclude="*.spec.*" || true)
+
+if [ ! -z "$VIOLATIONS" ]; then
+  echo "❌ CULTURAL COMPLIANCE VIOLATION: Forbidden customer terminology found!"
+  echo "Must use お客様 instead of: 顧客, customer, client, user, patron"
+  echo ""
+  echo "Violations:"
+  echo "$VIOLATIONS"
+  echo ""
+  echo "Fix all violations before committing. Zero tolerance policy."
+  exit 1
+fi
+
+# Check for improper error messages (must use proper keigo)
+IMPROPER_ERRORS=$(grep -rn "エラーが発生しました\|失敗しました" src/ --include="*.ts" --include="*.tsx" --exclude="*.test.*" | grep -v "申し訳ございません" || true)
+
+if [ ! -z "$IMPROPER_ERRORS" ]; then
+  echo "❌ KEIGO COMPLIANCE VIOLATION: Error messages must use proper keigo!"
+  echo "Use: 申し訳ございません、[action]に失敗いたしました"
+  echo ""
+  echo "Violations:"
+  echo "$IMPROPER_ERRORS"
+  echo ""
+  echo "Fix all error messages to use proper keigo."
+  exit 1
+fi
+
+# Check for English customer references in UI text
+ENGLISH_CUSTOMER_REFS=$(grep -rn "Customer\|Client\|User" src/ --include="*.tsx" --exclude="*.test.*" | grep -v "UserAgent\|UserExperience" || true)
+
+if [ ! -z "$ENGLISH_CUSTOMER_REFS" ]; then
+  echo "❌ ENGLISH TERMINOLOGY VIOLATION: English customer terms found in UI!"
+  echo "All customer references must be in Japanese (お客様)"
+  echo ""
+  echo "Violations:"
+  echo "$ENGLISH_CUSTOMER_REFS"
+  echo ""
+  echo "Replace with Japanese terminology."
+  exit 1
+fi
+
+echo "✅ Japanese cultural compliance validated successfully!"

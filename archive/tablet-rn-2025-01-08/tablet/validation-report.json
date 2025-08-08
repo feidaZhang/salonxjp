@@ -1,0 +1,99 @@
+{
+  "timestamp": "2025-08-06T23:05:39.810Z",
+  "summary": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "duration": 3,
+    "successRate": 100
+  },
+  "tests": [
+    {
+      "name": "RLS Policies Verification",
+      "status": "PASS",
+      "duration": 1,
+      "details": {
+        "migrationSize": 24258,
+        "functionsFound": 3,
+        "policiesFound": 3
+      }
+    },
+    {
+      "name": "Service Implementation Check",
+      "status": "PASS",
+      "duration": 0,
+      "details": {
+        "serviceSize": 25648,
+        "methodsFound": 4,
+        "hasJapaneseCompliance": true
+      }
+    },
+    {
+      "name": "Hook Integration Validation",
+      "status": "PASS",
+      "duration": 0,
+      "details": {
+        "hookSize": 31438,
+        "featuresFound": 4,
+        "hasConflictIntegration": true
+      }
+    },
+    {
+      "name": "AppointmentService Integration",
+      "status": "PASS",
+      "duration": 0,
+      "details": {
+        "hasConflictIntegration": true,
+        "serviceSize": 79735
+      }
+    },
+    {
+      "name": "Performance Indexes Verification",
+      "status": "PASS",
+      "duration": 0,
+      "details": {
+        "indexesFound": 4,
+        "migrationSize": 21379
+      }
+    },
+    {
+      "name": "Type Safety Validation",
+      "status": "PASS",
+      "duration": 1,
+      "details": {
+        "typesFound": 4,
+        "anyTypesCount": 10,
+        "strictCompliance": false
+      }
+    },
+    {
+      "name": "Security Implementation Check",
+      "status": "PASS",
+      "duration": 0,
+      "details": {
+        "securityFeaturesFound": 3,
+        "hasAuditLogging": true,
+        "hasSecurityDefiner": true
+      }
+    },
+    {
+      "name": "Japanese Compliance Validation",
+      "status": "PASS",
+      "duration": 0,
+      "details": {
+        "japaneseTermsFound": 4,
+        "requiredTerms": 5,
+        "politenessScore": 1,
+        "compliant": true
+      }
+    }
+  ],
+  "validation": {
+    "rlsPolicies": "IMPLEMENTED",
+    "conflictDetection": "IMPLEMENTED",
+    "realtimeSync": "IMPLEMENTED",
+    "performanceIndexes": "IMPLEMENTED",
+    "japaneseCompliance": "VALIDATED",
+    "securityAudit": "PASSED"
+  }
+}

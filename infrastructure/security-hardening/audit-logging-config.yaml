@@ -1,0 +1,576 @@
+# SalonX Enterprise Audit Logging Configuration
+# Comprehensive audit trail with Japanese compliance and SIEM integration
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: salonx-audit-logging
+  namespace: salonx-production
+  labels:
+    app: salonx
+    component: audit-logging
+    compliance: japan-privacy-act
+data:
+  # Audit logging configuration
+  audit_config: |
+    # Global audit logging settings
+    global_settings:
+      enabled: true
+      log_level: "INFO"
+      
+      # Japanese compliance requirements
+      compliance:
+        japan_privacy_act: true
+        retention_period_years: 7  # Japanese legal requirement
+        data_residency: "Japan"
+        immutable_logs: true
+        
+      # Log format and structure
+      log_format:
+        format: "json"
+        timestamp_format: "ISO8601"
+        timezone: "Asia/Tokyo"
+        
+        # Required fields for Japanese compliance
+        required_fields:
+          - "timestamp"
+          - "event_type"
+          - "user_id"
+          - "salon_id"
+          - "ip_address"
+          - "user_agent"
+          - "action"
+          - "resource"
+          - "result"
+          - "session_id"
+          
+      # Log rotation and retention
+      rotation:
+        max_file_size: "100MB"
+        max_files: 1000
+        compression: true
+        
+      # Encryption for logs
+      encryption:
+        enabled: true
+        algorithm: "AES-256-GCM"
+        key_rotation_days: 90
+    
+    # Event types to audit
+    audit_events:
+      # Authentication events
+      authentication:
+        enabled: true
+        events:
+          - "login_success"
+          - "login_failure"
+          - "logout"
+          - "password_change"
+          - "account_lockout"
+          - "mfa_success"
+          - "mfa_failure"
+          - "session_timeout"
+          - "token_refresh"
+          
+        # Japanese compliance specifics
+        compliance_logging:
+          failed_attempts_threshold: 3
+          suspicious_activity_flagging: true
+          geographic_anomaly_detection: true
+          
+      # Authorization events
+      authorization:
+        enabled: true
+        events:
+          - "permission_granted"
+          - "permission_denied"
+          - "role_assignment"
+          - "role_removal"
+          - "privilege_escalation_attempt"
+          - "cross_tenant_access_attempt"
+          
+        # Multi-tenant authorization
+        multitenant_events:
+          - "salon_switch"
+          - "cross_salon_data_access"
+          - "tenant_boundary_violation"
+          
+      # Data access events
+      data_access:
+        enabled: true
+        events:
+          - "record_view"
+          - "record_create"
+          - "record_update"
+          - "record_delete"
+          - "bulk_operation"
+          - "data_export"
+          - "report_generation"
+          
+        # PII and sensitive data access
+        sensitive_data:
+          log_pii_access: true
+          mask_pii_in_logs: true
+          customer_data_access: true
+          financial_data_access: true
+          
+        # Japanese customer data protection
+        japanese_compliance:
+          customer_photo_access: true
+          personal_info_access: true
+          appointment_history_access: true
+          
+      # System events
+      system_events:
+        enabled: true
+        events:
+          - "system_startup"
+          - "system_shutdown"
+          - "configuration_change"
+          - "backup_start"
+          - "backup_complete"
+          - "backup_failure"
+          - "database_connection"
+          - "api_rate_limit_exceeded"
+          - "security_policy_violation"
+          
+      # Business events (salon-specific)
+      business_events:
+        enabled: true
+        events:
+          - "appointment_booking"
+          - "appointment_cancellation"
+          - "payment_processed"
+          - "payment_refunded"
+          - "inventory_adjustment"
+          - "staff_schedule_change"
+          - "customer_registration"
+          - "service_completion"
+          
+        # Japanese business compliance
+        business_compliance:
+          tax_calculation_logging: true
+          receipt_generation_logging: true
+          working_hours_compliance: true
+          
+      # Security events
+      security_events:
+        enabled: true
+        priority: "high"
+        events:
+          - "suspicious_activity_detected"
+          - "brute_force_attempt"
+          - "sql_injection_attempt"
+          - "xss_attempt"
+          - "file_upload_malware"
+          - "ddos_attempt"
+          - "unauthorized_api_access"
+          - "certificate_expiry_warning"
+          
+        # Advanced threat detection
+        threat_detection:
+          anomaly_detection: true
+          pattern_analysis: true
+          ml_based_detection: true
+          
+      # Compliance events
+      compliance_events:
+        enabled: true
+        events:
+          - "data_retention_policy_executed"
+          - "data_anonymization_completed"
+          - "gdpr_request_received"
+          - "privacy_policy_accepted"
+          - "consent_granted"
+          - "consent_withdrawn"
+          - "data_breach_detected"
+          - "audit_log_accessed"
+          
+        # Japanese specific compliance
+        japan_compliance_events:
+          - "privacy_act_compliance_check"
+          - "data_residency_validation"
+          - "cultural_content_review"
+          - "business_hours_validation"
+
+  # Log shipping and SIEM integration
+  log_shipping: |
+    # Log shipping configuration
+    shipping:
+      enabled: true
+      
+      # Multiple destinations for redundancy
+      destinations:
+        # Primary SIEM system
+        primary_siem:
+          type: "elasticsearch"
+          endpoint: "https://siem.salonx.jp:9200"
+          index_pattern: "salonx-audit-{+yyyy.MM.dd}"
+          authentication:
+            type: "api_key"
+            api_key_id: "${ELASTICSEARCH_API_KEY_ID}"
+            api_key: "${ELASTICSEARCH_API_KEY}"
+          
+          # Japanese compliance settings
+          japan_settings:
+            data_center: "Japan"
+            compliance_mapping: true
+            retention_policy: "7years"
+            
+        # Secondary log aggregation
+        secondary_logs:
+          type: "splunk"
+          endpoint: "https://splunk.salonx.jp:8088"
+          token: "${SPLUNK_HEC_TOKEN}"
+          index: "salonx_audit"
+          
+        # Long-term archive storage
+        archive_storage:
+          type: "s3_compatible"
+          endpoint: "https://archive.salonx.jp"
+          bucket: "salonx-audit-archive"
+          encryption: true
+          
+          # Japanese data residency
+          region: "ap-northeast-1"  # Tokyo
+          storage_class: "GLACIER"
+          lifecycle_policy: "7years"
+          
+        # Real-time alerting
+        realtime_alerts:
+          type: "webhook"
+          endpoint: "https://api.salonx.jp/alerts/audit"
+          authentication:
+            type: "bearer_token"
+            token: "${ALERT_WEBHOOK_TOKEN}"
+          
+          # Critical event filtering
+          filters:
+            - event_type: "security_events"
+            - severity: "high"
+            - event_type: "data_breach_detected"
+            - event_type: "unauthorized_access"
+      
+      # Shipping reliability
+      reliability:
+        retry_attempts: 3
+        retry_delay: "30s"
+        dead_letter_queue: true
+        local_buffer_size: "1GB"
+        
+        # Failure handling
+        on_failure:
+          local_storage: true
+          alert_operations: true
+          degraded_mode: false  # Never stop auditing
+    
+    # Log parsing and enrichment
+    processing:
+      # Pre-processing
+      preprocessing:
+        grok_patterns: true
+        json_parsing: true
+        timestamp_normalization: true
+        
+      # Enrichment
+      enrichment:
+        geo_ip_lookup: true
+        user_agent_parsing: true
+        threat_intelligence: true
+        
+        # Japanese-specific enrichment
+        japanese_enrichment:
+          timezone_conversion: true
+          business_hours_classification: true
+          cultural_context_tagging: true
+          
+      # Data masking and privacy
+      privacy_protection:
+        pii_masking: true
+        sensitive_data_tokenization: true
+        
+        # Japanese privacy compliance
+        japan_privacy:
+          customer_name_masking: true
+          phone_number_masking: true
+          address_masking: true
+          
+        # Masking patterns
+        masking_rules:
+          email: "***@***.com"
+          phone: "***-****-****"
+          credit_card: "****-****-****-1234"
+
+  # Monitoring and alerting for audit system
+  audit_monitoring: |
+    # Audit system monitoring
+    monitoring:
+      enabled: true
+      
+      # Health monitoring
+      health_checks:
+        log_ingestion_rate: true
+        log_shipping_success: true
+        storage_capacity: true
+        processing_latency: true
+        
+      # Performance monitoring
+      performance:
+        ingestion_throughput: true
+        search_performance: true
+        storage_efficiency: true
+        
+        # SLA targets
+        sla_targets:
+          log_ingestion_latency: "5s"
+          search_response_time: "2s"
+          uptime: "99.9%"
+          
+      # Security monitoring
+      security:
+        unauthorized_access_attempts: true
+        log_tampering_detection: true
+        retention_policy_violations: true
+        
+      # Compliance monitoring
+      compliance:
+        retention_compliance: true
+        data_residency_compliance: true
+        immutability_verification: true
+        
+        # Japanese compliance monitoring
+        japan_compliance:
+          privacy_act_adherence: true
+          data_protection_compliance: true
+          audit_trail_completeness: true
+      
+      # Alerting
+      alerts:
+        # Critical alerts
+        critical:
+          - "audit_system_down"
+          - "log_shipping_failure"
+          - "storage_capacity_critical"
+          - "log_tampering_detected"
+          - "compliance_violation"
+          
+        # Warning alerts
+        warning:
+          - "high_ingestion_latency"
+          - "storage_capacity_warning"
+          - "search_performance_degraded"
+          - "retention_policy_approaching"
+          
+        # Notification channels
+        channels:
+          email: "audit-team@salonx.jp"
+          slack: "#audit-alerts"
+          webhook: "https://api.salonx.jp/alerts/audit-system"
+          
+          # Japanese business hours consideration
+          business_hours_only: false
+          escalation_policy: true
+
+  # Audit log search and analysis
+  search_analytics: |
+    # Log search and analytics configuration
+    search:
+      enabled: true
+      
+      # Search interfaces
+      interfaces:
+        # Web-based search dashboard
+        web_dashboard:
+          enabled: true
+          authentication: "sso"
+          role_based_access: true
+          
+        # API-based search
+        api_search:
+          enabled: true
+          authentication: "api_key"
+          rate_limiting: true
+          
+        # Command-line tools
+        cli_tools:
+          enabled: true
+          authentication: "certificate"
+          audit_cli_usage: true
+      
+      # Pre-built queries and dashboards
+      predefined_queries:
+        # Security queries
+        security:
+          - "failed_login_attempts"
+          - "privilege_escalation_attempts"
+          - "suspicious_data_access"
+          - "cross_tenant_violations"
+          
+        # Compliance queries
+        compliance:
+          - "data_access_by_user"
+          - "pii_access_patterns"
+          - "retention_policy_execution"
+          - "privacy_act_compliance"
+          
+        # Business analytics
+        business:
+          - "user_activity_patterns"
+          - "system_usage_trends"
+          - "performance_metrics"
+          - "japanese_business_hours_analysis"
+      
+      # Advanced analytics
+      analytics:
+        # Machine learning based analysis
+        ml_analysis:
+          anomaly_detection: true
+          pattern_recognition: true
+          predictive_analytics: true
+          
+        # Japanese business intelligence
+        japanese_analytics:
+          cultural_compliance_trends: true
+          business_hours_optimization: true
+          seasonal_pattern_analysis: true
+          
+        # Compliance reporting
+        compliance_reporting:
+          automated_reports: true
+          regulatory_submissions: true
+          audit_trail_reports: true
+
+---
+# Audit logging infrastructure deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: salonx-audit-logger
+  namespace: salonx-production
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: salonx
+      component: audit-logger
+  template:
+    metadata:
+      labels:
+        app: salonx
+        component: audit-logger
+    spec:
+      containers:
+      - name: audit-logger
+        image: salonx/audit-logger:latest
+        ports:
+        - containerPort: 5140  # Syslog port
+        - containerPort: 8080  # HTTP API
+        - containerPort: 9090  # Metrics
+        
+        env:
+        - name: LOG_LEVEL
+          value: "INFO"
+        - name: JAPANESE_COMPLIANCE
+          value: "true"
+        - name: RETENTION_YEARS
+          value: "7"
+        - name: ENCRYPTION_ENABLED
+          value: "true"
+        - name: IMMUTABLE_LOGS
+          value: "true"
+        
+        # Japanese timezone
+        - name: TZ
+          value: "Asia/Tokyo"
+        
+        # SIEM integration
+        - name: ELASTICSEARCH_ENDPOINT
+          value: "https://siem.salonx.jp:9200"
+        - name: SPLUNK_ENDPOINT
+          value: "https://splunk.salonx.jp:8088"
+        
+        volumeMounts:
+        - name: audit-logs
+          mountPath: /var/log/audit
+        - name: config
+          mountPath: /etc/audit
+        
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: 1000m
+            memory: 1Gi
+        
+        # Security context
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 10001
+          allowPrivilegeEscalation: false
+      
+      volumes:
+      - name: audit-logs
+        persistentVolumeClaim:
+          claimName: salonx-audit-logs
+      - name: config
+        configMap:
+          name: salonx-audit-logging
+
+---
+# Persistent volume for audit logs
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: salonx-audit-logs
+  namespace: salonx-production
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 100Gi
+  storageClassName: ssd-encrypted
+
+---
+# Audit log service
+apiVersion: v1
+kind: Service
+metadata:
+  name: salonx-audit-logger
+  namespace: salonx-production
+spec:
+  selector:
+    app: salonx
+    component: audit-logger
+  ports:
+  - name: syslog
+    port: 5140
+    targetPort: 5140
+    protocol: UDP
+  - name: http
+    port: 8080
+    targetPort: 8080
+    protocol: TCP
+  - name: metrics
+    port: 9090
+    targetPort: 9090
+    protocol: TCP
+  type: ClusterIP
+
+---
+# ServiceMonitor for audit logging metrics
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: salonx-audit-monitor
+  namespace: salonx-production
+spec:
+  selector:
+    matchLabels:
+      app: salonx
+      component: audit-logger
+  endpoints:
+  - port: metrics
+    interval: 30s
+    path: /metrics

@@ -1,0 +1,563 @@
+# SalonX Enterprise API Security Configuration
+# Comprehensive API protection with multi-tenant isolation and Japanese compliance
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: salonx-api-security
+  namespace: salonx-production
+  labels:
+    app: salonx
+    component: api-security
+    compliance: japan-privacy-act
+data:
+  # API Gateway Security Configuration
+  api_gateway_security: |
+    # API Gateway global security settings
+    gateway_security:
+      # Authentication and authorization
+      authentication:
+        required: true
+        methods:
+          - "bearer_token"  # JWT tokens
+          - "api_key"       # For service-to-service
+          - "oauth2"        # For third-party integrations
+          
+        # JWT configuration
+        jwt:
+          issuer: "https://auth.salonx.jp"
+          audience: "salonx-api"
+          algorithm: "RS256"
+          public_key_url: "https://auth.salonx.jp/.well-known/jwks.json"
+          token_expiry: 3600  # 1 hour
+          refresh_expiry: 86400  # 24 hours
+          
+        # API key configuration
+        api_key:
+          header_name: "X-API-Key"
+          query_param: "api_key"
+          encryption: "SHA-256"
+          rotation_days: 90
+          
+        # Multi-tenant authentication
+        multitenant_auth:
+          salon_id_required: true
+          salon_id_validation: true
+          cross_tenant_prevention: true
+      
+      # Input validation and sanitization
+      input_validation:
+        enabled: true
+        
+        # Request validation
+        request_validation:
+          max_request_size: "10MB"
+          max_json_depth: 10
+          max_array_length: 1000
+          max_string_length: 10000
+          
+        # JSON schema validation
+        schema_validation:
+          enabled: true
+          strict_mode: true
+          additional_properties: false
+          
+        # Input sanitization
+        sanitization:
+          html_escape: true
+          sql_injection_prevention: true
+          xss_prevention: true
+          
+          # Japanese character handling
+          japanese_encoding:
+            utf8_validation: true
+            multibyte_safety: true
+            encoding_attack_prevention: true
+            
+        # File upload validation
+        file_upload:
+          enabled: true
+          max_file_size: "10MB"
+          allowed_types:
+            - "image/jpeg"
+            - "image/png"
+            - "image/gif"
+            - "image/webp"
+            - "application/pdf"
+            - "text/csv"
+          virus_scanning: true
+          metadata_stripping: true
+      
+      # Output security
+      output_security:
+        # Response headers
+        security_headers:
+          enabled: true
+          headers:
+            - "X-Content-Type-Options: nosniff"
+            - "X-Frame-Options: DENY"
+            - "X-XSS-Protection: 1; mode=block"
+            - "Referrer-Policy: strict-origin-when-cross-origin"
+            - "X-API-Version: v1"
+            - "X-Tenant-Isolation: Enforced"
+            
+        # Data filtering
+        response_filtering:
+          pii_filtering: true
+          sensitive_data_masking: true
+          cross_tenant_data_filtering: true
+          
+          # Japanese compliance filtering
+          japan_compliance:
+            personal_info_masking: true
+            customer_data_protection: true
+            privacy_act_compliance: true
+        
+        # Error handling
+        error_handling:
+          detailed_errors: false  # Production setting
+          error_codes: true
+          stack_trace: false
+          
+          # Japanese error messages
+          japanese_errors:
+            enabled: true
+            default_message: "申し訳ございません、エラーが発生しました。"
+            support_contact: "support@salonx.jp"
+    
+    # API endpoint security policies
+    endpoint_security:
+      # Authentication endpoints
+      "/api/auth/*":
+        authentication: false  # These handle authentication
+        rate_limiting:
+          requests_per_minute: 10
+          burst_limit: 3
+        input_validation:
+          strict: true
+          schema_required: true
+        monitoring:
+          log_level: "INFO"
+          security_events: true
+          
+      # Public API endpoints
+      "/api/public/*":
+        authentication: false
+        rate_limiting:
+          requests_per_minute: 100
+          burst_limit: 20
+        cors:
+          allowed_origins: ["https://salonx.jp", "https://www.salonx.jp"]
+        caching:
+          enabled: true
+          max_age: 300  # 5 minutes
+          
+      # Admin API endpoints
+      "/api/admin/*":
+        authentication: true
+        authorization:
+          required_roles: ["admin", "manager"]
+          salon_isolation: true
+        rate_limiting:
+          requests_per_minute: 200
+          burst_limit: 50
+        input_validation:
+          strict: true
+          schema_required: true
+        audit_logging:
+          enabled: true
+          log_level: "INFO"
+          
+      # Client data endpoints
+      "/api/clients/*":
+        authentication: true
+        authorization:
+          salon_isolation: true
+          rls_enforcement: true
+        rate_limiting:
+          requests_per_minute: 500
+          burst_limit: 100
+        input_validation:
+          pii_validation: true
+          japanese_validation: true
+        audit_logging:
+          enabled: true
+          pii_logging: false  # Don't log PII
+          
+      # POS endpoints
+      "/api/pos/*":
+        authentication: true
+        authorization:
+          salon_isolation: true
+          staff_level_required: true
+        rate_limiting:
+          requests_per_minute: 1000
+          burst_limit: 200
+        input_validation:
+          transaction_validation: true
+          amount_validation: true
+        monitoring:
+          real_time: true
+          fraud_detection: true
+          
+      # File upload endpoints
+      "/api/upload/*":
+        authentication: true
+        authorization:
+          salon_isolation: true
+        rate_limiting:
+          requests_per_hour: 100
+        input_validation:
+          file_type_validation: true
+          virus_scanning: true
+          image_processing: true
+        storage:
+          encryption_at_rest: true
+          japan_residency: true
+
+  # API Rate Limiting Configuration
+  rate_limiting: |
+    # Rate limiting rules by endpoint type
+    rate_limits:
+      # Global default
+      default:
+        requests_per_minute: 60
+        burst_limit: 10
+        window_size: 60
+        
+      # By endpoint pattern
+      endpoints:
+        # High-frequency salon operations
+        pos_transactions:
+          pattern: "/api/pos/transactions"
+          requests_per_minute: 100
+          burst_limit: 20
+          
+        appointment_booking:
+          pattern: "/api/appointments"
+          requests_per_minute: 50
+          burst_limit: 10
+          
+        client_search:
+          pattern: "/api/clients/search"
+          requests_per_minute: 200
+          burst_limit: 40
+          
+        # Administrative operations
+        settings_update:
+          pattern: "/api/settings"
+          requests_per_minute: 10
+          burst_limit: 3
+          
+        user_management:
+          pattern: "/api/users"
+          requests_per_minute: 20
+          burst_limit: 5
+      
+      # By user type
+      user_types:
+        staff:
+          multiplier: 1.0
+          base_limit: 100
+          
+        manager:
+          multiplier: 2.0
+          base_limit: 200
+          
+        owner:
+          multiplier: 3.0
+          base_limit: 300
+          
+        api_service:
+          multiplier: 10.0
+          base_limit: 1000
+      
+      # Japanese business hours adaptation
+      business_hours:
+        enabled: true
+        timezone: "Asia/Tokyo"
+        
+        peak_hours:
+          start: 18
+          end: 21
+          multiplier: 2.0
+          
+        business_hours:
+          start: 9
+          end: 21
+          multiplier: 1.5
+          
+        off_hours:
+          multiplier: 0.5
+      
+      # Multi-tenant rate limiting
+      multitenant:
+        per_salon_limits: true
+        salon_isolation: true
+        cross_salon_protection: true
+        
+        salon_tiers:
+          basic:
+            requests_per_hour: 1000
+            burst_multiplier: 1.0
+            
+          professional:
+            requests_per_hour: 5000
+            burst_multiplier: 1.5
+            
+          enterprise:
+            requests_per_hour: 20000
+            burst_multiplier: 2.0
+
+  # API Monitoring and Alerting
+  monitoring: |
+    # API monitoring configuration
+    monitoring_config:
+      # Performance monitoring
+      performance:
+        enabled: true
+        response_time_threshold: 200  # milliseconds
+        error_rate_threshold: 0.01   # 1%
+        
+        # SLA monitoring
+        sla_targets:
+          availability: 0.999  # 99.9%
+          response_time_p95: 200  # 95th percentile under 200ms
+          response_time_p99: 500  # 99th percentile under 500ms
+          
+      # Security monitoring
+      security:
+        enabled: true
+        
+        # Attack detection
+        attack_detection:
+          sql_injection: true
+          xss_attempts: true
+          brute_force: true
+          directory_traversal: true
+          
+        # Anomaly detection
+        anomaly_detection:
+          traffic_patterns: true
+          error_rate_spikes: true
+          unusual_endpoints: true
+          geographic_anomalies: true
+          
+      # Business monitoring
+      business:
+        enabled: true
+        
+        # Transaction monitoring
+        transaction_monitoring:
+          failed_transactions: true
+          high_value_transactions: true
+          suspicious_patterns: true
+          
+        # Multi-tenant monitoring
+        multitenant_monitoring:
+          cross_tenant_attempts: true
+          salon_isolation_violations: true
+          data_leakage_detection: true
+          
+      # Japanese compliance monitoring
+      compliance:
+        enabled: true
+        
+        privacy_monitoring:
+          pii_access_tracking: true
+          data_export_monitoring: true
+          consent_violations: true
+          
+        cultural_monitoring:
+          inappropriate_content: true
+          cultural_sensitivity: true
+          business_hours_compliance: true
+      
+      # Alerting configuration
+      alerts:
+        channels:
+          email: "security@salonx.jp"
+          slack: "#security-alerts"
+          webhook: "https://api.salonx.jp/alerts/security"
+          
+        severity_levels:
+          critical:
+            response_time: "5min"
+            escalation: "immediate"
+            
+          high:
+            response_time: "15min"
+            escalation: "30min"
+            
+          medium:
+            response_time: "1hour"
+            escalation: "4hours"
+            
+          low:
+            response_time: "24hours"
+            escalation: "weekly_review"
+
+  # API Documentation Security
+  documentation_security: |
+    # API documentation security settings
+    docs_security:
+      # Access control
+      access_control:
+        authentication_required: true
+        role_based_access: true
+        
+        # Different documentation levels
+        public_docs:
+          enabled: true
+          endpoints: ["public", "webhooks"]
+          rate_limited: true
+          
+        partner_docs:
+          enabled: true
+          authentication: "api_key"
+          endpoints: ["public", "integration"]
+          
+        internal_docs:
+          enabled: true
+          authentication: "bearer_token"
+          role_required: "developer"
+          full_access: true
+      
+      # Content security
+      content_security:
+        # Remove sensitive information
+        sanitization:
+          remove_internal_endpoints: true
+          mask_sensitive_parameters: true
+          remove_debug_information: true
+          
+        # Japanese compliance
+        compliance:
+          privacy_policy_link: true
+          data_handling_disclosure: true
+          contact_information: true
+          japanese_language_support: true
+      
+      # Interactive documentation security
+      interactive_docs:
+        enabled: true
+        sandbox_environment: true
+        production_access: false
+        
+        # Rate limiting for interactive API calls
+        rate_limiting:
+          requests_per_hour: 100
+          concurrent_requests: 5
+
+---
+# API Security Gateway Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: salonx-api-security-gateway
+  namespace: salonx-production
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: salonx
+      component: api-security-gateway
+  template:
+    metadata:
+      labels:
+        app: salonx
+        component: api-security-gateway
+    spec:
+      containers:
+      - name: api-gateway
+        image: salonx/api-security-gateway:latest
+        ports:
+        - containerPort: 8080
+          name: http
+        - containerPort: 9090
+          name: metrics
+        
+        env:
+        - name: GATEWAY_MODE
+          value: "production"
+        - name: JAPANESE_COMPLIANCE
+          value: "true"
+        - name: MULTITENANT_MODE
+          value: "enabled"
+        - name: RATE_LIMITING
+          value: "enabled"
+        - name: JWT_PUBLIC_KEY_URL
+          value: "https://auth.salonx.jp/.well-known/jwks.json"
+        
+        # Resource limits
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: 1000m
+            memory: 1Gi
+        
+        # Health checks
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 30
+        
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 8080
+          initialDelaySeconds: 10
+          periodSeconds: 10
+        
+        # Security context
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 10001
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+
+---
+# API Security Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: salonx-api-security-gateway
+  namespace: salonx-production
+spec:
+  selector:
+    app: salonx
+    component: api-security-gateway
+  ports:
+  - name: http
+    port: 80
+    targetPort: 8080
+    protocol: TCP
+  - name: metrics
+    port: 9090
+    targetPort: 9090
+    protocol: TCP
+  type: ClusterIP
+
+---
+# API Security Monitoring ServiceMonitor
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: salonx-api-security-monitor
+  namespace: salonx-production
+spec:
+  selector:
+    matchLabels:
+      app: salonx
+      component: api-security-gateway
+  endpoints:
+  - port: metrics
+    interval: 30s
+    path: /metrics

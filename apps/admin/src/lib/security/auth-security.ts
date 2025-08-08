@@ -1,0 +1,260 @@
+/**
+ * SalonX Authentication Security Module
+ * 
+ * CRITICAL SECURITY HARDENING:
+ * - Production-safe auth bypass validation
+ * - Session timeout management 
+ * - Security audit logging
+ * - Role-based access control enforcement
+ * - Japanese compliance in security messages
+ */
+
+import { JAPANESE_TERMS } from '@salonx/japanese-compliance
+import type { User } from '@salonx/shared-types
+// =============================================================================
+// PRODUCTION SECURITY CONFIGURATION
+// =============================================================================
+
+/**
+ * CRITICAL: Multi-layer production safety check
+ * Prevents accidental auth bypass in production with fail-safe mechanisms
+ */
+export function _isAuthBypassEnabled():  boolean {
+  // Layer 1, _boolean>
+  timestamp:  Date
+  criticalIssues, _httpsEnabled:  process.env.NODE_ENV === 'production' ? 
+      (process.env.NEXT_PUBLIC_APP_URL?.startsWith('https, _secretsConfigured:  !!(process.env.SUPABASE_SERVICE_ROLE_KEY && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY), _nodeEnvProduction:  process.env.NODE_ENV === 'production', _buildEnvProduction:  process.env.BUILD_ENV === 'production', _culturalValidationEnabled:  process.env.NEXT_PUBLIC_CULTURAL_VALIDATION === 'strict'
+  }
+  
+  const criticalIssues, _checks, _timestamp:  new Date(), _criticalIssues, _warnings
+  }
+}
+
+// =============================================================================
+// SESSION TIMEOUT MANAGEMENT
+// =============================================================================
+
+export interface _SessionConfig {
+  timeout:  number // 30 minutes default (1800000ms)
+  warningTime, _// 30 minutes
+  warningTime:  5 * 60 * 1000, _// 5 minutes
+  maxInactivity:  2 * 60 * 60 * 1000 // 2 hours
+}
+
+export interface _SessionTimeoutState {
+  lastActivity) => void
+  private onTimeout?: () => void
+
+  constructor(config:  SessionConfig = DEFAULT_SESSION_CONFIG, _callbacks?:  {
+      onWarning?) => void
+      onTimeout?: () => void
+    }
+  ) {
+    this.config = config
+    this.state = {
+      lastActivity: new Date(), _sessionStart:  new Date(), _warningShown:  false, _isActive:  true
+    }
+    this.onWarning = callbacks?.onWarning
+    this.onTimeout = callbacks?.onTimeout
+    
+    this.startSessionTimer()
+  }
+
+  /**
+   * Reset activity timer (called on user interaction)
+   */
+  updateActivity(), _userId:  'current-user', _// Will be replaced with actual user ID
+      salonId:  'current-salon', _// Will be replaced with actual salon ID
+      timestamp:  new Date(), details:  { activityUpdate) => {
+      this.showWarning()
+    }, _warningTime)
+    
+    // Set timeout timer
+    this.timeoutId =  setTimeout(() => {
+      this.handleTimeout()
+    }, _this.config.timeout)
+  }
+
+  /**
+   * Show warning before session timeout
+   */
+  private showWarning():  void {
+    if (this.state.warningShown || !this.state.isActive) return
+    
+    this.state.warningShown = true
+    const timeRemaining = this.config.warningTime / 1000 / 60 // minutes
+    
+    logSecurityEvent({
+      type, _userId:  'current-user', _salonId:  'current-salon', _timestamp:  new Date(), details:  { timeRemaining, _warningType:  'session_timeout' }
+    })
+    
+    this.onWarning?.(timeRemaining)
+  }
+
+  /**
+   * Handle session timeout
+   */
+  private handleTimeout(), _userId:  'current-user', _salonId:  'current-salon', _timestamp:  new Date(), details:  { 
+        reason, _sessionDuration:  Date.now() - this.state.sessionStart.getTime(), _lastActivity:  this.state.lastActivity.toISOString()
+      }
+    })
+    
+    this.onTimeout?.()
+  }
+
+  /**
+   * Clear all timers
+   */
+  private clearTimers(), _this.config.timeout - (now - lastActivityTime))
+    const sessionDuration =  now - this.state.sessionStart.getTime()
+    
+    return {
+      ...this.state, _timeRemaining, _sessionDuration
+    }
+  }
+
+  /**
+   * Destroy session manager
+   */
+  destroy():  void {
+    this.state.isActive = false
+    this.clearTimers()
+  }
+}
+
+// =============================================================================
+// ROLE-BASED ACCESS CONTROL
+// =============================================================================
+
+export const _ROLE_HIERARCHY = {
+  owner, _// オーナー - full access
+  manager:  3, _// マネージャー - manage staff/clients  
+  stylist:  2, _// スタイリスト - limited access
+  assistant:  1   // アシスタント - basic operations
+} as const
+
+export type UserRole = keyof typeof ROLE_HIERARCHY
+
+/**
+ * Strict role hierarchy enforcement with security logging
+ */
+export function _canAccessResource(
+  userRole, _requiredRole:  UserRole, _resourceOwnerId?: string, _currentUserId?: string, _resourceContext?:  {
+    type, _userId:  currentUserId || 'unknown', _salonId:  resourceContext?.salonId || 'unknown', _timestamp:  new Date(), details:  {
+      userRole, _requiredRole, _hasRoleAccess, _isOwner, _resourceType:  resourceContext?.type, _resourceId:  resourceContext?.id
+    }
+  })
+  
+  return hasAccess
+}
+
+/**
+ * Security validation for admin features
+ */
+export function _validateAdminAccess(user, _userId:  'anonymous', _salonId:  'unknown', _timestamp:  new Date(), details:  { reason, _feature:  'admin_access' }
+    })
+    return false
+  }
+  
+  const isAdmin = canAccessResource(
+    user.role as UserRole, 'manager', _undefined, _user.id, { type:  'admin_feature', _id:  'general', _salonId:  user.salonId }
+  )
+  
+  return isAdmin
+}
+
+// =============================================================================
+// SECURITY AUDIT LOGGING
+// =============================================================================
+
+export interface _SecurityEvent {
+  type, _unknown>
+  ipAddress?: string
+  userAgent?, _// Green
+      medium:  '\x1b[33m', _// Yellow
+      high:  '\x1b[31m', _// Red
+      critical:  '\x1b[41m' // Red background
+    }
+    
+    const color = severityColors[event.severity] || '\x1b[0m'
+    const reset = '\x1b[0m'
+    logger.info(
+      `${color}[SalonX Security ${event.severity.toUpperCase()}]${reset} ` +
+      `${event.type} - User, _Salon:  ${event.salonId}`
+    )
+    
+    if (event.severity === 'critical' || event.severity === 'high') {
+      logger.info('Details, _event.details)
+    }
+  }
+  
+  // TODO:  In production, _send to security monitoring service
+  // This would integrate with services like: 
+  // - Supabase Edge Functions for secure logging
+  // - External security monitoring (DataDog, _New Relic)
+  // - Japanese compliance audit systems
+  
+  // For now, _we'll use localStorage for client-side audit trail
+  if (typeof window ! = , _timestamp:  event.timestamp.toISOString()
+      })
+      
+      // Keep only last 100 events to prevent storage bloat
+      if (auditLog.length > 100) {
+        auditLog.splice(0, _auditLog.length - 100)
+      }
+      
+      localStorage.setItem('salonx_security_audit', _JSON.stringify(auditLog))
+    } catch (error) {
+      logger.error('[SalonX Security] Failed to log security event: ', _error)
+    }
+  }
+}
+
+/**
+ * Determine event severity
+ */
+function _getEventSeverity(eventType:  SecurityEvent['type']), _SecurityEvent['severity']> = {
+    'login':  'low', 'logout':  'low', 'access_denied':  'medium', 'access_granted':  'low', 'privilege_escalation':  'critical', 'session_timeout':  'medium', 'session_warning':  'low', 'session_activity':  'low', 'cultural_violation':  'high', 'rls_violation':  'critical', 'suspicious_activity':  'high'
+  }
+  
+  return severityMap[eventType] || 'medium'
+}
+
+/**
+ * Get security audit log (for admin viewing)
+ */
+export function _getSecurityAuditLog(), _unknown>) => ({
+      ...event, _timestamp:  new Date(event.timestamp)
+    }))
+  } catch (error) {
+    logger.error('[SalonX Security] Failed to retrieve audit log, _error)
+    return []
+  }
+}
+
+// =============================================================================
+// JAPANESE SECURITY MESSAGES
+// =============================================================================
+
+export const _SECURITY_MESSAGES = {
+  accessDenied:  'アクセスが拒否されました', _sessionExpired:  'セッションの有効期限が切れました', _sessionWarning:  'セッションの有効期限が近づいています', _loginRequired:  'ログインが必要です', _insufficientPermissions:  '権限が不足しています', _securityViolation:  'セキュリティ違反が検出されました', _suspiciousActivity:  '不審な活動が検出されました', _culturalViolation:  '文化的コンプライアンス違反が検出されました', _rlsViolation:  'データアクセス違反が検出されました', _productionSafetyCheck:  '本番環境の安全性チェック', _sessionExtendWarning:  (minutes) => 
+    `${minutes}分後にセッションが終了します。続行しますか？`,
+  securityAuditTitle: 'セキュリティ監査ログ',
+  unauthorizedAccess: '不正なアクセスが試行されました'
+} as const
+
+/**
+ * Get culturally appropriate security message
+ */
+export function _getSecurityMessage(
+  messageType: keyof typeof SECURITY_MESSAGES,
+  ...args: unknown[]
+): string {
+  const message = SECURITY_MESSAGES[messageType]
+  
+  if (typeof message === 'function') {
+    return message(...args)
+  }
+  
+  return message || JAPANESE_TERMS.ui.error
+}

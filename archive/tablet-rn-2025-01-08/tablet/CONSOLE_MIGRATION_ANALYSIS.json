@@ -1,0 +1,2807 @@
+{
+  "totalFiles": 40,
+  "totalStatements": 269,
+  "fileAnalysis": {
+    "__tests__/receipt-performance.test.tsx": [
+      {
+        "line": 81,
+        "original": "console.log(`PDF generation time: ${generationTime.toFixed(2)}ms`)",
+        "level": "log",
+        "message": "PDF generation time: ${generationTime.toFixed(2)}ms",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: PDF generation time: ${generationTime.toFixed(2)}ms",
+        "suggested": "await performanceLog.info('システム情報: PDF generation time: ${generationTime.toFixed(2)}ms', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 108,
+        "original": "console.log(`Large PDF generation time: ${generationTime.toFixed(2)}ms`)",
+        "level": "log",
+        "message": "Large PDF generation time: ${generationTime.toFixed(2)}ms",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: Large PDF generation time: ${generationTime.toFixed(2)}ms",
+        "suggested": "await performanceLog.info('システム情報: Large PDF generation time: ${generationTime.toFixed(2)}ms', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 145,
+        "original": "console.log(`Concurrent PDF average time: ${averageTime.toFixed(2)}ms`)",
+        "level": "log",
+        "message": "Concurrent PDF average time: ${averageTime.toFixed(2)}ms",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: Concurrent PDF average time: ${averageTime.toFixed(2)}ms",
+        "suggested": "await performanceLog.info('システム情報: Concurrent PDF average time: ${averageTime.toFixed(2)}ms', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 189,
+        "original": "console.log(`Email delivery time: ${deliveryTime.toFixed(2)}ms`)",
+        "level": "log",
+        "message": "Email delivery time: ${deliveryTime.toFixed(2)}ms",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: Email delivery time: ${deliveryTime.toFixed(2)}ms",
+        "suggested": "await performanceLog.info('システム情報: Email delivery time: ${deliveryTime.toFixed(2)}ms', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 231,
+        "original": "console.log(`Email with PDF delivery time: ${deliveryTime.toFixed(2)}ms`)",
+        "level": "log",
+        "message": "Email with PDF delivery time: ${deliveryTime.toFixed(2)}ms",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: Email with PDF delivery time: ${deliveryTime.toFixed(2)}ms",
+        "suggested": "await performanceLog.info('システム情報: Email with PDF delivery time: ${deliveryTime.toFixed(2)}ms', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 267,
+        "original": "console.log(`Memory increase: ${(memoryIncrease / 1024 / 1024).toFixed(2)}MB`)",
+        "level": "log",
+        "message": "Memory increase: ${(memoryIncrease / 1024 / 1024).toFixed(2)}MB",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: Memory increase: ${(memoryIncrease / 1024 / 1024).toFixed(2)}MB",
+        "suggested": "await performanceLog.info('システム情報: Memory increase: ${(memoryIncrease / 1024 / 1024).toFixed(2)}MB', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 294,
+        "original": "console.log(`Cultural validation time: ${totalTime.toFixed(2)}ms for 300 validations`)",
+        "level": "log",
+        "message": "Cultural validation time: ${totalTime.toFixed(2)}ms for 300 validations",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "申し訳ございません、検証エラーです",
+        "suggested": "await performanceLog.info('申し訳ございません、検証エラーです', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 325,
+        "original": "console.log(`Receipt display render time: ${renderTime.toFixed(2)}ms`)",
+        "level": "log",
+        "message": "Receipt display render time: ${renderTime.toFixed(2)}ms",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: Receipt display render time: ${renderTime.toFixed(2)}ms",
+        "suggested": "await performanceLog.info('システム情報: Receipt display render time: ${renderTime.toFixed(2)}ms', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 347,
+        "original": "console.log(`Timeout handling time: ${totalTime.toFixed(2)}ms`)",
+        "level": "log",
+        "message": "Timeout handling time: ${totalTime.toFixed(2)}ms",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "申し訳ございません、タイムアウトしました",
+        "suggested": "await performanceLog.info('申し訳ございません、タイムアウトしました', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 390,
+        "original": "console.log(`Peak load average time: ${averageTime.toFixed(2)}ms`)",
+        "level": "log",
+        "message": "Peak load average time: ${averageTime.toFixed(2)}ms",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: Peak load average time: ${averageTime.toFixed(2)}ms",
+        "suggested": "await performanceLog.info('システム情報: Peak load average time: ${averageTime.toFixed(2)}ms', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 410,
+        "original": "console.log(`Error handling time: ${errorTime.toFixed(2)}ms`)",
+        "level": "log",
+        "message": "Error handling time: ${errorTime.toFixed(2)}ms",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "申し訳ございません、エラーが発生しました",
+        "suggested": "await performanceLog.info('申し訳ございません、エラーが発生しました', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 462,
+        "original": "console.log(`Performance tracked: ${result.generationTime}ms`)",
+        "level": "log",
+        "message": "Performance tracked: ${result.generationTime}ms",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: Performance tracked: ${result.generationTime}ms",
+        "suggested": "await performanceLog.info('システム情報: Performance tracked: ${result.generationTime}ms', {\n        // Add relevant metadata here\n      })"
+      }
+    ],
+    "components/auth/BiometricPrompt.tsx": [
+      {
+        "line": 73,
+        "original": "console.error('Biometric check error:', error)",
+        "level": "error",
+        "message": "Biometric check error:",
+        "context": "SYSTEM",
+        "logger": "systemLog",
+        "japaneseMessage": "申し訳ございません、エラーが発生しました",
+        "suggested": "await systemLog.error('申し訳ございません、エラーが発生しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'biometric_check_error:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 119,
+        "original": "console.error('Biometric auth error:', error)",
+        "level": "error",
+        "message": "Biometric auth error:",
+        "context": "AUTH",
+        "logger": "authLog",
+        "japaneseMessage": "申し訳ございません、エラーが発生しました",
+        "suggested": "await authLog.error('申し訳ございません、エラーが発生しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'biometric_auth_error:',\n        // Add relevant metadata here\n      })"
+      }
+    ],
+    "components/auth/PinSetupModal.tsx": [
+      {
+        "line": 147,
+        "original": "console.error('PIN setup error:', error)",
+        "level": "error",
+        "message": "PIN setup error:",
+        "context": "SYSTEM",
+        "logger": "systemLog",
+        "japaneseMessage": "申し訳ございません、エラーが発生しました",
+        "suggested": "await systemLog.error('申し訳ございません、エラーが発生しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'pin_setup_error:',\n        // Add relevant metadata here\n      })"
+      }
+    ],
+    "components/auth/SessionManager.tsx": [
+      {
+        "line": 91,
+        "original": "console.error('Auto-renewal failed:', error)",
+        "level": "error",
+        "message": "Auto-renewal failed:",
+        "context": "AUTH",
+        "logger": "authLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await authLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'auto-renewal_failed:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 131,
+        "original": "console.error('Manual renewal failed:', error)",
+        "level": "error",
+        "message": "Manual renewal failed:",
+        "context": "AUTH",
+        "logger": "authLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await authLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'manual_renewal_failed:',\n        // Add relevant metadata here\n      })"
+      }
+    ],
+    "components/auth/StaffSwitchModal.tsx": [
+      {
+        "line": 119,
+        "original": "console.error('Staff switch error:', error)",
+        "level": "error",
+        "message": "Staff switch error:",
+        "context": "SYSTEM",
+        "logger": "systemLog",
+        "japaneseMessage": "申し訳ございません、エラーが発生しました",
+        "suggested": "await systemLog.error('申し訳ございません、エラーが発生しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'staff_switch_error:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 176,
+        "original": "console.error('Biometric staff switch error:', error)",
+        "level": "error",
+        "message": "Biometric staff switch error:",
+        "context": "SYSTEM",
+        "logger": "systemLog",
+        "japaneseMessage": "申し訳ございません、エラーが発生しました",
+        "suggested": "await systemLog.error('申し訳ございません、エラーが発生しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'biometric_staff_switch_error:',\n        // Add relevant metadata here\n      })"
+      }
+    ],
+    "components/dashboard/DashboardMetrics.tsx": [
+      {
+        "line": 315,
+        "original": "console.log(`Notification ${notificationId} action: ${action}`)",
+        "level": "log",
+        "message": "Notification ${notificationId} action: ${action}",
+        "context": "DASHBOARD",
+        "logger": "dashboardLog",
+        "japaneseMessage": "システム情報: Notification ${notificationId} action: ${action}",
+        "suggested": "await dashboardLog.info('システム情報: Notification ${notificationId} action: ${action}', {\n        // Add relevant metadata here\n      })"
+      }
+    ],
+    "components/dashboard/QuickActions.tsx": [
+      {
+        "line": 144,
+        "original": "{ text: '処理', onPress: () => console.log('Check-in processed') }",
+        "level": "log",
+        "message": "Check-in processed",
+        "context": "SYSTEM",
+        "logger": "systemLog",
+        "japaneseMessage": "システム情報: Check-in processed",
+        "suggested": "await systemLog.info('システム情報: Check-in processed', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 191,
+        "original": "console.log('Break started')",
+        "level": "log",
+        "message": "Break started",
+        "context": "SYSTEM",
+        "logger": "systemLog",
+        "japaneseMessage": "システム情報: Break started",
+        "suggested": "await systemLog.info('システム情報: Break started', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 274,
+        "original": "{ text: '電話', onPress: () => console.log('Emergency call') }",
+        "level": "log",
+        "message": "Emergency call",
+        "context": "SYSTEM",
+        "logger": "systemLog",
+        "japaneseMessage": "システム情報: Emergency call",
+        "suggested": "await systemLog.info('システム情報: Emergency call', {\n        // Add relevant metadata here\n      })"
+      }
+    ],
+    "components/dashboard/StaffCapacityWidget.tsx": [
+      {
+        "line": 167,
+        "original": "console.error('Failed to load staff data:', error)",
+        "level": "error",
+        "message": "Failed to load staff data:",
+        "context": "SYSTEM",
+        "logger": "systemLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await systemLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'failed_to_load_staff_data:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 196,
+        "original": "console.error('Failed to update staff status:', error)",
+        "level": "error",
+        "message": "Failed to update staff status:",
+        "context": "SYSTEM",
+        "logger": "systemLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await systemLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'failed_to_update_staff_status:',\n        // Add relevant metadata here\n      })"
+      }
+    ],
+    "components/pos/CashPaymentModal.tsx": [
+      {
+        "line": 285,
+        "original": "console.error('Cash payment processing failed:', error)",
+        "level": "error",
+        "message": "Cash payment processing failed:",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await posLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'cash_payment_processing_failed:',\n        // Add relevant metadata here\n      })"
+      }
+    ],
+    "components/pos/EmailConfirmation.tsx": [
+      {
+        "line": 357,
+        "original": "console.log(`Email sent in ${sendTime}ms`)",
+        "level": "log",
+        "message": "Email sent in ${sendTime}ms",
+        "context": "RECEIPT",
+        "logger": "systemLog",
+        "japaneseMessage": "システム情報: Email sent in ${sendTime}ms",
+        "suggested": "await systemLog.info('システム情報: Email sent in ${sendTime}ms', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 360,
+        "original": "console.error('Email send failed:', error)",
+        "level": "error",
+        "message": "Email send failed:",
+        "context": "RECEIPT",
+        "logger": "systemLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await systemLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'email_send_failed:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 377,
+        "original": "console.log(`Saving email ${emailAddress} to client ${clientId}`)",
+        "level": "log",
+        "message": "Saving email ${emailAddress} to client ${clientId}",
+        "context": "CLIENT",
+        "logger": "clientLog",
+        "japaneseMessage": "システム情報: Saving email ${emailAddress} to client ${clientId}",
+        "suggested": "await clientLog.info('システム情報: Saving email ${emailAddress} to client ${clientId}', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 380,
+        "original": "console.error('Failed to save email to profile:', error)",
+        "level": "error",
+        "message": "Failed to save email to profile:",
+        "context": "RECEIPT",
+        "logger": "systemLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await systemLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'failed_to_save_email_to_profile:',\n        // Add relevant metadata here\n      })"
+      }
+    ],
+    "components/pos/POSTransactionDemo.tsx": [
+      {
+        "line": 149,
+        "original": "console.error('Load initial data failed:', error)",
+        "level": "error",
+        "message": "Load initial data failed:",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await posLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'load_initial_data_failed:',\n        // Add relevant metadata here\n      })"
+      }
+    ],
+    "components/pos/ReceiptHistory.tsx": [
+      {
+        "line": 217,
+        "original": "console.warn(`Receipt history load took ${loadTime}ms - exceeds target`)",
+        "level": "warn",
+        "message": "Receipt history load took ${loadTime}ms - exceeds target",
+        "context": "RECEIPT",
+        "logger": "systemLog",
+        "japaneseMessage": "システム情報: Receipt history load took ${loadTime}ms - exceeds target",
+        "suggested": "await systemLog.warn('システム情報: Receipt history load took ${loadTime}ms - exceeds target', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 221,
+        "original": "console.error('Receipt history load failed:', error)",
+        "level": "error",
+        "message": "Receipt history load failed:",
+        "context": "RECEIPT",
+        "logger": "systemLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await systemLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'receipt_history_load_failed:',\n        // Add relevant metadata here\n      })"
+      }
+    ],
+    "components/pos/ReceiptPreview.tsx": [
+      {
+        "line": 201,
+        "original": "console.warn(`Receipt preview load took ${loadTime}ms - exceeds 500ms target`)",
+        "level": "warn",
+        "message": "Receipt preview load took ${loadTime}ms - exceeds 500ms target",
+        "context": "RECEIPT",
+        "logger": "systemLog",
+        "japaneseMessage": "システム情報: Receipt preview load took ${loadTime}ms - exceeds 500ms target",
+        "suggested": "await systemLog.warn('システム情報: Receipt preview load took ${loadTime}ms - exceeds 500ms target', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 205,
+        "original": "console.error('Receipt preview load failed:', err)",
+        "level": "error",
+        "message": "Receipt preview load failed:",
+        "context": "RECEIPT",
+        "logger": "systemLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await systemLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'receipt_preview_load_failed:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 251,
+        "original": "console.log('Email action - should open EmailConfirmation component')",
+        "level": "log",
+        "message": "Email action - should open EmailConfirmation component",
+        "context": "RECEIPT",
+        "logger": "systemLog",
+        "japaneseMessage": "システム情報: Email action - should open EmailConfirmation component",
+        "suggested": "await systemLog.info('システム情報: Email action - should open EmailConfirmation component', {\n        // Add relevant metadata here\n      })"
+      }
+    ],
+    "contexts/AuthContext.tsx": [
+      {
+        "line": 75,
+        "original": "console.error('Session initialization error:', error)",
+        "level": "error",
+        "message": "Session initialization error:",
+        "context": "AUTH",
+        "logger": "authLog",
+        "japaneseMessage": "申し訳ございません、エラーが発生しました",
+        "suggested": "await authLog.error('申し訳ございません、エラーが発生しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'session_initialization_error:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 106,
+        "original": "console.error('Auth initialization error:', error)",
+        "level": "error",
+        "message": "Auth initialization error:",
+        "context": "AUTH",
+        "logger": "authLog",
+        "japaneseMessage": "申し訳ございません、エラーが発生しました",
+        "suggested": "await authLog.error('申し訳ございません、エラーが発生しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'auth_initialization_error:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 140,
+        "original": "console.error('Session restoration error:', error)",
+        "level": "error",
+        "message": "Session restoration error:",
+        "context": "AUTH",
+        "logger": "authLog",
+        "japaneseMessage": "申し訳ございません、エラーが発生しました",
+        "suggested": "await authLog.error('申し訳ございません、エラーが発生しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'session_restoration_error:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 253,
+        "original": "console.error('Login error:', error)",
+        "level": "error",
+        "message": "Login error:",
+        "context": "AUTH",
+        "logger": "authLog",
+        "japaneseMessage": "申し訳ございません、エラーが発生しました",
+        "suggested": "await authLog.error('申し訳ございません、エラーが発生しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'login_error:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 264,
+        "original": "console.error('Logout error:', error)",
+        "level": "error",
+        "message": "Logout error:",
+        "context": "AUTH",
+        "logger": "authLog",
+        "japaneseMessage": "申し訳ございません、エラーが発生しました",
+        "suggested": "await authLog.error('申し訳ございません、エラーが発生しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'logout_error:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 303,
+        "original": "console.error('Staff switch error:', error)",
+        "level": "error",
+        "message": "Staff switch error:",
+        "context": "AUTH",
+        "logger": "authLog",
+        "japaneseMessage": "申し訳ございません、エラーが発生しました",
+        "suggested": "await authLog.error('申し訳ございません、エラーが発生しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'staff_switch_error:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 342,
+        "original": "console.error('Error removing staff from device:', error)",
+        "level": "error",
+        "message": "Error removing staff from device:",
+        "context": "AUTH",
+        "logger": "authLog",
+        "japaneseMessage": "申し訳ございません、エラーが発生しました",
+        "suggested": "await authLog.error('申し訳ございません、エラーが発生しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'error_removing_staff_from_device:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 390,
+        "original": "console.error('Session refresh error:', error)",
+        "level": "error",
+        "message": "Session refresh error:",
+        "context": "AUTH",
+        "logger": "authLog",
+        "japaneseMessage": "申し訳ございません、エラーが発生しました",
+        "suggested": "await authLog.error('申し訳ございません、エラーが発生しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'session_refresh_error:',\n        // Add relevant metadata here\n      })"
+      }
+    ],
+    "hooks/usePOSPerformance.ts": [
+      {
+        "line": 156,
+        "original": "console.warn('Failed to load performance history:', error)",
+        "level": "warn",
+        "message": "Failed to load performance history:",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await posLog.warn('申し訳ございません、失敗しました', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 173,
+        "original": "console.warn('Failed to save performance history:', error)",
+        "level": "warn",
+        "message": "Failed to save performance history:",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await posLog.warn('申し訳ございません、失敗しました', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 529,
+        "original": "console.warn('Telemetry failed:', error)",
+        "level": "warn",
+        "message": "Telemetry failed:",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await posLog.warn('申し訳ございません、失敗しました', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 532,
+        "original": "console.warn('Telemetry error:', error)",
+        "level": "warn",
+        "message": "Telemetry error:",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "申し訳ございません、エラーが発生しました",
+        "suggested": "await posLog.warn('申し訳ございません、エラーが発生しました', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 607,
+        "original": "console.warn('Memory optimization triggered')",
+        "level": "warn",
+        "message": "Memory optimization triggered",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "システム情報: Memory optimization triggered",
+        "suggested": "await posLog.warn('システム情報: Memory optimization triggered', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 663,
+        "original": "console.warn('Background benchmark failed:', error)",
+        "level": "warn",
+        "message": "Background benchmark failed:",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await posLog.warn('申し訳ございません、失敗しました', {\n        // Add relevant metadata here\n      })"
+      }
+    ],
+    "hooks/usePerformanceOptimization.ts": [
+      {
+        "line": 138,
+        "original": "console.log('🚀 Initializing Enhanced Performance Optimization System')",
+        "level": "log",
+        "message": "🚀 Initializing Enhanced Performance Optimization System",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: 🚀 Initializing Enhanced Performance Optimization System",
+        "suggested": "await performanceLog.info('システム情報: 🚀 Initializing Enhanced Performance Optimization System', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 139,
+        "original": "console.log(`📊 Salon: ${salonId}, Staff: ${staffId}`)",
+        "level": "log",
+        "message": "📊 Salon: ${salonId}, Staff: ${staffId}",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: 📊 Salon: ${salonId}, Staff: ${staffId}",
+        "suggested": "await performanceLog.info('システム情報: 📊 Salon: ${salonId}, Staff: ${staffId}', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 159,
+        "original": "console.log('✅ Startup benchmark completed')",
+        "level": "log",
+        "message": "✅ Startup benchmark completed",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: ✅ Startup benchmark completed",
+        "suggested": "await performanceLog.info('システム情報: ✅ Startup benchmark completed', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 161,
+        "original": "console.warn('Startup benchmark failed:', error)",
+        "level": "warn",
+        "message": "Startup benchmark failed:",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await performanceLog.warn('申し訳ございません、失敗しました', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 175,
+        "original": "console.log('✅ Enhanced Performance Optimization System initialized')",
+        "level": "log",
+        "message": "✅ Enhanced Performance Optimization System initialized",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: ✅ Enhanced Performance Optimization System initialized",
+        "suggested": "await performanceLog.info('システム情報: ✅ Enhanced Performance Optimization System initialized', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 178,
+        "original": "console.error('Failed to initialize performance monitoring:', error)",
+        "level": "error",
+        "message": "Failed to initialize performance monitoring:",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await performanceLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'failed_to_initialize_performance_monitoring:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 335,
+        "original": "console.log(`🔧 Auto-optimization triggered by: ${trigger}`)",
+        "level": "log",
+        "message": "🔧 Auto-optimization triggered by: ${trigger}",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: 🔧 Auto-optimization triggered by: ${trigger}",
+        "suggested": "await performanceLog.info('システム情報: 🔧 Auto-optimization triggered by: ${trigger}', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 349,
+        "original": "console.log('✅ Auto-optimization completed')",
+        "level": "log",
+        "message": "✅ Auto-optimization completed",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: ✅ Auto-optimization completed",
+        "suggested": "await performanceLog.info('システム情報: ✅ Auto-optimization completed', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 352,
+        "original": "console.error('Auto-optimization failed:', error)",
+        "level": "error",
+        "message": "Auto-optimization failed:",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await performanceLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'auto-optimization_failed:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 375,
+        "original": "console.log(`🧹 Optimizing memory (priority: ${priority})`)",
+        "level": "log",
+        "message": "🧹 Optimizing memory (priority: ${priority})",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: 🧹 Optimizing memory (priority: ${priority})",
+        "suggested": "await performanceLog.info('システム情報: 🧹 Optimizing memory (priority: ${priority})', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 380,
+        "original": "console.error('Memory optimization failed:', error)",
+        "level": "error",
+        "message": "Memory optimization failed:",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await performanceLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'memory_optimization_failed:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 387,
+        "original": "console.log('🗄️ Optimizing cache')",
+        "level": "log",
+        "message": "🗄️ Optimizing cache",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: 🗄️ Optimizing cache",
+        "suggested": "await performanceLog.info('システム情報: 🗄️ Optimizing cache', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 392,
+        "original": "console.log('✅ Cache optimization completed')",
+        "level": "log",
+        "message": "✅ Cache optimization completed",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: ✅ Cache optimization completed",
+        "suggested": "await performanceLog.info('システム情報: ✅ Cache optimization completed', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 394,
+        "original": "console.error('Cache optimization failed:', error)",
+        "level": "error",
+        "message": "Cache optimization failed:",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await performanceLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'cache_optimization_failed:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 400,
+        "original": "console.log('🏃‍♂️ Running performance benchmark')",
+        "level": "log",
+        "message": "🏃‍♂️ Running performance benchmark",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: 🏃‍♂️ Running performance benchmark",
+        "suggested": "await performanceLog.info('システム情報: 🏃‍♂️ Running performance benchmark', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 402,
+        "original": "console.log(`🏆 Benchmark completed with score: ${benchmarkResult.overallScore.toFixed(1)}/100`)",
+        "level": "log",
+        "message": "🏆 Benchmark completed with score: ${benchmarkResult.overallScore.toFixed(1)}/100",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: 🏆 Benchmark completed with score: ${benchmarkResult.overallScore.toFixed(1)}/100",
+        "suggested": "await performanceLog.info('システム情報: 🏆 Benchmark completed with score: ${benchmarkResult.overallScore.toFixed(1)}/100', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 417,
+        "original": "console.error('Benchmark failed:', error)",
+        "level": "error",
+        "message": "Benchmark failed:",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await performanceLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'benchmark_failed:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 430,
+        "original": "console.log('🗑️ Forced garbage collection')",
+        "level": "log",
+        "message": "🗑️ Forced garbage collection",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: 🗑️ Forced garbage collection",
+        "suggested": "await performanceLog.info('システム情報: 🗑️ Forced garbage collection', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 690,
+        "original": "console.warn(`${componentName} took ${renderTime.toFixed(2)}ms to render`)",
+        "level": "warn",
+        "message": "${componentName} took ${renderTime.toFixed(2)}ms to render",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: ${componentName} took ${renderTime.toFixed(2)}ms to render",
+        "suggested": "await performanceLog.warn('システム情報: ${componentName} took ${renderTime.toFixed(2)}ms to render', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 765,
+        "original": "console.log(`💳 Transaction completed in ${duration.toFixed(2)}ms (${success ? 'SUCCESS' : 'FAILED'})`)",
+        "level": "log",
+        "message": "💳 Transaction completed in ${duration.toFixed(2)}ms (${success ? ",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "システム情報: 💳 Transaction completed in ${duration.toFixed(2)}ms (${success ? ",
+        "suggested": "await posLog.info('システム情報: 💳 Transaction completed in ${duration.toFixed(2)}ms (${success ? ', {\n        // Add relevant metadata here\n      })"
+      }
+    ],
+    "hooks/useStructuredLogging.ts": [
+      {
+        "line": 52,
+        "original": "console.error('Failed to initialize structured logging:', error)",
+        "level": "error",
+        "message": "Failed to initialize structured logging:",
+        "context": "SYSTEM",
+        "logger": "systemLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await systemLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'failed_to_initialize_structured_logging:',\n        // Add relevant metadata here\n      })"
+      }
+    ],
+    "providers/QueryProvider.tsx": [
+      {
+        "line": 129,
+        "original": "console.warn('Failed to initialize offline storage:', error)",
+        "level": "warn",
+        "message": "Failed to initialize offline storage:",
+        "context": "OFFLINE",
+        "logger": "offlineLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await offlineLog.warn('申し訳ございません、失敗しました', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 144,
+        "original": "console.log('[QueryCache Stats]', {",
+        "level": "log",
+        "message": "[QueryCache Stats]",
+        "context": "SYSTEM",
+        "logger": "systemLog",
+        "japaneseMessage": "システム情報: [QueryCache Stats]",
+        "suggested": "await systemLog.info('システム情報: [QueryCache Stats]', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 203,
+        "original": "console.warn('Failed to clear offline storage:', error)",
+        "level": "warn",
+        "message": "Failed to clear offline storage:",
+        "context": "OFFLINE",
+        "logger": "offlineLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await offlineLog.warn('申し訳ございません、失敗しました', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 232,
+        "original": "console.log('Hydrated cache with offline data')",
+        "level": "log",
+        "message": "Hydrated cache with offline data",
+        "context": "OFFLINE",
+        "logger": "offlineLog",
+        "japaneseMessage": "システム情報: Hydrated cache with offline data",
+        "suggested": "await offlineLog.info('システム情報: Hydrated cache with offline data', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 236,
+        "original": "console.warn('Failed to hydrate offline data:', error)",
+        "level": "warn",
+        "message": "Failed to hydrate offline data:",
+        "context": "OFFLINE",
+        "logger": "offlineLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await offlineLog.warn('申し訳ございません、失敗しました', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 260,
+        "original": "console.warn('Failed to save offline data:', error)",
+        "level": "warn",
+        "message": "Failed to save offline data:",
+        "context": "OFFLINE",
+        "logger": "offlineLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await offlineLog.warn('申し訳ございません、失敗しました', {\n        // Add relevant metadata here\n      })"
+      }
+    ],
+    "screens/AuthScreen.tsx": [
+      {
+        "line": 77,
+        "original": "console.error('Login error:', error)",
+        "level": "error",
+        "message": "Login error:",
+        "context": "AUTH",
+        "logger": "authLog",
+        "japaneseMessage": "申し訳ございません、エラーが発生しました",
+        "suggested": "await authLog.error('申し訳ございません、エラーが発生しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'login_error:',\n        // Add relevant metadata here\n      })"
+      }
+    ],
+    "screens/DashboardScreen.tsx": [
+      {
+        "line": 50,
+        "original": "console.error('Failed to refresh dashboard data:', error)",
+        "level": "error",
+        "message": "Failed to refresh dashboard data:",
+        "context": "DASHBOARD",
+        "logger": "dashboardLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await dashboardLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'failed_to_refresh_dashboard_data:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 58,
+        "original": "console.warn(`Performance Issue (${severity}): ${issue}`)",
+        "level": "warn",
+        "message": "Performance Issue (${severity}): ${issue}",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: Performance Issue (${severity}): ${issue}",
+        "suggested": "await performanceLog.warn('システム情報: Performance Issue (${severity}): ${issue}', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 75,
+        "original": "console.error('Failed to load initial dashboard data:', error)",
+        "level": "error",
+        "message": "Failed to load initial dashboard data:",
+        "context": "DASHBOARD",
+        "logger": "dashboardLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await dashboardLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'failed_to_load_initial_dashboard_data:',\n        // Add relevant metadata here\n      })"
+      }
+    ],
+    "screens/EnhancedDashboardScreen.tsx": [
+      {
+        "line": 50,
+        "original": "console.error('Failed to refresh dashboard data:', error)",
+        "level": "error",
+        "message": "Failed to refresh dashboard data:",
+        "context": "DASHBOARD",
+        "logger": "dashboardLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await dashboardLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'failed_to_refresh_dashboard_data:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 58,
+        "original": "console.warn(`Performance Issue (${severity}): ${issue}`)",
+        "level": "warn",
+        "message": "Performance Issue (${severity}): ${issue}",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: Performance Issue (${severity}): ${issue}",
+        "suggested": "await performanceLog.warn('システム情報: Performance Issue (${severity}): ${issue}', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 75,
+        "original": "console.error('Failed to load initial dashboard data:', error)",
+        "level": "error",
+        "message": "Failed to load initial dashboard data:",
+        "context": "DASHBOARD",
+        "logger": "dashboardLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await dashboardLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'failed_to_load_initial_dashboard_data:',\n        // Add relevant metadata here\n      })"
+      }
+    ],
+    "screens/POSScreen.tsx": [
+      {
+        "line": 243,
+        "original": "console.log('Payment completed:', { paidAmount, changeAmount, cart })",
+        "level": "log",
+        "message": "Payment completed:",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "システム情報: Payment completed:",
+        "suggested": "await posLog.info('システム情報: Payment completed:', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 260,
+        "original": "console.log('Cash drawer opened for operation:', cashDrawerOperation)",
+        "level": "log",
+        "message": "Cash drawer opened for operation:",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "システム情報: Cash drawer opened for operation:",
+        "suggested": "await posLog.info('システム情報: Cash drawer opened for operation:', {\n        // Add relevant metadata here\n      })"
+      }
+    ],
+    "services/LoggingService.ts": [
+      {
+        "line": 149,
+        "original": "console.error('Logging service initialization failed:', error)",
+        "level": "error",
+        "message": "Logging service initialization failed:",
+        "context": "SYSTEM",
+        "logger": "systemLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await systemLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'logging_service_initialization_failed:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 349,
+        "original": "console.error(`${prefix} ${entry.message}`, entry.error, entry.metadata)",
+        "level": "error",
+        "message": "${prefix} ${entry.message}",
+        "context": "SYSTEM",
+        "logger": "systemLog",
+        "japaneseMessage": "システム情報: ${prefix} ${entry.message}",
+        "suggested": "await systemLog.error('システム情報: ${prefix} ${entry.message}', error instanceof Error ? error : new Error(String(error)), {\n        operationType: '${prefix}_${entry.message}',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 351,
+        "original": "console.warn(`${prefix} ${entry.message}`, entry.metadata)",
+        "level": "warn",
+        "message": "${prefix} ${entry.message}",
+        "context": "SYSTEM",
+        "logger": "systemLog",
+        "japaneseMessage": "システム情報: ${prefix} ${entry.message}",
+        "suggested": "await systemLog.warn('システム情報: ${prefix} ${entry.message}', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 353,
+        "original": "console.log(`${prefix} ${entry.message}`, entry.metadata)",
+        "level": "log",
+        "message": "${prefix} ${entry.message}",
+        "context": "SYSTEM",
+        "logger": "systemLog",
+        "japaneseMessage": "システム情報: ${prefix} ${entry.message}",
+        "suggested": "await systemLog.info('システム情報: ${prefix} ${entry.message}', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 382,
+        "original": "console.error('Log flush failed:', error)",
+        "level": "error",
+        "message": "Log flush failed:",
+        "context": "SYSTEM",
+        "logger": "systemLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await systemLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'log_flush_failed:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 405,
+        "original": "console.error('Local log storage failed:', error)",
+        "level": "error",
+        "message": "Local log storage failed:",
+        "context": "SYSTEM",
+        "logger": "systemLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await systemLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'local_log_storage_failed:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 506,
+        "original": "console.error('Logging service cleanup failed:', error)",
+        "level": "error",
+        "message": "Logging service cleanup failed:",
+        "context": "SYSTEM",
+        "logger": "systemLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await systemLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'logging_service_cleanup_failed:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 539,
+        "original": "console.error('Failed to clear logs:', error)",
+        "level": "error",
+        "message": "Failed to clear logs:",
+        "context": "SYSTEM",
+        "logger": "systemLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await systemLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'failed_to_clear_logs:',\n        // Add relevant metadata here\n      })"
+      }
+    ],
+    "services/OfflineService.ts": [
+      {
+        "line": 112,
+        "original": "console.error('Queue transaction failed:', error)",
+        "level": "error",
+        "message": "Queue transaction failed:",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await posLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'queue_transaction_failed:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 140,
+        "original": "console.error('Queue void transaction failed:', error)",
+        "level": "error",
+        "message": "Queue void transaction failed:",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await posLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'queue_void_transaction_failed:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 174,
+        "original": "console.error('Queue inventory operation failed:', error)",
+        "level": "error",
+        "message": "Queue inventory operation failed:",
+        "context": "INVENTORY",
+        "logger": "inventoryLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await inventoryLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'queue_inventory_operation_failed:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 211,
+        "original": "console.error('Get queue status failed:', error)",
+        "level": "error",
+        "message": "Get queue status failed:",
+        "context": "OFFLINE",
+        "logger": "offlineLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await offlineLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'get_queue_status_failed:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 317,
+        "original": "console.error('Get sync history failed:', error)",
+        "level": "error",
+        "message": "Get sync history failed:",
+        "context": "OFFLINE",
+        "logger": "offlineLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await offlineLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'get_sync_history_failed:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 332,
+        "original": "console.error('Clear operations failed:', error)",
+        "level": "error",
+        "message": "Clear operations failed:",
+        "context": "OFFLINE",
+        "logger": "offlineLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await offlineLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'clear_operations_failed:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 354,
+        "original": "console.error('Get network status failed:', error)",
+        "level": "error",
+        "message": "Get network status failed:",
+        "context": "OFFLINE",
+        "logger": "offlineLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await offlineLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'get_network_status_failed:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 376,
+        "original": "console.error('Add operation to queue failed:', error)",
+        "level": "error",
+        "message": "Add operation to queue failed:",
+        "context": "OFFLINE",
+        "logger": "offlineLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await offlineLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'add_operation_to_queue_failed:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 389,
+        "original": "console.error('Get queued operations failed:', error)",
+        "level": "error",
+        "message": "Get queued operations failed:",
+        "context": "OFFLINE",
+        "logger": "offlineLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await offlineLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'get_queued_operations_failed:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 407,
+        "original": "console.error('Remove operation from queue failed:', error)",
+        "level": "error",
+        "message": "Remove operation from queue failed:",
+        "context": "OFFLINE",
+        "logger": "offlineLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await offlineLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'remove_operation_from_queue_failed:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 427,
+        "original": "console.error('Update operation in queue failed:', error)",
+        "level": "error",
+        "message": "Update operation in queue failed:",
+        "context": "OFFLINE",
+        "logger": "offlineLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await offlineLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'update_operation_in_queue_failed:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 651,
+        "original": "console.error('Move to failed operations failed:', error)",
+        "level": "error",
+        "message": "Move to failed operations failed:",
+        "context": "OFFLINE",
+        "logger": "offlineLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await offlineLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'move_to_failed_operations_failed:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 672,
+        "original": "console.error('Store sync status failed:', error)",
+        "level": "error",
+        "message": "Store sync status failed:",
+        "context": "OFFLINE",
+        "logger": "offlineLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await offlineLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'store_sync_status_failed:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 703,
+        "original": "console.error('Scheduled sync failed:', error)",
+        "level": "error",
+        "message": "Scheduled sync failed:",
+        "context": "OFFLINE",
+        "logger": "offlineLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await offlineLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'scheduled_sync_failed:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 745,
+        "original": "console.error('Initialize device ID failed:', error)",
+        "level": "error",
+        "message": "Initialize device ID failed:",
+        "context": "OFFLINE",
+        "logger": "offlineLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await offlineLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'initialize_device_id_failed:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 757,
+        "original": "console.error('Get device ID failed:', error)",
+        "level": "error",
+        "message": "Get device ID failed:",
+        "context": "OFFLINE",
+        "logger": "offlineLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await offlineLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'get_device_id_failed:',\n        // Add relevant metadata here\n      })"
+      }
+    ],
+    "services/ReceiptService.ts": [
+      {
+        "line": 137,
+        "original": "console.warn(`Receipt generation took ${generationTime}ms - exceeds 2s target`)",
+        "level": "warn",
+        "message": "Receipt generation took ${generationTime}ms - exceeds 2s target",
+        "context": "RECEIPT",
+        "logger": "systemLog",
+        "japaneseMessage": "システム情報: Receipt generation took ${generationTime}ms - exceeds 2s target",
+        "suggested": "await systemLog.warn('システム情報: Receipt generation took ${generationTime}ms - exceeds 2s target', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 148,
+        "original": "console.error('Receipt PDF generation failed:', error)",
+        "level": "error",
+        "message": "Receipt PDF generation failed:",
+        "context": "RECEIPT",
+        "logger": "systemLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await systemLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'receipt_pdf_generation_failed:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 221,
+        "original": "console.warn(`Email delivery took ${deliveryTime}ms - exceeds 3s target`)",
+        "level": "warn",
+        "message": "Email delivery took ${deliveryTime}ms - exceeds 3s target",
+        "context": "RECEIPT",
+        "logger": "systemLog",
+        "japaneseMessage": "システム情報: Email delivery took ${deliveryTime}ms - exceeds 3s target",
+        "suggested": "await systemLog.warn('システム情報: Email delivery took ${deliveryTime}ms - exceeds 3s target', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 231,
+        "original": "console.error('Receipt email delivery failed:', error)",
+        "level": "error",
+        "message": "Receipt email delivery failed:",
+        "context": "RECEIPT",
+        "logger": "systemLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await systemLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'receipt_email_delivery_failed:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 257,
+        "original": "console.error('Get receipt for display failed:', error)",
+        "level": "error",
+        "message": "Get receipt for display failed:",
+        "context": "RECEIPT",
+        "logger": "systemLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await systemLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'get_receipt_for_display_failed:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 581,
+        "original": "console.error('Get salon config failed:', error)",
+        "level": "error",
+        "message": "Get salon config failed:",
+        "context": "RECEIPT",
+        "logger": "systemLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await systemLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'get_salon_config_failed:',\n        // Add relevant metadata here\n      })"
+      }
+    ],
+    "services/authService.ts": [
+      {
+        "line": 146,
+        "original": "console.error('Login error:', error)",
+        "level": "error",
+        "message": "Login error:",
+        "context": "AUTH",
+        "logger": "authLog",
+        "japaneseMessage": "申し訳ございません、エラーが発生しました",
+        "suggested": "await authLog.error('申し訳ございません、エラーが発生しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'login_error:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 263,
+        "original": "console.error('Staff switch error:', error)",
+        "level": "error",
+        "message": "Staff switch error:",
+        "context": "AUTH",
+        "logger": "authLog",
+        "japaneseMessage": "申し訳ございません、エラーが発生しました",
+        "suggested": "await authLog.error('申し訳ございません、エラーが発生しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'staff_switch_error:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 337,
+        "original": "console.error('PIN validation error:', error)",
+        "level": "error",
+        "message": "PIN validation error:",
+        "context": "AUTH",
+        "logger": "authLog",
+        "japaneseMessage": "申し訳ございません、エラーが発生しました",
+        "suggested": "await authLog.error('申し訳ございません、エラーが発生しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'pin_validation_error:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 366,
+        "original": "console.error('PIN setup error:', error)",
+        "level": "error",
+        "message": "PIN setup error:",
+        "context": "AUTH",
+        "logger": "authLog",
+        "japaneseMessage": "申し訳ございません、エラーが発生しました",
+        "suggested": "await authLog.error('申し訳ございません、エラーが発生しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'pin_setup_error:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 374,
+        "original": "console.error('PIN setup error:', error)",
+        "level": "error",
+        "message": "PIN setup error:",
+        "context": "AUTH",
+        "logger": "authLog",
+        "japaneseMessage": "申し訳ございません、エラーが発生しました",
+        "suggested": "await authLog.error('申し訳ございません、エラーが発生しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'pin_setup_error:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 404,
+        "original": "console.error('Error fetching staff:', error)",
+        "level": "error",
+        "message": "Error fetching staff:",
+        "context": "AUTH",
+        "logger": "authLog",
+        "japaneseMessage": "申し訳ございません、エラーが発生しました",
+        "suggested": "await authLog.error('申し訳ございません、エラーが発生しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'error_fetching_staff:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 420,
+        "original": "console.error('Error getting available staff:', error)",
+        "level": "error",
+        "message": "Error getting available staff:",
+        "context": "AUTH",
+        "logger": "authLog",
+        "japaneseMessage": "申し訳ございません、エラーが発生しました",
+        "suggested": "await authLog.error('申し訳ございません、エラーが発生しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'error_getting_available_staff:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 438,
+        "original": "console.error('Logout error:', error)",
+        "level": "error",
+        "message": "Logout error:",
+        "context": "AUTH",
+        "logger": "authLog",
+        "japaneseMessage": "申し訳ございません、エラーが発生しました",
+        "suggested": "await authLog.error('申し訳ございません、エラーが発生しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'logout_error:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 463,
+        "original": "console.error('Session refresh error:', error)",
+        "level": "error",
+        "message": "Session refresh error:",
+        "context": "AUTH",
+        "logger": "authLog",
+        "japaneseMessage": "申し訳ございません、エラーが発生しました",
+        "suggested": "await authLog.error('申し訳ございません、エラーが発生しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'session_refresh_error:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 542,
+        "original": "console.error('Failed to log auth event:', error)",
+        "level": "error",
+        "message": "Failed to log auth event:",
+        "context": "AUTH",
+        "logger": "authLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await authLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'failed_to_log_auth_event:',\n        // Add relevant metadata here\n      })"
+      }
+    ],
+    "services/dashboardDataService.ts": [
+      {
+        "line": 108,
+        "original": "console.log(`Dashboard initialized for salon: ${this.salonId}`)",
+        "level": "log",
+        "message": "Dashboard initialized for salon: ${this.salonId}",
+        "context": "DASHBOARD",
+        "logger": "dashboardLog",
+        "japaneseMessage": "システム情報: Dashboard initialized for salon: ${this.salonId}",
+        "suggested": "await dashboardLog.info('システム情報: Dashboard initialized for salon: ${this.salonId}', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 110,
+        "original": "console.error('Failed to initialize salon context:', error)",
+        "level": "error",
+        "message": "Failed to initialize salon context:",
+        "context": "DASHBOARD",
+        "logger": "dashboardLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await dashboardLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'failed_to_initialize_salon_context:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 143,
+        "original": "console.log('Appointments channel status:', status)",
+        "level": "log",
+        "message": "Appointments channel status:",
+        "context": "APPOINTMENT",
+        "logger": "systemLog",
+        "japaneseMessage": "システム情報: Appointments channel status:",
+        "suggested": "await systemLog.info('システム情報: Appointments channel status:', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 304,
+        "original": "console.warn(`getSalonMetrics exceeded target: ${duration.toFixed(2)}ms`)",
+        "level": "warn",
+        "message": "getSalonMetrics exceeded target: ${duration.toFixed(2)}ms",
+        "context": "DASHBOARD",
+        "logger": "dashboardLog",
+        "japaneseMessage": "システム情報: getSalonMetrics exceeded target: ${duration.toFixed(2)}ms",
+        "suggested": "await dashboardLog.warn('システム情報: getSalonMetrics exceeded target: ${duration.toFixed(2)}ms', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 310,
+        "original": "console.error('Failed to fetch salon metrics:', error)",
+        "level": "error",
+        "message": "Failed to fetch salon metrics:",
+        "context": "DASHBOARD",
+        "logger": "dashboardLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await dashboardLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'failed_to_fetch_salon_metrics:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 315,
+        "original": "console.log('Returning stale cached data due to error')",
+        "level": "log",
+        "message": "Returning stale cached data due to error",
+        "context": "DASHBOARD",
+        "logger": "dashboardLog",
+        "japaneseMessage": "申し訳ございません、エラーが発生しました",
+        "suggested": "await dashboardLog.info('申し訳ございません、エラーが発生しました', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 373,
+        "original": "console.warn(`Performance alert: ${operation} average ${average.toFixed(2)}ms`)",
+        "level": "warn",
+        "message": "Performance alert: ${operation} average ${average.toFixed(2)}ms",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: Performance alert: ${operation} average ${average.toFixed(2)}ms",
+        "suggested": "await performanceLog.warn('システム情報: Performance alert: ${operation} average ${average.toFixed(2)}ms', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 583,
+        "original": "console.error('Failed to fetch notifications:', error)",
+        "level": "error",
+        "message": "Failed to fetch notifications:",
+        "context": "DASHBOARD",
+        "logger": "dashboardLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await dashboardLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'failed_to_fetch_notifications:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 710,
+        "original": "console.error('Failed to fetch staff members:', error)",
+        "level": "error",
+        "message": "Failed to fetch staff members:",
+        "context": "DASHBOARD",
+        "logger": "dashboardLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await dashboardLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'failed_to_fetch_staff_members:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 782,
+        "original": "console.error('Failed to fetch services:', error)",
+        "level": "error",
+        "message": "Failed to fetch services:",
+        "context": "DASHBOARD",
+        "logger": "dashboardLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await dashboardLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'failed_to_fetch_services:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 836,
+        "original": "console.error('Failed to fetch inventory items:', error)",
+        "level": "error",
+        "message": "Failed to fetch inventory items:",
+        "context": "INVENTORY",
+        "logger": "inventoryLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await inventoryLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'failed_to_fetch_inventory_items:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 881,
+        "original": "console.error(`Error in event callback for ${event}:`, error)",
+        "level": "error",
+        "message": "Error in event callback for ${event}:",
+        "context": "DASHBOARD",
+        "logger": "dashboardLog",
+        "japaneseMessage": "申し訳ございません、エラーが発生しました",
+        "suggested": "await dashboardLog.error('申し訳ございません、エラーが発生しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'error_in_event_callback_for_${event}:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 906,
+        "original": "console.error('Failed to acknowledge notification:', error)",
+        "level": "error",
+        "message": "Failed to acknowledge notification:",
+        "context": "DASHBOARD",
+        "logger": "dashboardLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await dashboardLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'failed_to_acknowledge_notification:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 937,
+        "original": "console.error(`Failed to update staff ${staffId} status:`, error)",
+        "level": "error",
+        "message": "Failed to update staff ${staffId} status:",
+        "context": "DASHBOARD",
+        "logger": "dashboardLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await dashboardLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'failed_to_update_staff_${staffid}_status:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 950,
+        "original": "console.error('Failed to get offline data:', error)",
+        "level": "error",
+        "message": "Failed to get offline data:",
+        "context": "OFFLINE",
+        "logger": "offlineLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await offlineLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'failed_to_get_offline_data:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 962,
+        "original": "console.error('Failed to save offline data:', error)",
+        "level": "error",
+        "message": "Failed to save offline data:",
+        "context": "OFFLINE",
+        "logger": "offlineLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await offlineLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'failed_to_save_offline_data:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 970,
+        "original": "console.log('Cleaning up dashboard data service...')",
+        "level": "log",
+        "message": "Cleaning up dashboard data service...",
+        "context": "DASHBOARD",
+        "logger": "dashboardLog",
+        "japaneseMessage": "システム情報: Cleaning up dashboard data service...",
+        "suggested": "await dashboardLog.info('システム情報: Cleaning up dashboard data service...', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 974,
+        "original": "console.log(`Unsubscribing from channel: ${name}`)",
+        "level": "log",
+        "message": "Unsubscribing from channel: ${name}",
+        "context": "DASHBOARD",
+        "logger": "dashboardLog",
+        "japaneseMessage": "システム情報: Unsubscribing from channel: ${name}",
+        "suggested": "await dashboardLog.info('システム情報: Unsubscribing from channel: ${name}', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 986,
+        "original": "console.log('Dashboard data service cleanup complete')",
+        "level": "log",
+        "message": "Dashboard data service cleanup complete",
+        "context": "DASHBOARD",
+        "logger": "dashboardLog",
+        "japaneseMessage": "システム情報: Dashboard data service cleanup complete",
+        "suggested": "await dashboardLog.info('システム情報: Dashboard data service cleanup complete', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 1029,
+        "original": "console.error('Health check failed:', error)",
+        "level": "error",
+        "message": "Health check failed:",
+        "context": "DASHBOARD",
+        "logger": "dashboardLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await dashboardLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'health_check_failed:',\n        // Add relevant metadata here\n      })"
+      }
+    ],
+    "services/offlineAuthService.ts": [
+      {
+        "line": 92,
+        "original": "console.error('Failed to initialize network monitoring:', error)",
+        "level": "error",
+        "message": "Failed to initialize network monitoring:",
+        "context": "AUTH",
+        "logger": "authLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await authLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'failed_to_initialize_network_monitoring:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 116,
+        "original": "console.log('Connection restored, syncing offline data...')",
+        "level": "log",
+        "message": "Connection restored, syncing offline data...",
+        "context": "AUTH",
+        "logger": "authLog",
+        "japaneseMessage": "システム情報: Connection restored, syncing offline data...",
+        "suggested": "await authLog.info('システム情報: Connection restored, syncing offline data...', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 120,
+        "original": "console.log('Connection lost, preparing offline mode...')",
+        "level": "log",
+        "message": "Connection lost, preparing offline mode...",
+        "context": "AUTH",
+        "logger": "authLog",
+        "japaneseMessage": "システム情報: Connection lost, preparing offline mode...",
+        "suggested": "await authLog.info('システム情報: Connection lost, preparing offline mode...', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 148,
+        "original": "console.error('Failed to load offline data:', error)",
+        "level": "error",
+        "message": "Failed to load offline data:",
+        "context": "AUTH",
+        "logger": "authLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await authLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'failed_to_load_offline_data:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 173,
+        "original": "console.error('Failed to save offline data:', error)",
+        "level": "error",
+        "message": "Failed to save offline data:",
+        "context": "AUTH",
+        "logger": "authLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await authLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'failed_to_save_offline_data:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 217,
+        "original": "console.error('Failed to prepare offline mode:', error)",
+        "level": "error",
+        "message": "Failed to prepare offline mode:",
+        "context": "AUTH",
+        "logger": "authLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await authLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'failed_to_prepare_offline_mode:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 235,
+        "original": "console.error('Failed to cache staff data:', error)",
+        "level": "error",
+        "message": "Failed to cache staff data:",
+        "context": "AUTH",
+        "logger": "authLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await authLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'failed_to_cache_staff_data:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 271,
+        "original": "console.error('Failed to cache PIN data:', error)",
+        "level": "error",
+        "message": "Failed to cache PIN data:",
+        "context": "AUTH",
+        "logger": "authLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await authLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'failed_to_cache_pin_data:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 308,
+        "original": "console.error('Offline PIN validation error:', error)",
+        "level": "error",
+        "message": "Offline PIN validation error:",
+        "context": "AUTH",
+        "logger": "authLog",
+        "japaneseMessage": "申し訳ございません、エラーが発生しました",
+        "suggested": "await authLog.error('申し訳ございません、エラーが発生しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'offline_pin_validation_error:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 367,
+        "original": "console.error('Failed to queue offline event:', error)",
+        "level": "error",
+        "message": "Failed to queue offline event:",
+        "context": "AUTH",
+        "logger": "authLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await authLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'failed_to_queue_offline_event:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 420,
+        "original": "console.log(`Offline sync completed: ${result.eventsProcessed} events processed`)",
+        "level": "log",
+        "message": "Offline sync completed: ${result.eventsProcessed} events processed",
+        "context": "AUTH",
+        "logger": "authLog",
+        "japaneseMessage": "システム情報: Offline sync completed: ${result.eventsProcessed} events processed",
+        "suggested": "await authLog.info('システム情報: Offline sync completed: ${result.eventsProcessed} events processed', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 425,
+        "original": "console.error('Offline sync error:', error)",
+        "level": "error",
+        "message": "Offline sync error:",
+        "context": "AUTH",
+        "logger": "authLog",
+        "japaneseMessage": "申し訳ございません、エラーが発生しました",
+        "suggested": "await authLog.error('申し訳ございません、エラーが発生しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'offline_sync_error:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 457,
+        "original": "console.error('Failed to clear offline data:', error)",
+        "level": "error",
+        "message": "Failed to clear offline data:",
+        "context": "AUTH",
+        "logger": "authLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await authLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'failed_to_clear_offline_data:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 511,
+        "original": "console.error('Failed to cleanup old data:', error)",
+        "level": "error",
+        "message": "Failed to cleanup old data:",
+        "context": "AUTH",
+        "logger": "authLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await authLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'failed_to_cleanup_old_data:',\n        // Add relevant metadata here\n      })"
+      }
+    ],
+    "services/securityService.ts": [
+      {
+        "line": 129,
+        "original": "console.error('Failed to initialize device fingerprint:', error)",
+        "level": "error",
+        "message": "Failed to initialize device fingerprint:",
+        "context": "SECURITY",
+        "logger": "securityLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await securityLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'failed_to_initialize_device_fingerprint:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 159,
+        "original": "console.error('Failed to load security events:', error)",
+        "level": "error",
+        "message": "Failed to load security events:",
+        "context": "SECURITY",
+        "logger": "securityLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await securityLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'failed_to_load_security_events:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 180,
+        "original": "console.error('Failed to save security events:', error)",
+        "level": "error",
+        "message": "Failed to save security events:",
+        "context": "SECURITY",
+        "logger": "securityLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await securityLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'failed_to_save_security_events:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 218,
+        "original": "console.error('Failed to log security event:', error)",
+        "level": "error",
+        "message": "Failed to log security event:",
+        "context": "SECURITY",
+        "logger": "securityLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await securityLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'failed_to_log_security_event:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 278,
+        "original": "console.error('Auth validation error:', error)",
+        "level": "error",
+        "message": "Auth validation error:",
+        "context": "AUTH",
+        "logger": "authLog",
+        "japaneseMessage": "申し訳ございません、エラーが発生しました",
+        "suggested": "await authLog.error('申し訳ございません、エラーが発生しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'auth_validation_error:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 336,
+        "original": "console.error('PIN validation error:', error)",
+        "level": "error",
+        "message": "PIN validation error:",
+        "context": "SECURITY",
+        "logger": "securityLog",
+        "japaneseMessage": "申し訳ございません、エラーが発生しました",
+        "suggested": "await securityLog.error('申し訳ございません、エラーが発生しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'pin_validation_error:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 369,
+        "original": "console.error('Session monitoring error:', error)",
+        "level": "error",
+        "message": "Session monitoring error:",
+        "context": "AUTH",
+        "logger": "authLog",
+        "japaneseMessage": "申し訳ございません、エラーが発生しました",
+        "suggested": "await authLog.error('申し訳ございません、エラーが発生しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'session_monitoring_error:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 418,
+        "original": "console.error('Security audit report error:', error)",
+        "level": "error",
+        "message": "Security audit report error:",
+        "context": "SECURITY",
+        "logger": "securityLog",
+        "japaneseMessage": "申し訳ございません、エラーが発生しました",
+        "suggested": "await securityLog.error('申し訳ございません、エラーが発生しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'security_audit_report_error:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 438,
+        "original": "console.error('Failed to clear security data:', error)",
+        "level": "error",
+        "message": "Failed to clear security data:",
+        "context": "SECURITY",
+        "logger": "securityLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await securityLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'failed_to_clear_security_data:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 487,
+        "original": "console.error('Threat analysis error:', error)",
+        "level": "error",
+        "message": "Threat analysis error:",
+        "context": "SECURITY",
+        "logger": "securityLog",
+        "japaneseMessage": "申し訳ございません、エラーが発生しました",
+        "suggested": "await securityLog.error('申し訳ございません、エラーが発生しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'threat_analysis_error:',\n        // Add relevant metadata here\n      })"
+      }
+    ],
+    "utils/databaseUtils.ts": [
+      {
+        "line": 183,
+        "original": "console.warn(`🐌 Slow query detected: ${queryName} took ${duration.toFixed(2)}ms`)",
+        "level": "warn",
+        "message": "🐌 Slow query detected: ${queryName} took ${duration.toFixed(2)}ms",
+        "context": "SYSTEM",
+        "logger": "systemLog",
+        "japaneseMessage": "システム情報: 🐌 Slow query detected: ${queryName} took ${duration.toFixed(2)}ms",
+        "suggested": "await systemLog.warn('システム情報: 🐌 Slow query detected: ${queryName} took ${duration.toFixed(2)}ms', {\n        // Add relevant metadata here\n      })"
+      }
+    ],
+    "utils/performance/MemoryProfiler.ts": [
+      {
+        "line": 130,
+        "original": "console.log('📊 Memory Profiler initialized')",
+        "level": "log",
+        "message": "📊 Memory Profiler initialized",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: 📊 Memory Profiler initialized",
+        "suggested": "await performanceLog.info('システム情報: 📊 Memory Profiler initialized', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 131,
+        "original": "console.log(`💾 Initial memory: ${initialSnapshot.usedMemory.toFixed(1)}MB`)",
+        "level": "log",
+        "message": "💾 Initial memory: ${initialSnapshot.usedMemory.toFixed(1)}MB",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: 💾 Initial memory: ${initialSnapshot.usedMemory.toFixed(1)}MB",
+        "suggested": "await performanceLog.info('システム情報: 💾 Initial memory: ${initialSnapshot.usedMemory.toFixed(1)}MB', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 132,
+        "original": "console.log(`🎯 Target maximum: ${this.config.maxMemoryThreshold}MB`)",
+        "level": "log",
+        "message": "🎯 Target maximum: ${this.config.maxMemoryThreshold}MB",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: 🎯 Target maximum: ${this.config.maxMemoryThreshold}MB",
+        "suggested": "await performanceLog.info('システム情報: 🎯 Target maximum: ${this.config.maxMemoryThreshold}MB', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 135,
+        "original": "console.error('Failed to initialize memory profiler:', error)",
+        "level": "error",
+        "message": "Failed to initialize memory profiler:",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await performanceLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'failed_to_initialize_memory_profiler:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 233,
+        "original": "console.warn(`🚨 Memory leak detected: ${growthRate.toFixed(2)}MB/hour growth`)",
+        "level": "warn",
+        "message": "🚨 Memory leak detected: ${growthRate.toFixed(2)}MB/hour growth",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: 🚨 Memory leak detected: ${growthRate.toFixed(2)}MB/hour growth",
+        "suggested": "await performanceLog.warn('システム情報: 🚨 Memory leak detected: ${growthRate.toFixed(2)}MB/hour growth', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 234,
+        "original": "console.warn(`📈 Usage increased from ${firstSnapshot.usedMemory.toFixed(1)}MB to ${lastSnapshot.usedMemory.toFixed(1)}MB`)",
+        "level": "warn",
+        "message": "📈 Usage increased from ${firstSnapshot.usedMemory.toFixed(1)}MB to ${lastSnapshot.usedMemory.toFixed(1)}MB",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: 📈 Usage increased from ${firstSnapshot.usedMemory.toFixed(1)}MB to ${lastSnapshot.usedMemory.toFixed(1)}MB",
+        "suggested": "await performanceLog.warn('システム情報: 📈 Usage increased from ${firstSnapshot.usedMemory.toFixed(1)}MB to ${lastSnapshot.usedMemory.toFixed(1)}MB', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 326,
+        "original": "console.warn(`⚠️ Memory pressure: ${snapshot.usedMemory.toFixed(1)}MB (${(usageRatio * 100).toFixed(1)}% of limit)`)",
+        "level": "warn",
+        "message": "⚠️ Memory pressure: ${snapshot.usedMemory.toFixed(1)}MB (${(usageRatio * 100).toFixed(1)}% of limit)",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: ⚠️ Memory pressure: ${snapshot.usedMemory.toFixed(1)}MB (${(usageRatio * 100).toFixed(1)}% of limit)",
+        "suggested": "await performanceLog.warn('システム情報: ⚠️ Memory pressure: ${snapshot.usedMemory.toFixed(1)}MB (${(usageRatio * 100).toFixed(1)}% of limit)', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 394,
+        "original": "console.log(`🧹 Memory optimization completed: ${memoryFreed.toFixed(1)}MB freed in ${duration.toFixed(0)}ms`)",
+        "level": "log",
+        "message": "🧹 Memory optimization completed: ${memoryFreed.toFixed(1)}MB freed in ${duration.toFixed(0)}ms",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: 🧹 Memory optimization completed: ${memoryFreed.toFixed(1)}MB freed in ${duration.toFixed(0)}ms",
+        "suggested": "await performanceLog.info('システム情報: 🧹 Memory optimization completed: ${memoryFreed.toFixed(1)}MB freed in ${duration.toFixed(0)}ms', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 412,
+        "original": "console.error('Memory optimization failed:', error)",
+        "level": "error",
+        "message": "Memory optimization failed:",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await performanceLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'memory_optimization_failed:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 502,
+        "original": "console.warn('🚨 System memory warning received')",
+        "level": "warn",
+        "message": "🚨 System memory warning received",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: 🚨 System memory warning received",
+        "suggested": "await performanceLog.warn('システム情報: 🚨 System memory warning received', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 511,
+        "original": "console.log('🌙 Performing background memory optimization')",
+        "level": "log",
+        "message": "🌙 Performing background memory optimization",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: 🌙 Performing background memory optimization",
+        "suggested": "await performanceLog.info('システム情報: 🌙 Performing background memory optimization', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 647,
+        "original": "console.log('📊 Loaded memory baseline:', baseline.averageUsage?.toFixed(1), 'MB')",
+        "level": "log",
+        "message": "📊 Loaded memory baseline:",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: 📊 Loaded memory baseline:",
+        "suggested": "await performanceLog.info('システム情報: 📊 Loaded memory baseline:', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 650,
+        "original": "console.warn('Failed to load memory baseline:', error)",
+        "level": "warn",
+        "message": "Failed to load memory baseline:",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await performanceLog.warn('申し訳ございません、失敗しました', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 665,
+        "original": "console.warn('Failed to save memory report:', error)",
+        "level": "warn",
+        "message": "Failed to save memory report:",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await performanceLog.warn('申し訳ございません、失敗しました', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 685,
+        "original": "console.log('📊 Memory profiler destroyed')",
+        "level": "log",
+        "message": "📊 Memory profiler destroyed",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: 📊 Memory profiler destroyed",
+        "suggested": "await performanceLog.info('システム情報: 📊 Memory profiler destroyed', {\n        // Add relevant metadata here\n      })"
+      }
+    ],
+    "utils/performance/POSBenchmark.ts": [
+      {
+        "line": 66,
+        "original": "console.log('🏃‍♂️ Starting comprehensive POS benchmark suite...')",
+        "level": "log",
+        "message": "🏃‍♂️ Starting comprehensive POS benchmark suite...",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "システム情報: 🏃‍♂️ Starting comprehensive POS benchmark suite...",
+        "suggested": "await posLog.info('システム情報: 🏃‍♂️ Starting comprehensive POS benchmark suite...', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 113,
+        "original": "console.error('Benchmark suite failed:', error)",
+        "level": "error",
+        "message": "Benchmark suite failed:",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await posLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'benchmark_suite_failed:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 130,
+        "original": "console.log(`📊 Benchmarking ${testName}...`)",
+        "level": "log",
+        "message": "📊 Benchmarking ${testName}...",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "システム情報: 📊 Benchmarking ${testName}...",
+        "suggested": "await posLog.info('システム情報: 📊 Benchmarking ${testName}...', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 171,
+        "original": "console.log(`📊 Benchmarking ${testName}...`)",
+        "level": "log",
+        "message": "📊 Benchmarking ${testName}...",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "システム情報: 📊 Benchmarking ${testName}...",
+        "suggested": "await posLog.info('システム情報: 📊 Benchmarking ${testName}...', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 224,
+        "original": "console.log(`📊 Benchmarking ${testName}...`)",
+        "level": "log",
+        "message": "📊 Benchmarking ${testName}...",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "システム情報: 📊 Benchmarking ${testName}...",
+        "suggested": "await posLog.info('システム情報: 📊 Benchmarking ${testName}...', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 299,
+        "original": "console.log(`📊 Benchmarking ${testName}...`)",
+        "level": "log",
+        "message": "📊 Benchmarking ${testName}...",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "システム情報: 📊 Benchmarking ${testName}...",
+        "suggested": "await posLog.info('システム情報: 📊 Benchmarking ${testName}...', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 357,
+        "original": "console.log(`📊 Benchmarking ${testName}...`)",
+        "level": "log",
+        "message": "📊 Benchmarking ${testName}...",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "システム情報: 📊 Benchmarking ${testName}...",
+        "suggested": "await posLog.info('システム情報: 📊 Benchmarking ${testName}...', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 406,
+        "original": "console.log(`📊 Benchmarking ${testName}...`)",
+        "level": "log",
+        "message": "📊 Benchmarking ${testName}...",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "システム情報: 📊 Benchmarking ${testName}...",
+        "suggested": "await posLog.info('システム情報: 📊 Benchmarking ${testName}...', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 475,
+        "original": "console.log(`📊 Benchmarking ${testName}...`)",
+        "level": "log",
+        "message": "📊 Benchmarking ${testName}...",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "システム情報: 📊 Benchmarking ${testName}...",
+        "suggested": "await posLog.info('システム情報: 📊 Benchmarking ${testName}...', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 543,
+        "original": "console.log(`📊 Benchmarking ${testName}...`)",
+        "level": "log",
+        "message": "📊 Benchmarking ${testName}...",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "システム情報: 📊 Benchmarking ${testName}...",
+        "suggested": "await posLog.info('システム情報: 📊 Benchmarking ${testName}...', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 603,
+        "original": "console.log(`📊 Benchmarking ${testName}...`)",
+        "level": "log",
+        "message": "📊 Benchmarking ${testName}...",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "システム情報: 📊 Benchmarking ${testName}...",
+        "suggested": "await posLog.info('システム情報: 📊 Benchmarking ${testName}...', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 672,
+        "original": "console.log(`📊 Benchmarking ${testName}...`)",
+        "level": "log",
+        "message": "📊 Benchmarking ${testName}...",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "システム情報: 📊 Benchmarking ${testName}...",
+        "suggested": "await posLog.info('システム情報: 📊 Benchmarking ${testName}...', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 766,
+        "original": "console.log(`✅ ${testName}: ${averageTime.toFixed(2)}ms avg (${passedThreshold ? 'PASS' : 'FAIL'})`)",
+        "level": "log",
+        "message": "✅ ${testName}: ${averageTime.toFixed(2)}ms avg (${passedThreshold ? ",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "システム情報: ✅ ${testName}: ${averageTime.toFixed(2)}ms avg (${passedThreshold ? ",
+        "suggested": "await posLog.info('システム情報: ✅ ${testName}: ${averageTime.toFixed(2)}ms avg (${passedThreshold ? ', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 878,
+        "original": "console.log(`🏆 Benchmark Complete! Overall Score: ${this.currentSuite.overallScore.toFixed(1)}/100`)",
+        "level": "log",
+        "message": "🏆 Benchmark Complete! Overall Score: ${this.currentSuite.overallScore.toFixed(1)}/100",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "システム情報: 🏆 Benchmark Complete! Overall Score: ${this.currentSuite.overallScore.toFixed(1)}/100",
+        "suggested": "await posLog.info('システム情報: 🏆 Benchmark Complete! Overall Score: ${this.currentSuite.overallScore.toFixed(1)}/100', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 879,
+        "original": "console.log(`📊 Memory Usage: ${this.startMemory.toFixed(1)}MB → ${endMemory.toFixed(1)}MB (Peak: ${peakMemory.toFixed(1)}MB)`)",
+        "level": "log",
+        "message": "📊 Memory Usage: ${this.startMemory.toFixed(1)}MB → ${endMemory.toFixed(1)}MB (Peak: ${peakMemory.toFixed(1)}MB)",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "システム情報: 📊 Memory Usage: ${this.startMemory.toFixed(1)}MB → ${endMemory.toFixed(1)}MB (Peak: ${peakMemory.toFixed(1)}MB)",
+        "suggested": "await posLog.info('システム情報: 📊 Memory Usage: ${this.startMemory.toFixed(1)}MB → ${endMemory.toFixed(1)}MB (Peak: ${peakMemory.toFixed(1)}MB)', {\n        // Add relevant metadata here\n      })"
+      }
+    ],
+    "utils/performance/POSMetrics.ts": [
+      {
+        "line": 154,
+        "original": "console.log('📊 POS Metrics tracking initialized')",
+        "level": "log",
+        "message": "📊 POS Metrics tracking initialized",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "システム情報: 📊 POS Metrics tracking initialized",
+        "suggested": "await posLog.info('システム情報: 📊 POS Metrics tracking initialized', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 155,
+        "original": "console.log(`🎯 Operation threshold: ${this.config.operationThreshold}ms`)",
+        "level": "log",
+        "message": "🎯 Operation threshold: ${this.config.operationThreshold}ms",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "システム情報: 🎯 Operation threshold: ${this.config.operationThreshold}ms",
+        "suggested": "await posLog.info('システム情報: 🎯 Operation threshold: ${this.config.operationThreshold}ms', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 158,
+        "original": "console.error('Failed to initialize POS metrics:', error)",
+        "level": "error",
+        "message": "Failed to initialize POS metrics:",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await posLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'failed_to_initialize_pos_metrics:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 188,
+        "original": "console.warn('No active transaction to complete')",
+        "level": "warn",
+        "message": "No active transaction to complete",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "システム情報: No active transaction to complete",
+        "suggested": "await posLog.warn('システム情報: No active transaction to complete', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 329,
+        "original": "console.log('🔧 Optimizing cache for slow operations:', operationsToCache)",
+        "level": "log",
+        "message": "🔧 Optimizing cache for slow operations:",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "システム情報: 🔧 Optimizing cache for slow operations:",
+        "suggested": "await posLog.info('システム情報: 🔧 Optimizing cache for slow operations:', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 410,
+        "original": "console.error(`🚨 CRITICAL POS Performance: ${message}`)",
+        "level": "error",
+        "message": "🚨 CRITICAL POS Performance: ${message}",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "システム情報: 🚨 CRITICAL POS Performance: ${message}",
+        "suggested": "await posLog.error('システム情報: 🚨 CRITICAL POS Performance: ${message}', error instanceof Error ? error : new Error(String(error)), {\n        operationType: '🚨_critical_pos_performance:_${message}',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 412,
+        "original": "console.warn(`⚠️ POS Performance Warning: ${message}`)",
+        "level": "warn",
+        "message": "⚠️ POS Performance Warning: ${message}",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "システム情報: ⚠️ POS Performance Warning: ${message}",
+        "suggested": "await posLog.warn('システム情報: ⚠️ POS Performance Warning: ${message}', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 423,
+        "original": "console.warn(`🗄️ Cache issue for '${key}': ${issue} (${impact})`)",
+        "level": "warn",
+        "message": "🗄️ Cache issue for ",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "システム情報: 🗄️ Cache issue for ",
+        "suggested": "await posLog.warn('システム情報: 🗄️ Cache issue for ', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 442,
+        "original": "console.warn(`⚠️ Transaction ${transaction.transactionId} had ${slowOperations.length} slow operations`)",
+        "level": "warn",
+        "message": "⚠️ Transaction ${transaction.transactionId} had ${slowOperations.length} slow operations",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "システム情報: ⚠️ Transaction ${transaction.transactionId} had ${slowOperations.length} slow operations",
+        "suggested": "await posLog.warn('システム情報: ⚠️ Transaction ${transaction.transactionId} had ${slowOperations.length} slow operations', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 447,
+        "original": "console.warn(`⚠️ Long transaction: ${transaction.transactionId} took ${(transaction.totalDuration / 1000).toFixed(1)}s`)",
+        "level": "warn",
+        "message": "⚠️ Long transaction: ${transaction.transactionId} took ${(transaction.totalDuration / 1000).toFixed(1)}s",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "システム情報: ⚠️ Long transaction: ${transaction.transactionId} took ${(transaction.totalDuration / 1000).toFixed(1)}s",
+        "suggested": "await posLog.warn('システム情報: ⚠️ Long transaction: ${transaction.transactionId} took ${(transaction.totalDuration / 1000).toFixed(1)}s', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 631,
+        "original": "console.log('📊 Loaded POS metrics baseline')",
+        "level": "log",
+        "message": "📊 Loaded POS metrics baseline",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "システム情報: 📊 Loaded POS metrics baseline",
+        "suggested": "await posLog.info('システム情報: 📊 Loaded POS metrics baseline', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 634,
+        "original": "console.warn('Failed to load previous session data:', error)",
+        "level": "warn",
+        "message": "Failed to load previous session data:",
+        "context": "AUTH",
+        "logger": "authLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await authLog.warn('申し訳ございません、失敗しました', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 654,
+        "original": "console.warn('Failed to save baseline:', error)",
+        "level": "warn",
+        "message": "Failed to save baseline:",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await posLog.warn('申し訳ございません、失敗しました', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 696,
+        "original": "console.log('📊 POS Metrics tracking destroyed')",
+        "level": "log",
+        "message": "📊 POS Metrics tracking destroyed",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "システム情報: 📊 POS Metrics tracking destroyed",
+        "suggested": "await posLog.info('システム情報: 📊 POS Metrics tracking destroyed', {\n        // Add relevant metadata here\n      })"
+      }
+    ],
+    "utils/performance/PerformanceMonitor.ts": [
+      {
+        "line": 161,
+        "original": "console.log('🚀 Performance Monitor initialized for iPad POS operations')",
+        "level": "log",
+        "message": "🚀 Performance Monitor initialized for iPad POS operations",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "システム情報: 🚀 Performance Monitor initialized for iPad POS operations",
+        "suggested": "await posLog.info('システム情報: 🚀 Performance Monitor initialized for iPad POS operations', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 162,
+        "original": "console.log(`📱 Device: ${this.deviceInfo.model}, Session: ${this.sessionId}`)",
+        "level": "log",
+        "message": "📱 Device: ${this.deviceInfo.model}, Session: ${this.sessionId}",
+        "context": "AUTH",
+        "logger": "authLog",
+        "japaneseMessage": "システム情報: 📱 Device: ${this.deviceInfo.model}, Session: ${this.sessionId}",
+        "suggested": "await authLog.info('システム情報: 📱 Device: ${this.deviceInfo.model}, Session: ${this.sessionId}', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 165,
+        "original": "console.error('Failed to initialize performance monitor:', error)",
+        "level": "error",
+        "message": "Failed to initialize performance monitor:",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await performanceLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'failed_to_initialize_performance_monitor:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 203,
+        "original": "console.warn(`Performance Monitor: No active operation found for ${operationId}`)",
+        "level": "warn",
+        "message": "Performance Monitor: No active operation found for ${operationId}",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: Performance Monitor: No active operation found for ${operationId}",
+        "suggested": "await performanceLog.warn('システム情報: Performance Monitor: No active operation found for ${operationId}', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 443,
+        "original": "console.error(`🚨 CRITICAL: ${violationMessage}`, event.metadata)",
+        "level": "error",
+        "message": "🚨 CRITICAL: ${violationMessage}",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: 🚨 CRITICAL: ${violationMessage}",
+        "suggested": "await performanceLog.error('システム情報: 🚨 CRITICAL: ${violationMessage}', error instanceof Error ? error : new Error(String(error)), {\n        operationType: '🚨_critical:_${violationmessage}',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 449,
+        "original": "console.warn(`⚠️ WARNING: ${violationMessage}`, event.metadata)",
+        "level": "warn",
+        "message": "⚠️ WARNING: ${violationMessage}",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: ⚠️ WARNING: ${violationMessage}",
+        "suggested": "await performanceLog.warn('システム情報: ⚠️ WARNING: ${violationMessage}', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 768,
+        "original": "console.log(`Optimizing navigation for ${screenName}`)",
+        "level": "log",
+        "message": "Optimizing navigation for ${screenName}",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: Optimizing navigation for ${screenName}",
+        "suggested": "await performanceLog.info('システム情報: Optimizing navigation for ${screenName}', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 776,
+        "original": "console.log(`Optimizing cache strategy for ${cacheKey}`)",
+        "level": "log",
+        "message": "Optimizing cache strategy for ${cacheKey}",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: Optimizing cache strategy for ${cacheKey}",
+        "suggested": "await performanceLog.info('システム情報: Optimizing cache strategy for ${cacheKey}', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 788,
+        "original": "console.log('Loaded performance history:', history.sessionCount || 0, 'sessions')",
+        "level": "log",
+        "message": "Loaded performance history:",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: Loaded performance history:",
+        "suggested": "await performanceLog.info('システム情報: Loaded performance history:', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 791,
+        "original": "console.warn('Failed to load session history:', error)",
+        "level": "warn",
+        "message": "Failed to load session history:",
+        "context": "AUTH",
+        "logger": "authLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await authLog.warn('申し訳ございません、失敗しました', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 810,
+        "original": "console.warn('Failed to save session data:', error)",
+        "level": "warn",
+        "message": "Failed to save session data:",
+        "context": "AUTH",
+        "logger": "authLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await authLog.warn('申し訳ございません、失敗しました', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 836,
+        "original": "console.warn('Failed to report performance violation:', error)",
+        "level": "warn",
+        "message": "Failed to report performance violation:",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await performanceLog.warn('申し訳ございません、失敗しました', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 839,
+        "original": "console.warn('Error creating violation report:', error)",
+        "level": "warn",
+        "message": "Error creating violation report:",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "申し訳ございません、エラーが発生しました",
+        "suggested": "await performanceLog.warn('申し訳ございません、エラーが発生しました', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 858,
+        "original": "console.log('Performance monitor destroyed')",
+        "level": "log",
+        "message": "Performance monitor destroyed",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: Performance monitor destroyed",
+        "suggested": "await performanceLog.info('システム情報: Performance monitor destroyed', {\n        // Add relevant metadata here\n      })"
+      }
+    ],
+    "utils/performance/index.ts": [
+      {
+        "line": 85,
+        "original": "console.log('🚀 Unified Performance Monitoring initialized')",
+        "level": "log",
+        "message": "🚀 Unified Performance Monitoring initialized",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: 🚀 Unified Performance Monitoring initialized",
+        "suggested": "await performanceLog.info('システム情報: 🚀 Unified Performance Monitoring initialized', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 86,
+        "original": "console.log(`📊 Session: ${sessionIdRef.current}`)",
+        "level": "log",
+        "message": "📊 Session: ${sessionIdRef.current}",
+        "context": "AUTH",
+        "logger": "authLog",
+        "japaneseMessage": "システム情報: 📊 Session: ${sessionIdRef.current}",
+        "suggested": "await authLog.info('システム情報: 📊 Session: ${sessionIdRef.current}', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 90,
+        "original": "console.log('📊 Unified Performance Monitoring cleanup')",
+        "level": "log",
+        "message": "📊 Unified Performance Monitoring cleanup",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: 📊 Unified Performance Monitoring cleanup",
+        "suggested": "await performanceLog.info('システム情報: 📊 Unified Performance Monitoring cleanup', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 305,
+        "original": "console.warn('Remote reporting failed:', error)",
+        "level": "warn",
+        "message": "Remote reporting failed:",
+        "context": "SYSTEM",
+        "logger": "systemLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await systemLog.warn('申し訳ございません、失敗しました', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 308,
+        "original": "console.warn('Failed to send performance report:', error)",
+        "level": "warn",
+        "message": "Failed to send performance report:",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await performanceLog.warn('申し訳ございません、失敗しました', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 340,
+        "original": "console.warn(`⚠️ Performance: ${event.type} took ${event.duration.toFixed(2)}ms`)",
+        "level": "warn",
+        "message": "⚠️ Performance: ${event.type} took ${event.duration.toFixed(2)}ms",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: ⚠️ Performance: ${event.type} took ${event.duration.toFixed(2)}ms",
+        "suggested": "await performanceLog.warn('システム情報: ⚠️ Performance: ${event.type} took ${event.duration.toFixed(2)}ms', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 345,
+        "original": "console.warn(`🧠 Memory: ${event.memoryUsage.toFixed(1)}MB (${event.severity})`)",
+        "level": "warn",
+        "message": "🧠 Memory: ${event.memoryUsage.toFixed(1)}MB (${event.severity})",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: 🧠 Memory: ${event.memoryUsage.toFixed(1)}MB (${event.severity})",
+        "suggested": "await performanceLog.warn('システム情報: 🧠 Memory: ${event.memoryUsage.toFixed(1)}MB (${event.severity})', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 349,
+        "original": "console.warn(`💳 POS: ${operation.operationName} violated threshold`)",
+        "level": "warn",
+        "message": "💳 POS: ${operation.operationName} violated threshold",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "システム情報: 💳 POS: ${operation.operationName} violated threshold",
+        "suggested": "await posLog.warn('システム情報: 💳 POS: ${operation.operationName} violated threshold', {\n        // Add relevant metadata here\n      })"
+      }
+    ],
+    "utils/performanceBenchmark.ts": [
+      {
+        "line": 105,
+        "original": "console.warn(`Warmup iteration ${i + 1} failed:`, error)",
+        "level": "warn",
+        "message": "Warmup iteration ${i + 1} failed:",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await performanceLog.warn('申し訳ございません、失敗しました', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 131,
+        "original": "console.error(`Benchmark iteration ${i + 1} failed:`, error)",
+        "level": "error",
+        "message": "Benchmark iteration ${i + 1} failed:",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await performanceLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'benchmark_iteration_${i_+_1}_failed:',\n        // Add relevant metadata here\n      })"
+      }
+    ],
+    "utils/performanceGuards.ts": [
+      {
+        "line": 298,
+        "original": "console.warn('Failed to cleanup resource:', error)",
+        "level": "warn",
+        "message": "Failed to cleanup resource:",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await performanceLog.warn('申し訳ございません、失敗しました', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 302,
+        "original": "console.warn('Emergency cleanup performed')",
+        "level": "warn",
+        "message": "Emergency cleanup performed",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: Emergency cleanup performed",
+        "suggested": "await performanceLog.warn('システム情報: Emergency cleanup performed', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 337,
+        "original": "console.warn('Failed to cleanup background resource:', error)",
+        "level": "warn",
+        "message": "Failed to cleanup background resource:",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await performanceLog.warn('申し訳ございません、失敗しました', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 349,
+        "original": "console.warn('Memory usage high after returning from background')",
+        "level": "warn",
+        "message": "Memory usage high after returning from background",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: Memory usage high after returning from background",
+        "suggested": "await performanceLog.warn('システム情報: Memory usage high after returning from background', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 375,
+        "original": "console.warn(`Cleaning up old ${resource.type} resource:`, resource.id)",
+        "level": "warn",
+        "message": "Cleaning up old ${resource.type} resource:",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: Cleaning up old ${resource.type} resource:",
+        "suggested": "await performanceLog.warn('システム情報: Cleaning up old ${resource.type} resource:', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 380,
+        "original": "console.warn('Cleanup failed:', error)",
+        "level": "warn",
+        "message": "Cleanup failed:",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await performanceLog.warn('申し訳ございません、失敗しました', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 397,
+        "original": "console.error('Critical performance violation:', violation)",
+        "level": "error",
+        "message": "Critical performance violation:",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: Critical performance violation:",
+        "suggested": "await performanceLog.error('システム情報: Critical performance violation:', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'critical_performance_violation:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 399,
+        "original": "console.error('Performance violation:', violation)",
+        "level": "error",
+        "message": "Performance violation:",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: Performance violation:",
+        "suggested": "await performanceLog.error('システム情報: Performance violation:', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'performance_violation:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 401,
+        "original": "console.warn('Performance warning:', violation)",
+        "level": "warn",
+        "message": "Performance warning:",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: Performance warning:",
+        "suggested": "await performanceLog.warn('システム情報: Performance warning:', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 457,
+        "original": "console.warn('Failed to cleanup resource during destroy:', error)",
+        "level": "warn",
+        "message": "Failed to cleanup resource during destroy:",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await performanceLog.warn('申し訳ございません、失敗しました', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 490,
+        "original": "console.warn(`Component ${componentName} unmounted very quickly (${mountDuration}ms)`)",
+        "level": "warn",
+        "message": "Component ${componentName} unmounted very quickly (${mountDuration}ms)",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: Component ${componentName} unmounted very quickly (${mountDuration}ms)",
+        "suggested": "await performanceLog.warn('システム情報: Component ${componentName} unmounted very quickly (${mountDuration}ms)', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 585,
+        "original": "console.warn(`Slow render detected: ${componentName} took ${renderTime.toFixed(2)}ms`)",
+        "level": "warn",
+        "message": "Slow render detected: ${componentName} took ${renderTime.toFixed(2)}ms",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: Slow render detected: ${componentName} took ${renderTime.toFixed(2)}ms",
+        "suggested": "await performanceLog.warn('システム情報: Slow render detected: ${componentName} took ${renderTime.toFixed(2)}ms', {\n        // Add relevant metadata here\n      })"
+      }
+    ],
+    "utils/performanceMonitor.ts": [
+      {
+        "line": 60,
+        "original": "console.warn(`No start time found for component: ${componentName}`)",
+        "level": "warn",
+        "message": "No start time found for component: ${componentName}",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: No start time found for component: ${componentName}",
+        "suggested": "await performanceLog.warn('システム情報: No start time found for component: ${componentName}', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 92,
+        "original": "console.warn('No navigation start time found')",
+        "level": "warn",
+        "message": "No navigation start time found",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: No navigation start time found",
+        "suggested": "await performanceLog.warn('システム情報: No navigation start time found', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 138,
+        "original": "console.error(`Data fetch failed for ${operationName} after ${fetchTime.toFixed(2)}ms:`, error)",
+        "level": "error",
+        "message": "Data fetch failed for ${operationName} after ${fetchTime.toFixed(2)}ms:",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await performanceLog.error('申し訳ございません、失敗しました', error instanceof Error ? error : new Error(String(error)), {\n        operationType: 'data_fetch_failed_for_${operationname}_after_${fetchtime.tofixed(2)}ms:',\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 321,
+        "original": "console.log('🚀 Performance monitoring initialized for tablet constraints')",
+        "level": "log",
+        "message": "🚀 Performance monitoring initialized for tablet constraints",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: 🚀 Performance monitoring initialized for tablet constraints",
+        "suggested": "await performanceLog.info('システム情報: 🚀 Performance monitoring initialized for tablet constraints', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 322,
+        "original": "console.log('📊 Thresholds:', TABLET_PERFORMANCE_THRESHOLDS)",
+        "level": "log",
+        "message": "📊 Thresholds:",
+        "context": "PERFORMANCE",
+        "logger": "performanceLog",
+        "japaneseMessage": "システム情報: 📊 Thresholds:",
+        "suggested": "await performanceLog.info('システム情報: 📊 Thresholds:', {\n        // Add relevant metadata here\n      })"
+      }
+    ],
+    "utils/posCacheManager.ts": [
+      {
+        "line": 161,
+        "original": "console.warn(`Failed to fetch data for key ${key}:`, error)",
+        "level": "warn",
+        "message": "Failed to fetch data for key ${key}:",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await posLog.warn('申し訳ございません、失敗しました', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 271,
+        "original": "console.warn(`Failed to get from disk cache: ${key}`, error)",
+        "level": "warn",
+        "message": "Failed to get from disk cache: ${key}",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await posLog.warn('申し訳ございません、失敗しました', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 313,
+        "original": "console.warn(`Failed to set disk cache: ${key}`, error)",
+        "level": "warn",
+        "message": "Failed to set disk cache: ${key}",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await posLog.warn('申し訳ございません、失敗しました', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 386,
+        "original": "console.warn(`Prefetch failed for ${key}:`, error)",
+        "level": "warn",
+        "message": "Prefetch failed for ${key}:",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await posLog.warn('申し訳ございません、失敗しました', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 510,
+        "original": "console.log('Idle prefetch triggered')",
+        "level": "log",
+        "message": "Idle prefetch triggered",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "システム情報: Idle prefetch triggered",
+        "suggested": "await posLog.info('システム情報: Idle prefetch triggered', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 660,
+        "original": "console.warn('Failed to load cache stats:', error)",
+        "level": "warn",
+        "message": "Failed to load cache stats:",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await posLog.warn('申し訳ございません、失敗しました', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 671,
+        "original": "console.warn('Failed to save cache stats:', error)",
+        "level": "warn",
+        "message": "Failed to save cache stats:",
+        "context": "POS",
+        "logger": "posLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await posLog.warn('申し訳ございません、失敗しました', {\n        // Add relevant metadata here\n      })"
+      }
+    ],
+    "utils/remoteTelemetry.ts": [
+      {
+        "line": 264,
+        "original": "console.warn('Telemetry: API key or endpoint not configured')",
+        "level": "warn",
+        "message": "Telemetry: API key or endpoint not configured",
+        "context": "SYSTEM",
+        "logger": "systemLog",
+        "japaneseMessage": "システム情報: Telemetry: API key or endpoint not configured",
+        "suggested": "await systemLog.warn('システム情報: Telemetry: API key or endpoint not configured', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 302,
+        "original": "console.warn('Telemetry upload failed:', error)",
+        "level": "warn",
+        "message": "Telemetry upload failed:",
+        "context": "SYSTEM",
+        "logger": "systemLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await systemLog.warn('申し訳ございません、失敗しました', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 383,
+        "original": "console.warn('Failed to persist telemetry queue:', error)",
+        "level": "warn",
+        "message": "Failed to persist telemetry queue:",
+        "context": "OFFLINE",
+        "logger": "offlineLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await offlineLog.warn('申し訳ございません、失敗しました', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 399,
+        "original": "console.warn('Failed to load persisted telemetry queue:', error)",
+        "level": "warn",
+        "message": "Failed to load persisted telemetry queue:",
+        "context": "OFFLINE",
+        "logger": "offlineLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await offlineLog.warn('申し訳ございません、失敗しました', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 410,
+        "original": "console.warn('Failed to save telemetry stats:', error)",
+        "level": "warn",
+        "message": "Failed to save telemetry stats:",
+        "context": "SYSTEM",
+        "logger": "systemLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await systemLog.warn('申し訳ございません、失敗しました', {\n        // Add relevant metadata here\n      })"
+      },
+      {
+        "line": 428,
+        "original": "console.warn('Failed to load telemetry stats:', error)",
+        "level": "warn",
+        "message": "Failed to load telemetry stats:",
+        "context": "SYSTEM",
+        "logger": "systemLog",
+        "japaneseMessage": "申し訳ございません、失敗しました",
+        "suggested": "await systemLog.warn('申し訳ございません、失敗しました', {\n        // Add relevant metadata here\n      })"
+      }
+    ]
+  },
+  "summary": {
+    "byContext": {
+      "PERFORMANCE": 83,
+      "SYSTEM": 25,
+      "AUTH": 43,
+      "DASHBOARD": 20,
+      "POS": 50,
+      "RECEIPT": 14,
+      "CLIENT": 1,
+      "OFFLINE": 22,
+      "INVENTORY": 2,
+      "APPOINTMENT": 1,
+      "SECURITY": 8
+    },
+    "byLevel": {
+      "log": 84,
+      "error": 114,
+      "warn": 71
+    },
+    "byLogger": {
+      "performanceLog": 83,
+      "systemLog": 40,
+      "authLog": 43,
+      "dashboardLog": 20,
+      "posLog": 50,
+      "clientLog": 1,
+      "offlineLog": 22,
+      "inventoryLog": 2,
+      "securityLog": 8
+    }
+  }
+}

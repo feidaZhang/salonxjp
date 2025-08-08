@@ -1,0 +1,17 @@
+{
+  "name": "@salonx/ui-theme",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SalonX UI Theme - Shared design tokens and theme configuration",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "type-check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5",
+    "@types/node": "^20"
+  }
+}

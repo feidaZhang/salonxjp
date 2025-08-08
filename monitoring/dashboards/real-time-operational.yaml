@@ -1,0 +1,454 @@
+# Real-time Operational Dashboard Configuration - SalonX
+# 
+# This dashboard provides real-time monitoring of Japanese salon operations
+# focusing on critical business metrics and system performance
+#
+# Dashboard Requirements:
+# - Update frequency: 30 seconds for critical metrics, 2 minutes for trends
+# - Japanese timezone (JST) for all time displays
+# - Multi-tenant isolation (salon-specific views)
+# - Cultural compliance indicators
+# - Performance thresholds aligned with Japanese salon operations
+
+apiVersion: v1
+kind: Dashboard
+metadata:
+  name: salonx-real-time-operational
+  title: "SalonX リアルタイム運用ダッシュボード"
+  description: "日本のサロン運営のためのリアルタイム監視ダッシュボード"
+  tags:
+    - salonx
+    - real-time
+    - operational
+    - japanese
+    - multi-tenant
+  timezone: "Asia/Tokyo"
+  refresh_interval: "30s"
+
+# Dashboard Layout Configuration
+layout:
+  grid:
+    columns: 12
+    rows: 8
+    cell_height: 80px
+
+# Variables for dashboard filtering
+variables:
+  - name: salon_id
+    type: query
+    label: "サロン"
+    query: "SELECT DISTINCT salon_id, salon_name FROM salons ORDER BY salon_name"
+    default: "all"
+    
+  - name: time_range
+    type: interval
+    label: "時間範囲"
+    options:
+      - { text: "過去5分", value: "5m" }
+      - { text: "過去15分", value: "15m" }
+      - { text: "過去1時間", value: "1h" }
+      - { text: "過去4時間", value: "4h" }
+      - { text: "過去24時間", value: "24h" }
+    default: "1h"
+
+# Dashboard Panels
+panels:
+  # Critical System Health Overview
+  - id: system_health_status
+    title: "システム状態概要"
+    type: stat
+    position:
+      x: 0
+      y: 0
+      width: 3
+      height: 2
+    targets:
+      - query: |
+          SELECT 
+            CASE 
+              WHEN COUNT(CASE WHEN status = 'unhealthy' THEN 1 END) > 0 THEN 'unhealthy'
+              WHEN COUNT(CASE WHEN status = 'degraded' THEN 1 END) > 0 THEN 'degraded'
+              ELSE 'healthy'
+            END as overall_status,
+            COUNT(*) as total_checks,
+            COUNT(CASE WHEN status = 'healthy' THEN 1 END) as healthy_checks
+          FROM health_checks 
+          WHERE timestamp > NOW() - INTERVAL '5 minutes'
+        refresh: 30s
+    field_config:
+      color:
+        mode: thresholds
+        thresholds:
+          - color: green
+            value: healthy
+          - color: yellow  
+            value: degraded
+          - color: red
+            value: unhealthy
+    options:
+      text_size: auto
+      orientation: horizontal
+
+  # Japanese Business Hours Indicator
+  - id: business_hours_indicator
+    title: "営業時間ステータス"
+    type: stat
+    position:
+      x: 3
+      y: 0
+      width: 2
+      height: 1
+    targets:
+      - query: |
+          SELECT 
+            CASE 
+              WHEN EXTRACT(HOUR FROM NOW() AT TIME ZONE 'Asia/Tokyo') BETWEEN 9 AND 21 
+              THEN '営業中'
+              ELSE '営業時間外'
+            END as business_status
+        refresh: 60s
+    field_config:
+      color:
+        mode: thresholds
+        thresholds:
+          - color: green
+            value: "営業中"
+          - color: gray
+            value: "営業時間外"
+
+  # Active Salon Sessions
+  - id: active_salon_sessions
+    title: "アクティブサロンセッション"
+    type: stat
+    position:
+      x: 5
+      y: 0
+      width: 2
+      height: 1
+    targets:
+      - query: |
+          SELECT COUNT(DISTINCT salon_id) as active_salons
+          FROM user_sessions 
+          WHERE last_activity > NOW() - INTERVAL '10 minutes'
+            AND ($salon_id = 'all' OR salon_id = '$salon_id')
+        refresh: 30s
+
+  # Real-time Error Rate
+  - id: error_rate_gauge
+    title: "エラー率 (過去5分)"
+    type: gauge
+    position:
+      x: 7
+      y: 0
+      width: 2
+      height: 2
+    targets:
+      - query: |
+          SELECT 
+            (COUNT(CASE WHEN level >= 3 THEN 1 END)::float / COUNT(*) * 100) as error_rate
+          FROM application_logs 
+          WHERE timestamp > NOW() - INTERVAL '5 minutes'
+            AND ($salon_id = 'all' OR salon_id = '$salon_id')
+        refresh: 30s
+    field_config:
+      unit: percent
+      min: 0
+      max: 100
+      thresholds:
+        - color: green
+          value: 0
+        - color: yellow
+          value: 1
+        - color: orange
+          value: 5
+        - color: red
+          value: 10
+
+  # Response Time Trends
+  - id: response_time_trend
+    title: "レスポンス時間トレンド"
+    type: timeseries
+    position:
+      x: 0
+      y: 2
+      width: 6
+      height: 3
+    targets:
+      - query: |
+          SELECT 
+            time_bucket('1 minute', timestamp) as time,
+            operation_type,
+            AVG(duration_ms) as avg_response_time,
+            PERCENTILE_CONT(0.95) WITHIN GROUP (ORDER BY duration_ms) as p95_response_time
+          FROM performance_metrics
+          WHERE timestamp > NOW() - INTERVAL '$time_range'
+            AND ($salon_id = 'all' OR salon_id = '$salon_id')
+          GROUP BY 1, 2
+          ORDER BY 1
+        refresh: 30s
+    field_config:
+      unit: ms
+      legend:
+        display_mode: table
+        placement: right
+      thresholds:
+        - color: green
+          value: 0
+        - color: yellow
+          value: 500
+        - color: red
+          value: 2000
+
+  # Japanese Salon KPI Summary
+  - id: salon_kpi_summary
+    title: "サロンKPIサマリー"
+    type: table
+    position:
+      x: 6
+      y: 2
+      width: 6
+      height: 3
+    targets:
+      - query: |
+          SELECT 
+            s.salon_name as "サロン名",
+            COALESCE(r.daily_revenue, 0) as "日次売上 (¥)",
+            COALESCE(a.completed_appointments, 0) as "完了予約数",
+            COALESCE(cs.avg_satisfaction, 0) as "満足度",
+            COALESCE(st.active_staff, 0) as "稼働スタッフ数"
+          FROM salons s
+          LEFT JOIN (
+            SELECT salon_id, SUM(amount) as daily_revenue
+            FROM revenue_metrics 
+            WHERE date = CURRENT_DATE
+            GROUP BY salon_id
+          ) r ON s.id = r.salon_id
+          LEFT JOIN (
+            SELECT salon_id, COUNT(*) as completed_appointments
+            FROM appointments 
+            WHERE DATE(start_time) = CURRENT_DATE 
+              AND status = 'completed'
+            GROUP BY salon_id
+          ) a ON s.id = a.salon_id
+          LEFT JOIN (
+            SELECT salon_id, AVG(rating) as avg_satisfaction
+            FROM customer_feedback
+            WHERE DATE(created_at) = CURRENT_DATE
+            GROUP BY salon_id
+          ) cs ON s.id = cs.salon_id
+          LEFT JOIN (
+            SELECT salon_id, COUNT(DISTINCT staff_id) as active_staff
+            FROM staff_sessions
+            WHERE DATE(login_time) = CURRENT_DATE
+            GROUP BY salon_id
+          ) st ON s.id = st.salon_id
+          WHERE ($salon_id = 'all' OR s.id = '$salon_id')
+          ORDER BY s.salon_name
+        refresh: 2m
+
+  # Cultural Compliance Status
+  - id: cultural_compliance_status
+    title: "文化的コンプライアンス状況"
+    type: bargauge
+    position:
+      x: 0
+      y: 5
+      width: 4
+      height: 2
+    targets:
+      - query: |
+          SELECT 
+            compliance_type as "コンプライアンス項目",
+            (compliant_count::float / total_count * 100) as "遵守率 (%)"
+          FROM (
+            SELECT 
+              'お客様用語' as compliance_type,
+              COUNT(CASE WHEN customer_term_compliant THEN 1 END) as compliant_count,
+              COUNT(*) as total_count
+            FROM cultural_compliance_checks
+            WHERE timestamp > NOW() - INTERVAL '24 hours'
+              AND ($salon_id = 'all' OR salon_id = '$salon_id')
+            
+            UNION ALL
+            
+            SELECT 
+              '通貨フォーマット' as compliance_type,
+              COUNT(CASE WHEN currency_format_compliant THEN 1 END) as compliant_count,
+              COUNT(*) as total_count
+            FROM cultural_compliance_checks
+            WHERE timestamp > NOW() - INTERVAL '24 hours'
+              AND ($salon_id = 'all' OR salon_id = '$salon_id')
+              
+            UNION ALL
+            
+            SELECT 
+              '日付フォーマット' as compliance_type,
+              COUNT(CASE WHEN date_format_compliant THEN 1 END) as compliant_count,
+              COUNT(*) as total_count
+            FROM cultural_compliance_checks
+            WHERE timestamp > NOW() - INTERVAL '24 hours'
+              AND ($salon_id = 'all' OR salon_id = '$salon_id')
+          ) compliance_summary
+        refresh: 5m
+    field_config:
+      unit: percent
+      min: 0
+      max: 100
+      thresholds:
+        - color: red
+          value: 0
+        - color: yellow
+          value: 90
+        - color: green
+          value: 95
+
+  # Database Performance Metrics
+  - id: database_performance
+    title: "データベースパフォーマンス"
+    type: timeseries
+    position:
+      x: 4
+      y: 5
+      width: 4
+      height: 2
+    targets:
+      - query: |
+          SELECT 
+            time_bucket('1 minute', timestamp) as time,
+            AVG(query_duration_ms) as "平均クエリ時間",
+            AVG(connection_count) as "接続数",
+            SUM(CASE WHEN query_duration_ms > 200 THEN 1 ELSE 0 END) as "遅いクエリ数"
+          FROM database_metrics
+          WHERE timestamp > NOW() - INTERVAL '$time_range'
+          GROUP BY 1
+          ORDER BY 1
+        refresh: 30s
+    field_config:
+      unit: ms
+      thresholds:
+        - color: green
+          value: 0
+        - color: yellow
+          value: 100
+        - color: red
+          value: 200
+
+  # Multi-tenant Isolation Status
+  - id: multi_tenant_isolation
+    title: "マルチテナント分離状況"
+    type: stat
+    position:
+      x: 8
+      y: 5
+      width: 4
+      height: 2
+    targets:
+      - query: |
+          SELECT 
+            COUNT(DISTINCT salon_id) as "アクティブテナント数",
+            CASE 
+              WHEN COUNT(CASE WHEN isolation_violated THEN 1 END) = 0 THEN '正常'
+              ELSE '要確認'
+            END as "分離状況",
+            COUNT(CASE WHEN isolation_violated THEN 1 END) as "違反件数"
+          FROM multi_tenant_checks
+          WHERE timestamp > NOW() - INTERVAL '1 hour'
+        refresh: 2m
+    field_config:
+      color:
+        mode: thresholds
+        thresholds:
+          - color: green
+            value: "正常"
+          - color: red
+            value: "要確認"
+
+  # Recent Critical Alerts
+  - id: recent_alerts
+    title: "最近の重要アラート"
+    type: logs
+    position:
+      x: 0
+      y: 7
+      width: 12
+      height: 1
+    targets:
+      - query: |
+          SELECT 
+            timestamp as "時刻",
+            salon_id as "サロンID",
+            alert_type as "アラート種別", 
+            message as "メッセージ",
+            japanese_message as "日本語メッセージ",
+            severity as "重要度"
+          FROM system_alerts
+          WHERE timestamp > NOW() - INTERVAL '$time_range'
+            AND severity IN ('critical', 'high')
+            AND ($salon_id = 'all' OR salon_id = '$salon_id')
+          ORDER BY timestamp DESC
+          LIMIT 50
+        refresh: 30s
+
+# Alerting Rules
+alert_rules:
+  - name: high_error_rate
+    condition: "error_rate > 5"
+    frequency: "30s"
+    message: "エラー率が5%を超えています"
+    severity: warning
+    
+  - name: critical_error_rate
+    condition: "error_rate > 10"
+    frequency: "30s"
+    message: "エラー率が10%を超えています - 緊急対応が必要"
+    severity: critical
+    
+  - name: slow_response_time
+    condition: "avg_response_time > 2000"
+    frequency: "1m"
+    message: "平均レスポンス時間が2秒を超えています"
+    severity: warning
+    
+  - name: database_slow_queries
+    condition: "slow_query_count > 10"
+    frequency: "1m"
+    message: "データベースの遅いクエリが増加しています"
+    severity: warning
+    
+  - name: cultural_compliance_violation
+    condition: "compliance_rate < 90"
+    frequency: "5m"
+    message: "文化的コンプライアンス遵守率が90%を下回りました"
+    severity: high
+    
+  - name: multi_tenant_isolation_breach
+    condition: "isolation_violations > 0"
+    frequency: "1m"
+    message: "マルチテナント分離違反が検出されました - 即座に確認が必要"
+    severity: critical
+
+# Dashboard Annotations
+annotations:
+  - name: deployment
+    datasource: events
+    query: "SELECT timestamp, message FROM deployments WHERE timestamp > $__time_from"
+    iconColor: blue
+    
+  - name: maintenance
+    datasource: events  
+    query: "SELECT timestamp, message FROM maintenance_windows WHERE timestamp > $__time_from"
+    iconColor: orange
+    
+  - name: incidents
+    datasource: events
+    query: "SELECT timestamp, message FROM incidents WHERE timestamp > $__time_from" 
+    iconColor: red
+
+# Dashboard Export/Import
+export:
+  format: json
+  include_data: false
+  
+import:
+  overwrite: true
+  validate_schema: true

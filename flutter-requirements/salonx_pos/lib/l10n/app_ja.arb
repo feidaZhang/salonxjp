@@ -1,0 +1,837 @@
+{
+  "@@locale": "ja",
+  "@@last_modified": "2024-01-15T12:00:00.000Z",
+  
+  "appName": "SalonX POS",
+  "@appName": {
+    "description": "The application name"
+  },
+
+  "welcomeMessage": "いらっしゃいませ",
+  "@welcomeMessage": {
+    "description": "Welcome greeting using proper keigo"
+  },
+
+  "thankYouMessage": "ありがとうございました",
+  "@thankYouMessage": {
+    "description": "Thank you message using proper keigo"
+  },
+
+  "apologeticMessage": "申し訳ございません",
+  "@apologeticMessage": {
+    "description": "Apologetic message for errors using proper keigo"
+  },
+
+  "pleaseWaitMessage": "少々お待ちください",
+  "@pleaseWaitMessage": {
+    "description": "Please wait message using polite keigo"
+  },
+
+  "loading": "読み込み中...",
+  "@loading": {
+    "description": "Loading indicator text"
+  },
+
+  "processing": "処理中...",
+  "@processing": {
+    "description": "Processing indicator text"
+  },
+
+  "completed": "完了しました",
+  "@completed": {
+    "description": "Completion message"
+  },
+
+  "confirm": "確認",
+  "@confirm": {
+    "description": "Confirm button text"
+  },
+
+  "cancel": "キャンセル",
+  "@cancel": {
+    "description": "Cancel button text"
+  },
+
+  "save": "保存",
+  "@save": {
+    "description": "Save button text"
+  },
+
+  "delete": "削除",
+  "@delete": {
+    "description": "Delete button text"
+  },
+
+  "edit": "編集",
+  "@edit": {
+    "description": "Edit button text"
+  },
+
+  "add": "追加",
+  "@add": {
+    "description": "Add button text"
+  },
+
+  "search": "検索",
+  "@search": {
+    "description": "Search button/field text"
+  },
+
+  "close": "閉じる",
+  "@close": {
+    "description": "Close button text"
+  },
+
+  "back": "戻る",
+  "@back": {
+    "description": "Back button text"
+  },
+
+  "next": "次へ",
+  "@next": {
+    "description": "Next button text"
+  },
+
+  "previous": "前へ",
+  "@previous": {
+    "description": "Previous button text"
+  },
+
+  "ok": "OK",
+  "@ok": {
+    "description": "OK button text"
+  },
+
+  "yes": "はい",
+  "@yes": {
+    "description": "Yes button text"
+  },
+
+  "no": "いいえ",
+  "@no": {
+    "description": "No button text"
+  },
+
+  "customer": "お客様",
+  "@customer": {
+    "description": "Customer term - always use honorific form"
+  },
+
+  "customers": "お客様",
+  "@customers": {
+    "description": "Customers term - plural uses same honorific form"
+  },
+
+  "staff": "スタッフ",
+  "@staff": {
+    "description": "Staff member"
+  },
+
+  "appointment": "予約",
+  "@appointment": {
+    "description": "Appointment"
+  },
+
+  "appointments": "予約一覧",
+  "@appointments": {
+    "description": "Appointments list"
+  },
+
+  "service": "サービス",
+  "@service": {
+    "description": "Service/treatment"
+  },
+
+  "services": "サービス一覧",
+  "@services": {
+    "description": "Services list"
+  },
+
+  "product": "商品",
+  "@product": {
+    "description": "Product"
+  },
+
+  "products": "商品一覧",
+  "@products": {
+    "description": "Products list"
+  },
+
+  "payment": "お会計",
+  "@payment": {
+    "description": "Payment using polite form"
+  },
+
+  "receipt": "レシート",
+  "@receipt": {
+    "description": "Receipt"
+  },
+
+  "total": "合計",
+  "@total": {
+    "description": "Total amount"
+  },
+
+  "subtotal": "小計",
+  "@subtotal": {
+    "description": "Subtotal amount"
+  },
+
+  "tax": "消費税",
+  "@tax": {
+    "description": "Consumption tax"
+  },
+
+  "discount": "割引",
+  "@discount": {
+    "description": "Discount"
+  },
+
+  "cash": "現金",
+  "@cash": {
+    "description": "Cash payment"
+  },
+
+  "card": "カード",
+  "@card": {
+    "description": "Card payment"
+  },
+
+  "change": "お釣り",
+  "@change": {
+    "description": "Change money"
+  },
+
+  "dashboard": "ダッシュボード",
+  "@dashboard": {
+    "description": "Dashboard"
+  },
+
+  "pos": "POS",
+  "@pos": {
+    "description": "Point of Sale"
+  },
+
+  "inventory": "在庫",
+  "@inventory": {
+    "description": "Inventory"
+  },
+
+  "reports": "レポート",
+  "@reports": {
+    "description": "Reports"
+  },
+
+  "settings": "設定",
+  "@settings": {
+    "description": "Settings"
+  },
+
+  "profile": "プロフィール",
+  "@profile": {
+    "description": "Profile"
+  },
+
+  "logout": "ログアウト",
+  "@logout": {
+    "description": "Logout"
+  },
+
+  "login": "ログイン",
+  "@login": {
+    "description": "Login"
+  },
+
+  "name": "名前",
+  "@name": {
+    "description": "Name"
+  },
+
+  "firstName": "名前（名）",
+  "@firstName": {
+    "description": "First name/given name"
+  },
+
+  "lastName": "名前（姓）",
+  "@lastName": {
+    "description": "Last name/family name"
+  },
+
+  "phoneNumber": "電話番号",
+  "@phoneNumber": {
+    "description": "Phone number"
+  },
+
+  "email": "メールアドレス",
+  "@email": {
+    "description": "Email address"
+  },
+
+  "address": "住所",
+  "@address": {
+    "description": "Address"
+  },
+
+  "birthday": "お誕生日",
+  "@birthday": {
+    "description": "Birthday using polite form"
+  },
+
+  "gender": "性別",
+  "@gender": {
+    "description": "Gender"
+  },
+
+  "male": "男性",
+  "@male": {
+    "description": "Male"
+  },
+
+  "female": "女性",
+  "@female": {
+    "description": "Female"
+  },
+
+  "other": "その他",
+  "@other": {
+    "description": "Other gender option"
+  },
+
+  "date": "日付",
+  "@date": {
+    "description": "Date"
+  },
+
+  "time": "時間",
+  "@time": {
+    "description": "Time"
+  },
+
+  "duration": "所要時間",
+  "@duration": {
+    "description": "Duration/time required"
+  },
+
+  "price": "料金",
+  "@price": {
+    "description": "Price"
+  },
+
+  "amount": "金額",
+  "@amount": {
+    "description": "Amount"
+  },
+
+  "quantity": "数量",
+  "@quantity": {
+    "description": "Quantity"
+  },
+
+  "description": "説明",
+  "@description": {
+    "description": "Description"
+  },
+
+  "notes": "メモ",
+  "@notes": {
+    "description": "Notes"
+  },
+
+  "status": "状態",
+  "@status": {
+    "description": "Status"
+  },
+
+  "scheduled": "予約済み",
+  "@scheduled": {
+    "description": "Scheduled status"
+  },
+
+  "confirmed": "確認済み",
+  "@confirmed": {
+    "description": "Confirmed status"
+  },
+
+  "inProgress": "施術中",
+  "@inProgress": {
+    "description": "In progress status"
+  },
+
+  "completed": "完了",
+  "@completed": {
+    "description": "Completed status"
+  },
+
+  "cancelled": "キャンセル",
+  "@cancelled": {
+    "description": "Cancelled status"
+  },
+
+  "noShow": "無断欠席",
+  "@noShow": {
+    "description": "No show status"
+  },
+
+  "available": "対応可能",
+  "@available": {
+    "description": "Available status"
+  },
+
+  "busy": "対応中",
+  "@busy": {
+    "description": "Busy status"
+  },
+
+  "offline": "オフライン",
+  "@offline": {
+    "description": "Offline status"
+  },
+
+  "online": "オンライン",
+  "@online": {
+    "description": "Online status"
+  },
+
+  "sync": "同期",
+  "@sync": {
+    "description": "Sync"
+  },
+
+  "syncing": "同期中",
+  "@syncing": {
+    "description": "Syncing status"
+  },
+
+  "error": "エラー",
+  "@error": {
+    "description": "Error (technical context)"
+  },
+
+  "errorMessage": "申し訳ございません、エラーが発生しました",
+  "@errorMessage": {
+    "description": "General error message using proper keigo"
+  },
+
+  "networkError": "通信エラーが発生しました",
+  "@networkError": {
+    "description": "Network error message"
+  },
+
+  "dataError": "データの読み込みに失敗しました",
+  "@dataError": {
+    "description": "Data loading error"
+  },
+
+  "validationError": "入力内容をご確認ください",
+  "@validationError": {
+    "description": "Validation error using polite form"
+  },
+
+  "required": "必須",
+  "@required": {
+    "description": "Required field indicator"
+  },
+
+  "optional": "任意",
+  "@optional": {
+    "description": "Optional field indicator"
+  },
+
+  "pleaseEnter": "入力してください",
+  "@pleaseEnter": {
+    "description": "Please enter prompt"
+  },
+
+  "pleaseSelect": "選択してください",
+  "@pleaseSelect": {
+    "description": "Please select prompt"
+  },
+
+  "invalidFormat": "形式が正しくありません",
+  "@invalidFormat": {
+    "description": "Invalid format error"
+  },
+
+  "tooShort": "短すぎます",
+  "@tooShort": {
+    "description": "Too short validation error"
+  },
+
+  "tooLong": "長すぎます",
+  "@tooLong": {
+    "description": "Too long validation error"
+  },
+
+  "invalidEmail": "メールアドレスの形式が正しくありません",
+  "@invalidEmail": {
+    "description": "Invalid email format error"
+  },
+
+  "invalidPhoneNumber": "電話番号の形式が正しくありません",
+  "@invalidPhoneNumber": {
+    "description": "Invalid phone number format error"
+  },
+
+  "today": "今日",
+  "@today": {
+    "description": "Today"
+  },
+
+  "tomorrow": "明日",
+  "@tomorrow": {
+    "description": "Tomorrow"
+  },
+
+  "yesterday": "昨日",
+  "@yesterday": {
+    "description": "Yesterday"
+  },
+
+  "thisWeek": "今週",
+  "@thisWeek": {
+    "description": "This week"
+  },
+
+  "thisMonth": "今月",
+  "@thisMonth": {
+    "description": "This month"
+  },
+
+  "thisYear": "今年",
+  "@thisYear": {
+    "description": "This year"
+  },
+
+  "monday": "月曜日",
+  "@monday": {
+    "description": "Monday"
+  },
+
+  "tuesday": "火曜日",
+  "@tuesday": {
+    "description": "Tuesday"
+  },
+
+  "wednesday": "水曜日",
+  "@wednesday": {
+    "description": "Wednesday"
+  },
+
+  "thursday": "木曜日",
+  "@thursday": {
+    "description": "Thursday"
+  },
+
+  "friday": "金曜日",
+  "@friday": {
+    "description": "Friday"
+  },
+
+  "saturday": "土曜日",
+  "@saturday": {
+    "description": "Saturday"
+  },
+
+  "sunday": "日曜日",
+  "@sunday": {
+    "description": "Sunday"
+  },
+
+  "january": "1月",
+  "@january": {
+    "description": "January"
+  },
+
+  "february": "2月",
+  "@february": {
+    "description": "February"
+  },
+
+  "march": "3月",
+  "@march": {
+    "description": "March"
+  },
+
+  "april": "4月",
+  "@april": {
+    "description": "April"
+  },
+
+  "may": "5月",
+  "@may": {
+    "description": "May"
+  },
+
+  "june": "6月",
+  "@june": {
+    "description": "June"
+  },
+
+  "july": "7月",
+  "@july": {
+    "description": "July"
+  },
+
+  "august": "8月",
+  "@august": {
+    "description": "August"
+  },
+
+  "september": "9月",
+  "@september": {
+    "description": "September"
+  },
+
+  "october": "10月",
+  "@october": {
+    "description": "October"
+  },
+
+  "november": "11月",
+  "@november": {
+    "description": "November"
+  },
+
+  "december": "12月",
+  "@december": {
+    "description": "December"
+  },
+
+  "morning": "午前",
+  "@morning": {
+    "description": "Morning (AM)"
+  },
+
+  "afternoon": "午後",
+  "@afternoon": {
+    "description": "Afternoon (PM)"
+  },
+
+  "minute": "分",
+  "@minute": {
+    "description": "Minute"
+  },
+
+  "minutes": "分",
+  "@minutes": {
+    "description": "Minutes (plural uses same form in Japanese)"
+  },
+
+  "hour": "時間",
+  "@hour": {
+    "description": "Hour"
+  },
+
+  "hours": "時間",
+  "@hours": {
+    "description": "Hours (plural uses same form in Japanese)"
+  },
+
+  "day": "日",
+  "@day": {
+    "description": "Day"
+  },
+
+  "days": "日",
+  "@days": {
+    "description": "Days (plural uses same form in Japanese)"
+  },
+
+  "week": "週",
+  "@week": {
+    "description": "Week"
+  },
+
+  "weeks": "週",
+  "@weeks": {
+    "description": "Weeks (plural uses same form in Japanese)"
+  },
+
+  "month": "月",
+  "@month": {
+    "description": "Month"
+  },
+
+  "months": "月",
+  "@months": {
+    "description": "Months (plural uses same form in Japanese)"
+  },
+
+  "year": "年",
+  "@year": {
+    "description": "Year"
+  },
+
+  "years": "年",
+  "@years": {
+    "description": "Years (plural uses same form in Japanese)"
+  },
+
+  "yen": "円",
+  "@yen": {
+    "description": "Japanese yen currency"
+  },
+
+  "taxIncluded": "税込",
+  "@taxIncluded": {
+    "description": "Tax included"
+  },
+
+  "taxExcluded": "税抜",
+  "@taxExcluded": {
+    "description": "Tax excluded"
+  },
+
+  "consumptionTax": "消費税（{rate}%）",
+  "@consumptionTax": {
+    "description": "Consumption tax with rate",
+    "placeholders": {
+      "rate": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+
+  "visitCount": "{count}回目のご来店",
+  "@visitCount": {
+    "description": "Visit count with honorific language",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+
+  "totalSpent": "累計ご利用金額：¥{amount}",
+  "@totalSpent": {
+    "description": "Total amount spent using honorific language",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "50,000"
+      }
+    }
+  },
+
+  "lastVisit": "前回ご来店：{date}",
+  "@lastVisit": {
+    "description": "Last visit date using honorific language",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "2024年1月15日"
+      }
+    }
+  },
+
+  "appointmentTime": "{date} {time}",
+  "@appointmentTime": {
+    "description": "Appointment date and time",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "2024年1月15日"
+      },
+      "time": {
+        "type": "String",
+        "example": "14:30"
+      }
+    }
+  },
+
+  "serviceDuration": "所要時間：{duration}分",
+  "@serviceDuration": {
+    "description": "Service duration",
+    "placeholders": {
+      "duration": {
+        "type": "int",
+        "example": "60"
+      }
+    }
+  },
+
+  "servicePrice": "料金：¥{price}",
+  "@servicePrice": {
+    "description": "Service price",
+    "placeholders": {
+      "price": {
+        "type": "String",
+        "example": "5,000"
+      }
+    }
+  },
+
+  "itemsInStock": "在庫：{count}個",
+  "@itemsInStock": {
+    "description": "Items in stock count",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "25"
+      }
+    }
+  },
+
+  "lowStock": "在庫残り少",
+  "@lowStock": {
+    "description": "Low stock warning"
+  },
+
+  "outOfStock": "在庫切れ",
+  "@outOfStock": {
+    "description": "Out of stock"
+  },
+
+  "searchResults": "検索結果：{count}件",
+  "@searchResults": {
+    "description": "Search results count",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "15"
+      }
+    }
+  },
+
+  "noResults": "該当する結果がありません",
+  "@noResults": {
+    "description": "No search results"
+  },
+
+  "dataLoaded": "データを読み込みました",
+  "@dataLoaded": {
+    "description": "Data loaded successfully"
+  },
+
+  "dataSaved": "データを保存しました",
+  "@dataSaved": {
+    "description": "Data saved successfully"
+  },
+
+  "dataDeleted": "データを削除しました",
+  "@dataDeleted": {
+    "description": "Data deleted successfully"
+  },
+
+  "syncCompleted": "同期が完了しました",
+  "@syncCompleted": {
+    "description": "Sync completed successfully"
+  },
+
+  "paymentCompleted": "お会計が完了しました",
+  "@paymentCompleted": {
+    "description": "Payment completed using polite form"
+  },
+
+  "receiptPrinted": "レシートを印刷しました",
+  "@receiptPrinted": {
+    "description": "Receipt printed successfully"
+  },
+
+  "thankYouForVisit": "本日はありがとうございました。またのお越しをお待ちしております",
+  "@thankYouForVisit": {
+    "description": "Thank you message at end of service using proper keigo"
+  }
+}

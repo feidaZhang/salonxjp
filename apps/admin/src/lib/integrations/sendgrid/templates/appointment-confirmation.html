@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ご予約確認のお知らせ</title>
+    <style>
+        /* Japanese email design with cultural compliance */
+        body {
+            font-family: 'Hiragino Kaku Gothic Pro', 'ヒラギノ角ゴ Pro W3', 'Meiryo', 'メイリオ', sans-serif;
+            line-height: 1.7;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+        }
+        
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+            padding: 30px 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .greeting {
+            font-size: 16px;
+            margin-bottom: 25px;
+            color: #555;
+        }
+        
+        .customer-name {
+            font-weight: bold;
+            color: #333;
+            font-size: 18px;
+        }
+        
+        .appointment-details {
+            background-color: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .appointment-details h2 {
+            margin: 0 0 20px 0;
+            color: #333;
+            font-size: 18px;
+            font-weight: 500;
+            border-bottom: 1px solid #e9ecef;
+            padding-bottom: 10px;
+        }
+        
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding: 8px 0;
+        }
+        
+        .detail-label {
+            font-weight: 500;
+            color: #666;
+            min-width: 100px;
+            flex-shrink: 0;
+        }
+        
+        .detail-value {
+            font-weight: 600;
+            color: #333;
+            text-align: right;
+        }
+        
+        .service-names {
+            background-color: #e3f2fd;
+            border-radius: 6px;
+            padding: 12px;
+            color: #1976d2;
+            font-weight: 500;
+        }
+        
+        .message-section {
+            margin: 30px 0;
+            padding: 25px;
+            background-color: #fff8e1;
+            border-radius: 8px;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .important-note {
+            background-color: #ffebee;
+            border-left: 4px solid #f44336;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .important-note h3 {
+            margin: 0 0 10px 0;
+            color: #d32f2f;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .contact-info {
+            background-color: #f1f8ff;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .contact-info h3 {
+            margin: 0 0 15px 0;
+            color: #1976d2;
+            font-size: 16px;
+        }
+        
+        .salon-info {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .footer {
+            background-color: #f8f9fa;
+            padding: 30px 40px;
+            text-align: center;
+            border-top: 1px solid #e9ecef;
+        }
+        
+        .footer-message {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .unsubscribe-section {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #e9ecef;
+            font-size: 12px;
+            color: #999;
+        }
+        
+        .unsubscribe-link {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .unsubscribe-link:hover {
+            text-decoration: underline;
+        }
+        
+        /* Responsive design for mobile */
+        @media only screen and (max-width: 600px) {
+            .header, .content, .footer {
+                padding: 20px;
+            }
+            
+            .appointment-details {
+                padding: 20px;
+            }
+            
+            .detail-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+            
+            .detail-value {
+                text-align: left;
+            }
+            
+            .header h1 {
+                font-size: 20px;
+            }
+        }
+        
+        /* Japanese typography improvements */
+        .jp-date {
+            font-feature-settings: "palt" 1;
+            letter-spacing: 0.05em;
+        }
+        
+        .jp-large {
+            font-size: 18px;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <!-- Header -->
+        <div class="header">
+            <h1>ご予約確認のお知らせ</h1>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="content">
+            <!-- Greeting -->
+            <div class="greeting">
+                <span class="customer-name">{{customerName}} 様</span><br>
+                いつもお世話になっております。<br>
+                この度は {{salonName}} をご利用いただき、誠にありがとうございます。
+            </div>
+            
+            <!-- Appointment Details -->
+            <div class="appointment-details">
+                <h2>ご予約内容</h2>
+                
+                <div class="detail-item">
+                    <span class="detail-label">ご予約日時:</span>
+                    <span class="detail-value jp-date">{{appointmentDate}} {{appointmentTime}}</span>
+                </div>
+                
+                <div class="detail-item">
+                    <span class="detail-label">ご利用サービス:</span>
+                    <div class="detail-value service-names">{{serviceNames}}</div>
+                </div>
+                
+                <div class="detail-item">
+                    <span class="detail-label">担当スタッフ:</span>
+                    <span class="detail-value">{{staffName}}</span>
+                </div>
+                
+                <div class="detail-item">
+                    <span class="detail-label">サロン名:</span>
+                    <span class="detail-value">{{salonName}}</span>
+                </div>
+            </div>
+            
+            <!-- Important Information -->
+            <div class="important-note">
+                <h3>重要なお知らせ</h3>
+                <ul style="margin: 10px 0; padding-left: 20px;">
+                    <li>ご予約の変更・キャンセルは、前日までにお電話にてご連絡ください</li>
+                    <li>当日のキャンセルは、キャンセル料を申し受ける場合があります</li>
+                    <li>ご来店の際は、マスクの着用をお願いいたします</li>
+                    <li>体調がすぐれない場合は、無理をなさらずご連絡ください</li>
+                </ul>
+            </div>
+            
+            <!-- Custom Message (if provided) -->
+            {{#if customMessage}}
+            <div class="message-section">
+                <h3>スタッフからのメッセージ</h3>
+                <p>{{customMessage}}</p>
+            </div>
+            {{/if}}
+            
+            <!-- Contact Information -->
+            <div class="contact-info">
+                <h3>お問い合わせ・ご連絡先</h3>
+                <div class="salon-info">
+                    <strong>{{salonName}}</strong><br>
+                    ご不明な点がございましたら、お気軽にお電話ください。<br>
+                    スタッフ一同、お客様のご来店を心よりお待ちしております。
+                </div>
+            </div>
+            
+            <!-- Additional Notes -->
+            <div style="margin: 30px 0; padding: 20px; background-color: #f5f5f5; border-radius: 8px;">
+                <p style="margin: 0; font-size: 14px; color: #666;">
+                    <strong>お願い:</strong><br>
+                    • ご来店の15分前にお越しください<br>
+                    • 初回のお客様は、カウンセリングのお時間をいただきます<br>
+                    • アレルギーや肌の状態について事前にお申し出ください<br>
+                    • 貴重品の管理はお客様自身でお願いいたします
+                </p>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-message">
+                今後ともより良いサービスを提供できるよう努めてまいります。<br>
+                何かご不明な点がございましたら、お気軽にお問い合わせください。
+            </div>
+            
+            <div style="font-weight: 500; color: #333;">
+                今後ともよろしくお願いいたします。
+            </div>
+            
+            <!-- Unsubscribe Section -->
+            <div class="unsubscribe-section">
+                <p style="margin: 0 0 10px 0;">
+                    配信停止をご希望の場合は、
+                    <a href="{{unsubscribeUrl}}" class="unsubscribe-link">こちらのリンク</a>
+                    から配信停止の手続きができます。
+                </p>
+                <p style="margin: 0; font-size: 11px;">
+                    このメールは {{salonName}} より {{customerName}} 様へお送りしております。<br>
+                    送信日時: {{currentDate}}
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

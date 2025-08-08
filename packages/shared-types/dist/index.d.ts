@@ -1,0 +1,29 @@
+/**
+ * SalonX Type System - Clean 3-Layer Architecture
+ *
+ * Layer 1: Database Types (Supabase schema mapping)
+ * Layer 2: Business Types (Core operations with camelCase)
+ * Layer 3: UI Types (Forms and views)
+ *
+ * NO Marvel references, NO over-engineering
+ * Professional naming only with Japanese cultural compliance
+ */
+export type { Account, Salon, Client, UserProfile, Product, Inventory, POSSession, CashReconciliation } from './database';
+export type { User as DatabaseUser, Service as DatabaseService, Appointment as DatabaseAppointment, Transaction as DatabaseTransaction } from './database';
+export type { InventoryLog, ProductCategory, ProductUnitType, InventoryTransactionType, InventoryReferenceType, PaymentMethod, PaymentStatus, AppointmentStatus, UserRole, SessionStatus, ReconciliationStatus, AccountStatus, AccountPlan, Gender } from './database/index';
+export type { BusinessAccount, BusinessSalon, BusinessUser, BusinessClient, BusinessService, BusinessAppointment, BusinessTransaction, BusinessProduct, BusinessInventory, BusinessPOSSession, BusinessCashReconciliation, OperationResult, BusinessError, PaginatedResult, SearchResult, FacetResult, ApiError, DatabaseError, AppError, ReceiptData, JapaneseCurrencyBreakdown, ItemDiscount, CartItem as BusinessCartItem, BUSINESS_RULES as BusinessRulesType, JAPANESE_CULTURE as JapaneseCultureType } from './business';
+export type { TransactionItem as BusinessTransactionItem } from './business';
+export type { ClientFormData, ServiceFormData, UserFormData, ProductFormData, InventoryAdjustmentFormData, TransactionFormData, TransactionItemFormData, POSSessionFormData, CashReconciliationFormData, SearchFormData, DenominationBreakdownFormData, ClientListItem, AppointmentCalendarItem, ServiceListItem, StaffListItem, ProductListItem, TransactionListItem, DailyScheduleItem, AppointmentScheduleItem, DashboardMetrics, DailyMetrics, WeeklyMetrics, MonthlyMetrics, OverviewMetrics, ChartDataPoint as UIChartDataPoint, TimeSeriesDataPoint, RevenueChartData as UIRevenueChartData, AppointmentChartData, LoadingState, PaginationState, FilterState, SortState, SelectionState, ModalState, FormState, CalendarViewState, SearchState, FacetValue, DataTableProps, DataTableColumn, CalendarProps, MetricCardProps, ChartProps, FormWrapperProps, SearchInputProps, JapaneseAddressInputProps, JapaneseNameInputProps, JapaneseCurrencyInputProps, JapanesePhoneInputProps, ToastNotification, ConfirmationDialogProps } from './ui';
+export type { AppointmentFormData as UIAppointmentFormData } from './ui';
+export type { Database } from './database.types';
+export type { ClientFormInput, AppointmentFormInput, TransactionFormInput } from './supabase-types';
+export * from './salon';
+export type { DailySalesSummaryRow, CustomerLifecycleCohortRow, ServiceAnalyticsRow, InventoryMovementsRow, MonthlyRevenueSummaryRow, InventoryAlertRow, SalesReportData, CustomerAnalyticsData, ServicePerformanceData, InventoryAnalyticsData, DashboardSummaryData, ReportFilters, ChartDataPoint, RevenueChartData, TableColumn, TableRow, TableData, ReportLoadingState, ReportErrorState, ReportExportOptions, ReportApiResponse, PaginatedReportResponse, JapaneseFormatting, PerformanceMetrics, ReportFeatureFlags } from './reports-types';
+export { toBusinessClient, toBusinessService, toBusinessUser, toBusinessTransaction, formatJapanesePhone, formatJapaneseDateTime, calculateAge, BUSINESS_RULES, JAPANESE_CULTURE } from './business';
+export { isDailySalesSummaryRow, isCustomerLifecycleCohortRow, isServiceAnalyticsRow, isInventoryMovementsRow, isMonthlyRevenueSummaryRow, REPORT_TYPES, JAPANESE_TERMS, DATE_RANGES } from './reports-types';
+export type { AppointmentService, StaffSchedule, AppointmentAuditTrail, TimeSlotConfig, BusinessAppointmentService, BusinessStaffSchedule, BusinessAuditEntry, TimeSlot, CapacityResult, AppointmentConflict, AppointmentFormData, ServiceSelectionData, CalendarAppointmentItem, AppointmentDailyScheduleItem, StaffScheduleSlot, TimeSlotPickerProps, AppointmentFilterState, AppointmentListItem, QuickBookingData, CapacityMetrics, StaffCapacityWidget, AppointmentModalState, BulkAppointmentOperation, AppointmentNotification, JapaneseTimeFormatting, AppointmentValidationError } from './appointment-types';
+export { APPOINTMENT_TERMS, APPOINTMENT_VALIDATION, isBusinessAppointment, isTimeSlot, isAppointmentConflict } from './appointment-types';
+export { toBusinessAppointment, toBusinessAppointmentService, toBusinessStaffSchedule, toCalendarAppointmentItem, toAppointmentListItem, formatTimeRange, formatDuration, formatJapaneseDate, formatPrice, getStatusDisplay, calculateDurationMinutes, calculateWorkingHours, calculateBreakDuration, calculateUtilization, generateAvailableSlots, generateBookedSlots, findNextAvailableSlot, canCancelAppointment, canModifyAppointment, calculateHoursUntil, detectAppointmentConflicts } from './appointment-utils';
+export { appointmentFormSchema, serviceSelectionSchema, staffScheduleSchema, quickBookingSchema, appointmentUpdateSchema, bulkAppointmentOperationSchema, appointmentFilterSchema, validateAppointmentBusinessRules, validateAppointmentCulturalCompliance, validateTimeSlotAvailability, formatValidationErrors, isCulturalComplianceError } from './appointment-validation';
+export type { AppointmentFormData as ValidatedAppointmentFormData, ServiceSelectionData as ValidatedServiceSelectionData, StaffScheduleData as ValidatedStaffScheduleData, QuickBookingData as ValidatedQuickBookingData, AppointmentUpdateData as ValidatedAppointmentUpdateData, BulkAppointmentOperationData as ValidatedBulkAppointmentOperationData, AppointmentFilterData as ValidatedAppointmentFilterData } from './appointment-validation';
+//# sourceMappingURL=index.d.ts.map

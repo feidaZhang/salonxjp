@@ -1,0 +1,420 @@
+{
+  "version": "1.0",
+  "name": "SalonX Enterprise WAF Rules",
+  "description": "Comprehensive Web Application Firewall rules for Japanese salon management system with multi-tenant protection",
+
+  "global_settings": {
+    "enabled": true,
+    "logging": {
+      "enabled": true,
+      "level": "INFO",
+      "retention_days": 90,
+      "japanese_compliance": true
+    },
+    "geo_restrictions": {
+      "allow_list": ["JP", "US", "SG", "AU", "KR"],
+      "block_unknown": false,
+      "japanese_priority": true
+    },
+    "default_action": "ALLOW",
+    "block_period": 3600
+  },
+
+  "rate_limiting_rules": [
+    {
+      "id": "RL001",
+      "name": "Authentication Rate Limiting",
+      "description": "Prevent brute force attacks on login endpoints",
+      "enabled": true,
+      "priority": 1,
+      "conditions": [
+        {
+          "field": "uri",
+          "operator": "MATCHES",
+          "value": "^/(api/)?auth/(login|sign-in|signin)"
+        }
+      ],
+      "rate_limit": {
+        "requests": 5,
+        "window": 300,
+        "scope": "IP",
+        "action": "BLOCK",
+        "block_duration": 1800
+      },
+      "japanese_business_hours": {
+        "enabled": true,
+        "timezone": "Asia/Tokyo",
+        "relaxed_limits": {
+          "start_hour": 9,
+          "end_hour": 21,
+          "requests": 10
+        }
+      }
+    },
+    {
+      "id": "RL002",
+      "name": "API Endpoint Rate Limiting",
+      "description": "General API rate limiting with multi-tenant awareness",
+      "enabled": true,
+      "priority": 2,
+      "conditions": [
+        {
+          "field": "uri",
+          "operator": "STARTS_WITH",
+          "value": "/api/"
+        }
+      ],
+      "rate_limit": {
+        "requests": 100,
+        "window": 60,
+        "scope": "USER",
+        "action": "THROTTLE",
+        "salon_isolation": true
+      }
+    },
+    {
+      "id": "RL003",
+      "name": "Dashboard Query Rate Limiting",
+      "description": "Prevent excessive dashboard queries per salon",
+      "enabled": true,
+      "priority": 3,
+      "conditions": [
+        {
+          "field": "uri",
+          "operator": "CONTAINS",
+          "value": "/dashboard"
+        }
+      ],
+      "rate_limit": {
+        "requests": 500,
+        "window": 3600,
+        "scope": "SALON_ID",
+        "action": "THROTTLE"
+      }
+    },
+    {
+      "id": "RL004",
+      "name": "File Upload Rate Limiting",
+      "description": "Control file upload frequency with virus scanning",
+      "enabled": true,
+      "priority": 4,
+      "conditions": [
+        {
+          "field": "method",
+          "operator": "EQUALS",
+          "value": "POST"
+        },
+        {
+          "field": "content_type",
+          "operator": "STARTS_WITH",
+          "value": "multipart/form-data"
+        }
+      ],
+      "rate_limit": {
+        "requests": 10,
+        "window": 3600,
+        "scope": "SALON_ID",
+        "action": "BLOCK",
+        "virus_scanning": true
+      }
+    }
+  ],
+
+  "security_rules": [
+    {
+      "id": "SEC001",
+      "name": "OWASP SQL Injection Protection",
+      "description": "Detect and block SQL injection attempts with Japanese character support",
+      "enabled": true,
+      "priority": 1,
+      "rule_type": "OWASP_CRS",
+      "conditions": [
+        {
+          "field": "ALL",
+          "operator": "CONTAINS_SQL_INJECTION",
+          "sensitivity": "HIGH",
+          "japanese_chars": true
+        }
+      ],
+      "action": "BLOCK",
+      "log_level": "CRITICAL"
+    },
+    {
+      "id": "SEC002",
+      "name": "XSS Attack Prevention",
+      "description": "Cross-site scripting protection with multi-byte character support",
+      "enabled": true,
+      "priority": 2,
+      "conditions": [
+        {
+          "field": "ALL",
+          "operator": "CONTAINS_XSS",
+          "japanese_encoding": "UTF-8",
+          "multi_byte_aware": true
+        }
+      ],
+      "action": "BLOCK",
+      "sanitization": {
+        "enabled": true,
+        "preserve_japanese": true
+      }
+    },
+    {
+      "id": "SEC003",
+      "name": "CSRF Protection",
+      "description": "Cross-site request forgery protection with SameSite enforcement",
+      "enabled": true,
+      "priority": 3,
+      "conditions": [
+        {
+          "field": "method",
+          "operator": "IN",
+          "value": ["POST", "PUT", "DELETE", "PATCH"]
+        }
+      ],
+      "csrf_protection": {
+        "token_validation": true,
+        "samesite_cookies": "Strict",
+        "referer_check": true,
+        "origin_validation": true
+      }
+    },
+    {
+      "id": "SEC004",
+      "name": "Multi-Tenant Isolation Protection",
+      "description": "Prevent cross-tenant data access attempts",
+      "enabled": true,
+      "priority": 4,
+      "conditions": [
+        {
+          "field": "headers",
+          "operator": "MISSING",
+          "value": "X-Salon-ID"
+        },
+        {
+          "field": "jwt_claim",
+          "operator": "NOT_MATCHES",
+          "value": "salon_id"
+        }
+      ],
+      "multi_tenant": {
+        "enforce_salon_id": true,
+        "jwt_validation": true,
+        "rls_bypass_detection": true
+      }
+    },
+    {
+      "id": "SEC005",
+      "name": "Japanese Attack Pattern Detection",
+      "description": "Detect attacks using Japanese character encoding",
+      "enabled": true,
+      "priority": 5,
+      "conditions": [
+        {
+          "field": "ALL",
+          "operator": "CONTAINS_MALICIOUS_JAPANESE",
+          "patterns": [
+            "悪意のあるスクリプト",
+            "データベース削除",
+            "システム侵入"
+          ]
+        }
+      ],
+      "japanese_specific": {
+        "encoding_attacks": true,
+        "character_pollution": true,
+        "homograph_attacks": true
+      }
+    }
+  ],
+
+  "ddos_protection": [
+    {
+      "id": "DDOS001",
+      "name": "Layer 7 DDoS Protection",
+      "description": "Application layer DDoS protection with Japanese carrier integration",
+      "enabled": true,
+      "thresholds": {
+        "requests_per_second": 1000,
+        "concurrent_connections": 5000,
+        "suspicious_patterns": 50
+      },
+      "mitigation": {
+        "challenge_response": true,
+        "javascript_challenge": true,
+        "captcha_fallback": true,
+        "japanese_captcha": true
+      },
+      "carrier_integration": {
+        "ntt_docomo": true,
+        "softbank": true,
+        "kddi_au": true
+      }
+    },
+    {
+      "id": "DDOS002",
+      "name": "Volumetric Attack Protection",
+      "description": "High-volume request flood protection",
+      "enabled": true,
+      "thresholds": {
+        "bandwidth_mbps": 500,
+        "packets_per_second": 100000,
+        "connection_rate": 1000
+      },
+      "auto_scaling": {
+        "enabled": true,
+        "scale_trigger": 0.8,
+        "max_instances": 20
+      }
+    }
+  ],
+
+  "bot_protection": [
+    {
+      "id": "BOT001",
+      "name": "Malicious Bot Detection",
+      "description": "Detect and block malicious automated traffic",
+      "enabled": true,
+      "detection_methods": [
+        "user_agent_analysis",
+        "behavior_analysis",
+        "request_patterns",
+        "javascript_execution"
+      ],
+      "legitimate_bots": {
+        "googlebot": true,
+        "bingbot": true,
+        "yahoo_slurp": true,
+        "baidu_spider": true
+      },
+      "japanese_bots": {
+        "yahoo_jp": true,
+        "goo_crawler": true
+      }
+    }
+  ],
+
+  "content_filtering": [
+    {
+      "id": "CF001",
+      "name": "File Upload Security",
+      "description": "Secure file upload validation with virus scanning",
+      "enabled": true,
+      "file_types": {
+        "allowed": ["jpg", "jpeg", "png", "pdf", "doc", "docx"],
+        "blocked": ["exe", "scr", "bat", "cmd", "js"],
+        "max_size_mb": 10
+      },
+      "virus_scanning": {
+        "enabled": true,
+        "quarantine": true,
+        "scan_timeout": 30
+      },
+      "japanese_compliance": {
+        "filename_validation": true,
+        "double_byte_support": true
+      }
+    }
+  ],
+
+  "monitoring_and_alerts": [
+    {
+      "id": "MON001",
+      "name": "Security Event Monitoring",
+      "description": "Real-time security event monitoring and alerting",
+      "enabled": true,
+      "alert_thresholds": {
+        "blocked_requests_per_minute": 10,
+        "failed_auth_attempts": 5,
+        "suspicious_patterns": 3
+      },
+      "notification": {
+        "email": true,
+        "webhook": true,
+        "japanese_notifications": true
+      },
+      "escalation": {
+        "critical_threshold": 50,
+        "auto_lockdown": true,
+        "human_review_required": true
+      }
+    }
+  ],
+
+  "japanese_business_adaptations": {
+    "business_hours": {
+      "timezone": "Asia/Tokyo",
+      "peak_hours": {
+        "start": "18:00",
+        "end": "21:00",
+        "enhanced_protection": true
+      },
+      "maintenance_window": {
+        "start": "02:00",
+        "end": "06:00",
+        "reduced_monitoring": false
+      }
+    },
+    "seasonal_scaling": {
+      "golden_week": {
+        "start": "04-29",
+        "end": "05-05",
+        "capacity_multiplier": 3
+      },
+      "new_year": {
+        "start": "12-29",
+        "end": "01-03",
+        "maintenance_mode": true
+      },
+      "summer_obon": {
+        "start": "08-13",
+        "end": "08-16",
+        "capacity_multiplier": 2
+      }
+    },
+    "cultural_compliance": {
+      "error_messages": {
+        "blocked_request": "申し訳ございませんが、セキュリティ上の理由によりアクセスがブロックされました。",
+        "rate_limited": "申し訳ございませんが、一時的にアクセス制限がかかっています。しばらくお待ちください。",
+        "maintenance": "現在メンテナンス中です。ご不便をおかけして申し訳ございません。"
+      },
+      "customer_support": {
+        "phone": "+81-3-XXXX-XXXX",
+        "email": "support@salonx.jp",
+        "business_hours": "平日 9:00-18:00"
+      }
+    }
+  },
+
+  "compliance_and_audit": {
+    "data_residency": {
+      "enforce_japan_only": true,
+      "data_processing_location": "Japan",
+      "backup_location": "Japan"
+    },
+    "privacy_protection": {
+      "gdpr_compliance": true,
+      "japan_privacy_act": true,
+      "data_anonymization": true
+    },
+    "audit_logging": {
+      "retention_days": 2555,
+      "immutable_logs": true,
+      "real_time_siem": true,
+      "japanese_authority_integration": true
+    }
+  },
+
+  "performance_optimization": {
+    "caching": {
+      "static_assets": 86400,
+      "api_responses": 300,
+      "japanese_fonts": 31536000
+    },
+    "cdn_optimization": {
+      "japan_edge_locations": true,
+      "multi_byte_compression": true,
+      "image_optimization": true
+    }
+  }
+}

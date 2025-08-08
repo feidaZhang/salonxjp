@@ -1,0 +1,20 @@
+{
+  "name": "gemini-mcp-simple",
+  "version": "1.0.0",
+  "description": "Simple MCP server that wraps Gemini CLI with OAuth authentication",
+  "main": "gemini-mcp-simple.js",
+  "type": "module",
+  "bin": {
+    "gemini-mcp-simple": "./gemini-mcp-simple.js"
+  },
+  "scripts": {
+    "start": "node gemini-mcp-simple.js",
+    "test": "node gemini-mcp-simple.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0"
+  },
+  "keywords": ["mcp", "gemini", "ai", "claude"],
+  "author": "SalonXJP",
+  "license": "MIT"
+}

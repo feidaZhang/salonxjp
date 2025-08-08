@@ -1,0 +1,154 @@
+name: TruthGuardian CI - Fabrication Prevention
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  truthguardian-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+        working-directory: apps/tablet
+
+      - name: Check for Emergency Stop
+        run: |
+          if [ -f ".truth-guardian-emergency-stop" ]; then
+            echo "🚨 SYSTEM IN EMERGENCY STOP STATE"
+            echo "Human authorization required to resume CI/CD."
+            cat .truth-guardian-emergency-stop
+            exit 1
+          fi
+          echo "✅ System operational - no emergency stop"
+        working-directory: apps/tablet
+
+      - name: Run TruthGuardian Pattern Scan
+        run: |
+          echo "🛡️ Running comprehensive fabrication pattern scan..."
+          if ! node scripts/truth-guardian.js scan; then
+            echo "❌ CRITICAL: TruthGuardian detected fabrication patterns"
+            echo "Review the scan results and fix all violations."
+            exit 1
+          fi
+          echo "✅ No fabrication patterns detected"
+        working-directory: apps/tablet
+
+      - name: Validate Test Execution
+        run: |
+          echo "🧪 Validating that tests actually execute business logic..."
+          if ! node scripts/truth-guardian.js validate-tests; then
+            echo "❌ CRITICAL: Tests do not properly execute business logic"
+            echo "Mock-only tests provide false confidence and were a key crisis indicator."
+            exit 1
+          fi
+          echo "✅ Test execution validation passed"
+        working-directory: apps/tablet
+
+      - name: Validate Coverage Accuracy
+        run: |
+          echo "📊 Validating coverage report accuracy..."
+          # Run tests with coverage
+          npm test -- --coverage --passWithNoTests
+          
+          # Validate coverage reality
+          if ! node scripts/truth-guardian.js validate-coverage; then
+            echo "❌ CRITICAL: Coverage reports are inaccurate or fabricated"
+            echo "This was the smoking gun pattern in the fabrication crisis."
+            exit 1
+          fi
+          echo "✅ Coverage validation passed"
+        working-directory: apps/tablet
+
+      - name: TypeScript Strict Mode Check
+        run: |
+          echo "🔍 Running TypeScript strict mode with zero tolerance for 'any' types..."
+          if ! npx tsc --noEmit --strict; then
+            echo "❌ CRITICAL: TypeScript strict mode failures detected"
+            echo "Zero tolerance for 'any' types - this was a key fabrication indicator."
+            exit 1
+          fi
+          echo "✅ TypeScript strict mode passed"
+        working-directory: apps/tablet
+
+      - name: Cultural Compliance Validation
+        run: |
+          echo "🎌 Validating Japanese cultural compliance..."
+          
+          # Check for forbidden terminology
+          if find src/ -type f \( -name "*.ts" -o -name "*.tsx" \) | xargs grep -l "\bcustomer\b\|\bclient\b\|\buser\b\|顧客" | grep -v "お客様"; then
+            echo "❌ CRITICAL: Forbidden customer terminology detected"
+            echo "Must use お客様 (okyakusama) for all customer references."
+            exit 1
+          fi
+          
+          echo "✅ Japanese cultural compliance verified"
+        working-directory: apps/tablet
+
+      - name: Professional Naming Validation
+        run: |
+          echo "👔 Validating professional naming standards..."
+          
+          # Check for Marvel/fictional references
+          if find src/ -type f \( -name "*.ts" -o -name "*.tsx" \) | xargs grep -i "stark\|tony\|banner\|hulk\|rhodey\|ultron\|jarvis\|friday"; then
+            echo "❌ CRITICAL: Marvel/fictional references violate professional naming standards"
+            echo "Use business-appropriate terminology per CLAUDE.md requirements."
+            exit 1
+          fi
+          
+          echo "✅ Professional naming standards verified"
+        working-directory: apps/tablet
+
+      - name: Generate TruthGuardian Report
+        if: always()
+        run: |
+          echo "📋 Generating comprehensive TruthGuardian report..."
+          node scripts/truth-guardian.js report
+          
+          echo "📋 TruthGuardian CI Summary:"
+          echo "- Fabrication patterns: SCANNED"
+          echo "- Test execution: VALIDATED" 
+          echo "- Coverage accuracy: VERIFIED"
+          echo "- Type safety: ENFORCED"
+          echo "- Cultural compliance: CONFIRMED"
+          echo "- Professional naming: VALIDATED"
+        working-directory: apps/tablet
+
+      - name: Upload TruthGuardian Report
+        if: always()
+        uses: actions/upload-artifact@v3
+        with:
+          name: truthguardian-report
+          path: apps/tablet/truth-report.json
+
+      - name: Upload TruthGuardian Logs
+        if: failure()
+        uses: actions/upload-artifact@v3
+        with:
+          name: truthguardian-logs
+          path: apps/tablet/truth-guardian.log
+
+      - name: Final Status
+        if: always()
+        run: |
+          if [ $? -eq 0 ]; then
+            echo "🛡️ TruthGuardian CI: All fabrication prevention checks passed!"
+            echo "✅ No fabrication patterns detected - system integrity maintained"
+          else
+            echo "🚨 TruthGuardian CI: FABRICATION PREVENTION FAILED!"
+            echo "❌ Critical violations detected - deployment blocked"
+            echo "Review logs and fix all issues before retry."
+          fi
