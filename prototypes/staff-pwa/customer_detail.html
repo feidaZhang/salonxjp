@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-Hans" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#FA8C16" />
+  <link rel="manifest" href="manifest.json" />
+  <title>SalonXJP 员工端 · 客户卡片</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header" role="banner">
+      <div class="header-inner container">
+        <a class="brand" href="customers.html"><span class="brand-badge">S</span><strong>返回客户</strong></a>
+      </div>
+    </header>
+
+    <main id="main" class="main" role="main">
+      <section class="container" aria-labelledby="title">
+        <h1 id="title">数字客户卡片</h1>
+        <p class="helper">只读视图 · 为更专注的服务准备</p>
+
+        <article class="card" aria-label="客户基本信息">
+          <h2>基本信息</h2>
+          <div class="grid-2 mt-2">
+            <div>
+              <small class="text-muted">姓名</small>
+              <div><strong>田中 美咲</strong></div>
+            </div>
+            <div>
+              <small class="text-muted">联系方式</small>
+              <div>LINE: tanaka***</div>
+            </div>
+            <div>
+              <small class="text-muted">偏好</small>
+              <div>安静座位，茶饮温热</div>
+            </div>
+            <div>
+              <small class="text-muted">注意事项</small>
+              <div>头皮偏敏感，避免强力揉搓</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card mt-4" aria-label="服务历史">
+          <h2>服务历史</h2>
+          <ul class="list mt-2" role="list">
+            <li class="list-item">
+              <div>
+                <strong>2025-07-18 剪发 + 头皮护理</strong>
+                <div class="helper">效果满意，赞赏“细致入微”。</div>
+              </div>
+              <span class="badge success">回访良好</span>
+            </li>
+            <li class="list-item">
+              <div>
+                <strong>2025-06-02 染发</strong>
+                <div class="helper">提醒：下次可推荐护色洗发水。</div>
+              </div>
+              <span class="badge info">建议</span>
+            </li>
+          </ul>
+        </article>
+
+        <div class="card mt-4">
+          <div class="section-title">
+            <h2>快捷操作</h2>
+          </div>
+          <div class="grid-2">
+            <a class="btn btn-outline" href="#" role="button" aria-label="通过 LINE 联系">通过 LINE 联系</a>
+            <a class="btn btn-primary" href="schedule.html" role="button" aria-label="为客户安排预约">安排预约</a>
+          </div>
+          <p class="helper mt-2">沟通守礼：发送信息前先问候与自我介绍，保持礼貌与节奏。</p>
+        </div>
+      </section>
+    </main>
+
+    <nav class="tabbar" aria-label="底部导航">
+      <ul class="container">
+        <li><a href="index.html">仪表板</a></li>
+        <li><a href="commission.html">佣金</a></li>
+        <li><a class="active" href="customers.html" aria-current="page">客户</a></li>
+        <li><a href="schedule.html">日程</a></li>
+        <li><a href="profile.html">我的</a></li>
+      </ul>
+    </nav>
+  </div>
+</body>
+</html>
+

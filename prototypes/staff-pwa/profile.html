@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#FA8C16" />
+    <link rel="manifest" href="manifest.json" />
+    <title>SalonXJP 员工端 · 我的</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header" role="banner">
+        <div class="header-inner container">
+          <a class="brand" href="index.html"
+            ><span class="brand-badge">S</span><strong>SalonXJP</strong></a
+          >
+        </div>
+      </header>
+
+      <main id="main" class="main" role="main">
+        <section class="container" aria-labelledby="title">
+          <h1 id="title">我的</h1>
+          <div class="card mt-3">
+            <div class="grid-2">
+              <div>
+                <small class="text-muted">姓名</small>
+                <div><strong>张 玲</strong></div>
+              </div>
+              <div>
+                <small class="text-muted">角色</small>
+                <div>发型师（普通）</div>
+              </div>
+              <div>
+                <small class="text-muted">门店</small>
+                <div>表参道店</div>
+              </div>
+              <div>
+                <small class="text-muted">通知设置</small>
+                <div>佣金发放、预约提醒</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card mt-4">
+            <div class="section-title">
+              <h2>系统通知</h2>
+            </div>
+            <ul class="list" role="list">
+              <li class="list-item">
+                <div>
+                  <strong>佣金已发放</strong>
+                  <div class="helper">2025-07-31 · 请在财务处查看明细</div>
+                </div>
+                <span class="badge success">已完成</span>
+              </li>
+              <li class="list-item">
+                <div>
+                  <strong>系统更新通知</strong>
+                  <div class="helper">2025-07-20 · 优化了预约显示体验</div>
+                </div>
+                <span class="badge info">信息</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card mt-4">
+            <div class="section-title">
+              <h2>应用设置</h2>
+            </div>
+            <div class="grid-2">
+              <button
+                class="btn btn-outline"
+                type="button"
+                aria-label="切换主题"
+              >
+                切换主题（原型）
+              </button>
+              <button
+                class="btn btn-outline"
+                type="button"
+                aria-label="语言设置"
+              >
+                语言设置（敬请期待）
+              </button>
+            </div>
+            <p class="helper mt-2">
+              待客之道原则：设置以“不打扰”为先，保持默认即合理。
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <nav class="tabbar" aria-label="底部导航">
+        <ul class="container">
+          <li><a href="index.html">仪表板</a></li>
+          <li><a href="commission.html">佣金</a></li>
+          <li><a href="customers.html">客户</a></li>
+          <li><a href="schedule.html">日程</a></li>
+          <li>
+            <a class="active" href="profile.html" aria-current="page">我的</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </body>
+</html>

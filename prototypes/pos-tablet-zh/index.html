@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#FA8C16" />
+  <title>SalonX POS 平板原型 - 首页</title>
+  <link rel="stylesheet" href="css/theme.css" />
+</head>
+<body>
+  <!-- 线框/流程（注释）：
+    [头部：SalonX | 用户 | 折叠]
+    [侧边栏：仪表板、日历、客户、收银、员工、库存、设置、硬件]
+    [内容：欢迎 + 模块入口 + 流程说明]
+    流程： 首页 -> 模块页 -> 子操作（卡片/按钮）
+  -->
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">💈 <span>SalonX POS</span></div>
+      <nav class="nav">
+        <a href="index.html"><span class="icon">🏠</span><span class="label">仪表板</span></a>
+        <a href="pages/calendar.html"><span class="icon">📅</span><span class="label">日历</span></a>
+        <a href="pages/crm.html"><span class="icon">👤</span><span class="label">客户</span></a>
+        <a href="pages/pos.html"><span class="icon">🧾</span><span class="label">收银</span></a>
+        <a href="pages/staff.html"><span class="icon">🧑‍🔧</span><span class="label">员工</span></a>
+        <a href="pages/inventory.html"><span class="icon">📦</span><span class="label">库存</span></a>
+        <a href="pages/settings.html"><span class="icon">⚙️</span><span class="label">设置</span></a>
+        <a href="pages/hardware.html"><span class="icon">🖨️</span><span class="label">硬件</span></a>
+      </nav>
+    </aside>
+
+    <header class="header">
+      <div class="title">SalonX POS 原型</div>
+      <div class="actions">
+        <button class="btn secondary" data-toggle="sidebar">侧边栏</button>
+        <button class="btn primary">退出登录</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="container">
+        <div class="breadcrumbs">首页</div>
+        <h1 class="mb-2">导航中心</h1>
+        <p class="text-muted mb-3">和风现代 2.0 主题、平板优化、触控优先</p>
+
+        <div class="grid cards mb-4">
+          <a class="card" href="pages/dashboard.html"><h3>仪表板</h3><p>今日销售、预约、新客户、平均客单价等</p></a>
+          <a class="card" href="pages/calendar.html"><h3>日历</h3><p>预约列表（日/周/月），拖拽与状态</p></a>
+          <a class="card" href="pages/crm.html"><h3>客户</h3><p>搜索、详情、历史、标签、积分</p></a>
+          <a class="card" href="pages/pos.html"><h3>收银</h3><p>服务添加、支付（现金/卡）、折扣/税、票据</p></a>
+          <a class="card" href="pages/staff.html"><h3>员工</h3><p>KPI、排班、休假申请</p></a>
+          <a class="card" href="pages/inventory.html"><h3>库存</h3><p>实时库存、条码、低库存提醒</p></a>
+          <a class="card" href="pages/settings.html"><h3>设置</h3><p>店铺/税率/支付/通知/权限</p></a>
+          <a class="card" href="pages/hardware.html"><h3>硬件</h3><p>小票打印机、钱箱、扫码器</p></a>
+        </div>
+
+        <section class="card mb-4">
+          <h2 class="mb-2">设计要点</h2>
+          <ul>
+            <li>主色：#FA8C16，悬停：#FFA940，激活：#D46B08</li>
+            <li>文字：Noto Sans SC/JP，正文16px，标签12px，标题24px</li>
+            <li>间距：4/8/16/24/32/48，圆角8px，阴影微妙</li>
+            <li>触控：最小44px / 推荐56px</li>
+            <li>断点：768px、1024px</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2 class="mb-2">页面层级与流程</h2>
+          <pre class="mb-2" style="white-space: pre-wrap;">
+- 首页（index）
+  - 仪表板
+  - 日历
+  - 客户
+  - 收银
+  - 员工
+  - 库存
+  - 设置
+  - 硬件
+          </pre>
+          <p class="text-muted">所有页面提供面包屑与统一侧边导航，复用一致的 UI 模式。</p>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>客户 | SalonX POS</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+  </head>
+  <body>
+    <!-- 线框：
+    [头部]
+    [侧边栏] [内容：搜索 + 表格 + 动作]
+  -->
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">💈 <span>SalonX POS</span></div>
+        <nav class="nav">
+          <a href="../index.html"
+            ><span class="icon">🏠</span><span class="label">仪表板</span></a
+          >
+          <a href="calendar.html"
+            ><span class="icon">📅</span><span class="label">日历</span></a
+          >
+          <a href="crm.html"
+            ><span class="icon">👤</span><span class="label">客户</span></a
+          >
+          <a href="pos.html"
+            ><span class="icon">🧾</span><span class="label">收银</span></a
+          >
+          <a href="staff.html"
+            ><span class="icon">🧑‍🔧</span><span class="label">员工</span></a
+          >
+          <a href="inventory.html"
+            ><span class="icon">📦</span><span class="label">库存</span></a
+          >
+          <a href="settings.html"
+            ><span class="icon">⚙️</span><span class="label">设置</span></a
+          >
+          <a href="hardware.html"
+            ><span class="icon">🖨️</span><span class="label">硬件</span></a
+          >
+        </nav>
+      </aside>
+
+      <header class="header">
+        <div class="title">客户</div>
+        <div class="actions">
+          <button class="btn secondary" data-toggle="sidebar">侧边栏</button>
+          <a href="#" class="btn primary">新增客户</a>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="container">
+          <div class="breadcrumbs">
+            <a href="../index.html">首页</a> <span class="sep">/</span> 客户
+          </div>
+
+          <div class="card mb-3">
+            <div class="flex items-center gap-2">
+              <label class="input" style="flex: 1">
+                <span class="text-muted" style="margin-right: 8px">🔎</span>
+                <input placeholder="按姓名 / 电话 / 标签搜索" />
+              </label>
+              <button class="btn secondary">筛选</button>
+              <button class="btn secondary">导出</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="callout mb-2">
+              <div class="title">おもてなし · 关怀要点</div>
+              <div class="desc">
+                客户档案建议补充：敬称（先生/女士/様）、偏好称呼、饮品偏好、过敏/敏感记录、最近三次关怀记录。
+              </div>
+            </div>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>客户名</th>
+                  <th>联系方式</th>
+                  <th>来店次数</th>
+                  <th>最近来店</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>张三（様）</td>
+                  <td>138-0000-0000</td>
+                  <td>12</td>
+                  <td>2025-08-01</td>
+                  <td><button class="btn secondary">详情</button></td>
+                </tr>
+                <tr>
+                  <td>李四（女士）</td>
+                  <td>139-1111-1111</td>
+                  <td>5</td>
+                  <td>2025-08-05</td>
+                  <td><button class="btn secondary">详情</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="../js/main.js"></script>
+  </body>
+</html>

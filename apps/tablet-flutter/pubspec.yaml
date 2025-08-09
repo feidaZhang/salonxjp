@@ -39,10 +39,10 @@ dependencies:
 
   # Utilities
   collection: ^1.18.0
-  intl: ^0.18.0
+  intl: ^0.20.2
 
   # Hardware
-  star_micronics: ^2.0.0  # Receipt printer
+  # starxpand: ^0.0.2  # Star Micronics receipt printer (official SDK) - commented due to resolution issues
   camera: ^0.10.5         # Barcode scanner
   local_auth: ^2.1.0      # Biometric authentication
 
@@ -51,21 +51,19 @@ dependencies:
   cached_network_image: ^3.3.0
   shimmer: ^3.0.0
   lottie: ^2.7.0
-  fluent_ui: ^4.12.0  # Fluent Design System
+  # fluent_ui: ^4.12.0  # Fluent Design System - temporarily disabled
 
   # Monitoring
   sentry_flutter: ^7.14.0
   firebase_analytics: ^10.7.0
 
   # Additional utilities for Japanese support
-  flutter_localizations:
-    sdk: flutter
 
-  # Calendar & Scheduling (Phase 4)
-  syncfusion_flutter_calendar: ^24.2.9  # Professional calendar widget
-  table_calendar: ^3.0.9  # Alternative calendar for month view
-  flutter_local_notifications: ^16.3.0  # Appointment reminders
-  connectivity_plus: ^5.0.2  # Network monitoring for sync
+  # Calendar & Scheduling (Phase 4) - temporarily disabled for dependency resolution
+  # syncfusion_flutter_calendar: ^24.2.9  # Professional calendar widget
+  # table_calendar: ^3.0.9  # Alternative calendar for month view
+  # flutter_local_notifications: ^16.3.0  # Appointment reminders
+  # connectivity_plus: ^5.0.2  # Network monitoring for sync
 
 dev_dependencies:
   flutter_test:

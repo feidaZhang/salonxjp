@@ -291,13 +291,13 @@ class JapaneseComplianceValidator {
   static void _validateHardcodedEnglishText(String filePath, int lineNumber, String line) {
     // Common English UI terms that should be localized
     final hardcodedEnglishPatterns = [
-      RegExp(r'["\']Loading["\']'),
-      RegExp(r'["\']Error["\']'),
-      RegExp(r'["\']Save["\']'),
-      RegExp(r'["\']Cancel["\']'),
-      RegExp(r'["\']OK["\']'),
-      RegExp(r'["\']Yes["\']'),
-      RegExp(r'["\']No["\']'),
+      RegExp(r'["'']Loading["'']'),
+      RegExp(r'["'']Error["'']'),
+      RegExp(r'["'']Save["'']'),
+      RegExp(r'["'']Cancel["'']'),
+      RegExp(r'["'']OK["'']'),
+      RegExp(r'["'']Yes["'']'),
+      RegExp(r'["'']No["'']'),
     ];
 
     for (final pattern in hardcodedEnglishPatterns) {

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>员工 | SalonX POS</title>
+  <link rel="stylesheet" href="../css/theme.css" />
+</head>
+<body>
+  <!-- 线框：
+    [头部]
+    [侧边栏] [内容：KPI + 排班占位]
+  -->
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">💈 <span>SalonX POS</span></div>
+      <nav class="nav">
+        <a href="../index.html"><span class="icon">🏠</span><span class="label">仪表板</span></a>
+        <a href="calendar.html"><span class="icon">📅</span><span class="label">日历</span></a>
+        <a href="crm.html"><span class="icon">👤</span><span class="label">客户</span></a>
+        <a href="pos.html"><span class="icon">🧾</span><span class="label">收银</span></a>
+        <a href="staff.html"><span class="icon">🧑‍🔧</span><span class="label">员工</span></a>
+        <a href="inventory.html"><span class="icon">📦</span><span class="label">库存</span></a>
+        <a href="settings.html"><span class="icon">⚙️</span><span class="label">设置</span></a>
+        <a href="hardware.html"><span class="icon">🖨️</span><span class="label">硬件</span></a>
+      </nav>
+    </aside>
+
+    <header class="header">
+      <div class="title">员工</div>
+      <div class="actions">
+        <button class="btn secondary" data-toggle="sidebar">侧边栏</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="container">
+        <div class="breadcrumbs"><a href="../index.html">首页</a> <span class="sep">/</span> 员工</div>
+
+        <section class="grid cards mb-4">
+          <div class="card"><strong>被指名次数</strong><div style="font-size:28px;font-weight:700;">12</div></div>
+          <div class="card"><strong>平均评分</strong><div style="font-size:28px;font-weight:700;">4.6</div></div>
+          <div class="card"><strong>今日服务</strong><div style="font-size:28px;font-weight:700;">7</div></div>
+        </section>
+
+        <section class="card">
+          <h3 class="mb-2">排班</h3>
+          <div class="text-muted">排班/休假申请占位</div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="../js/main.js"></script>
+</body>
+</html>

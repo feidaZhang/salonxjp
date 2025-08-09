@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Noto_Sans_JP, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { Providers } from "@/components/providers";
 
 // Japanese-optimized fonts
 const notoSansJP = Noto_Sans_JP({
@@ -59,11 +60,13 @@ export default function RootLayout({
         className={`${notoSansJP.variable} ${jetBrainsMono.variable} font-sans antialiased min-h-screen bg-background text-foreground`}
         suppressHydrationWarning
       >
-        <div id="root">
-          {children}
-        </div>
-        <div id="modal-root" />
-        <div id="toast-root" />
+        <Providers>
+          <div id="root">
+            {children}
+          </div>
+          <div id="modal-root" />
+          <div id="toast-root" />
+        </Providers>
       </body>
     </html>
   );

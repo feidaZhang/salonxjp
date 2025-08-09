@@ -11,42 +11,75 @@
  */
 
 'use client'
-import React, { useState, _useEffect } from 'react'
-import { useRouter, _useSearchParams } from 'next/navigation'
+import React, { useState, useEffect } from 'react'
+import { useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
-import { Card, _CardContent, _CardDescription, _CardHeader, _CardTitle } from '@/components/ui/card'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { useAuth } from '@/lib/supabase/auth'
 import { JAPANESE_TERMS } from '@salonx/japanese-compliance'
 import { cn } from '@/lib/utils'
-import { AlertCircle, _Eye, _EyeOff, _Loader2 } from 'lucide-react'
+import { AlertCircle, Eye, EyeOff, Loader2 } from 'lucide-react'
+
 interface LoginFormData {
-  email:  string
-  password, _isLoading:  _isLoading, _isAuthenticated:  _isAuthenticated} = useAuth()
+  email: string
+  password: string
+}
+
+interface LoginFormErrors {
+  email?: string
+  password?: string
+  general?: string
+}
+
+export default function LoginPage() {
+  const router = useRouter()
+  const searchParams = useSearchParams()
+  const { signIn, isLoading, isAuthenticated } = useAuth()
   
   const [formData, setFormData] = useState<LoginFormData>({
-    email:  '', _password:  ''
+    email: '',
+    password: ''
   })
   
-  const [errors, setErrors] =  useState<LoginFormErrors>({})
-  const [showPassword, setShowPassword] =  useState(false)
-  const [isSubmitting, setIsSubmitting] =  useState(false)
+  const [errors, setErrors] = useState<LoginFormErrors>({})
+  const [showPassword, setShowPassword] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
   // Redirect if already authenticated
   useEffect(() => {
     if (isAuthenticated && !isLoading) {
-      const redirectTo =  searchParams.get('redirect') || '/dashboard'
+      const redirectTo = searchParams.get('redirect') || '/dashboard'
       router.push(redirectTo)
     }
-  }, _[isAuthenticated, _isLoading, _router, _searchParams])
+  }, [isAuthenticated, isLoading, router, searchParams])
 
   // Show reason for redirect if provided
   const redirectReason = searchParams.get('reason')
   const showAuthRequired = redirectReason === 'auth_required'
-  const validateForm = ():  boolean => {
-    const newErrors) => {
+  
+  const validateForm = (): boolean => {
+    const newErrors: LoginFormErrors = {}
+    
+    if (!formData.email) {
+      newErrors.email = 'メールアドレスを入力してください'
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      newErrors.email = '有効なメールアドレスを入力してください'
+    }
+    
+    if (!formData.password) {
+      newErrors.password = 'パスワードを入力してください'
+    } else if (formData.password.length < 6) {
+      newErrors.password = 'パスワードは6文字以上で入力してください'
+    }
+    
+    setErrors(newErrors)
+    return Object.keys(newErrors).length === 0
+  }
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     
     if (!validateForm()) {
@@ -57,34 +90,36 @@ interface LoginFormData {
     setErrors({})
 
     try {
-      const { error: error } = await signIn(formData.email, _formData.password)
+      const { error } = await signIn(formData.email, formData.password)
       
       if (error) {
-        setErrors({ general:  error.message })
+        setErrors({ general: error.message })
       } else {
         // Success - redirect will be handled by useEffect
         const redirectTo = searchParams.get('redirect') || '/dashboard'
         router.push(redirectTo)
       }
     } catch (error) {
-      logger.error('[LoginPage] Unexpected error, _error)
+      console.error('[LoginPage] Unexpected error:', error)
       setErrors({ 
-        general:  JAPANESE_TERMS.ui.error 
+        general: JAPANESE_TERMS.ui.error 
       })
     } finally {
       setIsSubmitting(false)
     }
   }
 
-  const handleInputChange = (field) => (e:  React.ChangeEvent<HTMLInputElement>) => {
+  const handleInputChange = (field: keyof LoginFormData) => (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData(prev => ({
-      ...prev, _[field]:  e.target.value
+      ...prev,
+      [field]: e.target.value
     }))
     
     // Clear field-specific errors when user starts typing
     if (errors[field]) {
       setErrors(prev => ({
-        ...prev, _[field]:  undefined
+        ...prev,
+        [field]: undefined
       }))
     }
   }
@@ -92,37 +127,95 @@ interface LoginFormData {
   // Show loading state during initial auth check
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100 dark, _errors.password && "border-red-500 focus-visible: ring-red-500"
-                    )}
-                    placeholder="6文字以上で入力"
-                    disabled={isSubmitting}
-                    autoComplete="current-password"
-                  />
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon"
-                    className="absolute right-0 top-0 h-full px-3"
-                    onClick={() => setShowPassword(!showPassword)}
-                    disabled={isSubmitting}
-                  >
-                    {showPassword ? (
-                      <EyeOff className="h-4 w-4" />
-                    ) : (
-                      <Eye className="h-4 w-4" />
-                    )}
-                  </Button>
-                </div>
-                {errors.password && (
-                  <p className="text-sm text-red-600 dark:text-red-400">
-                    {errors.password}
-                  </p>
-                )}
-              </div>
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+      </div>
+    )
+  }
 
-              {/* Submit Button */}
-              <Button 
-                type="submit" 
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800 p-4">
+      <Card className="w-full max-w-md">
+        <CardHeader className="space-y-1">
+          <CardTitle className="text-2xl font-bold text-center">
+            SalonX Admin
+          </CardTitle>
+          <CardDescription className="text-center">
+            {showAuthRequired ? (
+              <span className="text-orange-600">
+                ログインが必要です
+              </span>
+            ) : (
+              'アカウントにログインしてください'
+            )}
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form onSubmit={handleSubmit} className="space-y-4">
+            {errors.general && (
+              <div className="flex items-center gap-2 p-3 text-sm text-red-600 bg-red-50 rounded-md">
+                <AlertCircle className="h-4 w-4" />
+                {errors.general}
+              </div>
+            )}
+            
+            <div className="space-y-2">
+              <Label htmlFor="email">メールアドレス</Label>
+              <Input
+                id="email"
+                type="email"
+                value={formData.email}
+                onChange={handleInputChange('email')}
+                className={cn(
+                  errors.email && "border-red-500 focus-visible:ring-red-500"
+                )}
+                placeholder="email@example.com"
+                disabled={isSubmitting}
+                autoComplete="email"
+                autoFocus
+              />
+              {errors.email && (
+                <p className="text-sm text-red-600">{errors.email}</p>
+              )}
+            </div>
+            
+            <div className="space-y-2">
+              <Label htmlFor="password">パスワード</Label>
+              <div className="relative">
+                <Input
+                  id="password"
+                  type={showPassword ? "text" : "password"}
+                  value={formData.password}
+                  onChange={handleInputChange('password')}
+                  className={cn(
+                    errors.password && "border-red-500 focus-visible:ring-red-500",
+                    "pr-10"
+                  )}
+                  placeholder="6文字以上で入力"
+                  disabled={isSubmitting}
+                  autoComplete="current-password"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-700"
+                  tabIndex={-1}
+                >
+                  {showPassword ? (
+                    <EyeOff className="h-4 w-4" />
+                  ) : (
+                    <Eye className="h-4 w-4" />
+                  )}
+                </button>
+              </div>
+              {errors.password && (
+                <p className="text-sm text-red-600">{errors.password}</p>
+              )}
+            </div>
+            
+            <div className="space-y-4">
+              <Button
+                type="submit"
                 className="w-full"
                 disabled={isSubmitting}
               >
@@ -132,40 +225,38 @@ interface LoginFormData {
                     ログイン中...
                   </>
                 ) : (
-                  "ログイン"
+                  'ログイン'
                 )}
               </Button>
-
-              {/* Forgot Password Link */}
+              
               <div className="text-center">
-                <Link 
+                <Link
                   href="/forgot-password"
-                  className="text-sm text-blue-600 hover:text-blue-500 dark:text-blue-400 dark:hover:text-blue-300"
+                  className="text-sm text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
                 >
-                  パスワードを忘れた方はこちら
+                  パスワードをお忘れですか？
                 </Link>
               </div>
-
-              {/* Development Auth Bypass Notice */}
-              {process.env.NODE_ENV === 'development' && 
-               process.env.NEXT_PUBLIC_AUTH_BYPASS === 'true' && (
-                <div className="mt-4 p-3 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-md">
+              
+              {/* Development mode indicator */}
+              {process.env.NODE_ENV === 'development' && process.env.NEXT_PUBLIC_AUTH_BYPASS === 'true' && (
+                <div className="p-3 bg-blue-50 dark:bg-blue-900/20 rounded-md">
                   <p className="text-xs text-blue-800 dark:text-blue-200">
                     開発モード: 認証バイパスが有効です
                   </p>
                 </div>
               )}
-            </form>
-          </CardContent>
-        </Card>
+            </div>
+          </form>
+        </CardContent>
+      </Card>
 
-        {/* Footer */}
-        <div className="text-center mt-6 text-sm text-slate-600 dark:text-slate-400">
-          <p>SalonX v1.0.0 - Japanese Salon Management System</p>
-          <p className="mt-1">
-            Performance Target: Page Load &lt; 2s
-          </p>
-        </div>
+      {/* Footer */}
+      <div className="text-center mt-6 text-sm text-slate-600 dark:text-slate-400">
+        <p>SalonX v1.0.0 - Japanese Salon Management System</p>
+        <p className="mt-1">
+          Performance Target: Page Load &lt; 2s
+        </p>
       </div>
     </div>
   )

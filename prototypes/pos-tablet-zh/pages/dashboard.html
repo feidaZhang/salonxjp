@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>仪表板 | SalonX POS</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+  </head>
+  <body>
+    <!-- 线框：
+    [头部]
+    [侧边栏] [内容：KPI 卡片 2-4 列]
+  -->
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">💈 <span>SalonX POS</span></div>
+        <nav class="nav">
+          <a href="../index.html"
+            ><span class="icon">🏠</span><span class="label">仪表板</span></a
+          >
+          <a href="calendar.html"
+            ><span class="icon">📅</span><span class="label">日历</span></a
+          >
+          <a href="crm.html"
+            ><span class="icon">👤</span><span class="label">客户</span></a
+          >
+          <a href="pos.html"
+            ><span class="icon">🧾</span><span class="label">收银</span></a
+          >
+          <a href="staff.html"
+            ><span class="icon">🧑‍🔧</span><span class="label">员工</span></a
+          >
+          <a href="inventory.html"
+            ><span class="icon">📦</span><span class="label">库存</span></a
+          >
+          <a href="settings.html"
+            ><span class="icon">⚙️</span><span class="label">设置</span></a
+          >
+          <a href="hardware.html"
+            ><span class="icon">🖨️</span><span class="label">硬件</span></a
+          >
+        </nav>
+      </aside>
+
+      <header class="header">
+        <div class="title">仪表板</div>
+        <div class="actions">
+          <button class="btn secondary" data-toggle="sidebar">侧边栏</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="container">
+          <div class="breadcrumbs">
+            <a href="../index.html">首页</a> <span class="sep">/</span> 仪表板
+          </div>
+
+          <section class="grid cards mb-4">
+            <div class="card">
+              <div class="flex justify-between items-center mb-2">
+                <strong>今日销售</strong
+                ><span class="chip info">较昨日 +5%</span>
+              </div>
+              <div style="font-size: 28px; font-weight: 700">¥123,456</div>
+              <button class="btn secondary mt-2">查看详情</button>
+            </div>
+            <div class="card">
+              <div class="flex justify-between items-center mb-2">
+                <strong>今日预约</strong><span class="chip">进行中 3</span>
+              </div>
+              <div style="font-size: 28px; font-weight: 700">18 笔</div>
+              <button class="btn secondary mt-2">前往日历</button>
+            </div>
+            <div class="card">
+              <div class="flex justify-between items-center mb-2">
+                <strong>新客户</strong
+                ><span class="chip success">转化率 22%</span>
+              </div>
+              <div style="font-size: 28px; font-weight: 700">7 人</div>
+              <button class="btn secondary mt-2">客户列表</button>
+            </div>
+            <div class="card">
+              <div class="flex justify-between items-center mb-2">
+                <strong>平均客单价</strong><span class="chip">7日均值</span>
+              </div>
+              <div style="font-size: 28px; font-weight: 700">¥6,850</div>
+              <button class="btn secondary mt-2">销售分析</button>
+            </div>
+          </section>
+
+          <section class="grid" style="grid-template-columns: 2fr 1fr">
+            <div class="card">
+              <h3 class="mb-2">销售趋势</h3>
+              <div class="text-muted">简易图表占位</div>
+            </div>
+            <div class="card">
+              <h3 class="mb-2">おもてなし · 今日关怀</h3>
+              <ul>
+                <li>今日首次来店：<span class="badge orange">3 位</span></li>
+                <li>指名预约：<span class="badge">5 位</span></li>
+                <li>需要敏感头皮护理：<span class="badge">2 位</span></li>
+              </ul>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script src="../js/main.js"></script>
+  </body>
+</html>

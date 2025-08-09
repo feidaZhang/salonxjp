@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>收银 | SalonX POS</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+  </head>
+  <body>
+    <!-- 线框：
+    [头部]
+    [侧边栏] [内容：左侧服务/目录 + 右侧订单摘要与支付]
+  -->
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">💈 <span>SalonX POS</span></div>
+        <nav class="nav">
+          <a href="../index.html"
+            ><span class="icon">🏠</span><span class="label">仪表板</span></a
+          >
+          <a href="calendar.html"
+            ><span class="icon">📅</span><span class="label">日历</span></a
+          >
+          <a href="crm.html"
+            ><span class="icon">👤</span><span class="label">客户</span></a
+          >
+          <a href="pos.html"
+            ><span class="icon">🧾</span><span class="label">收银</span></a
+          >
+          <a href="staff.html"
+            ><span class="icon">🧑‍🔧</span><span class="label">员工</span></a
+          >
+          <a href="inventory.html"
+            ><span class="icon">📦</span><span class="label">库存</span></a
+          >
+          <a href="settings.html"
+            ><span class="icon">⚙️</span><span class="label">设置</span></a
+          >
+          <a href="hardware.html"
+            ><span class="icon">🖨️</span><span class="label">硬件</span></a
+          >
+        </nav>
+      </aside>
+
+      <header class="header">
+        <div class="title">收银</div>
+        <div class="actions">
+          <button class="btn secondary" data-toggle="sidebar">侧边栏</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="container">
+          <div class="breadcrumbs">
+            <a href="../index.html">首页</a> <span class="sep">/</span> 收银
+          </div>
+
+          <div
+            class="grid"
+            style="grid-template-columns: 2fr 1fr; gap: var(--space-3)"
+          >
+            <div class="card">
+              <h3 class="mb-2">添加服务</h3>
+              <div class="callout mb-2">
+                <div class="title">おもてなし · 服务前咨询</div>
+                <div class="desc">
+                  为您定制最合适的护理，请告知发质（干/油/敏感）、目标（修护/蓬松/顺滑）与预算。
+                </div>
+              </div>
+              <div class="quick-actions mb-3">
+                <button class="btn secondary">剪发 ¥3,000</button>
+                <button class="btn secondary">染发 ¥5,000</button>
+                <button class="btn secondary">烫发 ¥6,000</button>
+                <button class="btn secondary">敏感头皮护理 ¥2,500</button>
+                <button class="btn secondary">颈肩放松 ¥1,000</button>
+                <button class="btn secondary">茶水服务 ¥0</button>
+              </div>
+              <div class="card">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>项目</th>
+                      <th>数量</th>
+                      <th>单价</th>
+                      <th class="text-right">小计</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>剪发</td>
+                      <td>1</td>
+                      <td>¥3,000</td>
+                      <td class="text-right">¥3,000</td>
+                    </tr>
+                    <tr>
+                      <td>染发</td>
+                      <td>1</td>
+                      <td>¥5,000</td>
+                      <td class="text-right">¥5,000</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 class="mb-2">支付</h3>
+              <div class="flex items-center justify-between mb-2">
+                <span>小计</span><strong>¥8,000</strong>
+              </div>
+              <div class="flex items-center justify-between mb-2">
+                <span>折扣</span><strong>- ¥500</strong>
+              </div>
+              <div class="flex items-center justify-between mb-2">
+                <span>税费</span><strong>¥750</strong>
+              </div>
+              <div class="flex items-center justify-between mb-3">
+                <span>合计</span><strong style="font-size: 24px">¥8,250</strong>
+              </div>
+              <div
+                class="grid"
+                style="grid-template-columns: 1fr 1fr; gap: var(--space-2)"
+              >
+                <button class="btn primary">现金</button>
+                <button class="btn secondary">银行卡</button>
+                <button class="btn secondary">优惠券</button>
+                <button class="btn danger">取消</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="../js/main.js"></script>
+  </body>
+</html>

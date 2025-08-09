@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-Hans" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#FA8C16" />
+  <link rel="manifest" href="manifest.json" />
+  <title>SalonXJP 员工端 · 日程</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header" role="banner">
+      <div class="header-inner container">
+        <a class="brand" href="index.html"><span class="brand-badge">S</span><strong>SalonXJP</strong></a>
+        <div class="header-actions">
+          <a class="btn btn-outline" href="#">今日</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="main" role="main">
+      <section class="container" aria-labelledby="title">
+        <h1 id="title">我的日程</h1>
+        <p class="helper">清晰、准时、守约。— 为顾客预留充足时间。</p>
+
+        <div class="card mt-3" aria-label="日程视图">
+          <div class="section-title">
+            <h2>今日预约</h2>
+            <span class="badge">2025-08-09</span>
+          </div>
+          <ul class="list" role="list">
+            <li class="list-item">
+              <div>
+                <strong>09:30 — 10:30</strong>
+                <div class="helper">剪发 · 客户：李伟</div>
+              </div>
+              <a class="btn btn-outline" href="customer_detail.html">查看</a>
+            </li>
+            <li class="list-item">
+              <div>
+                <strong>11:00 — 12:30</strong>
+                <div class="helper">染发 · 客户：王婷</div>
+              </div>
+              <a class="btn btn-outline" href="customer_detail.html">查看</a>
+            </li>
+            <li class="list-item">
+              <div>
+                <strong>14:30 — 15:30</strong>
+                <div class="helper">复诊剪发 · 客户：田中美咲</div>
+              </div>
+              <a class="btn btn-outline" href="customer_detail.html">查看</a>
+            </li>
+          </ul>
+        </div>
+
+      </section>
+    </main>
+
+    <nav class="tabbar" aria-label="底部导航">
+      <ul class="container">
+        <li><a href="index.html">仪表板</a></li>
+        <li><a href="commission.html">佣金</a></li>
+        <li><a href="customers.html">客户</a></li>
+        <li><a class="active" href="schedule.html" aria-current="page">日程</a></li>
+        <li><a href="profile.html">我的</a></li>
+      </ul>
+    </nav>
+  </div>
+</body>
+</html>
+

@@ -139,16 +139,92 @@
   "taxIncluded": "Tax Included",
   "taxExcluded": "Tax Excluded",
   "consumptionTax": "Consumption Tax ({rate}%)",
+  "@consumptionTax": {
+    "description": "Consumption tax with rate",
+    "placeholders": {
+      "rate": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
   "visitCount": "Visit #{count}",
+  "@visitCount": {
+    "description": "Visit count",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "totalSpent": "Total Spent: ¥{amount}",
+  "@totalSpent": {
+    "description": "Total amount spent",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "lastVisit": "Last Visit: {date}",
+  "@lastVisit": {
+    "description": "Last visit date",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "appointmentTime": "{date} {time}",
+  "@appointmentTime": {
+    "description": "Appointment date and time",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "serviceDuration": "Duration: {duration} min",
+  "@serviceDuration": {
+    "description": "Service duration in minutes",
+    "placeholders": {
+      "duration": {
+        "type": "int"
+      }
+    }
+  },
   "servicePrice": "Price: ¥{price}",
+  "@servicePrice": {
+    "description": "Service price",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
   "itemsInStock": "In Stock: {count}",
+  "@itemsInStock": {
+    "description": "Items in stock",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "lowStock": "Low Stock",
   "outOfStock": "Out of Stock",
   "searchResults": "Search Results: {count}",
+  "@searchResults": {
+    "description": "Search results count",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "noResults": "No results found",
   "dataLoaded": "Data loaded",
   "dataSaved": "Data saved",

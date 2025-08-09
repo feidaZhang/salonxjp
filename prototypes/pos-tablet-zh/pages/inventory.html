@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>库存 | SalonX POS</title>
+  <link rel="stylesheet" href="../css/theme.css" />
+</head>
+<body>
+  <!-- 线框：
+    [头部]
+    [侧边栏] [内容：库存表格 + 操作]
+  -->
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">💈 <span>SalonX POS</span></div>
+      <nav class="nav">
+        <a href="../index.html"><span class="icon">🏠</span><span class="label">仪表板</span></a>
+        <a href="calendar.html"><span class="icon">📅</span><span class="label">日历</span></a>
+        <a href="crm.html"><span class="icon">👤</span><span class="label">客户</span></a>
+        <a href="pos.html"><span class="icon">🧾</span><span class="label">收银</span></a>
+        <a href="staff.html"><span class="icon">🧑‍🔧</span><span class="label">员工</span></a>
+        <a href="inventory.html"><span class="icon">📦</span><span class="label">库存</span></a>
+        <a href="settings.html"><span class="icon">⚙️</span><span class="label">设置</span></a>
+        <a href="hardware.html"><span class="icon">🖨️</span><span class="label">硬件</span></a>
+      </nav>
+    </aside>
+
+    <header class="header">
+      <div class="title">库存</div>
+      <div class="actions">
+        <button class="btn secondary" data-toggle="sidebar">侧边栏</button>
+        <button class="btn primary">入库</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="container">
+        <div class="breadcrumbs"><a href="../index.html">首页</a> <span class="sep">/</span> 库存</div>
+
+        <div class="card mb-3">
+          <div class="flex items-center gap-2">
+            <label class="input" style="flex:1;">
+              <span class="text-muted" style="margin-right:8px;">🔎</span>
+              <input placeholder="按商品名 / 条码搜索" />
+            </label>
+            <button class="btn secondary">分类</button>
+            <button class="btn secondary">低库存</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <table class="table">
+            <thead>
+              <tr><th>商品</th><th>SKU</th><th>库存</th><th>最后更新</th><th>操作</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>洗发水 A</td><td>SKU-001</td><td><span class="chip">45</span></td><td>2025-08-05</td><td><button class="btn secondary">调整</button></td></tr>
+              <tr><td>染发剂 B</td><td>SKU-045</td><td><span class="chip warning">偏低</span></td><td>2025-08-05</td><td><button class="btn secondary">补货</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="../js/main.js"></script>
+</body>
+</html>

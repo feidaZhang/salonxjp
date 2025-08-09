@@ -1,0 +1,484 @@
+/* SalonX POS 平板中文原型主题（和モダン 2.0） */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap");
+:root {
+  --color-primary: #fa8c16;
+  --color-primary-hover: #ffa940;
+  --color-primary-active: #d46b08;
+  --color-bg: #ffffff;
+  --color-surface: #fafafa;
+  --color-border: #e8e8e8;
+  --color-text: #404040;
+  --color-text-secondary: #737373;
+  --color-success: #52c41a;
+  --color-warning: #faad14;
+  --color-error: #f5222d;
+  --color-info: #1890ff;
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --sidebar-width: 280px;
+  --sidebar-width-collapsed: 80px;
+  --appbar-height: 64px;
+  --container-max: 1200px;
+  --font-family: "Noto Sans SC", "Noto Sans JP", "PingFang SC",
+    "Microsoft YaHei", system-ui, sans-serif;
+  --font-size-body: 16px;
+  --font-size-label: 12px;
+  --font-size-title: 24px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --touch-min: 44px;
+  --touch-preferred: 56px;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  color: var(--color-text);
+  background: var(--color-surface);
+  line-height: 1.5;
+}
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--color-primary-hover);
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+.app {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  grid-template-rows: var(--appbar-height) 1fr;
+  grid-template-areas: "sidebar header" "sidebar content";
+  min-height: 100vh;
+}
+.sidebar {
+  grid-area: sidebar;
+  background: var(--color-bg);
+  border-right: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-3) var(--space-2);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+.sidebar .brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: var(--font-weight-bold);
+  font-size: 18px;
+  margin-bottom: var(--space-4);
+}
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.nav a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 10px 12px;
+  min-height: var(--touch-min);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+}
+.nav a.active,
+.nav a:hover {
+  background: rgba(250, 140, 22, 0.08);
+  color: var(--color-primary-active);
+}
+.nav .icon {
+  width: 24px;
+  text-align: center;
+}
+.header {
+  grid-area: header;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-3);
+}
+.header .title {
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-bold);
+}
+.header .actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.content {
+  grid-area: content;
+  padding: var(--space-4);
+}
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+.breadcrumbs {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-3);
+}
+.breadcrumbs .sep {
+  margin: 0 6px;
+  color: var(--color-border);
+}
+.card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-3);
+}
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--touch-preferred);
+  padding: 0 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+}
+.btn.primary {
+  background: var(--color-primary);
+  color: #fff;
+}
+.btn.primary:hover {
+  background: var(--color-primary-hover);
+}
+.btn.primary:active {
+  background: var(--color-primary-active);
+}
+.btn.secondary {
+  background: #fff;
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+.btn.secondary:hover {
+  background: rgba(250, 140, 22, 0.06);
+}
+.btn.danger {
+  background: #f5222d;
+  color: #fff;
+}
+.input {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-min);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 8px 12px;
+  background: #fff;
+}
+.input input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 16px;
+}
+.input:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(250, 140, 22, 0.15);
+}
+.grid {
+  display: grid;
+  gap: var(--space-3);
+}
+.grid.cards {
+  grid-template-columns: repeat(2, 1fr);
+}
+@media (min-width: 1024px) {
+  .grid.cards {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.m-0 {
+  margin: 0;
+}
+.mb-1 {
+  margin-bottom: var(--space-1);
+}
+.mb-2 {
+  margin-bottom: var(--space-2);
+}
+.mb-3 {
+  margin-bottom: var(--space-3);
+}
+.mb-4 {
+  margin-bottom: var(--space-4);
+}
+.flex {
+  display: flex;
+}
+.items-center {
+  align-items: center;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.gap-2 {
+  gap: var(--space-2);
+}
+.gap-3 {
+  gap: var(--space-3);
+}
+.text-muted {
+  color: var(--color-text-secondary);
+}
+.text-right {
+  text-align: right;
+}
+.app.is-collapsed {
+  grid-template-columns: var(--sidebar-width-collapsed) 1fr;
+}
+.app.is-collapsed .sidebar {
+  padding-left: var(--space-2);
+  padding-right: var(--space-2);
+}
+.app.is-collapsed .nav a span.label {
+  display: none;
+}
+@media (max-width: 900px) {
+  .app {
+    grid-template-columns: var(--sidebar-width-collapsed) 1fr;
+  }
+  .sidebar {
+    padding: var(--space-2) var(--space-1);
+  }
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.table th,
+.table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+}
+.table th {
+  background: #fffaf6;
+  color: #6b4b2a;
+  font-weight: var(--font-weight-medium);
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1px solid var(--color-border);
+  background: #fff;
+}
+.chip.success {
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+.chip.warning {
+  border-color: var(--color-warning);
+  color: var(--color-warning);
+}
+.chip.info {
+  border-color: var(--color-info);
+  color: var(--color-info);
+}
+.quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.quick-actions .btn {
+  min-width: 120px;
+}
+.sticky-header {
+  position: sticky;
+  top: 0;
+  background: var(--color-bg);
+  padding: var(--space-2) 0;
+  z-index: 10;
+}
+
+/* 响应式增强 */
+@media (max-width: 1200px) {
+  .container {
+    max-width: 96%;
+  }
+}
+
+@media (max-width: 1024px) {
+  /* 卡片栅格在大平板以下减少列数 */
+  .grid.cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .content {
+    padding: var(--space-3);
+  }
+}
+
+@media (max-width: 768px) {
+  /* 平板竖屏：更紧凑的内边距与按钮布局 */
+  .grid.cards {
+    grid-template-columns: 1fr;
+  }
+  .content {
+    padding: var(--space-3);
+  }
+  .header {
+    padding: 0 var(--space-2);
+  }
+  .header .actions {
+    gap: var(--space-1);
+    flex-wrap: wrap;
+  }
+  .header .actions .btn {
+    flex: 1 1 auto;
+    min-width: 140px;
+  }
+  /* 自动收窄侧边栏 */
+  .app {
+    grid-template-columns: var(--sidebar-width-collapsed) 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  /* 小屏幕（或分屏）下强制单列布局，覆盖内联列定义 */
+  .grid {
+    grid-template-columns: 1fr !important;
+  }
+  .grid.cards {
+    grid-template-columns: 1fr !important;
+  }
+  .quick-actions .btn {
+    flex: 1 1 48%;
+    min-width: auto;
+  }
+  /* 表格横向滚动以避免拥挤 */
+  .table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .breadcrumbs {
+    font-size: 12px;
+  }
+}
+
+/* Omotenashi 元素（shadcn风格轻定制） */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  background: #fff;
+}
+.badge.orange {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background: rgba(250, 140, 22, 0.06);
+}
+.badge.muted {
+  background: #f9fafb;
+}
+
+.callout {
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-primary);
+  background: #fff;
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  box-shadow: var(--shadow-sm);
+}
+.callout .title {
+  font-weight: var(--font-weight-bold);
+  margin-bottom: 6px;
+}
+.callout .desc {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.03);
+  font-size: 12px;
+  color: var(--color-text);
+}
+.tag.primary {
+  background: rgba(250, 140, 22, 0.08);
+  color: var(--color-primary-active);
+}
+.tag.ghost {
+  background: transparent;
+  border: 1px dashed var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+/* 响应式补充优化：覆盖内联双栏布局、增强按钮与表格在中小屏表现 */
+@media (max-width: 900px) {
+  /* 覆盖页面内联 grid-template-columns（如 2fr 1fr）为单列，便于竖屏/分屏浏览 */
+  .grid[style*="grid-template-columns"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 768px) {
+  /* 中小屏时快速操作按钮采用两列自适应 */
+  .quick-actions {
+    gap: var(--space-2);
+  }
+  .quick-actions .btn {
+    flex: 1 1 48%;
+    min-width: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  /* 表格设置最小宽度，结合 overflow-x 产生横向滚动，避免列内容拥挤 */
+  .table {
+    min-width: 640px;
+  }
+}
